@@ -19,7 +19,7 @@
 > [!IMPORTANT]
 > This repository does not include the PS2 game executable, disc image, models, textures, audio, video, or other copyrighted game data. You must provide your own legally obtained copy of the USA release (**SLUS-21678**).
 
-## ✨ What this project is
+## ✨About the project
 
 **Designed for the fans, the competitive community, and every member of the PSP community.** From the beginning, this project has aimed to include PSP 1000, 2000, and 3000 users, as well as PPSSPP users, in one shared experience—without leaving anyone out.
 
@@ -33,10 +33,6 @@ The port is built from two related projects that are compiled separately and joi
 |---|---|
 | `BT3 Port v2/MenuPSP/` | C code for menus, videos, saved settings, PSP features, and online-versus support |
 | `BT3 Port v2/RemakePSPAlpha/` | Rust code for combat, effects, character animation, stages, rendering, and audio |
-
-The main build script produces the menu and combat EBOOT packages, exports data from the user's own USA PS2 disc, and combines everything into a PSP game directory.
-
-This is a work in progress. Some parts are only implemented in the development or simulation environments and have not been verified on physical PSP hardware.
 
 ## 🗂️ Repository layout
 
