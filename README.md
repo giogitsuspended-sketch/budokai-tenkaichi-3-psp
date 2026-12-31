@@ -8,6 +8,7 @@
 [![Renderer](https://img.shields.io/badge/renderer-native%20PSP%20GE-2ea44f)](#)
 [![Toolchain](https://img.shields.io/badge/toolchain-PSPSDK-orange)](https://pspdev.github.io/)
 [![Language](https://img.shields.io/badge/language-C-00599C?logo=c&logoColor=white)](#)
+[![Language](https://img.shields.io/badge/language-Rust-000000?logo=rust&logoColor=white)](#)
 [![Status](https://img.shields.io/badge/status-in%20development-yellow)](#current-status)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet)](LICENSE)
 
@@ -19,6 +20,12 @@
 > This repository does not include the PS2 game executable, disc image, models, textures, audio, video, or other copyrighted game data. You must provide your own legally obtained copy of the USA release (**SLUS-21678**).
 
 ## ✨ What this project is
+
+**Designed for the fans, the competitive community, and every member of the PSP community.** From the beginning, this project has aimed to include PSP 1000, 2000, and 3000 users, as well as PPSSPP users, in one shared experience—without leaving anyone out.
+
+The goal is to preserve the essential elements of the other versions of the game, including local multiplayer over ad hoc and online multiplayer with a room-based server for players anywhere. Experimental mod support gives the community room to create and share its own ideas. Multiple interface languages help make the experience accessible to more players.
+
+The combat and platform mechanics are being ported to Rust and C to reduce memory risks and keep the game as smooth as possible on the console. It is a long road, with more optimizations still to come, and community feedback is essential to helping perfect this version over time.
 
 The port is built from two related projects that are compiled separately and joined into one PSP package:
 
