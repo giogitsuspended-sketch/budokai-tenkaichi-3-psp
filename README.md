@@ -1,6 +1,6 @@
 <div align="center">
 
-# Dragon Ball Z: Budokai Tenkaichi 3 — PSP Port
+# Dragon Ball Z: Budokai Tenkaichi 3 — PSP 
 
 <img width="1573" height="508" alt="Dragon Ball Z Budokai Tenkaichi 3 — PSP banner" src="https://github.com/user-attachments/assets/ab349eb3-c838-4b5f-bcc3-6b8fff89f793">
 
@@ -14,8 +14,6 @@
 </div>
 
 ---
-
-This repository contains the source and development tools for a community-made PlayStation Portable port of **Dragon Ball Z: Budokai Tenkaichi 3**.
 
 > [!IMPORTANT]
 > This repository does not include the PS2 game executable, disc image, models, textures, audio, video, or other copyrighted game data. You must provide your own legally obtained copy of the USA release (**SLUS-21678**).
