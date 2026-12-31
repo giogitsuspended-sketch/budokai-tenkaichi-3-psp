@@ -1,11 +1,26 @@
+<div align="center">
+
 # Dragon Ball Z: Budokai Tenkaichi 3 — PSP Port
+
+<img width="1573" height="508" alt="Dragon Ball Z Budokai Tenkaichi 3 — PSP banner" src="https://github.com/user-attachments/assets/ab349eb3-c838-4b5f-bcc3-6b8fff89f793">
+
+[![Platform](https://img.shields.io/badge/platform-PSP-003791?logo=playstation&logoColor=white)](#)
+[![Renderer](https://img.shields.io/badge/renderer-native%20PSP%20GE-2ea44f)](#)
+[![Toolchain](https://img.shields.io/badge/toolchain-PSPSDK-orange)](https://pspdev.github.io/)
+[![Language](https://img.shields.io/badge/language-C-00599C?logo=c&logoColor=white)](#)
+[![Status](https://img.shields.io/badge/status-in%20development-yellow)](#current-status)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blueviolet)](LICENSE)
+
+</div>
+
+---
 
 This repository contains the source and development tools for a community-made PlayStation Portable port of **Dragon Ball Z: Budokai Tenkaichi 3**.
 
 > [!IMPORTANT]
 > This repository does not include the PS2 game executable, disc image, models, textures, audio, video, or other copyrighted game data. You must provide your own legally obtained copy of the USA release (**SLUS-21678**).
 
-## What this project is
+## ✨ What this project is
 
 The port is built from two related projects that are compiled separately and joined into one PSP package:
 
@@ -18,7 +33,7 @@ The main build script produces the menu and combat EBOOT packages, exports data 
 
 This is a work in progress. Some parts are only implemented in the development or simulation environments and have not been verified on physical PSP hardware.
 
-## Repository layout
+## 🗂️ Repository layout
 
 The source snapshot is kept under `BT3 Port v2/`:
 
@@ -32,7 +47,7 @@ The source snapshot is kept under `BT3 Port v2/`:
 
 Additional progress and compatibility documentation is included in `Porcentaje de elementos portados.md`, `Información Historia.md`, and the `Docs/` directories.
 
-## Current status
+## 🚧 Current status
 
 Development has covered large portions of the menu and combat flow, including battle rendering, character animation and forms, stage data, effects, sound, saved settings, and local/online versus infrastructure.
 
@@ -45,7 +60,7 @@ The project also includes:
 
 Not every documented feature has been tested on a real PSP. The source itself clearly identifies unfinished features and validation gaps.
 
-## Building
+## 🔨 Building
 
 Read `BT3 Port v2/LEEME_PRIMERO.md` before building. The expected environment is Ubuntu under WSL with:
 
@@ -73,7 +88,7 @@ sh generar_todo.sh juntar
 
 See the instructions in `BT3 Port v2/` for exact requirements and the complete build flow.
 
-## Testing
+## 🧪 Testing
 
 ```sh
 cd BT3 Port\ v2/RemakePSPAlpha/Scripts/simulador_batalla
@@ -85,10 +100,10 @@ sh Logic/construir.sh pc
 
 PPSSPP is also used for manual rendering and emulator validation.
 
-## License
+## ⚖️ License
 
 The repository source is provided under the license identified by [LICENSE](LICENSE). Separately licensed compatibility code is covered by [LICENSE-MIT](LICENSE-MIT).
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 This is an unofficial community project and is not affiliated with or endorsed by Bandai Namco or Spike. Dragon Ball Z: Budokai Tenkaichi 3 and its game assets belong to their respective rights holders.
