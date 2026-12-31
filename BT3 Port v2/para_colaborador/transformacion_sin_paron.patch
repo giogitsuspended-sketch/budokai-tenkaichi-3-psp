@@ -1,0 +1,294 @@
+diff --git a/Logic/src/datos/lector.rs b/Logic/src/datos/lector.rs
+index 064ecac..b1e1138 100644
+--- a/Logic/src/datos/lector.rs
++++ b/Logic/src/datos/lector.rs
+@@ -67,6 +67,15 @@ static PARA: AtomicBool = AtomicBool::new(false);
+ static OCUPADO: AtomicBool = AtomicBool::new(false);
+ /// Microsegundos desde la petición hasta tenerlo todo (0: sin acabar), para el registro.
+ static mut T0: i64 = 0;
++/// La conversión del modelo en el hilo (`modelo::preparar_fondo`), cuando está todo leído: 0 sin pedir, 1..=ESPERA los cuadros
++/// que se dejan pasar para que el GE acabe con el partner que hubiera en su arena, y PIDE, HACE y HECHO.
++static MODELO: AtomicU8 = AtomicU8::new(0);
++const ESPERA: u8 = 4;
++const PIDE: u8 = 5;
++const HACE: u8 = 6;
++const HECHO: u8 = 7;
++/// La ranura del modelo (`.bin` con el traje), en el orden de `pedir`.
++const RANURA_MODELO: usize = 16;
+ /// El hilo puede abrir y leer; sin esto espera (graficos/decorado.rs: aún no hay sitio).
+ static PUEDE: AtomicBool = AtomicBool::new(false);
+ /// Memoria prestada (el sitio del mapa durante la transformación): dirección, bytes y usados.
+@@ -248,7 +257,23 @@ pub fn paso(puede: bool) -> bool {
+             sys::sceKernelWakeupThread(SceUid(HILO.load(Ordering::Acquire)));
+             return false;
+         }
+-        let listo = !leyendo();
++        let listo = !leyendo() && {
++            match MODELO.load(Ordering::Acquire) {
++                0 if ranuras()[RANURA_MODELO].estado.load(Ordering::Acquire) == LISTA => {
++                    crate::modelo::reservar_fondo();
++                    MODELO.store(1, Ordering::Release);
++                }
++                0 => MODELO.store(HECHO, Ordering::Release),
++                n @ 1..=ESPERA => {
++                    MODELO.store(n + 1, Ordering::Release);
++                    if n + 1 == PIDE {
++                        sys::sceKernelWakeupThread(SceUid(HILO.load(Ordering::Acquire)));
++                    }
++                }
++                _ => {}
++            }
++            MODELO.load(Ordering::Acquire) == HECHO
++        };
+         if listo && T0 != 0 {
+             let (mut a, mut b) = ([0u8; 24], [0u8; 24]);
+             let ms = (sys::sceKernelGetSystemTimeWide() - T0) / 1000;
+@@ -262,6 +287,15 @@ pub fn paso(puede: bool) -> bool {
+     }
+ }
+ 
++/// Espera a que el hilo acabe con la arena del partner, si está con ella.
++pub fn esperar_modelo() {
++    // pedida y sin empezar: ya no hace falta
++    let _ = MODELO.compare_exchange(PIDE, HECHO, Ordering::AcqRel, Ordering::Acquire);
++    while MODELO.load(Ordering::Acquire) == HACE {
++        unsafe { sys::sceKernelDelayThread(1000) };
++    }
++}
++
+ fn leyendo() -> bool {
+     ranuras().iter().any(|r| matches!(r.estado.load(Ordering::Acquire), POR_ABRIR | POR_LEER))
+ }
+@@ -309,7 +343,8 @@ fn arrancar_hilo() -> bool {
+         return true;
+     }
+     unsafe {
+-        let id = sys::sceKernelCreateThread(b"lector\0".as_ptr(), hilo, 0x28, 0x2000, sys::ThreadAttributes::USER,
++        // convertir un modelo ocupa unos 41 KB de pila (`simplificar`, las esferas y `Preparado`)
++        let id = sys::sceKernelCreateThread(b"lector\0".as_ptr(), hilo, 0x28, 0xD000, sys::ThreadAttributes::USER | sys::ThreadAttributes::VFPU,
+             core::ptr::null_mut());
+         if id.0 < 0 || sys::sceKernelStartThread(id, 0, core::ptr::null_mut()) < 0 {
+             return false;
+@@ -320,9 +355,20 @@ fn arrancar_hilo() -> bool {
+ }
+ 
+ unsafe extern "C" fn hilo(_args: usize, _argp: *mut c_void) -> i32 {
+-    unsafe { carpeta::poner() };
++    unsafe {
++        crate::desactivar_excepciones_fpu();
++        carpeta::poner();
++        crate::registro::CALLADO.store(sys::sceKernelGetThreadId(), Ordering::Release);
++    }
+     loop {
+         unsafe {
++            if MODELO.compare_exchange(PIDE, HACE, Ordering::AcqRel, Ordering::Acquire).is_ok() {
++                let mut r = [0u8; 32];
++                r.copy_from_slice(&ranuras()[RANURA_MODELO].ruta[..32]);
++                crate::modelo::preparar_fondo(&r);
++                MODELO.store(HECHO, Ordering::Release);
++                continue;
++            }
+             let busca = |e: u8| ranuras().iter_mut().find(|r| r.estado.load(Ordering::Acquire) == e);
+             // la marca antes de mirar PARA: `soltar` la espera
+             OCUPADO.store(true, Ordering::Release);
+@@ -362,6 +408,8 @@ pub fn soltar() {
+         }
+         PARA.store(true, Ordering::Release);
+         PUEDE.store(false, Ordering::Release);
++        esperar_modelo();
++        MODELO.store(0, Ordering::Release);
+         while OCUPADO.load(Ordering::Acquire) || ranuras().iter().any(|r| r.estado.load(Ordering::Acquire) == POR_LEER) {
+             crate::dormir::atender(); // el hilo puede estar esperando a que despierte
+             sys::sceKernelDelayThread(1000);
+diff --git a/Logic/src/graficos/modelo.rs b/Logic/src/graficos/modelo.rs
+index c1365fd..a336a07 100644
+--- a/Logic/src/graficos/modelo.rs
++++ b/Logic/src/graficos/modelo.rs
+@@ -1101,62 +1101,115 @@ unsafe fn compactar(trabajo: &mut [u8], ai: usize, sombra: &mut (usize, usize),
+     true
+ }
+ 
+-/// Un luchador (`ai` 0 y 1) se carga en la arena del partner y lo que se usa de él pasa a la suya (`compactar`); el partner
+-/// y los objetos se quedan donde se leen. Quien llama espera antes al GE.
+-unsafe fn cargar_en(ai: usize, r: &[u8; 32]) -> Option<Cargado> {
++/// Un modelo leído y convertido en su arena de trabajo, antes de pasar a la suya.
++struct Preparado {
++    usada: usize,
++    sombra: usize,
++    sombra_len: usize,
++    tiras: [u64; 64],
++    swz: [u64; 4],
++    esf: [(u16, u16, [f32; 4]); MAX_ESFERAS],
++    nesf: usize,
++    boca: Boca,
++    boca_ini: usize,
++}
++
++/// El luchador que el hilo del lector ha dejado convertido en la arena del partner (`preparar_fondo`), de qué archivo es y
++/// el `USO_PARTNER` de entonces: si ha cambiado, la arena ya es de otro.
++static mut FONDO: Option<([u8; 32], u32, Preparado)> = None;
++
++/// La arena del partner va a ser del modelo que se prepara de fondo: el partner que hubiera deja de dibujarse. El GE puede
++/// estar todavía con él: hay que dejar pasar unos cuadros antes de `preparar_fondo`.
++pub fn reservar_fondo() {
++    unsafe {
++        FONDO = None;
++        USO_PARTNER = (*(&raw const USO_PARTNER)).wrapping_add(1);
++    }
++}
++
++/// Convierte en el hilo del lector el modelo `r` de un luchador, que es casi todo lo que cuesta cargarlo (174 de 240 ms en la
++/// transformación de Goku): al cambiar de forma solo queda pasarlo a su arena.
++pub unsafe fn preparar_fondo(r: &[u8; 32]) {
++    unsafe {
++        let uso = USO_PARTNER;
++        FONDO = preparar_en(AI_PARTNER, r, MODELO_MAX).map(|p| (*r, uso, p));
++    }
++}
++
++/// Lee el modelo `r` en la arena `en`, sin pasar del byte `tope`, y lo convierte a lo que se dibuja.
++#[inline(never)]
++unsafe fn preparar_en(en: usize, r: &[u8; 32], tope: usize) -> Option<Preparado> {
+     unsafe {
+-        let usada = if ai == AI_PARTNER {
+-            &raw mut ARENA_USADA_PARTNER
+-        } else if ai >= AI_OBJETO {
+-            &raw mut ARENA_USADA_OBJETO[(ai - AI_OBJETO).min(1)]
+-        } else if ai == 1 {
+-            &raw mut ARENA_USADA_RIVAL
+-        } else {
+-            &raw mut ARENA_USADA
+-        };
+         let fd = crate::lector::abrir(r.as_ptr(), IoOpenFlags::RD_ONLY, 0);
+         if fd.0 < 0 {
+             return None;
+         }
+-        let luchador = ai < AI_PARTNER;
+-        let en = if luchador { AI_PARTNER } else { ai };
+-        if en == AI_PARTNER {
+-            USO_PARTNER = (*(&raw const USO_PARTNER)).wrapping_add(1);
+-        }
+         let arena = arena_de(en);
+-        let tope = if luchador { MODELO_MAX } else { arena.len() };
++        let tope = tope.min(arena.len());
+         let leidos = crate::lector::leer(fd, arena.as_mut_ptr() as *mut c_void, tope as u32);
+         crate::lector::cerrar(fd);
+         if leidos < 48 || &arena[0..4] != b"BT3M" || !(2..=3).contains(&rd32(arena, 4)) {
+-            *usada = 0;
+             return None;
+         }
+-        *usada = leidos as usize;
++        let mut usada = leidos as usize;
+         sys::sceKernelDcacheWritebackAll();
+         // todo lo que el GE va a leer tiene que estar dentro de lo leído: con un desplazamiento fuera de la arena el GE
+         // lee memoria cualquiera y la PSP se cuelga o se apaga (no hay pánico de Rust que lo avise)
+         if let Err(motivo) = validar(arena, leidos as usize) {
+             crate::registro::linea(&[b"modelo invalido: ", motivo]);
+-            *usada = 0;
+             return None;
+         }
+-        let (mut sombra, mut sombra_len) = cargar_sombra(en, r, leidos as usize, tope);
++        let (sombra, sombra_len) = cargar_sombra(en, r, leidos as usize, tope);
+         if sombra_len > 0 {
+-            *usada = sombra + sombra_len;
++            usada = sombra + sombra_len;
+         }
+-        let tiras = a_tiras(arena_de(en), *usada, sombra, sombra_len);
++        let tiras = a_tiras(arena_de(en), usada, sombra, sombra_len);
+         sys::sceKernelDcacheWritebackAll();
+         let arena = arena_de(en);
+-        let nnodos = (rd32(arena, 20) as usize).min(MAX_NODOS);
+         let (esf, nesf) = esferas(arena, rd32(arena, 8) as usize, rd32(arena, 12) as usize);
+         a_16(arena, sombra, sombra_len);
+         a_ligera(arena, &tiras);
+         let swz = a_swizzle(arena);
+-        let boca_ini = (*usada + 15) & !15;
+-        let mut boca = cargar_boca(en, r, &mut *usada);
++        let boca_ini = (usada + 15) & !15;
++        let boca = cargar_boca(en, r, &mut usada);
++        sys::sceKernelDcacheWritebackAll();
++        Some(Preparado { usada, sombra, sombra_len, tiras, swz, esf, nesf, boca, boca_ini })
++    }
++}
++
++/// Un luchador (`ai` 0 y 1) se carga en la arena del partner y lo que se usa de él pasa a la suya (`compactar`); el partner
++/// y los objetos se quedan donde se leen. Quien llama espera antes al GE.
++unsafe fn cargar_en(ai: usize, r: &[u8; 32]) -> Option<Cargado> {
++    unsafe {
++        let usada = if ai == AI_PARTNER {
++            &raw mut ARENA_USADA_PARTNER
++        } else if ai >= AI_OBJETO {
++            &raw mut ARENA_USADA_OBJETO[(ai - AI_OBJETO).min(1)]
++        } else if ai == 1 {
++            &raw mut ARENA_USADA_RIVAL
++        } else {
++            &raw mut ARENA_USADA
++        };
++        let luchador = ai < AI_PARTNER;
++        let en = if luchador { AI_PARTNER } else { ai };
++        *usada = 0;
++        if en == AI_PARTNER {
++            // el hilo del lector puede estar con esta arena
++            crate::lector::esperar_modelo();
++        }
++        let hecho = (*(&raw mut FONDO)).take().filter(|f| luchador && f.0 == *r && f.1 == USO_PARTNER);
++        if en == AI_PARTNER {
++            USO_PARTNER = (*(&raw const USO_PARTNER)).wrapping_add(1);
++        }
++        let q = match hecho {
++            Some(f) => f.2,
++            None => preparar_en(en, r, if luchador { MODELO_MAX } else { usize::MAX })?,
++        };
++        let (mut sombra, mut sombra_len, mut boca) = (q.sombra, q.sombra_len, q.boca);
++        *usada = q.usada;
+         if luchador {
+             let mut s = (sombra, sombra_len);
+-            if !compactar(arena_de(en), ai, &mut s, &mut boca, boca_ini, &mut *usada) {
++            if !compactar(arena_de(en), ai, &mut s, &mut boca, q.boca_ini, &mut *usada) {
+                 *usada = 0;
+                 return None;
+             }
+@@ -1165,6 +1218,7 @@ unsafe fn cargar_en(ai: usize, r: &[u8; 32]) -> Option<Cargado> {
+         let altura = datos_forma(r, &mut boca);
+         let arena = arena_de(ai);
+         sys::sceKernelDcacheWritebackAll();
++        let nnodos = (rd32(arena, 20) as usize).min(MAX_NODOS);
+         let no = rd32(arena, 24) as usize;
+         let f = |o: usize| f32::from_bits(rd32(arena, o));
+         let nodos = core::array::from_fn(|k| {
+@@ -1193,10 +1247,10 @@ unsafe fn cargar_en(ai: usize, r: &[u8; 32]) -> Option<Cargado> {
+             clase: 0,
+             sombra,
+             sombra_len,
+-            esferas: esf,
+-            nesferas: nesf,
+-            tiras,
+-            swz,
++            esferas: q.esf,
++            nesferas: q.nesf,
++            tiras: q.tiras,
++            swz: q.swz,
+             boca,
+             brillo: datos_brillo(r),
+         })
+diff --git a/Logic/src/interfaz/registro.rs b/Logic/src/interfaz/registro.rs
+index d3afe87..f5dd4ca 100644
+--- a/Logic/src/interfaz/registro.rs
++++ b/Logic/src/interfaz/registro.rs
+@@ -46,9 +46,16 @@ pub fn agrupar(si: bool) {
+     }
+ }
+ 
++/// El hilo cuyas líneas no se escriben: el del lector, que prepara un modelo mientras el principal escribe las suyas.
++pub static CALLADO: core::sync::atomic::AtomicI32 = core::sync::atomic::AtomicI32::new(-1);
++
+ /// Añade una línea: los trozos se escriben seguidos y se termina con un salto de línea.
+ pub fn linea(trozos: &[&[u8]]) {
+     unsafe {
++        let callado = CALLADO.load(core::sync::atomic::Ordering::Acquire);
++        if callado >= 0 && sys::sceKernelGetThreadId() == callado {
++            return;
++        }
+         let g = &mut *(&raw mut GRUPO);
+         let n: usize = trozos.iter().map(|t| t.len()).sum::<usize>() + 2;
+         let c = &mut *(&raw mut CARGA);

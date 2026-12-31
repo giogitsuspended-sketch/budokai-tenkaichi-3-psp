@@ -1,0 +1,1 @@
+cd $HOME/.ppsspp/PSP/GAME/$1; timeout ${3:-150} ${HL:-$HOME}/hl/lib/ld-linux-x86-64.so.2 --library-path ${HL:-$HOME}/hl/lib ${HL:-$HOME}/hl/PPSSPPHeadless --graphics=software $PWD/EBOOT.PBP --guion=$2 > run.log 2>&1; echo "sal $?"; tail -${4:-15} run.log

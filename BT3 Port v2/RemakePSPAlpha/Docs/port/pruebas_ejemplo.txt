@@ -1,0 +1,101 @@
+# Pruebas rápidas del port (Logic/src/interfaz/pruebas.rs). Copiar como pruebas.txt junto al EBOOT
+# (BT3Assets/psp/ en PPSSPP, la carpeta del juego en la Memory Stick en la PSP).
+#
+# Cada [sección] es una prueba (máx. 16; nombre de hasta 32 letras). '#' o ';' empiezan un comentario.
+# Claves (todas opcionales):
+#   p1, p2              personaje: número del plantel (0 = el primero) o nombre (o parte de él, sin mayúsculas)
+#   p1_forma, p2_forma  número de forma (0 = base) o nombre; sin ella, la base
+#   p1_traje, p2_traje  0..3 (se ajusta a los trajes de la forma); sin él, 0
+#   p1_danado, p2_danado  si / no
+#   modo                pasivo | guardia | agresivo   (por defecto pasivo)
+#   dificultad          0..4 o nombre (Muy facil, Facil, Normal, Dificil, Muy dificil)
+#   mapa                número del escenario del juego (0 = el primero), "llanura" o nombre; el cielo lo sigue
+#   cielo               número, nombre o "no"
+#   debug               si / no (línea de depuración)
+#   auto                si = arranca sola al encender (la primera que lo tenga)
+#
+# Habilidades y ki (combate):
+#   ready               no = sin la espera del "Ready" / "Fight!" (se pelea desde el primer paso)
+#   p1_ki, p2_ki        ki inicial: max o 0..100000 (por defecto 40000)
+#   p1_blast, p2_blast  barras de Blast iniciales: max o 0..6
+#   p1_max_power        si = empieza en Max Power (p2_max_power igual)
+#   p1_infinito         si = ki y barras se rellenan cada paso (probar todo el set sin quedarse sin ki)
+#   p1_tecnica          la pulsa sola en cuanto se puede pelear, como el mando:
+#                         blast1_1 (L + O)   blast1_2 (L + arriba + O)          habilidades Blast 1
+#                         blast2_1 (L + /\)  blast2_2 (L + arriba + /\)         Blast 2
+#                         ultimate (L + abajo + /\)  kiblast (/\)  transformar (SELECT); o 0..4 = ranura
+#                       Con ultimate empieza en Max Power salvo p1_max_power = no (el juego lo pide); la Ultimate
+#                       además gasta ki: con el ki inicial (40000) puede no salir, poner p1_ki = max.
+#   Las claves p2_* de ki / barras solo valen en modo agresivo (el rival pasivo no tiene ki). p2_tecnica no existe.
+#   Si la técnica no se puede usar, registro.txt dice "tecnica no disponible: <motivo>".
+#   carteles            si = mostrar los carteles "Ready" / "Fight!" (en los combates de pruebas.txt se ocultan siempre
+#                       por defecto; los del menú Test de batalla salen como siempre)
+#
+# Batería de habilidades (la usa Logic/herramientas/test_habilidades.ps1):
+#   bateria             si = un combate por habilidad (ranuras 0..4) de cada forma de cada personaje, desde p1
+#   bateria_hasta       último personaje (número o nombre; sin él, el último del plantel)
+#   bateria_formas      no = solo la forma de p1_forma (por defecto todas)
+#   Cada habilidad acaba con la señal de fin o a los 20 s. estado_prueba.txt (junto al EBOOT) recibe una línea por
+#   evento: inicio|n|indice|forma_indice|personaje|forma|habilidad|id|tipo, fin|n|resultado y terminado.
+#   auto.txt puede traer sus propias [secciones] (se añaden a las de este archivo; la automática es la primera).
+#
+# Señal de fin: tras un ataque del P1 (la técnica automática o lo que pulse el script), cuando el combate lleva 1 s
+# quieto (P1 libre y sin proyectiles, rival quieto, en guardia o derribado), el juego escribe fin_prueba.txt junto al
+# EBOOT ("fin N"), lo anota en registro.txt y lo avisa en pantalla. probar_ppsspp.ps1 -Prueba lo espera (como mucho
+# -Maximo s, 90 por defecto), captura y cierra PPSSPP; sin -Teclas no espera -Segundos. La burla por espera no cuenta
+# como ataque. En modo agresivo la IA puede seguir atacando: la señal sale en la primera pausa de 1 s.
+#
+# Uso: Test de batalla > Pruebas rapidas; SELECT en cualquier menú repite la última; START sale del combate.
+# PPSSPP: Logic/herramientas/probar_ppsspp.ps1 -Prueba <nombre> (escribe auto.txt, que manda sobre "auto = si").
+# Si un personaje / forma / mapa no existe la prueba no se lanza y registro.txt dice cuál.
+
+# Objetos rompibles:
+#   rompe               si = cada 2 s se rompe solo el objeto entero más cercano al rival.
+#   vuelta              si = la cámara da vueltas en alto alrededor del escenario.
+
+# Medida del GE (Docs/port/GE_OPTIMIZACION_DISENO.md; también en el menú Medir GE > Empezar):
+#   medir_ge            si = el combate mide solo, con cámara fija y sin texto, cuánto GE ahorra cada variante del dibujo en
+#                       tres escenarios (unos 5 minutos) y lo escribe en registro.txt (líneas "medir ..."). START la cancela.
+
+#   medir_cpu           si = lo mismo con la CPU: µs de cada parte del cuadro en reposo, con el GE parado y cargando ki.
+
+[medir_ge]
+p1 = 0
+p2 = 0
+modo = pasivo
+ready = no
+debug = no
+medir_ge = si
+
+[espejo_agresivo]
+p1 = 0
+p2 = 0
+modo = agresivo
+dificultad = 4
+mapa = 0
+
+[saco_guardia]
+p1 = 0
+p2 = 1
+modo = guardia
+mapa = llanura
+debug = si
+
+[ultimate_directa]
+p1 = 0
+p2 = 0
+modo = pasivo
+mapa = 0
+ready = no
+p1_ki = max
+p1_blast = max
+p1_tecnica = ultimate
+
+[blast2_infinito]
+p1 = 0
+p2 = 0
+modo = guardia
+mapa = 0
+ready = no
+p1_infinito = si
+p1_tecnica = blast2_1

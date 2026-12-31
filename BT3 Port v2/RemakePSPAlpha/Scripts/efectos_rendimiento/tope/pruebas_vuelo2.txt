@@ -1,0 +1,11 @@
+[tope]
+auto = si
+p1 = 14
+p1_forma = 0
+p2 = 14
+mapa = 1
+ready = no
+modo = agresivo
+dificultad = 0
+p1_ki = max
+p2_ki = max

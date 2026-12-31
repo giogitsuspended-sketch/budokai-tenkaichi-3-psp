@@ -1,0 +1,12 @@
+[tope]
+auto = si
+p1 = 14
+p1_forma = 1
+p2 = 10
+mapa = 1
+ready = no
+modo = agresivo
+dificultad = 0
+p1_ki = max
+p1_blast = max
+p1_infinito = si

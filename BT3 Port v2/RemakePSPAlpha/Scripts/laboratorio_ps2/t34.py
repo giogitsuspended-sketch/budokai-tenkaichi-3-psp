@@ -1,0 +1,17 @@
+# (grabada como t21 el 23-12-2026; renumerada: Opus 5.6 usa t19..t21)
+# (el lado 0 aterriza hasta la 10: entradas +20)
+# entradas de t2 / t3 / t8 / t9 contra un rival grande: Super Vegeta (normal) contra Frieza 2.a forma (BtlParam_GetUnk2 3)
+KI = [(0, 0xC, 90000), (1, 0xC, 90000)]
+KI2 = [(0, 0xC, 90000), (1, 0xC, 90000), (0, 0x14, 500000), (1, 0x14, 500000)]
+V = dict(base='base_svegeta_frieza2.p2s', port=('10\np1_forma = 2', '42\np2_forma = 1'), cam=(171.7, -8.3), gauge=KI2)
+L = dict(rumbo=160, gauge=KI)
+PRUEBAS = [
+ dict(V, n='cargado neutro + X (t2/02)', dist=9, p0=[(25, 76, 'S'), (104, 106, 'X')]),
+ dict(V, n='rush x6 (t2/07)', dist=9, p0=[(25 + 9 * k, 28 + 9 * k, 'S') for k in range(6)]),
+ dict(V, n='agarre X X (t2/08)', dist=9, p0=[(25, 26, 'X'), (28, 29, 'X')]),
+ dict(V, n='desvanecido neutro (t3/02)', dist=9, p0=[(25, 76, 'S'), (84, 86, 'T')]),
+ dict(V, n='dash dragon + S (t3/09)', dist=150, p0=[(25, 28, 'L2+X'), (34, 37, 'S'), (80, 82, 'S')]),
+ dict(V, n='andar de lado cerca (t8/03)', dist=9, p0=[(25, 80, 'lf')]),
+ dict(V, n='pasos (t8/09)', dist=9, p0=[(25, 27, 'X+lf'), (65, 67, 'X+dn'), (110, 112, 'X+rt'), (150, 152, 'X+up')]),
+ dict(V, n='dash hasta el rival (t9/09)', dist=40, p0=[(25, 120, 'X+up')]),
+]

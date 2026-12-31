@@ -1,0 +1,403 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 4cb1106..521b974 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2793,6 +2793,8 @@ if(HEADLESS)
+ 		headless/HeadlessHost.cpp
+ 		headless/HeadlessHost.h
+ 		headless/Compare.cpp
++		headless/Guion.cpp
++		headless/Guion.h
+ 		headless/Compare.h
+ 		headless/SDLHeadlessHost.cpp
+ 		headless/SDLHeadlessHost.h
+diff --git a/Core/HLE/sceDisplay.cpp b/Core/HLE/sceDisplay.cpp
+index fe64364..f004151 100644
+--- a/Core/HLE/sceDisplay.cpp
++++ b/Core/HLE/sceDisplay.cpp
+@@ -85,6 +85,8 @@ struct WaitVBlankInfo {
+ };
+ 
+ // STATE BEGIN
++bool g_sinDibujar; // headless/Guion.h
++int g_buferes;
+ static FrameBufferState framebuf;
+ static FrameBufferState latchedFramebuf;
+ static bool framebufIsLatched;
+@@ -353,6 +355,7 @@ void __DisplaySetWasPaused() {
+ }
+ 
+ // TOOD: Should return 59.997?
++
+ static int FrameTimingLimit() {
+ 	if (!NetworkAllowSpeedControl()) {
+ 		return 60;
+@@ -538,6 +541,7 @@ void hleEnterVblank(u64 userdata, int cyclesLate) {
+ 	// TODO: Should this be done here or in hleLeaveVblank?
+ 	if (framebufIsLatched) {
+ 		DEBUG_LOG(Log::sceDisplay, "Setting latched framebuffer %08x (prev: %08x)", latchedFramebuf.topaddr, framebuf.topaddr);
++		g_buferes += framebuf.topaddr != latchedFramebuf.topaddr;
+ 		framebuf = latchedFramebuf;
+ 		framebufIsLatched = false;
+ 		gpu->SetDisplayFramebuffer(framebuf.topaddr, framebuf.stride, framebuf.fmt);
+@@ -692,6 +696,7 @@ void __DisplayFlip(int cyclesLate) {
+ 		gstate_c.skipDrawReason |= SKIPDRAW_SKIPFRAME;
+ 		numSkippedFrames++;
+ 	} else {
++		if (g_sinDibujar) gstate_c.skipDrawReason |= SKIPDRAW_SKIPFRAME; else
+ 		gstate_c.skipDrawReason &= ~SKIPDRAW_SKIPFRAME;
+ 		numSkippedFrames = 0;
+ 
+@@ -828,6 +833,7 @@ void __DisplaySetFramebuf(u32 topaddr, int linesize, int pixelFormat, int sync)
+ 
+ 	if (sync == PSP_DISPLAY_SETBUF_IMMEDIATE) {
+ 		// Write immediately to the current framebuffer parameters.
++		g_buferes += framebuf.topaddr != fbstate.topaddr;
+ 		framebuf = fbstate;
+ 		// Also update latchedFramebuf for any sceDisplayGetFramebuf() after this.
+ 		latchedFramebuf = fbstate;
+diff --git a/Core/HLE/sceIo.cpp b/Core/HLE/sceIo.cpp
+index a812e83..2d550a9 100644
+--- a/Core/HLE/sceIo.cpp
++++ b/Core/HLE/sceIo.cpp
+@@ -1608,6 +1608,9 @@ static u32 sceIoOpen(const char *filename, int flags, int mode) {
+ 		// UMD: Speed varies from 1-6ms.
+ 		// Card: Path depth matters, but typically between 10-13ms on a standard Pro Duo.
+ 		int delay = pspFileSystem.FlagsFromFilename(filename) & FileSystemFlags::UMD ? 4000 : 10000;
++		// la traza de las pruebas no frena la pelea (headless/Guion.h)
++		if (strstr(filename, "traza.txt"))
++			delay = 1;
+ 		return hleDelayResult(hleLogDebug(Log::sceIo, id), "file opened", delay);
+ 	}
+ }
+diff --git a/headless/Guion.cpp b/headless/Guion.cpp
+new file mode 100644
+index 0000000..10ac10f
+--- /dev/null
++++ b/headless/Guion.cpp
+@@ -0,0 +1,184 @@
++#include "headless/Guion.h"
++#include <atomic>
++#include <cstdio>
++#include <cstdlib>
++#include <fstream>
++#include <sstream>
++#include <vector>
++#include "Common/TimeUtil.h"
++#include "Core/Core.h"
++#include "Core/HLE/sceCtrl.h"
++#include "Core/HW/Display.h"
++#include "Core/SaveState.h"
++#include "Core/Screenshot.h"
++#include "Core/System.h"
++#include "GPU/GPU.h"
++
++struct Orden { std::string que, resto; int linea; };
++static std::vector<Orden> sOrdenes;
++static size_t sN;
++static bool sHay, sBien = true, sEntra = true;
++static int sIni, sFlips, sUltimo, sVisto;
++static std::atomic<int> sEstado{0}; // 1 pendiente, 2 bien, 3 mal
++static std::string sMensaje, sPrueba;
++static std::vector<int> sDura;
++static double sReloj;
++
++bool GuionLeer(const std::string &archivo) {
++	std::ifstream f(archivo);
++	if (!f) return false;
++	std::string l;
++	for (int n = 1; std::getline(f, l); n++) {
++		size_t c = l.find('#');
++		if (c != l.npos) l.resize(c);
++		while (!l.empty() && isspace((unsigned char)l.back())) l.pop_back();
++		std::istringstream s(l);
++		Orden o; o.linea = n;
++		if (!(s >> o.que)) continue;
++		std::getline(s, o.resto);
++		while (!o.resto.empty() && o.resto[0] == ' ') o.resto.erase(0, 1);
++		sOrdenes.push_back(o);
++	}
++	sHay = true;
++	return true;
++}
++bool GuionActivo() { return sHay; }
++void GuionParado() {
++	if (sHay && sN < sOrdenes.size()) {
++		printf("FALLO [%s] el juego se paro en la linea %d (%s)\n", sPrueba.c_str(), sOrdenes[sN].linea, sOrdenes[sN].que.c_str());
++		fflush(stdout);
++	}
++}
++bool GuionBien() { return sBien && sN >= sOrdenes.size(); }
++
++static int botones(const std::string &t, bool &bien) {
++	static const struct { const char *n; int b; } T[] = {{"arriba", CTRL_UP}, {"abajo", CTRL_DOWN}, {"izquierda", CTRL_LEFT}, {"derecha", CTRL_RIGHT},
++		{"x", CTRL_CROSS}, {"o", CTRL_CIRCLE}, {"c", CTRL_SQUARE}, {"t", CTRL_TRIANGLE}, {"l", CTRL_LTRIGGER}, {"r", CTRL_RTRIGGER},
++		{"start", CTRL_START}, {"select", CTRL_SELECT}};
++	int r = 0;
++	std::istringstream s(t);
++	std::string b;
++	bien = true;
++	while (std::getline(s, b, '+')) {
++		if (b.empty() || b == "nada") continue;
++		bool hay = false;
++		for (auto &x : T) if (b == x.n) { r |= x.b; hay = true; }
++		bien &= hay;
++	}
++	return r;
++}
++static bool falla(const Orden &o, const std::string &que) {
++	printf("FALLO [%s] linea %d (%s %s): %s\n", sPrueba.c_str(), o.linea, o.que.c_str(), o.resto.c_str(), que.c_str());
++	fflush(stdout);
++	sBien = false;
++	__CtrlUpdateButtons(0, 0xFFFF);
++	__CtrlSetAnalogXY(CTRL_STICK_LEFT, 0, 0);
++	// a la siguiente prueba
++	while (++sN < sOrdenes.size() && sOrdenes[sN].que != "prueba") {}
++	sEntra = true;
++	return true;
++}
++static void acaba() { sN++; sEntra = true; }
++
++bool GuionPaso() {
++	const int vb = __DisplayGetNumVblanks();
++	// VEL=n: como mucho n veces la velocidad de la consola. Con dos a la vez, sin esto la que espera gasta segundos emulados en un instante
++	static const char *vel = getenv("VEL");
++	if (vel) {
++		static double ini = time_now_d(); static int vb0 = vb;
++		if (vb < vb0) { vb0 = vb; ini = time_now_d(); }
++		double falta = (vb - vb0) / (59.94 * atof(vel)) - (time_now_d() - ini);
++		if (falta > 0 && falta < 1.0) sleep_ms((int)(falta * 1000), "guion");
++		if (falta < -0.2 || falta >= 1.0) { ini = time_now_d(); vb0 = vb; }
++	}
++	while (sN < sOrdenes.size()) {
++		const Orden &o = sOrdenes[sN];
++		std::istringstream s(o.resto);
++		if (sEntra) { sIni = vb; sReloj = time_now_d(); }
++		const int t = vb - sIni;
++		const bool entra = sEntra;
++		sEntra = false;
++		if (o.que == "espera") {
++			int n = 0; s >> n;
++			if (t < n) return true;
++			acaba();
++		} else if (o.que == "hasta") {
++			int seg = 0; std::string f, x; s >> seg >> f; std::getline(s, x);
++			while (!x.empty() && x[0] == ' ') x.erase(0, 1);
++			if (!entra && t == sVisto) return true;
++			sVisto = t;
++			Path p = PSP_CoreParameter().fileToStart.NavigateUp() / f;
++			std::ifstream e(p.ToString());
++			std::stringstream todo; todo << e.rdbuf();
++			if (todo.str().find(x) != std::string::npos) { printf("ok: «%s» a los %.1f s emulados (%.1f s reales)\n", x.c_str(), t / 59.94, time_now_d() - sReloj); acaba(); }
++			else if (t > seg * 60) return falla(o, "no ha salido a tiempo");
++			else return true;
++		} else if (o.que == "mantiene" || o.que == "pulsa") {
++			std::string b; int n = 0; bool bien; s >> b >> n;
++			int m = botones(b, bien);
++			if (!bien) return falla(o, "boton desconocido");
++			if (entra) { __CtrlUpdateButtons(m, ~m & 0xFFFF); }
++			if (o.que == "pulsa") {
++				if (t < n) return true;
++				__CtrlUpdateButtons(0, 0xFFFF);
++			}
++			acaba();
++		} else if (o.que == "palanca") {
++			float x = 0, y = 0; s >> x >> y;
++			__CtrlSetAnalogXY(CTRL_STICK_LEFT, x, y);
++			acaba();
++		} else if (o.que == "guarda" || o.que == "carga") {
++			if (entra) {
++				sEstado = 1;
++				auto cb = [](SaveState::Status st, std::string_view m) { sMensaje = std::string(m); sEstado = st == SaveState::Status::FAILURE ? 3 : 2; };
++				if (o.que == "guarda") SaveState::Save(Path(o.resto), -1, cb); else SaveState::Load(Path(o.resto), -1, cb);
++				return true;
++			}
++			if (sEstado == 1) return true;
++			if (sEstado == 3) return falla(o, sMensaje);
++			printf("ok: %s %s (%.2f s reales)\n", o.que.c_str(), o.resto.c_str(), time_now_d() - sReloj);
++			acaba();
++		} else if (o.que == "foto") {
++			ScreenshotResult r = TakeGameScreenshot(nullptr, Path(o.resto), ScreenshotFormat::PNG, SCREENSHOT_DISPLAY);
++			if (r != ScreenshotResult::Success) return falla(o, "no se pudo hacer");
++			acaba();
++		} else if (o.que == "dibuja") {
++			g_sinDibujar = o.resto == "0";
++			acaba();
++		} else if (o.que == "mide") {
++			int n = 0; std::string nombre; s >> nombre >> n;
++			int fl = g_buferes;
++			if (entra) { sFlips = fl; sUltimo = vb; sDura.clear(); return true; }
++			if (fl != sFlips) { sDura.push_back(vb - sUltimo); sUltimo = vb; sFlips = fl; }
++			if (t < n) return true;
++			int mas = 0, h[5] = {};
++			for (int d : sDura) { mas = d > mas ? d : mas; h[d < 1 ? 0 : d > 4 ? 4 : d]++; }
++			printf("medida %s: vblanks %d cuadros %d fps %.1f peor %d uno %d dos %d tres %d mas %d reales %.1f\n", nombre.c_str(), t, (int)sDura.size(),
++				sDura.size() * 59.94 / (t ? t : 1), mas, h[0] + h[1], h[2], h[3], h[4], time_now_d() - sReloj);
++			acaba();
++		} else if (o.que == "copia") {
++			std::string a, b; s >> a >> b;
++			std::ifstream e(a, std::ios::binary);
++			std::ofstream f(b, std::ios::binary);
++			if (e && e.peek() != EOF) f << e.rdbuf();
++			if (!e || !f) return falla(o, "no se pudo copiar");
++			acaba();
++		} else if (o.que == "vacia") {
++			std::ofstream f(o.resto, std::ios::binary);
++			acaba();
++		} else if (o.que == "prueba") {
++			sPrueba = o.resto;
++			printf("prueba %s\n", o.resto.c_str());
++			acaba();
++		} else if (o.que == "dice") {
++			printf("%s\n", o.resto.c_str());
++			acaba();
++		} else {
++			return falla(o, "orden desconocida");
++		}
++		fflush(stdout);
++	}
++	printf("GUION %s: %d ordenes, %d vblanks\n", sBien ? "BIEN" : "CON FALLOS", (int)sOrdenes.size(), vb);
++	fflush(stdout);
++	return false;
++}
+diff --git a/headless/Guion.h b/headless/Guion.h
+new file mode 100644
+index 0000000..458958a
+--- /dev/null
++++ b/headless/Guion.h
+@@ -0,0 +1,24 @@
++// Pruebas automáticas: un guion de órdenes para PPSSPPHeadless (--guion=ARCHIVO). Una orden por línea; el tiempo, en vblanks de la PSP.
++//   espera N                 deja pasar N vblanks
++//   hasta SEG ARCHIVO TEXTO  sigue cuando ARCHIVO (en la carpeta del juego) contiene TEXTO; a los SEG segundos emulados, error
++//   mantiene B+B...          deja pulsados esos botones (nada: suelta todos): arriba abajo izquierda derecha x o c t l r start select
++//   pulsa B+B... N           los pulsa N vblanks y los suelta
++//   palanca X Y              -1..1 (Y positiva, arriba)
++//   guarda RUTA / carga RUTA estado
++//   foto RUTA.png            la pantalla
++//   dibuja 0|1               sin dibujar va mucho más rápido; con foto o medidas hay que dibujar antes
++//   mide NOMBRE N            N vblanks midiendo: cuadros enseñados y los vblanks que dura cada uno
++//   copia ORIGEN DESTINO, vacia ARCHIVO
++//   prueba NOMBRE            empieza una prueba: si algo falla, se salta a la siguiente
++//   dice TEXTO
++// Cada fallo sale como «FALLO [prueba] ...», y el programa acaba con código 1.
++#pragma once
++#include <string>
++bool GuionLeer(const std::string &archivo);
++bool GuionActivo();
++// Un paso, entre trozos de emulación. false: se acabó.
++bool GuionPaso();
++bool GuionBien();
++void GuionParado();
++extern bool g_sinDibujar;
++extern int g_buferes; // cuántas veces ha cambiado el búfer que se ve: los cuadros de verdad
+diff --git a/headless/Headless.cpp b/headless/Headless.cpp
+index 6a49227..93de3da 100644
+--- a/headless/Headless.cpp
++++ b/headless/Headless.cpp
+@@ -43,11 +43,13 @@
+ #include "Core/WebServer.h"
+ #include "Core/HLE/sceUtility.h"
+ #include "Core/SaveState.h"
++#include "headless/Guion.h"
+ #include "GPU/Common/FramebufferManagerCommon.h"
+ #include "Common/Log.h"
+ #include "Common/Log/LogManager.h"
+ 
+ #include "Compare.h"
++#include "Core/Instance.h"
+ #include "HeadlessHost.h"
+ #if defined(_WIN32)
+ #include "WindowsHeadlessHost.h"
+@@ -228,8 +230,14 @@ bool RunAutoTest(HeadlessHost *headlessHost, CoreParameter &coreParameter, const
+ 	coreState = coreParameter.startBreak ? CORE_STEPPING_CPU : CORE_RUNNING_CPU;
+ 	while (coreState == CORE_RUNNING_CPU || coreState == CORE_STEPPING_CPU)
+ 	{
+-		int blockTicks = (int)usToCycles(1000000 / 10);
++		int blockTicks = (int)usToCycles(GuionActivo() ? 16683 / 2 : 1000000 / 10);
++		SaveState::Process();
+ 		PSP_RunLoopFor(blockTicks);
++		if (GuionActivo() && !GuionPaso()) {
++			passed = GuionBien();
++			Core_Stop();
++			break;
++		}
+ 
+ 		// If we were rendering, this might be a nice time to do something about it.
+ 		if (coreState == CORE_NEXTFRAME) {
+@@ -258,6 +266,13 @@ bool RunAutoTest(HeadlessHost *headlessHost, CoreParameter &coreParameter, const
+ 			Core_Stop();
+ 		}
+ 	}
++	if (GuionActivo() && !GuionBien()) {
++		passed = false;
++		GuionParado();
++		const MIPSExceptionInfo &ex = Core_GetExceptionInfo();
++		if (ex.type != MIPSExceptionType::NONE)
++			printf("EXCEPCION tipo %d pc %08x direccion %08x ra %08x: %s\n", (int)ex.type, ex.pc, ex.address, ex.ra, ex.info.c_str());
++	}
+ 	if (gpu) {
+ 		gpu->EndHostFrame();
+ 	}
+@@ -362,6 +377,7 @@ int main(int argc, const char* argv[])
+ 	int debuggerPort = -1;
+ 	bool oldAtrac = false;
+ 	bool outputDebugStringLog = false;
++	bool psp1000 = false;
+ 
+ 	std::vector<std::string> testFilenames;
+ 	std::vector<std::string> ignoredTests;
+@@ -439,6 +455,11 @@ int main(int argc, const char* argv[])
+ 			teamCityMode = true;
+ 		else if (!strncmp(argv[i], "--state=", strlen("--state=")) && strlen(argv[i]) > strlen("--state="))
+ 			stateToLoad = argv[i] + strlen("--state=");
++		else if (!strncmp(argv[i], "--guion=", 8)) {
++			if (!GuionLeer(argv[i] + 8))
++				return printUsage(argv[0], "no se puede leer el guion");
++		} else if (!strcmp(argv[i], "--psp1000"))
++			psp1000 = true;
+ 		else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h"))
+ 			return printUsage(argv[0], NULL);
+ 		else if (!strcmp(argv[i], "--ignore")) {
+@@ -538,8 +559,15 @@ int main(int argc, const char* argv[])
+ 	g_Config.iMemStickSizeGB = 16;
+ 	g_Config.bEnableWlan = true;
+ 	g_Config.sMACAddress = "12:34:56:78:9A:BC";
++	// Claude: dos emuladores a la vez en la misma maquina, por ad hoc. ADHOC_ID=1 lleva el servidor
++	if (const char *id = getenv("ADHOC_ID")) {
++		PPSSPP_ID = atoi(id);
++		g_Config.bEnableAdhocServer = PPSSPP_ID == 1;
++		g_Config.proAdhocServer = "127.0.0.1";
++		g_Config.sNickName = PPSSPP_ID == 1 ? "Uno" : "Dos";
++	}
+ 	g_Config.iFirmwareVersion = PSP_DEFAULT_FIRMWARE;
+-	g_Config.iPSPModel = PSP_MODEL_SLIM;
++	g_Config.iPSPModel = psp1000 ? PSP_MODEL_FAT : PSP_MODEL_SLIM;
+ 	g_Config.iGameVolume = VOLUMEHI_FULL;
+ 	g_Config.iReverbVolume = VOLUMEHI_FULL;
+ 	g_Config.internalDataDirectory.clear();
+@@ -606,6 +634,8 @@ int main(int argc, const char* argv[])
+ 	if (stateToLoad != NULL)
+ 		SaveState::Load(Path(stateToLoad), -1);
+ 
++	const bool conGuion = GuionActivo();
++	bool guionMal = false;
+ 	std::vector<std::string> failedTests;
+ 	std::vector<std::string> passedTests;
+ 	for (size_t i = 0; i < testFilenames.size(); ++i)
+@@ -614,6 +644,7 @@ int main(int argc, const char* argv[])
+ 		if (testOptions.compare)
+ 			printf("%s:\n", coreParameter.fileToStart.c_str());
+ 		bool passed = RunAutoTest(headlessHost, coreParameter, testOptions);
++		guionMal |= conGuion && !passed;
+ 		if (testOptions.bench) {
+ 			double st = time_now_d();
+ 			double deadline = st + testOptions.timeout;
+@@ -670,6 +701,8 @@ int main(int argc, const char* argv[])
+ 
+ 	g_threadManager.Teardown();
+ 
++	if (guionMal)
++		return 1;
+ 	if (!failedTests.empty() && !teamCityMode)
+ 		return 1;
+ 	return 0;

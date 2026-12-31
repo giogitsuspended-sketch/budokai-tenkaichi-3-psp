@@ -1,0 +1,196 @@
+diff --git a/Logic/src/combate/colision.rs b/Logic/src/combate/colision.rs
+index ab559a4..650a5cc 100644
+--- a/Logic/src/combate/colision.rs
++++ b/Logic/src/combate/colision.rs
+@@ -76,6 +76,15 @@ static mut MARCA: [u16; MAX_TRI] = [0; MAX_TRI];
+ static mut SELLO: u16 = 0;
+ /// StgColResult.objMask: los objetos rompibles enteros que tocó `mover_esfera` desde el último `tomar_tocados`.
+ static mut TOCADOS: u64 = 0;
++/// Los que rompe el luchador que se mueve (`destructibles::rompibles`): se quitan entre dos subpasos del barrido.
++static mut ROMPIBLES: u64 = 0;
++/// Los que rompió en el primer medio paso de la actualización: el segundo rehace el barrido con ellos enteros.
++static mut REPUESTOS: u64 = 0;
++
++/// Pone los objetos que rompe la esfera que se va a mover; 0 al acabar.
++pub fn fijar_rompibles(m: u64) {
++    unsafe { ROMPIBLES = m }
++}
+ 
+ /// ¿Cuenta el triángulo con los objetos rompibles como están ahora? (StgCol_QueryZone)
+ #[inline(always)]
+@@ -304,7 +313,12 @@ fn nueva_marca() -> u16 {
+ }
+ 
+ /// Llama a `f(k)` una vez por cada triángulo de las celdas que toca la caja [x0, x1] x [z0, z1].
+-fn candidatos(x0: f32, z0: f32, x1: f32, z1: f32, mut f: impl FnMut(usize)) {
++fn candidatos(x0: f32, z0: f32, x1: f32, z1: f32, f: impl FnMut(usize)) {
++    candidatos_con(crate::destructibles::rotos(), x0, z0, x1, z1, f)
++}
++
++/// `candidatos` con los objetos de `rotos` rotos.
++fn candidatos_con(rotos: u64, x0: f32, z0: f32, x1: f32, z1: f32, mut f: impl FnMut(usize)) {
+     let i = info();
+     let i0 = piso((x0 - i.ox) / i.celda).max(0);
+     let i1 = piso((x1 - i.ox) / i.celda).min(i.cx - 1);
+@@ -315,7 +329,7 @@ fn candidatos(x0: f32, z0: f32, x1: f32, z1: f32, mut f: impl FnMut(usize)) {
+     }
+     let marca = nueva_marca();
+     let (cel, idx) = (celdas(), indices());
+-    let (ts, rotos) = (tris(), crate::destructibles::rotos());
++    let ts = tris();
+     for j in j0..=j1 {
+         for ii in i0..=i1 {
+             let c = cel[(j * i.cx + ii) as usize];
+@@ -496,14 +510,16 @@ pub fn mover_esfera_contacto(desde: [f32; 3], hasta: [f32; 3], radio: f32) -> ([
+     let mut toco = None;
+     let r2 = radio * radio;
+     let ts = tris();
++    let (mut rotos, rompibles) = unsafe { (crate::destructibles::rotos() & !REPUESTOS, ROMPIBLES) };
+     for _ in 0..pasos {
++        let mut tocados = 0u64;
+         p = add(p, paso);
+         let m = radio + 1.1;
+         // el juego los recorre en el orden de su árbol (ColMesh_WalkNode), que es el de la malla exportada: cada empuje
+         // cuenta para el siguiente y el último es el que queda como contacto
+         let mut orden = [0u16; 256];
+         let mut hay = 0;
+-        candidatos(p[0] - m, p[2] - m, p[0] + m, p[2] + m, |k| {
++        candidatos_con(rotos, p[0] - m, p[2] - m, p[0] + m, p[2] + m, |k| {
+             let t = &ts[k];
+             if t.flags & NO_SOLIDO != 0 || hay == orden.len() {
+                 return;
+@@ -529,7 +545,15 @@ pub fn mover_esfera_contacto(desde: [f32; 3], hasta: [f32; 3], radio: f32) -> ([
+             p = if l > 1e-6 { add(p, mul(d, (radio - l) / l)) } else { add(p, mul(t.n, radio)) };
+             toco = Some((t.n, t.flags));
+             if let Some(o) = objeto(t.dueno) {
+-                unsafe { TOCADOS |= 1 << (o & 63) };
++                tocados |= 1 << (o & 63);
++            }
++        }
++        // StgCol_FighterBreakObj tras cada subpaso: el primero que tocó (StgCol_FirstBit)
++        if tocados != 0 {
++            let o = tocados.trailing_zeros() as usize;
++            unsafe { TOCADOS |= 1 << o };
++            if rompibles >> o & 1 != 0 {
++                rotos |= crate::destructibles::rama(o);
+             }
+         }
+     }
+@@ -687,12 +711,16 @@ pub struct Cuerpo {
+     /// Del primer paso: posición y centro al empezar la actualización, lo que anduvo, el flag 0xF que traía y la
+     /// velocidad vertical con la que se movía.
+     medio: Option<([f32; 3], [f32; 3], [f32; 3], bool, f32)>,
++    /// Los objetos que rompió en ese primer paso, y si en esta actualización ha roto alguno (flag 0x20).
++    repuestos: u64,
++    pub rompio: bool,
+ }
+ 
+ impl Cuerpo {
+     pub const fn nuevo() -> Self {
+         Cuerpo { suelo: 0.0, en_suelo: true, en_suelo_antes: true, contra_pared: false, normal: None,
+-            suelo_flags: 0, pared_flags: None, prev: None, segundo: false, medio: None }
++            suelo_flags: 0, pared_flags: None, prev: None, segundo: false, medio: None,
++            repuestos: 0, rompio: false }
+     }
+ 
+     /// Sin el flag 0xF: lo tenían sujeto, y sale del suelo sin el margen que lo pega a él.
+@@ -756,7 +784,18 @@ impl Cuerpo {
+             Some((_, cp)) if dot(sub(c, cp), sub(c, cp)) < 25.0 => cp,
+             _ => c,
+         };
++        if !self.segundo {
++            (self.repuestos, self.rompio) = (0, false);
++        }
++        let enteros = !crate::destructibles::rotos();
++        unsafe { REPUESTOS = if entera.is_some() { self.repuestos } else { 0 } };
+         let (c2, contacto) = mover_esfera_contacto(desde, c, radio);
++        unsafe {
++            REPUESTOS = 0;
++            let r = TOCADOS & ROMPIBLES;
++            self.rompio |= r != 0;
++            self.repuestos |= r & enteros;
++        }
+         let normal = contacto.map(|t| t.0);
+         self.normal = normal;
+         self.pared_flags = contacto.map(|t| t.1);
+diff --git a/Logic/src/combate/destructibles.rs b/Logic/src/combate/destructibles.rs
+index bd13097..2bea957 100644
+--- a/Logic/src/combate/destructibles.rs
++++ b/Logic/src/combate/destructibles.rs
+@@ -367,28 +367,61 @@ pub fn golpear(i: usize, dano: i32, golpe: [f32; 3]) -> bool {
+ }
+ 
+ /// StgCol_FighterBreakObj con lo que tocó la esfera de un luchador (`tocados`: un bit por objeto entero).
++/// (uno por subpaso del barrido: se rompen todos).
+ /// `rapido` = BtlCharApi_TestStageBreakA (flag 9: dash rápido), `lanzado` = BtlCharApi_TestStageBreakB (flag 0xA: sale
+ /// despedido); `avance` = lo que se movió en esta actualización (m). None: no rompió nada; Some(daño): lo que pierde el
+ /// luchador (BtlColl_UpdateGround: solo despedido).
+ pub fn luchador(tocados: u64, rapido: bool, lanzado: bool, avance: [f32; 3]) -> Option<i32> {
+-    if tocados == 0 {
+-        return None;
+-    }
+-    let i = tocados.trailing_zeros() as usize; // StgCol_FirstBit
+-    let tipo = defs().get(i)?.tipo;
+-    let rompe = if rapido { tipo & ROMPE_LUCHADOR != 0 } else { lanzado };
+-    if !rompe || !romper(i, avance.map(|x| x * 10.0)) {
+-        return None;
+-    }
+-    let mut d = 0;
+-    if lanzado {
+-        for (bit, n) in [(0x800, 200), (0x2000, 600), (0x1000, 1000)] {
+-            if tipo & bit != 0 {
+-                d += n;
++    let mut r = None;
++    let mut m = tocados & rompibles(rapido, lanzado);
++    while m != 0 {
++        let i = m.trailing_zeros() as usize;
++        m &= m - 1;
++        let tipo = defs()[i].tipo;
++        if !romper(i, avance.map(|x| x * 10.0)) {
++            continue;
++        }
++        // (los flags de daño se juntan en hitFlags: cada uno cuenta una vez)
++        let d = r.get_or_insert(0);
++        if lanzado {
++            for (bit, n) in [(0x800, 200), (0x2000, 600), (0x1000, 1000)] {
++                if tipo & bit != 0 {
++                    *d += n;
++                }
++            }
++        }
++    }
++    r
++}
++
++/// Los objetos enteros que rompería un luchador al tocarlos (un bit cada uno), como en `luchador`.
++pub fn rompibles(rapido: bool, lanzado: bool) -> u64 {
++    if !rapido && !lanzado {
++        return 0;
++    }
++    let mut m = 0;
++    for (i, d) in defs().iter().enumerate().take(MAX_OBJ) {
++        if !rapido || d.tipo & ROMPE_LUCHADOR != 0 {
++            m |= 1 << i;
++        }
++    }
++    m & !rotos()
++}
++
++/// El objeto `i` y los que se rompen con él (BtlStage_BreakObj), un bit cada uno.
++pub fn rama(i: usize) -> u64 {
++    let mut m = 1u64 << i;
++    loop {
++        let antes = m;
++        for (k, d) in defs().iter().enumerate().take(MAX_OBJ) {
++            if d.padre >= 0 && m >> (d.padre as u32 & 63) & 1 != 0 {
++                m |= 1 << k;
+             }
+         }
++        if m == antes {
++            return m;
++        }
+     }
+-    Some(d)
+ }
+ 
+ /// El objeto entero más cercano a `p` (m), para la clave `rompe` de pruebas.txt.

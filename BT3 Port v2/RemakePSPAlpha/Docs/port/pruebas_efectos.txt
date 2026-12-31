@@ -1,0 +1,120 @@
+[clase3_barrido]
+p1 = Cooler
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = blast2_2
+
+[clase4_anillo]
+p1 = Piccolo (End)
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = ultimate
+
+[clase5_multiple]
+p1 = Krillin
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = ultimate
+
+[clase6_modelo]
+p1 = Chiaotzu
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = blast2_2
+
+[clase7_seguimiento]
+p1 = Pikkon
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = blast2_1
+
+[clase8_objeto]
+p1 = Hercule
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = blast2_2
+
+[parte15_enlace]
+p1 = Cell
+p1_forma = 0
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = blast2_2
+
+[bola_con_modelo]
+p1 = Goten
+p1_forma = 3
+p2 = Goku (Early)
+modo = pasivo
+mapa = 0
+cielo = 0
+ready = no
+debug = no
+p1_ki = max
+p1_blast = max
+p1_max_power = si
+p1_infinito = si
+p1_tecnica = ultimate
+

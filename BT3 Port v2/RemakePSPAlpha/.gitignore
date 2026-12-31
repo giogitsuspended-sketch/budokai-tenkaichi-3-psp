@@ -1,0 +1,8 @@
+# Datos del juego original: propiedad de sus titulares, nunca se comparten (REGLAS_DEL_PROYECTO.md, sección 2)
+/BT3Assets/
+# Compilación
+/Logic/target/
+__pycache__/
+*.pyc
+/Scripts/simulador_batalla/target/
+/Scripts/simulador_batalla/Cargo.lock

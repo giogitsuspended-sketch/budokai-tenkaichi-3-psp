@@ -1,0 +1,9 @@
+[tope]
+auto = si
+p1 = 14
+p2 = 10
+mapa = 1
+asalto = si
+modo = agresivo
+dificultad = 0
+queda = 8

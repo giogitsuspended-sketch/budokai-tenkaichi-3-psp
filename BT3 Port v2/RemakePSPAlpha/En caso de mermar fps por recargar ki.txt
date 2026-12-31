@@ -1,0 +1,17 @@
+Qué cuesta realmente una transparencia en la PSP: el GE trabaja píxel a píxel de pantalla. Por cada píxel que cubre un cuadro transparente tiene que:
+
+Leer la textura.
+Leer el color que ya hay en la pantalla en ese punto.
+Mezclarlos y escribir el resultado.
+
+Un cuadro opaco se salta el paso 2. Por eso lo que pesa es cuánta pantalla cubren los cuadros transparentes y cuántas capas se superponen (sobredibujado), no la resolución de la textura. Una partícula de 128×128 y otra de 64×64 dibujadas al mismo tamaño en pantalla cuestan casi lo mismo, porque el GE rellena los mismos píxeles.
+
+Lo poco que ganarías reduciéndolas: la caché de texturas del GE es de 8 KB. Una textura de 128×128 a 8 bits ocupa 16 KB y no cabe; una de 64×64 ocupa 4 KB y sí. Eso ahorraría algo de lectura de textura, pero esa parte ya la mejoró el swizzle, que hace que la caché aproveche mucho más cada lectura. El resto del coste (leer y escribir la pantalla) seguiría igual. A cambio, las partículas se verían más borrosas, y la regla del proyecto es que todo salga del juego original.
+
+Lo que sí reduciría el coste de las transparencias, si hiciera falta:
+
+Pantalla de 16 bits en vez de 32: la lectura y escritura de cada píxel mezclado cuesta la mitad. Es la mejora más grande, pero se nota en los degradados (se puede suavizar con dithering).
+Menos sobredibujado: limitar cuántas partículas grandes se dibujan a la vez cerca de la cámara, o no dibujar las que tapan casi toda la pantalla. Esto se aparta del original.
+Solapar CPU y GE: no hace el dibujo más barato, pero el cuadro costaría el mayor de los dos tiempos en vez de la suma. Da margen sin tocar la imagen.
+
+Mi recomendación es no tocar nada ahora, porque ya va a 60. Si más adelante, con más efectos (los tipos 9/16, 18 y 14 de la carga, la ráfaga, técnicas), vuelve a caer, la primera opción sería solapar CPU y GE, porque no cambia nada visual. La pantalla de 16 bits la dejaría para después y te consultaría antes. El valor "Carga" del OSD, junto con CPU y GE, servirá para ver cuánto margen queda conforme se añadan efectos.

@@ -1,0 +1,110 @@
+BUDOKAI TENKAICHI 3 DEV (RemakePSPAlpha) - INSTRUCCIONES
+=========================================================
+
+Port nativo para PSP de la logica de combate de Dragon Ball Z: Budokai Tenkaichi 3 (PS2 USA, SLUS-21678).
+Lee tambien REGLAS_DEL_PROYECTO.md antes de trabajar en el proyecto.
+
+
+1. QUE NECESITAS
+----------------
+- Tu propia copia legal del juego de PS2 (SLUS-21678) y el archivo PZS3US1.AFS de ese disco
+  (1.462.016.000 bytes, 3399 entradas). Usa el AFS del disco de PS2, NO el de un port de PSP.
+- Windows 10 u 11 (para el extractor).
+- Para compilar el port: WSL (Ubuntu) con rustup (nightly-2026-04-13 + rust-src) y cargo-psp compilado desde
+  el repositorio rust-psp (fork de AndrewAltimit, commit e4cc06f), por defecto en ~/src/rust-psp.
+- Para probar: el emulador PPSSPP o una PSP con firmware personalizado.
+- Solo para la investigacion completa (opcional): Python 3 con numpy y Pillow dentro de WSL.
+
+
+2. CARPETAS DEL PROYECTO
+------------------------
+  Logic\        Codigo del port (Rust). src\combate, src\camara, src\animacion, src\graficos, src\interfaz.
+  Scripts\      Scripts de extraccion (extraccion\), exportacion para la PSP (exportar_psp\) y el
+                extractor de Windows (extractor_windows\).
+  BT3Assets\    Datos extraidos del juego. Se genera en tu PC. NUNCA se comparte ni se sube a internet.
+  Docs\         Documentacion: reglas, controles, investigacion del juego.
+
+
+3. EXTRAER LOS DATOS DEL JUEGO
+------------------------------
+  1) Abre Scripts\extractor_windows\ y haz doble clic en BT3Extractor.exe.
+  2) Elige el archivo PZS3US1.AFS de tu disco.
+  3) Espera unos minutos. Al final debe decir: "2509 archivos; 0 distintos de las huellas".
+     Los datos quedan en BT3Assets\psp\assets\: todos los personajes del plantel del juego (roster.bin) y sus
+     formas. Las formas que no caben en la memoria del port (animaciones > ARENA_ANIM) se saltan y se avisa.
+  4) Si dice que hay archivos DISTINTOS, tu disco no es el de referencia: no continues.
+
+  Tambien se puede usar desde la consola:
+     BT3Extractor.exe --afs "C:\ruta\PZS3US1.AFS"
+
+  Si hay que recompilar el extractor: ejecuta Scripts\extractor_windows\compilar.bat
+  (usa el compilador de C# que ya trae Windows; no hay que instalar nada).
+
+  TODOS LOS ESCENARIOS (y de nuevo los personajes) con la cadena de scripts, en WSL (Python 3 + numpy + Pillow):
+     sh Scripts/exportar_psp/exportar_todo.sh <ruta a PZS3US1.AFS> [ruta a PZS3US2.AFS]
+  Exporta cielo, terreno y colision de cada escenario (el terreno del juego sale de aqui, no del extractor),
+  escribe escenarios.bin y roster.bin, y deja los informes en Docs\port\INFORME_EXPORTACION.md y
+  Docs\port\EFECTOS_FALTANTES.md (efectos de tecnicas que aun no se exportan). Tarda unos 15 minutos.
+
+
+4. COMPILAR EL JUEGO
+--------------------
+  Desde la carpeta del proyecto, en WSL:
+     sh Logic/build.sh
+  El EBOOT.PBP queda en BT3Assets\psp\ junto a la carpeta assets.
+
+
+5. PROBAR
+---------
+  En PPSSPP: abre BT3Assets\psp\EBOOT.PBP.
+  (Prueba automatica con capturas: Logic\herramientas\probar_ppsspp.ps1; las capturas van a BT3Assets\capturas\.)
+
+  En la PSP:
+  1) Conecta la PSP al PC por USB.
+  2) Copia todo el contenido de BT3Assets\psp\ (EBOOT.PBP y la carpeta assets) a:
+        PSP\GAME\BudokaiTenkaichi 3 Dev\
+  3) En la PSP: Juego > Memory Stick > BudokaiTenkaichi 3 Dev.
+
+
+6. CONTROLES (PSP)
+------------------
+  Stick               moverse (relativo a la camara)
+  X mantenido         dash (lejos del rival); cerca: X + abajo/izq/der = pasos, X + arriba o X solo = paso adelante
+  X X (doble, cerca)  agarre
+  L + X               dash dragon (con direccion) / dash dirigido al rival (sin direccion), gasta ki
+  O                   guardia (arriba/abajo: posturas); O + direccion en el combo = desvanecerse
+  Cuadrado (toque)    combo
+  Cuadrado mantenido  golpe cargado (soltar justo al cargarse = carga perfecta)
+  Cuadrado en el dash patada del dash
+  Triangulo (toque)   ki blast, sale al soltar (seguidos alternan las manos)
+  Triangulo en combo  remate (arriba/abajo + Triangulo: remates especiales)
+  L mantenido         cargar ki
+  L + O               habilidad Blast 1 (1)   L + arriba + O           habilidad Blast 1 (2)
+  L + Triangulo       tecnica Blast 2 (1)     L + arriba + Triangulo   Blast 2 (2)
+  L + abajo + Triangulo   Ultimate
+  Cruceta arriba      en el suelo: salto (mantener = volar); en vuelo: subir
+  Cruceta abajo       en vuelo: bajar
+  L + pulsar arriba/abajo  subida / bajada rapida (gasta ki)
+  R                   fijar / soltar objetivo
+  SELECT              transformar (abajo + SELECT: forma base)
+  Cruceta izq/der     sin uso (no hay combates por parejas en este juego)
+  Detalle: Docs\controles_psp.md y Docs\port\CONTROL_BATALLA.md
+
+
+7. REGLAS BASICAS
+-----------------
+  - BT3Assets contiene datos del propietario del juego: no la compartas, no la subas, no la adjuntes.
+  - El codigo nuevo va en Logic\src\<elemento del juego>\; los scripts nuevos en Scripts\.
+  - El metodo de extraccion no se cambia (Docs\reglas_de_extraccion.md). Si cambias un exportador, cambia
+    tambien BT3Extractor.cs, comprueba que ambos dan los mismos 124 archivos y regenera huellas.txt
+    (BT3Extractor.exe --afs <AFS> --salida <carpeta temporal> --generar-huellas).
+  - Todo lo que hace el port debe salir del juego original (descompilacion y datos del disco), con la fuente
+    anotada en el codigo. Lo simplificado se documenta en Docs.
+  - Antes de dar algo por terminado: compilar, probar en PPSSPP y revisar las capturas.
+
+
+8. INVESTIGACION COMPLETA (OPCIONAL, WSL + PYTHON)
+--------------------------------------------------
+  Modelos en OBJ/PNG, animaciones en JSON, datos de combate, listas de comandos, camaras y tecnicas:
+     python3 "Scripts/extraccion/extraer_completo.py" <PZS3US1.AFS> <SLUS_216.78> BT3Assets <indice> <nombre>
+  Pasos, pruebas obligatorias y criterios: Docs\reglas_de_extraccion.md
