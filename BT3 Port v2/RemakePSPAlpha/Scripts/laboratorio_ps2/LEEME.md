@@ -28,6 +28,10 @@ PS2_TRAZAS=ps2 python3 nota.py /tmp/lab/port      # PASS / PARTIAL / FAIL de cad
 python3 espejo.py EBOOT.PBP /tmp/espejo t12:04    # la misma prueba con los lados cambiados
 ```
 
+Sin manos: `pasar_pcsx2.ps1 -Pcsx2 <copia portátil> -Iso <iso>` carga y guarda las ranuras 2..9 por PINE en una copia de PCSX2 con su propia carpeta `sstates` (`portable.ini` junto al
+programa). El stub también sale con el compilador de la PSP: `psp-gcc -march=mips2 -mabi=32 -msoft-float -mno-abicalls -fno-pic -G0 -O2 -ffreestanding -fno-builtin -fno-jump-tables -c stub.c`,
+`psp-ld -Ttext=0x98000 -e stub stub.o` y `psp-objcopy -O binary -j .text`.
+
 ## Guion de una prueba
 
 `dict(n=nombre, dist=, rumbo=, alto=, p0=[(de, a, 'S+up')], p1=[...], gauge=[(lado, desplazamiento, valor)], poke=[...])`:

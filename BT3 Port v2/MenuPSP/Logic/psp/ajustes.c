@@ -1,9 +1,11 @@
 /* La página se dibuja con dib.h encima de la película de las opciones, con sus filas escondidas: ocho cápsulas que se desplazan y «Back», con las letras del propio
  * juego (ajustes_letras.h, en una textura propia con su paleta). */
 #include "ajustes.h"
+#include "rutas.h"
 
 #include <math.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -12,9 +14,11 @@
 #include "sys/save.h"
 
 #include "ajustes_letras.h"
+#include "ajustes_letras_mapa.h"
 #include "ajustes_letras_video.h"
 #include "ajustes_titulo.h"
 #include "bordes.h"
+#include "idioma.h"
 #include "dib.h"
 #include "memoria64.h"
 #include "mods.h"
@@ -27,7 +31,9 @@
 #define ARCHIVO "ajustes_psp.txt"
 #define COPIA "partida_sin_todo.bin"
 
-Ajustes gAjustes = { .mods = 1, .autoguardar = 1, .desenfoque = 0, .subtitulos = 1, .pelis43 = 1, .contorno = 1, .brillo = 1, .cancion = -1 };
+/* De fábrica: Fidelity con el filtro PS2, y el mapa según la memoria, con los 64 MB pedidos donde los haya. */
+Ajustes gAjustes = { .preset = 1, .fps30 = 1, .contorno = 1, .sombra = 1, .aura = 1, .brillo = 1, .desenfoque = 1, .efectos = 1, .calidad = 1, .mapa = MAPA_AUTO, .mem64 = 1, .filtro = 2,
+                     .mods = 1, .autoguardar = 1, .subtitulos = 1, .pelis43 = 1, .cancion = -1 };
 
 extern void Font_PrintAsciiAt(s32 x, s32 y, char *str);
 extern FontStyle gFontStyle;
@@ -35,10 +41,10 @@ extern void Font_FlushAll(void);
 extern s32 Font_GetGlyphHeight(void);
 extern s32 Font_GetWidthAscii(char *str);
 
-enum { FILA_NOMBRE, FILA_VIDEO, FILA_SUBTITULOS, FILA_CHOQUES, FILA_CPU, FILA_RELOJ, FILA_64, FILA_AUTO, FILA_TODO, FILA_MODS, FILA_DEPURA, FILA_VOLVER, FILAS };
-enum { VID_PRESET, VID_FPS, VID_CONTORNO, VID_SOMBRA, VID_AURA, VID_BRILLO, VID_DESENFOQUE, VID_EFECTOS, VID_CALIDAD, VID_FILTRO, VID_MENUS, VID_INTRO, VID_VOLVER, VID_FILAS };     /* las de la página «Video» */
+enum { FILA_NOMBRE, FILA_IDIOMA, FILA_VIDEO, FILA_SUBTITULOS, FILA_CHOQUES, FILA_CPU, FILA_RELOJ, FILA_64, FILA_AUTO, FILA_TODO, FILA_MODS, FILA_DEPURA, FILA_VOLVER, FILAS };
+enum { VID_PRESET, VID_FPS, VID_CONTORNO, VID_SOMBRA, VID_AURA, VID_BRILLO, VID_DESENFOQUE, VID_EFECTOS, VID_CALIDAD, VID_MAPA, VID_FILTRO, VID_MENUS, VID_INTRO, VID_VOLVER, VID_FILAS };     /* las de la página «Video» */
 enum { L_AJUSTES, L_MENUS, L_CHOQUES, L_TODO, L_MODS, L_169, L_43, L_STICK, L_CUADRADO, L_SI, L_NO, L_VOLVER, L_CPU, L_NORMAL, L_DIFICIL, L_EXTREMO,
-       L_FILTRO, L_CRT, L_PS2, L_RELOJ, L_222, L_333, L_443, L_DEPURA, L_64, L_NOMBRE, L_FPS, L_AUTO, L_30, L_GUARDAR, L_DESENFOQUE, L_PELIS, L_LLENA, L_SUBTITULOS, L_GRANDES, L_CUANTOS };
+       L_FILTRO, L_CRT, L_PS2, L_RELOJ, L_222, L_333, L_443, L_DEPURA, L_64, L_NOMBRE, L_FPS, L_AUTO, L_30, L_GUARDAR, L_DESENFOQUE, L_IDIOMA, L_LLENA, L_SUBTITULOS, L_GRANDES, L_CUANTOS };
 /* los de ajustes_letras_video.h: van en su propia textura */
 enum { LV_VIDEO = 100, LV_PRESET, LV_FPS, LV_INTRO, LV_FIDELIDAD, LV_RENDIMIENTO, LV_60, LV_PROPIO, LV_CONTORNO, LV_SOMBRA, LV_AURA, LV_BRILLO,
        LV_EFECTOS, LV_CALIDAD, LV_ALTO, LV_BAJO, LV_FIN };
@@ -46,12 +52,17 @@ enum { LV_VIDEO = 100, LV_PRESET, LV_FPS, LV_INTRO, LV_FIDELIDAD, LV_RENDIMIENTO
 
 static const struct { const char *nombre; s32 *valor; s32 tope; } CLAVES[] = {
     { "menus43", &gAjustes.menus43, 2 }, { "choque_boton", &gAjustes.choque_boton, 1 }, { "cpu", &gAjustes.cpu, 2 }, { "filtro", &gAjustes.filtro, 2 },
-    { "reloj", &gAjustes.reloj, 2 }, { "depura", &gAjustes.depura, 1 }, { "mem64", &gAjustes.mem64, 1 }, { "fps30", &gAjustes.fps30, 1 }, { "preset", &gAjustes.preset, 2 }, { "contorno", &gAjustes.contorno, 1 },
-    { "sombra", &gAjustes.sombra, 2 }, { "aura", &gAjustes.aura, 1 }, { "brillo", &gAjustes.brillo, 1 }, { "efectos", &gAjustes.efectos, 1 }, { "calidad", &gAjustes.calidad, 1 }, { "autoguardar", &gAjustes.autoguardar, 1 },
+    { "reloj", &gAjustes.reloj, 2 }, { "depura", &gAjustes.depura, 1 }, { "mem64", &gAjustes.mem64, 1 }, { "fps30", &gAjustes.fps30, 1 }, { "preset", &gAjustes.preset, 3 }, { "contorno", &gAjustes.contorno, 1 },
+    { "sombra", &gAjustes.sombra, 2 }, { "aura", &gAjustes.aura, 1 }, { "brillo", &gAjustes.brillo, 1 }, { "efectos", &gAjustes.efectos, 1 }, { "calidad", &gAjustes.calidad, 1 }, { "mapa", &gAjustes.mapa, 2 }, { "autoguardar", &gAjustes.autoguardar, 1 },
     { "desenfoque", &gAjustes.desenfoque, 2 }, { "pelis43", &gAjustes.pelis43, 1 }, { "subtitulos", &gAjustes.subtitulos, 2 },
-    { "todo", &gAjustes.todo, 1 }, { "mods", &gAjustes.mods, 1 },
+    { "todo", &gAjustes.todo, 1 }, { "mods", &gAjustes.mods, 1 }, { "idioma", &gAjustes.idioma, IDIOMAS - 1 },
 };
 #define CLAVES_N (s32)(sizeof CLAVES / sizeof CLAVES[0])
+
+/* «Map», que va delante del «Quality» de siempre: su sitio en la textura de los letreros, detrás de «443 MHz» */
+#define MAPA_X 432
+#define MAPA_Y 128
+#define MAPA_ANCHO 80
 
 static const int MHZ[3] = { 333, 222, 443 };
 static const u8 SIGUE_RELOJ[2][3] = { { 2, 0, 1 }, { 1, 2, 0 } };
@@ -95,21 +106,41 @@ static void aplicar(void)
     gRec43 = gAjustes.menus43;
     gBordesApagado = gAjustes.menus43;
     Mods_Usar(gAjustes.mods);
+    Idioma_Poner(gAjustes.idioma);
 }
 
-/* Lo que pone cada preset. Custom deja lo que haya, menos «Quality: Auto», que solo viene puesto con Performance: en Custom decide el usuario. */
+/* Lo que pone cada preset. Custom deja lo que haya, menos «Quality: Auto», que solo viene puesto con Performance: en Custom decide el usuario.
+ * PS2 es Fidelity con el filtro PS2 y los menús y los vídeos en 4:3; al pasar a otro preset vuelven los que había. */
 static void poner_preset(s32 preset)
 {
-    const s32 fiel = preset == 1;
+    static s32 antes[3] = { 2, 0, 1 };  /* filtro, menús e intro: los de fábrica, si se arranca ya en PS2 */
+    const s32 fiel = preset == 1 || preset == 3;
 
+    if (gAjustes.preset == 3 && preset != 3) {
+        gAjustes.filtro = antes[0];
+        gAjustes.menus43 = antes[1];
+        gAjustes.pelis43 = antes[2];
+    } else if (gAjustes.preset != 3 && preset == 3) {
+        antes[0] = gAjustes.filtro;
+        antes[1] = gAjustes.menus43;
+        antes[2] = gAjustes.pelis43;
+        gAjustes.filtro = 2;
+        gAjustes.menus43 = gAjustes.pelis43 = 1;
+    }
     gAjustes.preset = preset;
-    if (preset > 1) {
+    if (preset == 2) {
         gAjustes.calidad = 1;
         return;
     }
     gAjustes.fps30 = gAjustes.sombra = gAjustes.aura = gAjustes.efectos = gAjustes.calidad = fiel;
     gAjustes.contorno = gAjustes.brillo = 1;
-    gAjustes.desenfoque = fiel ? 2 : 0;
+    gAjustes.desenfoque = preset == 1 ? 1 : fiel ? 2 : 0;
+}
+
+/* El mapa que vale en esta consola: en una PSP-1000, siempre el ligero, diga lo que diga el archivo. */
+static s32 el_mapa(void)
+{
+    return Memoria64_Hay() ? gAjustes.mapa : 1;
 }
 
 /* Un archivo de antes de haber estas opciones: las de su preset, sin perder los cuadros por segundo ni el desenfoque que tuviera. */
@@ -132,11 +163,12 @@ void Ajustes_Iniciar(const char *base)
     FILE *f;
     s32 i, mods, archivos, hay_preset = 0, completo = 0, leido = 0, con_version = 0;
 
-    snprintf(sBase, sizeof sBase, "%s", base);
+    snprintf(sBase, sizeof sBase, "%s", Rutas_Escribible(base));
     sHayBase = 1;
     ruta_de(ruta, sizeof ruta, ARCHIVO);
     f = fopen(ruta, "r");
     if (f != NULL) {
+        gAjustes.fps30 = gAjustes.desenfoque = 0;       /* un archivo de antes de haberlos: apagados, como entonces */
         while (fgets(linea, sizeof linea, f) != NULL) {
             char *igual = strchr(linea, '=');
 
@@ -147,6 +179,8 @@ void Ajustes_Iniciar(const char *base)
                 igual[1 + strcspn(igual + 1, "\r\n")] = 0;
                 snprintf(gAjustes.nombre, sizeof gAjustes.nombre, "%s", igual + 1);
             }
+            if (strcmp(linea, "servidor") == 0)
+                gAjustes.servidor = igual[1] >= 'A' && igual[1] <= 'Z' ? igual[1] : 0;
             if (strcmp(linea, "cancion") == 0) {
                 gAjustes.cancion = atoi(igual + 1);
                 if (gAjustes.cancion < -1 || gAjustes.cancion > 0x18)
@@ -171,6 +205,7 @@ void Ajustes_Iniciar(const char *base)
     if (gAjustes.nombre[0] == 0)
         strcpy(gAjustes.nombre, "Player");
     Mods_Iniciar(base);
+    Idioma_Iniciar(base);
     aplicar();
     mods = Mods_Cuantos(&archivos);
     Registro("ajustes: menus %s, choques con %s, CPU %d, filtro %d, %d MHz, todo desbloqueado %s, mods %s (%d, con %d archivos)", gAjustes.menus43 == 1 ? "4:3" : gAjustes.menus43 ? "stretched" : "16:9",
@@ -194,6 +229,8 @@ static void guardar(void)
         return;
     }
     fprintf(f, "version=2\nnombre=%s\ncancion=%d\n", gAjustes.nombre, (int)gAjustes.cancion);
+    if (gAjustes.servidor != 0)
+        fprintf(f, "servidor=%c\n", (char)gAjustes.servidor);
     for (i = 0; i < CLAVES_N; i++)
         fprintf(f, "%s=%d\n", CLAVES[i].nombre, (int)*CLAVES[i].valor);
     fclose(f);
@@ -207,6 +244,20 @@ void Ajustes_PonerCancion(s32 id)
     guardar();
 }
 
+void Ajustes_PonerServidor(s32 clave)
+{
+    if (clave == gAjustes.servidor)
+        return;
+    gAjustes.servidor = clave;
+    guardar();
+}
+
+void Ajustes_PonerMods(s32 si)
+{
+    gAjustes.mods = si;
+    guardar();
+}
+
 s32 Ajustes_Cancion(s32 puesta)
 {
     return Sala_Activa() || gAjustes.cancion < 0 ? puesta : gAjustes.cancion;
@@ -216,7 +267,7 @@ u32 Ajustes_Bits(void)
 {
     return (gAjustes.choque_boton ? 1u : 0) | (gAjustes.mods ? 0 : 2u) | (u32)gAjustes.cpu << 2 | (u32)gAjustes.filtro << 4 | (u32)gAjustes.reloj << 6 | (u32)gAjustes.depura << 8 | (u32)gAjustes.fps30 << 9 |
            (gAjustes.desenfoque == 1 ? 1u << 10 : 0) | (u32)gAjustes.subtitulos << 11 | (gAjustes.desenfoque == 2 ? 1u << 13 : 0) | (u32)gAjustes.calidad << 14 |
-           (u32)gAjustes.aura << 15 | (u32)gAjustes.sombra << 16 | (gAjustes.brillo ? 0 : 1u << 18) | (gAjustes.contorno ? 0 : 1u << 19) | (u32)gAjustes.efectos << 20;
+           (u32)gAjustes.aura << 15 | (u32)gAjustes.sombra << 16 | (gAjustes.brillo ? 0 : 1u << 18) | (gAjustes.contorno ? 0 : 1u << 19) | (u32)gAjustes.efectos << 20 | (el_mapa() == 1 ? 1u << 21 : 0) | (el_mapa() == MAPA_AUTO ? 1u << 25 : 0) | (u32)Idioma_Actual() << 22;
 }
 
 /* ---- Todo desbloqueado ---- */
@@ -293,6 +344,9 @@ static s32 cambiar_todo(void)
 
 void Ajustes_Titulo(void *ent)
 {
+    const u8 *paleta = TITULO_PALETA, *pix = TITULO;
+    s32 ancho = TITULO_ANCHO, alto = TITULO_ALTO;
+    Letras *otro;
     u32 marca, tex0[2];
     s32 x, y;
 
@@ -304,13 +358,21 @@ void Ajustes_Titulo(void *ent)
         sTituloEnt = NULL;
         return;
     }
+    otro = Ajustes_Letras();
+    if (otro != NULL && otro->titulo_ancho > 0) {
+        ancho = otro->titulo_ancho;
+        alto = otro->titulo_alto;
+        paleta = Letras_Datos(otro) + otro->bytes;
+        pix = paleta + 1024;
+    }
     memset(sTituloPix, 0, sizeof sTituloPix);
     memset(sTituloPal, 0, 0x60);
     for (x = 0; x < 1024; x++)          /* en el archivo del menú el alfa ya va de 0 a 255 */
-        sTituloPal[0x60 + x] = x % 4 != 3 ? TITULO_PALETA[x] : TITULO_PALETA[x] >= 128 ? 255 : TITULO_PALETA[x] * 2;
-    for (y = 0; y < TITULO_ALTO; y++)
-        for (x = 0; x < TITULO_ANCHO; x++)
-            sTituloPix[0x60 + (y / 8 * 32 + x / 16) * 128 + y % 8 * 16 + x % 16] = TITULO[y * TITULO_ANCHO + x];
+        sTituloPal[0x60 + x] = x % 4 != 3 ? paleta[x] : paleta[x] >= 128 ? 255 : paleta[x] * 2;
+    for (y = 0; y < alto; y++)
+        for (x = 0; x < ancho; x++)
+            sTituloPix[0x60 + (y / 8 * 32 + x / 16) * 128 + y % 8 * 16 + x % 16] = pix[y * ancho + x];
+    free(otro);
 }
 
 static void cambiar_titulo(s32 nuestro)
@@ -326,14 +388,45 @@ static void cambiar_titulo(s32 nuestro)
 
 /* ---- Letras y textos ---- */
 
+/* En el idioma puesto. Un texto con huecos ($1, $2) se traduce antes de llenarlos con `huecos`. */
+static const s32 *sHuecos;
 static void texto_a(u16 *sal, const char *s)
 {
-    s32 i;
+    char numero[12];
+    s32 i = 1, k = 0, clase = 1;
+    const void *t = Idioma_Texto((void *)s, &clase);
 
     sal[0] = 0xFEFF;
-    for (i = 1; *s && i < 159; i++)
-        sal[i] = (u8)*s++;
+    for (;; k++) {
+        const u16 c = clase == 0 ? ((const u16 *)t)[k] : ((const u8 *)t)[k];
+        const u16 d = c != '$' ? 0 : clase == 0 ? ((const u16 *)t)[k + 1] : ((const u8 *)t)[k + 1];
+
+        if (c == 0 || i >= 159)
+            break;
+        if (sHuecos != NULL && d >= '1' && d <= '9') {
+            const char *n = numero;
+
+            snprintf(numero, sizeof numero, "%d", (int)sHuecos[d - '1']);
+            while (*n && i < 159)
+                sal[i++] = (u8)*n++;
+            k++;
+        } else {
+            sal[i++] = c;
+        }
+    }
     sal[i] = 0;
+}
+
+/* ---- Letreros ---- */
+
+static s32 sPropios;                    /* los de letras.bin: «Map Quality» es uno solo, en el sitio de L_FPS */
+static Letrero sLetreros[2 * L_CUANTOS], sLetrerosVideo[2 * LV_CUANTOS];
+
+Letras *Ajustes_Letras(void)
+{
+    static const s32 CUANTOS[LETRAS_GRUPOS] = { 2 * L_CUANTOS, 2 * LV_CUANTOS, 10 };
+
+    return Letras_Cargar(CUANTOS);
 }
 
 static void poner_linea(s32 linea, u16 *texto)
@@ -361,33 +454,37 @@ static void volcar(u8 *pix, s32 x0, s32 y0, s32 ancho, const u8 *letras)
 }
 
 /* La textura de «Video»: la misma entrada que la otra, con 128 de alto (TH, los bits 30 a 33 de TEX0). */
-static void preparar_video(void)
+static void preparar_video(const u8 *letras)
 {
     s32 i;
 
-    for (i = 0; i < (s32)(sizeof LETREROS_VIDEO / sizeof LETREROS_VIDEO[0]); i++) {
-        const s32 marcado = LETREROS_VIDEO[i].textura == 3;
+    for (i = 0; i < (s32)(sizeof sLetrerosVideo / sizeof sLetrerosVideo[0]); i++) {
+        const s32 marcado = sLetrerosVideo[i].textura == 3;
         u8 *pix = sPropiasVideo[marcado];
 
         if (i % LV_CUANTOS == 0) {
             u32 tex0[2];
 
-            memcpy(sPropiaVideo[marcado], entrada(LETREROS_VIDEO[i].textura), 0x40);
+            memcpy(sPropiaVideo[marcado], entrada(sLetrerosVideo[i].textura), 0x40);
             memcpy(tex0, sPropiaVideo[marcado] + 0x30, 8);
             tex0[0] = (tex0[0] & 0x3FFFFFFF) | (7u & 3) << 30;
             tex0[1] = (tex0[1] & ~3u) | 7u >> 2;
             memcpy(sPropiaVideo[marcado] + 0x30, tex0, 8);
             memcpy(sPropiaVideo[marcado] + 0x38, &pix, sizeof pix);
             memset(pix, 0, 0x60);
-            memset(pix + 0x60, LETREROS_VIDEO[i].vacio, sizeof sPropiasVideo[marcado] - 0x60);
+            memset(pix + 0x60, sLetrerosVideo[i].vacio, sizeof sPropiasVideo[marcado] - 0x60);
         }
-        volcar(pix, LETREROS_VIDEO[i].x, LETREROS_VIDEO[i].y, LETREROS_VIDEO[i].ancho, LETRAS_VIDEO + LETREROS_VIDEO[i].datos);
+        volcar(pix, sLetrerosVideo[i].x, sLetrerosVideo[i].y, sLetrerosVideo[i].ancho, letras + sLetrerosVideo[i].datos);
     }
 }
 
 void Ajustes_Preparar(void *ent, u32 *tabla)
 {
+    const u8 *letras = LETRAS, *letras_video = LETRAS_VIDEO;
+    Letras *otro = NULL;
     s32 i;
+
+    _Static_assert(sizeof LETREROS == sizeof sLetreros && sizeof LETREROS_VIDEO == sizeof sLetrerosVideo, "letreros");
 
     sAbierta = sVideo = 0;
     sTabla = tabla;
@@ -403,22 +500,34 @@ void Ajustes_Preparar(void *ent, u32 *tabla)
     if (sEntradas == NULL) {
         Registro("ajustes: la textura de las filas no es la esperada");
     } else {
-        for (i = 0; i < (s32)(sizeof LETREROS / sizeof LETREROS[0]); i++) {
-            const s32 marcado = LETREROS[i].textura == 3;
+        memcpy(sLetreros, LETREROS, sizeof sLetreros);
+        memcpy(sLetrerosVideo, LETREROS_VIDEO, sizeof sLetrerosVideo);
+        otro = Ajustes_Letras();
+        if (otro != NULL) {
+            memcpy(sLetreros, Letras_Grupo(otro, LETRAS_AJUSTES), sizeof sLetreros);
+            memcpy(sLetrerosVideo, Letras_Grupo(otro, LETRAS_VIDEO_), sizeof sLetrerosVideo);
+            letras = letras_video = Letras_Datos(otro);
+        }
+        sPropios = otro != NULL;
+        for (i = 0; i < (s32)(sizeof sLetreros / sizeof sLetreros[0]); i++) {
+            const s32 marcado = sLetreros[i].textura == 3;
             u8 *pix = sPropias[marcado];
 
             if (i % L_CUANTOS == L_AJUSTES) {
-                memcpy(sPropia[marcado], entrada(LETREROS[i].textura), 0x40);
+                memcpy(sPropia[marcado], entrada(sLetreros[i].textura), 0x40);
                 memset(sPropias[marcado], 0, 0x60);
-                memset(sPropias[marcado] + 0x60, LETREROS[i].vacio, sizeof sPropias[marcado] - 0x60);
+                memset(sPropias[marcado] + 0x60, sLetreros[i].vacio, sizeof sPropias[marcado] - 0x60);
                 memcpy(sPropia[marcado] + 0x38, &pix, sizeof pix);
-                memcpy(&pix, entrada(LETREROS[i].textura) + 0x38, sizeof pix);
+                memcpy(&pix, entrada(sLetreros[i].textura) + 0x38, sizeof pix);
                 memset(pix, 0, 4);      /* la marca de «qué partes se ven»: ahora se ven más */
             }
-            volcar(pix, LETREROS[i].x, LETREROS[i].y, LETREROS[i].ancho, LETRAS + LETREROS[i].datos);
+            volcar(pix, sLetreros[i].x, sLetreros[i].y, sLetreros[i].ancho, letras + sLetreros[i].datos);
         }
-        preparar_video();
+        for (i = 0; i < 2 && !sPropios; i++)    /* en otro idioma no se usa, y ahí cae otro letrero */
+            volcar(sPropias[i], MAPA_X, MAPA_Y, MAPA_ANCHO, LETRAS_MAPA[i]);
+        preparar_video(letras_video);
     }
+    free(otro);
     texto_a(sFijo, "Settings of the PSP version: your\nname, picture, clashes, CPU, speed\nand mods.");
     poner_linea(AJUSTES_LINEA, sFijo);
     poner_linea(39, sTextos[0]);
@@ -430,7 +539,8 @@ static void explicar_video(char *t)
 {
     switch (sFilaVideo) {
     case VID_PRESET:
-        strcpy(t, gAjustes.preset == 1 ? "Fidelity: 30 FPS, with every effect in\nfull detail. Big attacks may be\nslower."
+        strcpy(t, gAjustes.preset == 3 ? "PS2: as close as it gets to the\noriginal. Every effect at 30 FPS, the\nPS2 filter, and 4:3 menus and movies."
+                : gAjustes.preset == 1 ? "Fidelity: 30 FPS, with every effect in\nfull detail. Big attacks may be\nslower."
                 : gAjustes.preset == 0 ? "Performance: up to 60 FPS, with\nlighter effects."
                                        : "Custom: your own choice of the\noptions below.");
         break;
@@ -468,6 +578,11 @@ static void explicar_video(char *t)
         strcpy(t, gAjustes.calidad ? "High: no effect is ever left out, even\nif the fight gets slower."
                                    : "Auto: some effects are left out while\nthe PSP can't keep up.");
         break;
+    case VID_MAPA:
+        strcpy(t, el_mapa() == MAPA_AUTO ? "Auto: full detail with 64 MB Mode on,\nlighter stages without it."
+                : el_mapa() ? "Low: lighter stages, with smaller\ntextures. They leave more memory free,\nfor Online on a PSP-1000."
+                                : "High: the stages in full detail.");
+        break;
     case VID_FILTRO:
         strcpy(t, gAjustes.filtro == 0 ? "OFF: the clean picture of the PSP."
                 : gAjustes.filtro == 1 ? "CRT: the lines, phosphors and dark\ncorners of an old TV. Fights may be\na little slower."
@@ -490,6 +605,7 @@ static void explicar_video(char *t)
 
 static void explicar(void)
 {
+    s32 huecos[2];
     char t[160];
     s32 mods, archivos;
 
@@ -500,6 +616,9 @@ static void explicar(void)
     switch (sFila) {
     case FILA_NOMBRE:
         strcpy(t, "Username: the name other players see\nonline and in ad hoc. Up to 15\nletters.");
+        break;
+    case FILA_IDIOMA:
+        strcpy(t, "Text: the language of the texts. The\npictures with words change from the\nnext screen. The voices stay.");
         break;
     case FILA_SUBTITULOS:
         strcpy(t, gAjustes.subtitulos == 0 ? "PS2: the subtitles of the story\nfights, as in the original game."
@@ -544,20 +663,24 @@ static void explicar(void)
         if (mods == 0)
             strcpy(t, "Mods: put them in the folder mods,\nnext to the game. None found.");
         else
-            snprintf(t, sizeof t, "Mods: %s. Found: %d (files: %d).\nThe change is used from the next\nscreen or fight.",
-                     gAjustes.mods ? "ON" : "OFF", (int)mods, (int)archivos);
+            strcpy(t, gAjustes.mods ? "Mods: ON. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight."
+                                    : "Mods: OFF. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.");
+        huecos[0] = mods;
+        huecos[1] = archivos;
+        sHuecos = huecos;
         break;
     case FILA_DEPURA:
         strcpy(t, gAjustes.depura ? "ON: shows the speed and the memory\nin use, in the menus and in fights."
                                   : "OFF: the speed and the memory in\nuse are not shown.");
         break;
     default:
-        strcpy(t, "Go back to the controller page.");
+        strcpy(t, "Go back to the options.");
         break;
     }
 poner:
     sTurno ^= 1;
     texto_a(sTextos[sTurno], t);
+    sHuecos = NULL;
     gOption->voiceLine = 39 + sTurno;
 }
 
@@ -586,21 +709,24 @@ static void paso_video(u32 pulsado, u32 repite)
         explicar();
     } else if ((pulsado & (PADG_LEFT | PADG_RIGHT | PADG_CROSS)) && sFilaVideo != VID_VOLVER) {
         static s32 *const VALOR[VID_VOLVER] = { NULL, &gAjustes.fps30, &gAjustes.contorno, &gAjustes.sombra, &gAjustes.aura, &gAjustes.brillo, &gAjustes.desenfoque,
-                                                &gAjustes.efectos, &gAjustes.calidad, &gAjustes.filtro, &gAjustes.menus43, &gAjustes.pelis43 };
+                                                &gAjustes.efectos, &gAjustes.calidad, &gAjustes.mapa, &gAjustes.filtro, &gAjustes.menus43, &gAjustes.pelis43 };
         const s32 atras = (pulsado & PADG_LEFT) != 0;
 
+        if (sFilaVideo == VID_MAPA && !Memoria64_Hay())
+            return;                     /* en una PSP-1000 no se cambia */
         if (sFilaVideo == VID_PRESET) {
-            static const u8 SIGUE[2][3] = { { 2, 0, 1 }, { 1, 2, 0 } };         /* Fidelity, Performance, Custom */
+            static const u8 SIGUE[2][4] = { { 2, 0, 3, 1 }, { 1, 3, 0, 2 } };   /* Fidelity, Performance, Custom, PS2 */
 
             poner_preset(SIGUE[atras][gAjustes.preset]);
         } else {
-            const s32 tres = sFilaVideo == VID_SOMBRA || sFilaVideo == VID_DESENFOQUE || sFilaVideo == VID_FILTRO || sFilaVideo == VID_MENUS;
+            const s32 tres = sFilaVideo == VID_SOMBRA || sFilaVideo == VID_DESENFOQUE || sFilaVideo == VID_FILTRO || sFilaVideo == VID_MENUS || sFilaVideo == VID_MAPA;
             s32 *v = VALOR[sFilaVideo];
 
-            if (gAjustes.preset == 0 && sFilaVideo != VID_CALIDAD)
+            if (gAjustes.preset == 0 && sFilaVideo != VID_CALIDAD && sFilaVideo != VID_MAPA)
                 gAjustes.calidad = 1;   /* el Auto era del preset */
             *v = !tres ? !*v : (*v + (atras ? 2 : 1)) % 3;
-            gAjustes.preset = 2;        /* Custom */
+            if (sFilaVideo != VID_MAPA)     /* los mapas van aparte de los presets */
+                gAjustes.preset = 2;        /* Custom */
         }
         guardar();
         Snd_PlaySe(1, 1);
@@ -656,8 +782,16 @@ s32 Ajustes_Paso(void)
     } else if ((pulsado & (PADG_LEFT | PADG_RIGHT | PADG_CROSS)) && sFila != FILA_VOLVER) {
         s32 bien = 1;
 
-        if (sFila == FILA_TODO)
+        if (sFila == FILA_TODO) {
             bien = cambiar_todo();
+        } else if (sFila == FILA_IDIOMA) {
+            const s32 antes = gAjustes.idioma;
+
+            do
+                gAjustes.idioma = (gAjustes.idioma + (pulsado & PADG_LEFT ? IDIOMAS - 1 : 1)) % IDIOMAS;
+            while (!Idioma_Hay(gAjustes.idioma));
+            bien = gAjustes.idioma != antes;
+        }
         else if (sFila == FILA_SUBTITULOS)
             gAjustes.subtitulos = (gAjustes.subtitulos + (pulsado & PADG_LEFT ? 2 : 1)) % 3;
         else if (sFila == FILA_AUTO)
@@ -720,26 +854,29 @@ static void capsula(f32 x0, f32 y0, f32 x1, f32 alto, s32 marcada)
     capa(x0 + 3, y0 + 3, x1 - 3, alto - 6, c[2], c[3], 0x80);
 }
 
-/* centrado: x es el centro */
-static void letrero(s32 cual, s32 marcado, f32 x, f32 y, s32 centrado)
+static void pintar_letrero(const void *ent, s32 tx, s32 ty, s32 ancho, f32 x, f32 y)
 {
     static const s32 BLANCO[4] = { 0x80, 0x80, 0x80, 0x80 };
-    const s32 video = cual >= LV_VIDEO, n = video ? cual - LV_VIDEO + (marcado ? LV_CUANTOS : 0) : cual + (marcado ? L_CUANTOS : 0);
-    const s32 ancho = video ? LETREROS_VIDEO[n].ancho : LETREROS[n].ancho;
-    const s32 tx = video ? LETREROS_VIDEO[n].x : LETREROS[n].x, ty = video ? LETREROS_VIDEO[n].y : LETREROS[n].y;
-    const struct TexEntry *t = (const struct TexEntry *)(video ? sPropiaVideo : sPropia)[marcado != 0];
     s32 i;
     DibVert v[4];
 
-    if (centrado)
-        x -= ancho * 0.5f;
     for (i = 0; i < 4; i++) {
         v[i].x = x + (i & 1 ? ancho : 0);
         v[i].y = y + (i & 2 ? 32 : 0);
         v[i].u = tx + (i & 1 ? ancho : 0);
         v[i].v = ty + (i & 2 ? 32 : 0);
     }
-    Dib_Textura(t, t, v, BLANCO, 0);
+    Dib_Textura(ent, ent, v, BLANCO, 0);
+}
+
+/* centrado: x es el centro */
+static void letrero(s32 cual, s32 marcado, f32 x, f32 y, s32 centrado)
+{
+    const s32 video = cual >= LV_VIDEO, n = video ? cual - LV_VIDEO + (marcado ? LV_CUANTOS : 0) : cual + (marcado ? L_CUANTOS : 0);
+    const s32 ancho = video ? sLetrerosVideo[n].ancho : sLetreros[n].ancho;
+    const s32 tx = video ? sLetrerosVideo[n].x : sLetreros[n].x, ty = video ? sLetrerosVideo[n].y : sLetreros[n].y;
+
+    pintar_letrero((video ? sPropiaVideo : sPropia)[marcado != 0], tx, ty, ancho, centrado ? x - ancho * 0.5f : x, y);
 }
 
 #define ALTO_CAPSULA 28
@@ -807,8 +944,10 @@ static s32 letra_del_valor(s32 fila)
     }
 }
 
+#define L_MAPA 250              /* un nombre de dos letreros: «Map» y «Quality» */
 #define SIN_VALOR (-1)
 #define EL_NOMBRE (-2)
+#define EL_IDIOMA (-3)
 
 /* Las `n` filas de una página, de ocho en ocho, y «Back», que es la que va detrás (`marcada` = n). */
 static void dibujar_lista(const u8 *nombre, const s32 *valor, s32 n, s32 marcada, s32 *tope, f32 centro)
@@ -827,9 +966,18 @@ static void dibujar_lista(const u8 *nombre, const s32 *valor, s32 n, s32 marcada
         const f32 y = 64 + (i - *tope) * ALTO_FILA;
 
         capsula(72 + (marcado ? 0 : 12), y, 488, ALTO_CAPSULA, marcado);
-        letrero(nombre[i], marcado, 102, y, 0);
+        if (nombre[i] == L_MAPA && sPropios) {
+            letrero(L_FPS, marcado, 102, y, 0);
+        } else if (nombre[i] == L_MAPA) {
+            pintar_letrero(sPropia[marcado], MAPA_X, MAPA_Y, MAPA_ANCHO, 102, y);
+            letrero(LV_CALIDAD, marcado, 102 + MAPA_ANCHO - 4, y, 0);
+        } else {
+            letrero(nombre[i], marcado, 102, y, 0);
+        }
         if (valor[i] == EL_NOMBRE)
             escribir(gAjustes.nombre, marcado, 386, y);
+        else if (valor[i] == EL_IDIOMA)
+            escribir((char *)Idioma_Nombre(gAjustes.idioma), marcado, 386, y);
         else if (valor[i] != SIN_VALOR)
             letrero(valor[i], marcado, centro, y, 1);
     }
@@ -844,12 +992,12 @@ static void dibujar_lista(const u8 *nombre, const s32 *valor, s32 n, s32 marcada
 
 static void dibujar_video(void)
 {
-    static const u8 NOMBRE[VID_VOLVER] = { LV_PRESET, LV_FPS, LV_CONTORNO, LV_SOMBRA, LV_AURA, LV_BRILLO, L_DESENFOQUE, LV_EFECTOS, LV_CALIDAD, L_FILTRO, L_MENUS, LV_INTRO };
-    static const u8 PRESET[3] = { LV_RENDIMIENTO, LV_FIDELIDAD, LV_PROPIO }, SOMBRA[3] = { LV_BAJO, LV_ALTO, L_NO }, DESENFOQUE[3] = { L_NO, L_SI, LV_BAJO };
+    static const u8 NOMBRE[VID_VOLVER] = { LV_PRESET, LV_FPS, LV_CONTORNO, LV_SOMBRA, LV_AURA, LV_BRILLO, L_DESENFOQUE, LV_EFECTOS, LV_CALIDAD, L_MAPA, L_FILTRO, L_MENUS, LV_INTRO };
+    static const u8 PRESET[4] = { LV_RENDIMIENTO, LV_FIDELIDAD, LV_PROPIO, L_PS2 }, SOMBRA[3] = { LV_BAJO, LV_ALTO, L_NO }, DESENFOQUE[3] = { L_NO, L_SI, LV_BAJO };
     static const u8 FILTRO[3] = { L_NO, L_CRT, L_PS2 }, MENUS[3] = { L_169, L_43, L_LLENA };
     const s32 valor[VID_VOLVER] = {
         PRESET[gAjustes.preset], gAjustes.fps30 ? L_30 : LV_60, gAjustes.contorno ? L_SI : L_NO, SOMBRA[gAjustes.sombra], gAjustes.aura ? LV_ALTO : LV_BAJO,
-        gAjustes.brillo ? L_SI : L_NO, DESENFOQUE[gAjustes.desenfoque], gAjustes.efectos ? LV_ALTO : LV_BAJO, gAjustes.calidad ? LV_ALTO : L_AUTO,
+        gAjustes.brillo ? L_SI : L_NO, DESENFOQUE[gAjustes.desenfoque], gAjustes.efectos ? LV_ALTO : LV_BAJO, gAjustes.calidad ? LV_ALTO : L_AUTO, el_mapa() == MAPA_AUTO ? L_AUTO : el_mapa() ? LV_BAJO : LV_ALTO,
         FILTRO[gAjustes.filtro], MENUS[gAjustes.menus43], gAjustes.pelis43 ? L_43 : L_169,
     };
 
@@ -858,7 +1006,7 @@ static void dibujar_video(void)
 
 void Ajustes_Dibujar(void)
 {
-    static const u8 NOMBRE[FILA_VOLVER] = { L_NOMBRE, LV_VIDEO, L_SUBTITULOS, L_CHOQUES, L_CPU, L_RELOJ, L_64, L_GUARDAR, L_TODO, L_MODS, L_DEPURA };
+    static const u8 NOMBRE[FILA_VOLVER] = { L_NOMBRE, L_IDIOMA, LV_VIDEO, L_SUBTITULOS, L_CHOQUES, L_CPU, L_RELOJ, L_64, L_GUARDAR, L_TODO, L_MODS, L_DEPURA };
     u8 nombre[FILA_VOLVER];
     s32 valor[FILA_VOLVER], i, n = 0, marcada = 0;
 
@@ -874,7 +1022,7 @@ void Ajustes_Dibujar(void)
         if (i == sFila)
             marcada = n;
         nombre[n] = NOMBRE[i];
-        valor[n++] = i == FILA_NOMBRE ? EL_NOMBRE : i == FILA_VIDEO ? SIN_VALOR : letra_del_valor(i);
+        valor[n++] = i == FILA_NOMBRE ? EL_NOMBRE : i == FILA_IDIOMA ? EL_IDIOMA : i == FILA_VIDEO ? SIN_VALOR : letra_del_valor(i);
     }
     dibujar_lista(nombre, valor, n, sFila == FILA_VOLVER ? n : marcada, &sTope, 396);
 }

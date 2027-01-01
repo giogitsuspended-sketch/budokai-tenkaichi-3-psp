@@ -236,6 +236,8 @@ pub struct Rival {
     /// Nivel de dureza de BtlHit_ApplyHit sin la penetración del ataque (`dureza`): con ella por encima de 0 y el flag
     /// 4 del ataque (0x10 en los ki blasts), no se inmuta (reacción 2).
     pub dureza: i32,
+    /// Luchando, su acción es una técnica (0x105..0x132): los ki blasts no le hacen nada (`impacto_ki`).
+    pub en_tecnica: bool,
     /// La de los ki blasts: la misma cuenta con la habilidad 0x45 en vez de la 0x46.
     pub dureza_kb: i32,
     /// +0xE18 (`Puestas::firme`): ningún golpe que no lo lance lo inmuta.
@@ -569,6 +571,7 @@ impl Rival {
             guardia_pend: None,
             dureza: 0,
             dureza_kb: 0,
+            en_tecnica: false,
             firme: false,
             aguanta: false,
             objetos: Objetos::NADA,
@@ -925,7 +928,7 @@ impl Rival {
                 let a = if lado & MANDO_DER != 0 { self.var(0xE6, 0xE7) } else { self.var(0xE4, 0xE5) };
                 self.poner(RAccion::Levantarse, a, false);
             } else {
-                self.ki = (self.ki - self.coste_recuperar).max(0.0);
+                self.pagar_ki(self.coste_recuperar);
                 self.poner(RAccion::RecuperaSuelo, 0xFE, false);
                 self.sub = 0x25;
             }
@@ -1775,10 +1778,17 @@ impl Rival {
         self.poner(RAccion::Tambaleo, 0xB8, false);
     }
 
-    /// BtlMember_SpendKi sin forzar (el rival no tiene Max Power) y, sin ki, BtlChar_SetHeldFlag(0xBE).
+    /// BtlMember_SpendKi (0x1CEC40) sin forzar: en Max Power no gasta nada. Devuelve si ha gastado.
+    fn pagar_ki(&mut self, c: f32) -> bool {
+        if !self.max_power {
+            self.ki = (self.ki - c).max(0.0);
+        }
+        !self.max_power
+    }
+
+    /// Lo mismo y, sin ki, BtlChar_SetHeldFlag(0xBE).
     fn gastar_ki(&mut self, c: f32) {
-        self.ki = (self.ki - c).max(0.0);
-        if self.ki <= 0.0 {
+        if self.pagar_ki(c) && self.ki <= 0.0 {
             self.sin_ki = true;
         }
     }
@@ -2090,6 +2100,11 @@ impl Rival {
         dano
     }
 
+    /// En una técnica, los ki blasts no le hacen nada.
+    pub fn inmune_ki(&self) -> bool {
+        self.accion == RAccion::Luchando && self.en_tecnica
+    }
+
     /// Ki blast del jugador (BtlColl_GuardBlast y BtlColl_HitByBlast, btl_char_coll_b.c), con el registro del ki blast
     /// (`k`), el daño que lleva el disparo (+0x04 de su registro) y la dirección del disparo (`yaw_golpe`).
     /// - Guardia: en guardia, de frente (no BtlColl_IsFacing) y sin el flag 1 del registro: retroceso 0xF0 (flag 0x66),
@@ -2105,7 +2120,14 @@ impl Rival {
         self.cabeceo_vuelo = 0.0;
         self.bloqueado = false;
         self.repele = false;
+        self.ni_se_inmuta = false;
         if !self.golpeable() {
+            return;
+        }
+        // BtlColl_HitByBlast (0x1CB6A0): BtlAct_IsTechniqueId de la acción del que lo recibe -> sale sin daño, reacción
+        // ni destello, y el disparo se gasta igual
+        if self.inmune_ki() {
+            self.ni_se_inmuta = true;
             return;
         }
         let golpes = if k.golpes >= 2 { k.golpes as i32 } else { 1 };
@@ -2630,7 +2652,7 @@ impl Rival {
     /// (BtlAct_RecoverHandler fase 0).
     fn aterrizar(&mut self) {
         if self.libre() && self.mando.dir_h != 0 {
-            self.ki = (self.ki - self.coste_recuperar).max(0.0);
+            self.pagar_ki(self.coste_recuperar);
             let (id, a) = if self.no_vuela { (0x25, 0xFE) } else { (0x27, 0xFF) };
             self.poner(RAccion::RecuperaSuelo, a, false);
             self.sub = id;
@@ -3357,7 +3379,7 @@ impl Rival {
                     // 0xF pasado el 40 %: `sigue`); ↓ -> 0x25 en el suelo (0xFE), 0xE6 en el aire
                     let m = self.mando;
                     if self.libre() && m.dir_h & MANDO_ARRIBA != 0 {
-                        self.ki = (self.ki - self.coste_recuperar).max(0.0);
+                        self.pagar_ki(self.coste_recuperar);
                         self.poner(RAccion::RecuperaSuelo, 0xFE, false);
                         self.sub = 0x26;
                         self.vuelo = true;
@@ -3365,7 +3387,7 @@ impl Rival {
                         if en_aire {
                             self.recuperar_aire();
                         } else {
-                            self.ki = (self.ki - self.coste_recuperar).max(0.0);
+                            self.pagar_ki(self.coste_recuperar);
                             self.poner(RAccion::RecuperaSuelo, 0xFE, false);
                             self.sub = 0x25;
                         }
@@ -3550,7 +3572,7 @@ impl Rival {
                     };
                     if let Some(id) = id {
                         // BtlAct_RecoverHandler fase 0: anim por acción; 0x29 / 0x2A dan media vuelta y paran
-                        self.ki -= self.coste_recuperar;
+                        self.pagar_ki(self.coste_recuperar);
                         let anim = match id {
                             0x25 => 0xFE,
                             0x28 => 0x101,

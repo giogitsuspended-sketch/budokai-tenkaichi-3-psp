@@ -202,6 +202,10 @@ mod desenfoque_ge;
 mod onda_pantalla;
 #[path = "graficos/onda_ge.rs"]
 mod onda_ge;
+#[path = "graficos/agua_ge.rs"]
+mod agua_ge;
+#[path = "efectos/propulsor.rs"]
+mod propulsor;
 #[path = "graficos/brillo.rs"]
 mod brillo;
 #[path = "graficos/brillo_ge.rs"]
@@ -930,6 +934,56 @@ static mut REMATE_BUF: RemateBuf = RemateBuf([[0; remate::LARGO]; 2]);
 const CONJ_REMATE: u8 = 23;
 const CONJ_TEC0_R: u8 = 31;
 const CONJ_KB0_R: u8 = 40;
+/// La llama del cohete de Mr. Satan (efectos/propulsor.rs), una por lado, y su archivo, que solo se aparta con quien lo lleva.
+const CONJ_JET: u8 = 44;
+const JET_LARGO: usize = 48 * 1024;
+static mut PROPULSORES: [propulsor::Propulsor; 2] = [const { propulsor::Propulsor::nuevo() }; 2];
+static mut JET_BUF: [a_medida::Bloque; 2] = [const { a_medida::Bloque::VACIO }; 2];
+/// Las ondas de la vista bajo el agua (graficos/agua_ge.rs).
+static mut ONDA_AGUA: agua_ge::Onda = agua_ge::Onda::nueva();
+
+/// `c<pers>_jet.bin` del lado `lado`; quien no tiene propulsor suelta su sitio.
+#[inline(never)]
+unsafe fn cargar_propulsor(lado: usize, chara: u32) {
+    unsafe {
+        let (q, b) = (&mut (*(&raw mut PROPULSORES))[lado], &mut (*(&raw mut JET_BUF))[lado]);
+        (q.conj, q.chara) = (None, chara);
+        q.vaciar();
+        if !propulsor::lleva(chara) {
+            b.soltar();
+            return;
+        }
+        let mut r = [0u8; 32];
+        modelo::ruta_txt(&mut r, chara, b"_jet.bin");
+        if b.asegurar(JET_LARGO, 0) {
+            q.conj = emisor::cargar_ruta(&r, b.ver()).and_then(|a| emisor::Conjunto::leer(a, 1, CONJ_JET + lado as u8));
+        }
+        registro::linea(&[b"  propulsor: ", if q.conj.is_some() { b"ok" } else { b"no" }]);
+    }
+}
+
+/// BtlFx_UpdateCharaFx (0x1D1298): encendido en vuelo y fuera del agua (held flags 0xE y 0x11). Las acciones que lo piden aparte (petición 0x3A:
+/// los dashes) o lo apagan (0x3B: las reacciones y la secuencia de un rush) se miran por la acción. `b`: la batalla de ese lado; `suya`: la lleva
+/// ella y no la máquina de reacciones; `tapado`: no se dibuja (flag 0x12B). `giro`: inclinación y rumbo con los que se dibuja el modelo.
+#[inline(never)]
+unsafe fn mover_propulsor(lado: usize, b: &batalla::Batalla, suya: bool, tapado: bool, giro: (f32, f32), ctx: &emisor::Ctx,
+    partes: &mut emisor::Partes) {
+    unsafe {
+        let q = &mut (*(&raw mut PROPULSORES))[lado];
+        if q.conj.is_none() {
+            return;
+        }
+        use batalla::Accion as A;
+        let on = suya && !tapado && !b.en_secuencia() && b.accion != A::Reaccion
+            && (matches!(b.accion, A::Dash | A::DashDragon | A::DashCircular | A::DashZ | A::DashPersecucion | A::DashSmash | A::PatadaDash)
+                || b.vuelo && !b.agua.hundido);
+        let eje = anim::nodo_ref(propulsor::nodo_eje(q.chara) as u32, lado == 1).map_or([1.0, 0.0, 0.0], |(m, _)| {
+            let w = a_mundo([m[0][0], m[0][1], m[0][2]], giro.0, giro.1, [0.0; 3]);
+            [w[0], -w[1], -w[2]]
+        });
+        q.paso(on, eje, ctx, partes);
+    }
+}
 
 /// Parámetros de batalla del Player 2 (`batalla::Params` de su forma): la batalla del oponente con IA, sus golpes y
 /// sus barras. Estáticos como las demás estructuras grandes (pila de 256 KB del hilo principal). Antes el rival usaba
@@ -1160,6 +1214,7 @@ unsafe fn vaciar_efectos_vivos() {
     unsafe {
         (*(&raw mut KIBLASTS)).vaciar();
         (*(&raw mut KIBLASTS_R)).vaciar();
+        (*(&raw mut PROPULSORES)).iter_mut().for_each(|q| q.vaciar());
         (*(&raw mut RANURAS)).vaciar();
         (*(&raw mut RANURAS_R)).vaciar();
         (*(&raw mut CARGA_J)).reiniciar();
@@ -1184,6 +1239,7 @@ fn hoja_efecto(id: u8, i: usize) -> Option<texpack::Paquete> {
             .and_then(|c| c.hoja(i)),
         CONJ_LUCHA => unsafe { (*(&raw const LUCHA)).conjunto() }.and_then(|c| c.hoja(i)),
         CONJ_ORBE | CONJ_ORBE_R => unsafe { (*(&raw const orbe::ORBES)).arch }.and_then(|a| a.hoja(i)),
+        CONJ_JET..=45 => unsafe { (*(&raw const PROPULSORES))[(id - CONJ_JET) as usize].conj.as_ref() }.and_then(|c| c.hoja(i)),
         CONJ_CARGA_R => unsafe { (*(&raw const CARGA_R)).conj.as_ref() }.and_then(|c| c.hoja(i)),
         k if k > CONJ_KB0_R => unsafe { (*(&raw const KIBLASTS_R)).conjunto((k - CONJ_KB0_R) as usize) }
             .and_then(|c| c.hoja(i)),
@@ -1208,6 +1264,7 @@ unsafe fn soltar_tecnicas(lado: usize) {
         kb.absorber.conj = None;
         kb.sueltos.poner(0);
         vaciar_efectos_vivos();
+        (*(&raw mut PROPULSORES))[lado].conj = None;
         especial::anular(especial::EFECTOS + lado);
         emisor::poner_residente(lado, emisor::NADIE);
         (*(&raw mut LUEGO_ESP))[lado] = None;
@@ -1338,6 +1395,7 @@ unsafe fn cargar_tecnicas_lado(lado: usize, chara: u32) {
     modelo::ruta_txt(&mut r, chara, b"_abs.bin");
     kb.absorber.conj = unsafe { arena_ef::leer(arena, &r, ABS_LARGO) }.and_then(|a| emisor::Conjunto::leer(a, 1, conj_kb0 + 3));
     unsafe {
+        cargar_propulsor(lado, chara);
         if EN_DOS {
             (*(&raw mut LUEGO_ESP))[lado] = Some((chara, conj_tec0, defs, hay));
         } else {
@@ -1621,10 +1679,10 @@ unsafe fn cargar_aire(esc: Option<usize>) {
     }
 }
 
-/// Un paso (si toca, `paso`) y el dibujo de lo que flota en el escenario. `oscuro`: el tinte de las técnicas (StgTint, 0..1).
+/// Un paso (si toca, `paso`) y el dibujo del humo, los géiseres y la tormenta. Antes que las auras y las técnicas: esas no escriben profundidad, y
+/// el humo, que está más allá del borde, se veía por delante de ellas.
 #[inline(never)]
-unsafe fn aire_del_escenario(bat: &batalla::Batalla, cpu: &cpu::Cpu, riv: &rival::Rival, oscuro: f32, paso: bool, ver: bool,
-                             st: &mut Stats) {
+unsafe fn humo_del_escenario(bat: &batalla::Batalla, oscuro: f32, paso: bool, ver: bool, st: &mut Stats) {
     unsafe {
         if humo_ge::hay() {
             let g = |w: [f32; 3]| [w[0] * 10.0, -w[1] * 10.0, -w[2] * 10.0];
@@ -1636,6 +1694,14 @@ unsafe fn aire_del_escenario(bat: &batalla::Batalla, cpu: &cpu::Cpu, riv: &rival
                 humo_ge::dibujar(g(bat.cam.ojo), oscuro, st);
             }
         }
+    }
+}
+
+/// Un paso (si toca, `paso`) y el dibujo de lo que flota en el escenario. `oscuro`: el tinte de las técnicas (StgTint, 0..1).
+#[inline(never)]
+unsafe fn aire_del_escenario(bat: &batalla::Batalla, cpu: &cpu::Cpu, riv: &rival::Rival, oscuro: f32, paso: bool, ver: bool,
+                             st: &mut Stats) {
+    unsafe {
         let Some(t) = (*(&raw const AIRE_TEX)).as_ref() else { return };
         let a = &mut *(&raw mut AIRE);
         let g = |w: [f32; 3]| [w[0] * 10.0, -w[1] * 10.0, -w[2] * 10.0];
@@ -2012,11 +2078,30 @@ fn golpe_del_jugador(g: &batalla::Golpe, bat: &mut batalla::Batalla, cpu: &mut c
     aviso
 }
 
-/// La habilidad de id 1 asusta a `l` (BtlHit_CheckGrab, con su voz 0).
+/// La habilidad de id 1, la Llamarada Solar, asusta a `l` y lo ciega lo que dura (BtlHit_CheckGrab, con su voz 0). Al que ya está ciego no le hace
+/// nada (flag 0x137).
 #[inline(never)]
 fn susto(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &mut rival::Rival, l: usize, yaw: f32) {
+    if if l == 0 { bat.cegado } else { cpu.b.cegado } {
+        return;
+    }
     if if l == 0 { cpu.asustar_jugador(yaw, bat) } else { riv.asustar(yaw) } {
         son().voz(sonidos::Fase::Golpe, l, 0);
+        if l == 0 {
+            bat.cegar(cpu.b.dura_habilidad());
+        } else {
+            cpu.b.cegar(bat.dura_habilidad());
+        }
+    }
+}
+
+/// La cuenta de la ceguera de los dos, una vez por actualización; la de un luchador quieto espera.
+#[inline(never)]
+fn pasar_ceguera(a: &mut batalla::Batalla, b: &mut batalla::Batalla) {
+    for l in [a, b] {
+        if !l.congelado {
+            l.paso_ceguera();
+        }
     }
 }
 
@@ -2030,7 +2115,7 @@ fn impacto_kb_a_rival((d, yaw, k): (i32, f32, u8), cpu: &mut cpu::Cpu, riv: &mut
     }
     riv.impacto_ki(&params.kb_golpe_de(k), d, yaw);
     suena_ki_blast(kb_tipo(params, k), 1, riv.pos, riv.bloqueado, riv.ni_se_inmuta);
-    if !riv.bloqueado {
+    if !riv.bloqueado && !riv.inmune_ki() {
         unsafe { (*(&raw mut COMBATE)).destello(1) };
     }
 }
@@ -2058,7 +2143,7 @@ fn golpes_de_kiblasts(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &mut 
             bat.kb_absorbido(comio);
             bat.efe.come |= antes;
             suena_ki_blast_jugador(cpu, d.0, bat.pos);
-            if !cpu.jug.bloqueado {
+            if !cpu.jug.bloqueado && !cpu.jug.inmune_ki() {
                 destello(0);
             }
         } else {
@@ -2074,7 +2159,7 @@ fn golpes_de_kiblasts(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &mut 
             cpu.b.kb_absorbido(bat.efe.come);
             bat.efe.come |= antes;
             suena_ki_blast_jugador(cpu, k, bat.pos);
-            if !cpu.jug.bloqueado {
+            if !cpu.jug.bloqueado && !cpu.jug.inmune_ki() {
                 destello(0);
             }
         } else if let Some(d) = vuelta {
@@ -2084,7 +2169,7 @@ fn golpes_de_kiblasts(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &mut 
             cpu.b.kb_absorbido(comio);
             cpu.b.efe.come |= antes;
             suena_ki_blast(kb_tipo(params, d.0), 1, riv.pos, !da, riv.ni_se_inmuta);
-            if da {
+            if da && !riv.inmune_ki() {
                 destello(1);
             }
             cpu.vigilar(riv);
@@ -2731,14 +2816,14 @@ pub unsafe fn memoria_por_pedir() -> usize {
     }
 }
 
-/// Vblanks que dura como poco un cuadro: 1, hasta 60 FPS; 2, siempre 30.
+/// Vblanks que dura como poco un cuadro: 1, hasta 60 FPS; 2, siempre 30. Por internet, siempre 30: una espera corta cabe dentro del cuadro.
 static mut VBLANKS_CUADRO: u32 = 1;
 
 /// A 30 while something big is being read (a new form, torn clothes) and in the scenes of the techniques: the processor time left over goes to the
 /// threads that read and build it, and the pace doesn't jump between 30 and 60 (the user, 30-12-2026).
 static mut A_30: bool = false;
 fn vblanks_cuadro() -> u32 {
-    unsafe { if A_30 { VBLANKS_CUADRO.max(2) } else { VBLANKS_CUADRO } }
+    unsafe { if A_30 || red::en_linea() { VBLANKS_CUADRO.max(2) } else { VBLANKS_CUADRO } }
 }
 
 /// «Frame Rate» del menú (MenuPSP/Logic/combate/traspaso.rs).
@@ -2747,7 +2832,7 @@ pub fn poner_30(si: bool) {
     unsafe { VBLANKS_CUADRO = 1 + si as u32 };
 }
 
-/// La página «Video» del menú: los bits 13 a 20 de `reservado` (`Ajustes_Bits`, MenuPSP/Logic/psp/ajustes.c). A 0, como siempre.
+/// La página «Video» del menú: los bits 13 a 21 de `reservado` (`Ajustes_Bits`, MenuPSP/Logic/psp/ajustes.c). A 0, como siempre.
 static mut GRAFICOS: u32 = 0;
 const BLUR_LEVE: u32 = 1 << 13;
 /// No se quita nada aunque el GE no dé abasto (`Calidad`).
@@ -2759,6 +2844,10 @@ const SIN_BRILLO_SOL: u32 = 1 << 18;
 const SIN_CONTORNO: u32 = 1 << 19;
 /// Sin los archivos ligeros de mods/Rendimiento.
 const EFECTOS_FIELES: u32 = 1 << 20;
+/// Los mapas ligeros de data/stages_low.
+const MAPAS_LIGEROS: u32 = 1 << 21;
+/// «Map Quality: Auto»: los ligeros si la pelea no tiene la memoria extendida.
+const MAPAS_AUTO: u32 = 1 << 25;
 fn graficos() -> u32 {
     unsafe { GRAFICOS }
 }
@@ -2770,6 +2859,10 @@ pub fn poner_graficos(bits: u32) {
     if bits & EFECTOS_FIELES != 0 {
         mods::sin_ligeros();
     }
+    let extendida = unsafe { LIBRE_AL_ARRANCAR } > RAM_MAX_1000;
+    let ligeros = bits & MAPAS_LIGEROS != 0 || (bits & MAPAS_AUTO != 0 && !extendida);
+    lector_esc::poner_ligeros(ligeros);
+    registro::linea(&[b"mapas: ", if ligeros { b"ligeros" } else { b"normales" }, if extendida { b", memoria extendida" } else { b"" }]);
     if bits & BLUR_LEVE != 0 {
         lejania_ge::pedir_leve();
     }
@@ -3882,11 +3975,31 @@ fn suena_tecnica(p: &batalla::Params, ranura: u8, fuerte: bool, victima: usize, 
     son().toca_tecnica(Some([pos[0], pos[1] + 1.0, pos[2]]), clase, (!parado).then_some(victima));
 }
 
+/// BtlAct_Action01: si la animación de una entrada carga ki en el fotograma `f` (del evento 0x200 al 0x400), y si suelta el estallido al pasar por
+/// el 0x400. Fuera del bucle principal, que está al límite del salto de MIPS.
+#[inline(never)]
+fn carga_posando(m: &anim::Movimiento, f0: f32, f: f32) -> (bool, bool) {
+    if !matches!(m.id, 0x180 | 0x181) {
+        return (false, false);
+    }
+    let e = |b| anim::evento(m, b).map(|x| x.0);
+    (e(0x200).is_some_and(|a| a < f) && e(0x400).is_none_or(|b| f <= b), e(0x400).is_some_and(|b| f0 < b && b <= f))
+}
+
+/// Lo mismo en una escena de la historia: lo manda su guion.
+#[inline(never)]
+fn carga_de_la_escena(g: &mut guia::Guia, carga: &mut [bool; 2], estalla: &mut [bool; 2]) {
+    for l in 0..2 {
+        carga[l] |= g.carga[l];
+        estalla[l] |= core::mem::take(&mut g.estalla[l]);
+    }
+}
+
 /// Una actualización de 30 Hz de los sonidos: lo que piden los dos luchadores y lo que ha quedado pedido, a la cámara.
 #[allow(clippy::too_many_arguments)]
 #[inline(never)]
 fn sonidos_combate(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &rival::Rival, params: &batalla::Params,
-    mov: [Option<&anim::Movimiento>; 2], choque: (u8, i32, i32), charas: [u32; 2], esc: u32) {
+    mov: [Option<&anim::Movimiento>; 2], choque: (u8, i32, i32), charas: [u32; 2], esc: u32, posa: [[bool; 2]; 2]) {
     let c = unsafe { &mut *(&raw mut SON_CARGA) };
     if !c.en_combate {
         c.en_combate = true;
@@ -3910,6 +4023,7 @@ fn sonidos_combate(bat: &mut batalla::Batalla, cpu: &mut cpu::Cpu, riv: &rival::
         } else {
             b.vista_sonido(p)
         };
+        (v.posa_carga, v.posa_estallido) = (posa[0][l], posa[1][l]);
         v.ya_toco = core::mem::replace(&mut c.toco[l], !reac && b.ya_toco());
         v.recibe = anim::flags_anim(if l == 0 { bat.anim } else { riv.anim }) & 0x10 != 0;
         let partes = unsafe { (*(&raw const modelo::PARTES))[l] };
@@ -4239,6 +4353,26 @@ unsafe fn rect(x: i32, y: i32, w: i32, h: i32, color: u32, st: &mut Stats) {
     st.llamadas += 1;
 }
 
+/// Toda la pantalla de un color: mezclado con su alfa o, con `suma`, añadiendo su luz. Fuera del bucle principal, que roza el tamaño máximo de
+/// una función en MIPS (saltos de 16 bits).
+#[inline(never)]
+unsafe fn cubrir(color: u32, suma: bool, st: &mut Stats) {
+    unsafe {
+        sys::sceGuDisable(GuState::DepthTest);
+        sys::sceGuDisable(GuState::Texture2D);
+        sys::sceGuEnable(GuState::Blend);
+        if suma {
+            sys::sceGuBlendFunc(sys::BlendOp::Add, sys::BlendFactor::Fix, sys::BlendFactor::Fix, 0x00FF_FFFF, 0x00FF_FFFF);
+        } else {
+            sys::sceGuBlendFunc(sys::BlendOp::Add, sys::BlendFactor::SrcAlpha, sys::BlendFactor::OneMinusSrcAlpha, 0, 0);
+        }
+        rect(0, 0, SCREEN_WIDTH as i32, SCREEN_HEIGHT as i32, color, st);
+        sys::sceGuBlendFunc(sys::BlendOp::Add, sys::BlendFactor::SrcAlpha, sys::BlendFactor::OneMinusSrcAlpha, 0, 0);
+        sys::sceGuDisable(GuState::Blend);
+        sys::sceGuEnable(GuState::DepthTest);
+    }
+}
+
 unsafe fn texto_en(x: i32, y: i32, color: u32, t: &Texto, st: &mut Stats) {
     unsafe { texto::dibujar(x, y, color, t, st) }
 }
@@ -4337,6 +4471,8 @@ unsafe fn psp_main_inner() {
         // tercer búfer de pantalla (triple búfer): 3 x 557 KB + 278 KB de profundidad = 1 950 de los 2 048 KB de VRAM
         let fbp2 = alloc.alloc_texture_pixels(BUF_WIDTH, SCREEN_HEIGHT, TexturePixelFormat::Psm8888).unwrap();
         let zbp = alloc.alloc_texture_pixels(BUF_WIDTH, SCREEN_HEIGHT, TexturePixelFormat::Psm4444).unwrap();
+        // la misma memoria como página de color, para la vista bajo el agua (graficos/agua_ge.rs)
+        let pagina_z = (zbp.as_mut_ptr_from_zero() as *mut c_void, zbp.as_mut_ptr_direct_to_vram() as *const c_void);
         // páginas del brillo del sol (graficos/glare_ge.rs): 128 x 128 y 64 x 64 de 16 bits = 40 KB de los ~144 libres
         let pag_a = alloc
             .alloc_texture_pixels(glare_ge::A_ANCHO as u32, glare_ge::A_ANCHO as u32, TexturePixelFormat::Psm5650)
@@ -4599,6 +4735,7 @@ unsafe fn psp_main_inner() {
         let mut cam_pose: Option<(Option<usize>, usize, f32)> = None;
         // el aura de las entradas que la llevan, el fundido entre planos y los anuncios "Winner!" / "Loser"
         let mut pose_carga = [false; 2];
+        let mut pose_estalla = [false; 2]; // hasta que lo recoge el sonido
         let mut fundido = fundido::Fundido::nuevo();
         let mut n_teclas = 0u32;
         let mut choque_b = choque_boton::ChoqueBoton::default();
@@ -4872,7 +5009,7 @@ unsafe fn psp_main_inner() {
             let vc = sys::sceDisplayGetVcount();
             // (lo que un cuadro largo deja sin dar se guarda en `deuda` y lo pagan los siguientes que vayan sobrados: sin eso, cada
             // tirón por debajo de 30 FPS se veía a cámara lenta)
-            let pasados = vc.wrapping_sub(vc_logica);
+            let pasados = red::pasados(vc.wrapping_sub(vc_logica));
             // (also in the win poses, the result and the pause menu: they went slower than the fight)
             deuda = if en_batalla_antes && pasados <= TIRON_MAX { deuda } else { 0 };
             let toca = pasados + deuda;
@@ -5302,7 +5439,7 @@ unsafe fn psp_main_inner() {
                     }
                     charla = charlas::entradas(tablas_charla(charas), azar);
                     asalto.orden = charla.lado;
-                    (pose_carga, aviso_final) = ([false; 2], aviso_final::AvisoFinal::nuevo());
+                    (pose_carga, pose_estalla, aviso_final) = ([false; 2], [false; 2], aviso_final::AvisoFinal::nuevo());
                     if cam_pose.take().is_some() {
                         // las cámaras de las poses estaban en el sitio de las de sus técnicas
                         let formas = modelo::personajes()[app.personaje].formas;
@@ -6010,9 +6147,9 @@ unsafe fn psp_main_inner() {
                         oculto_anim[lado] = flag_oculto(oculto_anim[lado] && f > 0.0, anim::atributos(m, f0, f));
                         // (sin quejas ni bocas de dolor: nadie golpea a nadie)
                         eventos_cara(lado, m, f <= 0.0, f0, f, None, [false; 2], [true; 2]);
-                        let e = |b| anim::evento(m, b).map(|x| x.0);
-                        pose_carga[lado] = matches!(m.id, 0x180 | 0x181) && e(0x200).is_some_and(|a| a < f)
-                            && e(0x400).is_none_or(|b| f <= b);
+                        let (carga, estalla) = carga_posando(m, f0, f);
+                        pose_carga[lado] = carga;
+                        pose_estalla[lado] |= estalla;
                     };
                     // BtlAct_Action01: las entradas, sin fundido; y el bucle 0x183 de la victoria
                     for l in 0..2 {
@@ -6046,10 +6183,8 @@ unsafe fn psp_main_inner() {
                             eventos(1, m, p.f);
                         }
                     }
-                    if let Some(g) = guia.as_ref() {
-                        for l in 0..2 {
-                            pose_carga[l] |= g.carga[l];
-                        }
+                    if let Some(g) = guia.as_mut() {
+                        carga_de_la_escena(g, &mut pose_carga, &mut pose_estalla);
                         if let Some((p, r)) = g.camara {
                             bat.cam.fija(p, r);
                         }
@@ -6174,6 +6309,7 @@ unsafe fn psp_main_inner() {
                     bat.rival_pecho = pecho_rival(&riv);
                     bat.rival_cabeza = nodo_rival(&riv, 0x2F);
                     if !bat.en_tick() {
+                        pasar_ceguera(&mut bat, &mut cpu.b);
                         // al empezar una actualización del juego: lo que se movió el rival en la anterior entera (por
                         // paso, la mitad), no en su último paso (quieto en ella, lo de antes de pararse)
                         if !rival_quieto_antes {
@@ -7388,14 +7524,14 @@ unsafe fn psp_main_inner() {
                 }
                 mezclador::pausa(en_batalla && app.pausa);
                 // los sonidos del combate, al acabar cada actualización (el segundo de sus dos pasos)
-                if en_batalla && !app.pausa && !bat.en_tick() {
+                if en_batalla && !app.pausa && sonidos::toca_mirar(asalto.posando(), paso_juego, bat.en_tick()) {
                     if !(*(&raw const SON_CARGA)).en_combate {
                         musica_combate(app.cancion, app.canciones);
                     }
                     let e = |p: usize, t: usize| modelo::personajes()[p].formas[t].chara;
                     let charas = [e(app.personaje, app.transformacion), e(app.p2.personaje, app.p2.transformacion)];
                     sonidos_combate(&mut bat, &mut cpu, &riv, &params, [mov.as_ref(), rmov.as_ref()], choque.fase(),
-                        charas, esc_lugar.unwrap_or(0) as u32);
+                        charas, esc_lugar.unwrap_or(0) as u32, [pose_carga, core::mem::take(&mut pose_estalla)]);
                 } else if !en_batalla {
                     sonidos_fuera();
                 }
@@ -7417,7 +7553,7 @@ unsafe fn psp_main_inner() {
                         let salud = if agresivo { cpu.jug.salud } else { rival::SALUD_MAX };
                         let baja = params.poca_vida(salud, bat.potenciado || cpu.jug.aguanta);
                         (dolor[0], ojos[0]) = if bat.accion == batalla::Accion::Reaccion {
-                            (cpu.jug.flag_dolor(baja), cpu.jug.flag_ojos(baja, &params))
+                            (cpu.jug.flag_dolor(baja) || bat.cegado, cpu.jug.flag_ojos(baja, &params) || bat.cegado)
                         } else {
                             (bat.flag_dolor(baja), bat.flag_ojos(baja, &params))
                         };
@@ -7426,7 +7562,7 @@ unsafe fn psp_main_inner() {
                         (dolor[1], ojos[1]) = if ia {
                             (cpu.b.flag_dolor(baja), cpu.b.flag_ojos(baja, pr))
                         } else {
-                            (riv.flag_dolor(baja), riv.flag_ojos(baja, pr))
+                            (riv.flag_dolor(baja) || cpu.b.cegado, riv.flag_ojos(baja, pr) || cpu.b.cegado)
                         };
                     }
                     // voces de la transformación (BtlAct_TransformA / B): el grito del principio y la frase del cierre, que
@@ -8190,6 +8326,31 @@ unsafe fn psp_main_inner() {
                     let mundo = |l: [f32; 3]| [bat.pos[0] + l[0] * co + l[2] * s, bat.pos[1] - raiz_y + l[1], bat.pos[2] - l[0] * s + l[2] * co];
                     pelvis_jug = pelvis_en_el_mundo(&bat, &cpu, mov.as_ref(), fotograma);
                     cpu.pelvis_jug = pelvis_jug;
+                    humo_del_escenario(&bat, tinte_esc.valor(), paso30 && !app.pausa, !sin_ef, &mut st);
+                    // pared de mosaico del límite (EftBound_Update / EftBound_Draw, también antes que las auras; graficos/pared.rs y pared_ge.rs): una
+                    // malla por luchador sobre el cilindro del escenario, que solo se ve cerca del borde. El estado
+                    // avanza a 30 Hz (`paso30`), como los demás efectos; en coordenadas del juego G = (10x, -10y, -10z)
+                    if let (Some((pp, pt)), Some((radio, _))) = (pared_esc.as_ref(), colision::limites()) {
+                        let g = |w: [f32; 3]| [w[0] * 10.0, -w[1] * 10.0, -w[2] * 10.0];
+                        let mallas = &mut *(&raw mut PAREDES);
+                        let rush = bat.en_secuencia();
+                        if paso30 {
+                            // BtlStage_GetInnerRadius (radio − 10 m); BtlCharApi_GetRadius; nodo 3 de cada luchador
+                            let interior = (radio - 10.0) * 10.0;
+                            let rl = colision::RADIO_CUERPO * 10.0;
+                            let pj = pelvis_jug.unwrap_or([bat.pos[0], bat.pos[1] + 1.0, bat.pos[2]]);
+                            let pr = bat.rival_pelvis.unwrap_or([riv.pos[0], riv.pos[1] + 1.0, riv.pos[2]]);
+                            mallas[0].construir(pp, g(pj), interior, rl, bat.accion == batalla::Accion::Tecnica || rush,
+                                false);
+                            mallas[1].construir(pp, g(pr), interior, rl, rush, false);
+                        }
+                        // EftBound_Draw: no con el luchador oculto ni, fijado, con un rush conectado de cualquiera
+                        if !sin_ef && !(bat.fijado && rush) {
+                            let vis: [&pared::Malla; 2] = [&mallas[0], &mallas[1]];
+                            let n = if bat.oculto { &vis[1..] } else { &vis[..] };
+                            pared_ge::dibujar(n, pp, pt, g(bat.cam.ojo), &vista, &mut st);
+                        }
+                    }
                     // aura (BtlFx_UpdateAura + EftAura*, graficos/aura.rs) en coordenadas del juego: G = (10x, -10y, -10z)
                     if let (Some(p), Some(t)) = (aura_prm.as_ref(), aura_tex.as_ref()) {
                         let g = |w: [f32; 3]| [w[0] * 10.0, -w[1] * 10.0, -w[2] * 10.0];
@@ -8351,6 +8512,9 @@ unsafe fn psp_main_inner() {
                             // ki blasts (EftKiBlast): los disparos del cuadro, su vuelo y sus registros de golpe
                             (*(&raw mut KIBLASTS)).fuego = atr_acum & 0x400 != 0;
                             (*(&raw mut KIBLASTS)).paso_con_batalla(&mut efe, kb_parado, &ctx, partes);
+                            if !app.pausa {
+                                mover_propulsor(0, &bat, true, agresivo && cpu.b.oculta_al_otro(params_riv()), (0.0, bat.yaw), &ctx, partes);
+                            }
                             // impactos (EftImpact): los que pidió la pasada de golpes (EftHit_SpawnImpacts) y su paso
                             let imp = &mut *(&raw mut IMPACTOS);
                             while let Some(q) = ranuras.tomar_impacto() {
@@ -8407,6 +8571,9 @@ unsafe fn psp_main_inner() {
                                     core::mem::take(&mut atr_propio_r), !tecnica_r, app.pausa || cpu.b.congelado,
                                     &ctx_r, partes);
                                 (*(&raw mut KIBLASTS_R)).paso_con_batalla(&mut efe_r, kb_parado, &ctx_r, partes);
+                                if !app.pausa {
+                                    mover_propulsor(1, &cpu.b, ia_r, bat.oculta_al_otro(&params), (ir, yr), &ctx_r, partes);
+                                }
                                 // disparos contra disparos (EftDet_ClashPass), antes de la prueba contra los luchadores
                                 if !app.pausa {
                                     let pj = [bat.pos[0], bat.pos[1] + bat.altura * 0.7, bat.pos[2]];
@@ -8644,30 +8811,6 @@ unsafe fn psp_main_inner() {
                             agua_fx_ge::dibujar(fx, t, &mut st);
                         }
                     }
-                    // pared de mosaico del límite (EftBound_Update / EftBound_Draw, graficos/pared.rs y pared_ge.rs): una
-                    // malla por luchador sobre el cilindro del escenario, que solo se ve cerca del borde. El estado
-                    // avanza a 30 Hz (`paso30`), como los demás efectos; en coordenadas del juego G = (10x, -10y, -10z)
-                    if let (Some((pp, pt)), Some((radio, _))) = (pared_esc.as_ref(), colision::limites()) {
-                        let g = |w: [f32; 3]| [w[0] * 10.0, -w[1] * 10.0, -w[2] * 10.0];
-                        let mallas = &mut *(&raw mut PAREDES);
-                        let rush = bat.en_secuencia();
-                        if paso30 {
-                            // BtlStage_GetInnerRadius (radio − 10 m); BtlCharApi_GetRadius; nodo 3 de cada luchador
-                            let interior = (radio - 10.0) * 10.0;
-                            let rl = colision::RADIO_CUERPO * 10.0;
-                            let pj = pelvis_jug.unwrap_or([bat.pos[0], bat.pos[1] + 1.0, bat.pos[2]]);
-                            let pr = bat.rival_pelvis.unwrap_or([riv.pos[0], riv.pos[1] + 1.0, riv.pos[2]]);
-                            mallas[0].construir(pp, g(pj), interior, rl, bat.accion == batalla::Accion::Tecnica || rush,
-                                false);
-                            mallas[1].construir(pp, g(pr), interior, rl, rush, false);
-                        }
-                        // EftBound_Draw: no con el luchador oculto ni, fijado, con un rush conectado de cualquiera
-                        if !sin_ef && !(bat.fijado && rush) {
-                            let vis: [&pared::Malla; 2] = [&mallas[0], &mallas[1]];
-                            let n = if bat.oculto { &vis[1..] } else { &vis[..] };
-                            pared_ge::dibujar(n, pp, pt, g(bat.cam.ojo), &mut st);
-                        }
-                    }
                 }
             }
             if en_batalla && cargado.is_some() && matches!(app.modo, ModoTest::Pasivo | ModoTest::Agresivo) {
@@ -8831,6 +8974,12 @@ unsafe fn psp_main_inner() {
             }
             medida_cpu_marca(medida_cpu::Parte::Texto);
             if en_batalla && !sin_ef {
+                // GfxWater_Draw: la cámara bajo el agua
+                if let Some(n) = agua::del_escenario() {
+                    let mascara = if modelo::BRILLO || app.contorno || modelo::CERCA != [false; 2] || mascara_sombra { 0xff00_0000 } else { 0 };
+                    agua_ge::dibujar(&mut *(&raw mut ONDA_AGUA), agua::escenario(), n - bat.cam.ojo[1], paso30 && !app.pausa, fb[fb_i] as _,
+                        fb_ver[fb_i] as _, pagina_z, mascara);
+                }
                 // StgBlur_Draw y EftFlash_Draw: sobre toda la escena y bajo el HUD
                 let (fuerza, d) = desenfoque.valor();
                 if fuerza > 0.0 {
@@ -8849,18 +8998,17 @@ unsafe fn psp_main_inner() {
                 onda_ge::dibujar(&*(&raw const ONDAS), fb[fb_i] as _, fb_ver[fb_i] as _, pagina_o, mascara);
                 let c = destello.color();
                 if c != 0 {
-                    sys::sceGuDisable(GuState::DepthTest);
-                    sys::sceGuDisable(GuState::Texture2D);
-                    sys::sceGuEnable(GuState::Blend);
-                    sys::sceGuBlendFunc(sys::BlendOp::Add, sys::BlendFactor::SrcAlpha,
-                        sys::BlendFactor::OneMinusSrcAlpha, 0, 0);
-                    rect(0, 0, SCREEN_WIDTH as i32, SCREEN_HEIGHT as i32, c, &mut st);
-                    sys::sceGuDisable(GuState::Blend);
-                    sys::sceGuEnable(GuState::DepthTest);
+                    cubrir(c, false, &mut st);
                 }
             }
             fundido.dibujar(&mut st); // ScrXfade_Draw
             if en_batalla {
+                // EftBlind_DrawOverlay: el luchador de esta consola, cegado, lo ve todo en blanco menos el HUD. Suma luz: medido en la PS2 con la
+                // cuenta puesta a mano (t71.py)
+                let blanco = (if red::yo() == 0 { &bat } else { &cpu.b }).deslumbrado();
+                if blanco > 0.0 {
+                    cubrir(0xFF00_0000 | (blanco * 255.0) as u32 * 0x01_0101, true, &mut st);
+                }
                 medida_cpu_marca(medida_cpu::Parte::Pantalla);
                 // HUD del juego (interfaz/hud.rs): lado 0 el jugador, lado 1 el rival. La vida del jugador solo baja en
                 // el modo agresivo (los golpes del oponente con IA, cpu.rs); en el pasivo va llena (como la del rival
@@ -9212,7 +9360,8 @@ unsafe fn psp_main_inner() {
             }
             if enviada && !omitir {
                 // con «Frame Rate: 30» (menú), uno de cada dos vblanks: siempre dos pasos por cuadro
-                while sys::sceDisplayGetVcount().wrapping_sub(vc_cambio) < if deuda > 0 { 1 } else { vblanks_cuadro() } {
+                let dura = if red::en_linea() { vblanks_cuadro() + red::frenar() } else if deuda > 0 { 1 } else { vblanks_cuadro() };
+                while sys::sceDisplayGetVcount().wrapping_sub(vc_cambio) < dura {
                     sys::sceDisplayWaitVblankStart();
                 }
                 sys::sceDisplaySetFrameBuf(fb_ver[(fb_i + 2) % 3], BUF_WIDTH as usize, DisplayPixelFormat::Psm8888,

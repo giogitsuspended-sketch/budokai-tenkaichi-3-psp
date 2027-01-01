@@ -603,6 +603,7 @@ impl Ranuras {
     }
 
     /// EftShot_InitSlot: el conjunto de emisores de la ranura (None sin paquete) y su definición.
+    #[inline(never)]
     pub fn cargar(&mut self, ranura: u8, conj: Option<Conjunto>, def: &DefRanura) {
         if let Some(r) = self.ranuras.get_mut(ranura as usize) {
             r.conj = conj;
@@ -614,6 +615,7 @@ impl Ranuras {
 
     /// Mata todo (EftShot_DestroyChar): sin instancias, sin línea de tiempo.
     /// Su dueño ve acabados los disparos que había (0xA8 y 0xA9): en el juego seguirían su vida hasta acabar.
+    #[inline(never)]
     pub fn vaciar(&mut self) {
         let vivo = self.rafagas.activas() > 0 || self.ranuras.iter().any(|r| r.blasts.iter().any(|b| b.vivo));
         for r in self.ranuras.iter_mut() {
@@ -635,6 +637,7 @@ impl Ranuras {
 
     /// EftShot_Start: la petición de la ranura (`def` = la definición con la vida y la velocidad de la petición).
     /// Sin paquete no hace nada; la clase −1 solo arranca la línea de tiempo (EftShotNull muere en su primer paso).
+    #[inline(never)]
     pub fn empezar(&mut self, ranura: u8, def: &DefRanura) {
         let carga = self.carga;
         let Some(r) = self.ranuras.get_mut(ranura as usize) else { return };
@@ -776,9 +779,24 @@ impl Ranuras {
     /// una vez por instancia su impacto como EftHit_SpawnTechImpact: sobre un luchador la explosión impactFx con
     /// impactScale y subida 0.5, en el escenario groundFx con groundScale y subida 1.0; en el punto del golpe y con la
     /// dirección de la cabeza a la cola. Sin portar: el golpe de rush (nodo 0x11 del rival) y BtlCharApi_TestFlagA4.
+    #[inline(never)]
     pub fn resultado(&mut self, ranura: u8, r: Resultado) {
         let Some(s) = self.ranuras.get_mut(ranura as usize) else { return };
         let def = s.def;
+        if let Some(b) = s.rush.iter_mut().find(|b| b.vuela()) {
+            // clase 9: acaba donde da (EftHit_CalcResult: 4 o 5), con su impacto
+            let (q, id, escala, subida) = match r {
+                Resultado::Golpe(q) => (q, def.impacto, def.esc_impacto, 0.5),
+                Resultado::Escenario(q) => (q, def.suelo, def.esc_suelo, 1.0),
+                _ => return,
+            };
+            let dir = b.sitio().0;
+            b.choca(Some(q));
+            if id >= 0 {
+                self.imp = Some(Peticion { grupo: 1, id: id as i32, pos: q, dir, escala, subida });
+            }
+            return;
+        }
         let Some(b) = s.blasts.iter_mut().find(|b| b.vivo && b.flags & 0x10 != 0) else { return };
         let dir = norm(res(b.tail, b.head));
         let imp = match r {
@@ -839,6 +857,7 @@ impl Ranuras {
     }
 
     /// El impacto pedido (para `impacto::Impactos::lanzar`).
+    #[inline(never)]
     pub fn tomar_impacto(&mut self) -> Option<Peticion> {
         self.imp.take().or_else(|| self.clases.tomar_impacto())
     }
@@ -881,6 +900,12 @@ impl Ranuras {
         h
     }
 
+    /// Para las pruebas: dónde va la bola de clase 9 de la ranura y si sigue en el aire.
+    #[cfg(test)]
+    pub fn bola(&self, ranura: u8) -> Option<(V3, bool)> {
+        self.ranuras[ranura as usize].rush.iter().find(|b| b.vivo).map(|b| (b.sitio().1, b.vuela()))
+    }
+
     /// Algún EftRushShot enganchado a la secuencia (`Rush::oscurece`): el tinte 0 del escenario (graficos/tinte.rs).
     pub fn oscurece(&self) -> bool {
         self.ranuras.iter().any(|r| r.rush.iter().any(|b| b.oscurece()))
@@ -896,6 +921,7 @@ impl Ranuras {
     }
 
     /// Los modelos y mallas del último paso (graficos/objetos_tec.rs).
+    #[inline(never)]
     pub fn dibujos(&self, f: &mut dyn FnMut(&Dibujo)) {
         for (i, r) in self.ranuras.iter().enumerate() {
             for b in r.blasts.iter().filter(|b| b.vivo) {
@@ -957,6 +983,7 @@ impl Ranuras {
     /// Un paso de 30 Hz unido a la técnica en curso (main.rs y el simulador): devuelve a la ranura lo que dio la
     /// pasada de golpes, avanza y deja en `efe` las flags 0xA7 / 0xA8 y el registro de golpe de la ranura, en
     /// coordenadas del port ((x, −y, −z) × 0.1).
+    #[inline(never)] // fuera del bucle principal, que roza el tamaño máximo de una función en MIPS
     pub fn paso_con_batalla(&mut self, efe: &mut crate::batalla::EfeTec, ranura: u8, atributos: u32, abortado: bool,
         parado: bool, ctx: &Ctx, p: &mut Partes) {
         let juego = |q: V3| [q[0] * 10.0, -q[1] * 10.0, -q[2] * 10.0];
@@ -981,6 +1008,9 @@ impl Ranuras {
             if let Some(b) = self.ranuras.get_mut(ranura as usize)
                 .and_then(|s| s.blasts.iter_mut().find(|b| b.vivo && b.flags & 0x10 != 0)) {
                 b.hit |= 4;
+            }
+            if let Some(b) = self.ranuras.get_mut(ranura as usize).and_then(|s| s.rush.iter_mut().find(|b| b.vuela())) {
+                b.choca(None);
             }
             self.clases.fin();
         }

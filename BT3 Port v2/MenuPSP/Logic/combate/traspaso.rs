@@ -49,6 +49,8 @@ const MARCA: &[u8] = b"BT3T=";
 static mut DATOS: [u8; TAM] = [0; TAM];
 /// La carpeta del menú, con su barra y un 0 detrás. Vacía: no hay menú.
 static mut CARPETA: [u8; LARGO] = [0; LARGO];
+/// El juego es una ISO: de su carpeta solo se lee, y `CARPETA` es la de la tarjeta donde se escribe (MenuPSP/Logic/psp/rutas.h).
+static mut EN_DISCO: bool = false;
 static mut ACTIVO: bool = false;
 static mut EMPEZADA: bool = false;
 
@@ -297,6 +299,17 @@ fn ruta(archivo: &[u8]) -> [u8; LARGO] {
     r
 }
 
+/// Un archivo propio (`archivo`, terminado en 0), que se escribe: el de siempre, junto al programa, o en la tarjeta si el juego es una ISO.
+pub fn propia(archivo: &[u8]) -> [u8; LARGO] {
+    let archivo = &archivo[..archivo.iter().position(|&c| c == 0).unwrap_or(archivo.len()).min(60)];
+    if unsafe { EN_DISCO } {
+        return ruta(archivo);
+    }
+    let mut r = [0; LARGO];
+    r[..archivo.len()].copy_from_slice(archivo);
+    r
+}
+
 /// ¿Lo ha arrancado el menú?
 pub fn activo() -> bool {
     unsafe { ACTIVO }
@@ -340,6 +353,7 @@ pub unsafe fn leer() -> Option<Pelea> {
         }
         let r = carpeta_de(&b)?;
         (&mut *(&raw mut CARPETA))[..r.len()].copy_from_slice(r);
+        EN_DISCO = b.windows(7).any(|w| w == b"disc0:/");
         ACTIVO = true;
         registro::linea(&[b"menu: ", r]);
 
@@ -365,6 +379,7 @@ pub unsafe fn leer() -> Option<Pelea> {
         if rd(datos, RESERVADO) & 2 != 0 {
             crate::mods::apagar();
         }
+        crate::mods::poner_idioma((rd(datos, RESERVADO) >> 22 & 7) as u8);
         crate::filtro::elegir((rd(datos, RESERVADO) >> 4 & 3) as u8);
         crate::poner_barra(rd(datos, RESERVADO) >> 8 & 1 != 0);
         crate::poner_30(rd(datos, RESERVADO) >> 9 & 1 != 0);
@@ -377,6 +392,7 @@ pub unsafe fn leer() -> Option<Pelea> {
         #[cfg(not(target_os = "psp"))]
         let ark = None;
         crate::velocidad::elegir([333, 222, 443, 333][(rd(datos, RESERVADO) >> 6 & 3) as usize], ark);
+        crate::mods::iniciar();      // `pelea` ya abre el guion de la historia
         let mut p = pelea(datos);
         crate::repeticion::hay_menu();
         // entre dos consolas: la pelea del menú tiene que ser la misma en las dos (Fin::Distintas)
@@ -442,6 +458,9 @@ unsafe fn escribir(nombre: &[u8], datos: &[u8]) -> bool {
 pub unsafe fn volver(f: &Final) -> ! {
     unsafe {
         let datos = &mut *(&raw mut DATOS);
+        // la PSP no deja tener más de 10 archivos abiertos (PPSSPP sí): sin sitio, el resultado no se escribía y el menú, con el traspaso de la ida,
+        // empezaba por los logotipos
+        crate::mezclador::soltar_todo();
         if &datos[..4] == b"BT3T" {
             // «Save Replay Data»: el menú la guarda donde se le diga
             let r = crate::repeticion::rep();
@@ -460,7 +479,14 @@ pub unsafe fn volver(f: &Final) -> ! {
         sys::sceGuTerm();
         // en negro, y no con el último cuadro de la pelea, hasta que el menú ponga su pantalla
         core::ptr::write_bytes((0x4000_0000 | sys::sceGeEdramGetAddr() as usize) as *mut u32, 0, sys::sceGeEdramGetSize() as usize / 4);
-        saltar(&ruta(b"EBOOT.PBP"));
+        if EN_DISCO {
+            let mut r = [0u8; LARGO];
+            let p = b"disc0:/PSP_GAME/SYSDIR/EBOOT.BIN";
+            r[..p.len()].copy_from_slice(p);
+            saltar(&r);
+        } else {
+            saltar(&ruta(b"EBOOT.PBP"));
+        }
         registro::linea(&[b"menu: no se pudo volver"]);
         sys::sceKernelExitGame();
         loop {
@@ -503,7 +529,8 @@ unsafe fn saltar(eboot: &[u8; LARGO]) {
             unk5: 0x10000,
         };
         let mut b = [0u8; 24];
-        let r = salto_ms2(eboot.as_ptr(), &p as *const Vsh as *const c_void);
+        // en una ISO, solo la llamada normal: esta es para la tarjeta
+        let r = if EN_DISCO { -1 } else { salto_ms2(eboot.as_ptr(), &p as *const Vsh as *const c_void) };
         registro::linea(&[b"salto 1: ", registro::num(r as i64, &mut b)]);
         if r >= 0 {
             sys::sceKernelDelayThread(3_000_000);

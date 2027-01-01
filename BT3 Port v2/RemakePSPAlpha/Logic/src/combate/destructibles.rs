@@ -8,6 +8,11 @@
 //! giro, la gravedad, el rozamiento del aire y el reposo son los del original; en vez de 10 subpasos contra todos los
 //! triángulos cercanos, un paso por actualización y un rebote contra la altura del suelo. No atraviesan el suelo, pero no
 //! chocan con las paredes. Pendiente: la salpicadura en el agua.
+//!
+//! Con un archivo de la versión 2 no se calcula nada de eso: las caídas van hechas (petición del usuario, 31-12-2026). `hornear` (abajo, en las pruebas;
+//! Scripts/destruccion/hornear.sh) pasa cada trozo por este mismo código en el PC y guarda su camino en claves (`Hecha`): los que traen la animación del juego, la
+//! suya; los rígidos, uno por cada uno de los cuatro rumbos del golpe. El resto del rumbo y la fuerza se ponen al dibujar, girando y estirando lo avanzado en llano.
+//! Se pierde el azar entre una rotura y otra del mismo objeto. Con la versión 1 (mods, archivos sin pasar) todo sigue como antes.
 
 use crate::reserva_esc::Trozo;
 
@@ -98,6 +103,21 @@ pub struct Clave {
     _p: u32,
 }
 
+/// Una clave de una caída ya hecha (versión 2): entre dos se va en línea recta.
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct Hecha {
+    /// 1 / 64 m
+    p: [i16; 3],
+    /// x, y, z, w x 127
+    q: [i8; 4],
+    cuadro: u8,
+    _p: u8,
+}
+const PASO_P: f32 = 1.0 / 64.0;
+/// Fuerza con la que se hicieron las caídas (unidades del juego), y los rumbos: +x, +z, -x, -z.
+const FUERZA: f32 = 22.0;
+
 #[repr(C)]
 #[derive(Clone, Copy, Debug)]
 pub struct LoteTrozo {
@@ -154,8 +174,11 @@ struct Estado {
     cuadro: i32,
     /// StgObj.hitPos: el empujón de los trozos (unidades del juego, ejes del port)
     golpe: [f32; 3],
+    /// versión 2: qué rumbo hecho lleva, y el giro y el estirón (coseno y seno, por la fuerza) hasta el de verdad
+    rumbo: u8,
+    gira: [f32; 2],
 }
-const ENTERO: Estado = Estado { hp: 0, cayendo: false, cuadro: 0, golpe: [0.0; 3] };
+const ENTERO: Estado = Estado { hp: 0, cayendo: false, cuadro: 0, golpe: [0.0; 3], rumbo: 0, gira: [1.0, 0.0] };
 
 static mut DATOS: Trozo = Trozo::VACIO;
 static mut N: usize = 0;
@@ -182,6 +205,12 @@ fn tabla<T>(o: usize, n: usize) -> &'static [T] {
 pub fn defs() -> &'static [Def] { tabla(28, 8) }
 pub fn piezas() -> &'static [Pieza] { tabla(32, 12) }
 fn claves() -> &'static [Clave] { tabla(36, 16) }
+fn hechas() -> &'static [Hecha] { tabla(36, 16) }
+/// ¿Van hechas las caídas? (archivo de la versión 2)
+fn son_hechas() -> bool {
+    let b = unsafe { crate::reserva_esc::ver(&raw const DATOS) };
+    b.len() >= CABECERA && rd(b, 4) == 2
+}
 pub fn lotes() -> &'static [LoteTrozo] { tabla(40, 20) }
 /// Los vértices de los trozos, de 16 bytes (terreno_seguido::V16).
 pub fn vertices() -> *const u8 {
@@ -198,14 +227,14 @@ pub fn rotos() -> u64 {
 
 /// Cabecera válida y todo dentro del archivo.
 fn valido(b: &[u8]) -> bool {
-    if b.len() < CABECERA || &b[0..4] != b"BT3E" || rd(b, 4) != 1 || rd(b, 8) > MAX_OBJ {
+    if b.len() < CABECERA || &b[0..4] != b"BT3E" || !(1..=2).contains(&rd(b, 4)) || rd(b, 8) > MAX_OBJ {
         return false;
     }
     let cabe = |o: usize, n: usize, tam: usize| {
         let (o, n) = (rd(b, o), rd(b, n));
         o % 4 == 0 && n.checked_mul(tam).and_then(|x| x.checked_add(o)).is_some_and(|x| x <= b.len())
     };
-    cabe(28, 8, 48) && cabe(32, 12, 32) && cabe(36, 16, 32) && cabe(40, 20, 32) && cabe(44, 24, 16)
+    cabe(28, 8, 48) && cabe(32, 12, 32) && cabe(36, 16, if rd(b, 4) == 2 { core::mem::size_of::<Hecha>() } else { 32 }) && cabe(40, 20, 32) && cabe(44, 24, 16)
 }
 
 /// Lo leído en DATOS: comprueba que cada índice cae dentro y deja todo entero. Falso: sin objetos.
@@ -214,10 +243,16 @@ unsafe fn poner(largo: usize) -> bool {
         let b = crate::reserva_esc::ver(&raw const DATOS);
         let bien = |de: u32, n: u32, tot: usize| (de as usize).checked_add(n as usize).is_some_and(|x| x <= tot);
         let ok = valido(&b[..largo.min(b.len())]) && {
-            let (np, nc, nl, nv) = (piezas().len(), claves().len(), lotes().len(), rd(b, 24));
+            // (la cuenta de claves es la misma en las dos versiones; `claves` no se puede mirar en la 2)
+            let (np, nc, nl, nv) = (piezas().len(), rd(b, 16), lotes().len(), rd(b, 24));
             defs().iter().all(|d| bien(d.trozo0, d.trozos, np) && d.c.iter().all(|x| x.is_finite()))
                 && piezas().iter().all(|p| p.claves > 0 && bien(p.clave0, p.claves, nc) && bien(p.lote0, p.lotes, nl))
                 && lotes().iter().all(|l| bien(l.v0, l.n, nv))
+                // rígidos de la versión 2: las claves de sus cuatro rumbos, un byte cada uno
+                && (rd(b, 4) == 1 || piezas().iter().all(|p| p.rigido == 0 || {
+                    let n = p.rigido.to_le_bytes();
+                    n.iter().all(|&x| x > 0) && n.iter().map(|&x| x as u32).sum::<u32>() == p.claves
+                }))
         };
         if !ok {
             quitar();
@@ -362,7 +397,7 @@ fn romper_rama(i: usize, golpe: [f32; 3], ultimo: &mut Option<([f32; 3], f32)>) 
         }
         let d = &defs()[i];
         ROTOS |= 1 << i;
-        (*(&raw mut EST))[i] = Estado { hp: 0, cayendo: true, cuadro: 0, golpe };
+        (*(&raw mut EST))[i] = Estado { hp: 0, cayendo: true, cuadro: 0, golpe, ..ENTERO };
         if d.con_parte != 0 {
             *ultimo = Some((d.c, d.r));
             // el pequeño gana al mediano y este al grande: el original los prueba en ese orden y se queda el último
@@ -492,6 +527,58 @@ fn animar(p: &Pieza, f: f32) -> Pose {
     Pose { p: m(a.p, b.p), m: giro(m(a.r, b.r)) }
 }
 
+/// El empujón en horizontal, acortado si pasa de 1200 al cuadrado (StgRigid_Launch).
+fn empujon(golpe: [f32; 3]) -> [f32; 3] {
+    let v = [golpe[0], 0.0, golpe[2]];
+    let d = punto(v, v);
+    if d > 1200.0 { v.map(|x| x * 1200.0 / d) } else { v }
+}
+
+/// Qué rumbo hecho está más cerca del empujón, y lo que falta girar y estirar.
+fn rumbo(golpe: [f32; 3]) -> (u8, [f32; 2]) {
+    let v = empujon(golpe);
+    let (x, z) = (v[0] / FUERZA, v[2] / FUERZA);
+    if x.abs() >= z.abs() {
+        if x >= 0.0 { (0, [x, z]) } else { (2, [-x, -z]) }
+    } else if z >= 0.0 {
+        (1, [z, -x])
+    } else {
+        (3, [-z, x])
+    }
+}
+
+/// La pose de una caída hecha en el cuadro `f`: `ks`, sus claves. El cuaternión interpolado no tiene largo 1; la matriz lo tiene en cuenta.
+fn hecha(ks: &[Hecha], f: i32, gira: Option<[f32; 2]>) -> Pose {
+    let i = ks.iter().position(|k| f < k.cuadro as i32).unwrap_or(ks.len());
+    let (a, b) = (&ks[i.max(1) - 1], &ks[i.min(ks.len() - 1)]);
+    let d = b.cuadro as i32 - a.cuadro as i32;
+    let t = if d > 0 { (f - a.cuadro as i32) as f32 / d as f32 } else { 0.0 };
+    let m = |x: f32, y: f32| x + (y - x) * t;
+    let mut p: [f32; 3] = core::array::from_fn(|k| m(a.p[k] as f32, b.p[k] as f32) * PASO_P);
+    if let Some([c, s]) = gira {
+        let (x0, z0) = (ks[0].p[0] as f32 * PASO_P, ks[0].p[2] as f32 * PASO_P);
+        let (x, z) = (p[0] - x0, p[2] - z0);
+        (p[0], p[2]) = (x0 + x * c - z * s, z0 + x * s + z * c);
+    }
+    let [x, y, z, w]: [f32; 4] = core::array::from_fn(|k| m(a.q[k] as f32, b.q[k] as f32));
+    let e = 2.0 / (x * x + y * y + z * z + w * w).max(1.0);
+    let (xs, ys, zs) = (x * e, y * e, z * e);
+    let (xx, yy, zz, xy, xz, yz) = (x * xs, y * ys, z * zs, x * ys, x * zs, y * zs);
+    let (wx, wy, wz) = (w * xs, w * ys, w * zs);
+    Pose { p, m: [[1.0 - yy - zz, xy + wz, xz - wy], [xy - wz, 1.0 - xx - zz, yz + wx], [xz + wy, yz - wx, 1.0 - xx - yy]] }
+}
+
+/// Las claves del trozo `p` con el rumbo `r`.
+fn suyas(p: &Pieza, r: u8) -> &'static [Hecha] {
+    let (mut de, mut n) = (p.clave0 as usize, p.claves as usize);
+    if p.rigido != 0 {
+        let c = p.rigido.to_le_bytes();
+        de += c[..r as usize & 3].iter().map(|&x| x as usize).sum::<usize>();
+        n = c[r as usize & 3] as usize;
+    }
+    &hechas()[de..de + n]
+}
+
 /// Segundos de una actualización: 10 subpasos de STG_RIGID_DT.
 const H: f32 = 0.166_766_64;
 /// Rozamiento del aire en 10 subpasos: (1 - 0.0015)^10.
@@ -508,11 +595,7 @@ const ROCE: f32 = 0.9;
 fn lanzar(trozo: usize, pose: &Pose, radio: f32, golpe: [f32; 3], material: u32) {
     unsafe {
         let Some(c) = (*(&raw mut CUERPOS)).iter_mut().find(|c| c.trozo < 0) else { return };
-        let mut v = [golpe[0], 0.0, golpe[2]];
-        let d = punto(v, v);
-        if d > 1200.0 {
-            v = v.map(|x| x * 1200.0 / d);
-        }
+        let mut v = empujon(golpe);
         let arriba = [10.0, 17.0, 21.0][material as usize];
         v[1] = arriba * 0.5 * azar1() + arriba * 0.5;
         let mut w = [azar1() * 0.3, 0.0, azar1() * 0.25]; // Rigid_SetVelocity deja sin giro el eje vertical
@@ -602,6 +685,7 @@ pub fn paso() {
     unsafe {
         let est = &mut *(&raw mut EST);
         let cu = &mut *(&raw mut CUERPOS);
+        let hechas = son_hechas();
         for (i, d) in defs().iter().enumerate().take(N) {
             let e = &mut est[i];
             if !e.cayendo {
@@ -613,6 +697,9 @@ pub fn paso() {
             if e.cuadro >= d.fin {
                 e.cayendo = false;
                 e.cuadro = 0;
+                if hechas {
+                    continue;
+                }
                 cu.iter_mut().filter(|c| c.trozo >= 0 && suyos.contains(&(c.trozo as usize))).for_each(|c| *c = LIBRE);
                 continue;
             }
@@ -620,8 +707,15 @@ pub fn paso() {
                 // StgObj_GetMaterial / StgObj_GetDust
                 let material = if d.tipo & 1 != 0 { 0 } else if d.tipo & 2 != 0 { 1 } else if d.tipo & 4 != 0 { 2 } else { 0 };
                 let brillo = if d.tipo & 0x200 != 0 { 0.7 } else { 1.0 };
+                (e.rumbo, e.gira) = rumbo(e.golpe);
                 for (j, k) in suyos.enumerate() {
                     let p = &piezas()[k];
+                    if hechas {
+                        if d.tipo & MATERIALES != 0 && j & 3 == 0 {
+                            suceso(Suceso::Polvo { p: suyas(p, e.rumbo)[0].p.map(|x| x as f32 * PASO_P), brillo });
+                        }
+                        continue;
+                    }
                     let pose = animar(p, 0.0);
                     if p.rigido != 0 {
                         lanzar(k, &pose, p.radio, e.golpe, material);
@@ -632,7 +726,9 @@ pub fn paso() {
                 }
             }
         }
-        cu.iter_mut().filter(|c| c.trozo >= 0).for_each(mover);
+        if !hechas {
+            cu.iter_mut().filter(|c| c.trozo >= 0).for_each(mover);
+        }
     }
 }
 
@@ -641,6 +737,7 @@ pub fn paso() {
 pub fn visibles(ojo: [f32; 3], mut f: impl FnMut(usize, &Pose, f32)) {
     unsafe {
         let est = &*(&raw const EST);
+        let hechas = son_hechas();
         for (i, d) in defs().iter().enumerate().take(N) {
             let e = &est[i];
             if !e.cayendo || e.cuadro == 0 {
@@ -652,7 +749,9 @@ pub fn visibles(ojo: [f32; 3], mut f: impl FnMut(usize, &Pose, f32)) {
             }
             for k in d.trozo0 as usize..(d.trozo0 + d.trozos) as usize {
                 let p = &piezas()[k];
-                let pose = if p.rigido != 0 {
+                let pose = if hechas {
+                    hecha(suyas(p, e.rumbo), e.cuadro, (p.rigido != 0).then_some(e.gira))
+                } else if p.rigido != 0 {
                     let Some(c) = (*(&raw const CUERPOS)).iter().find(|c| c.trozo == k as i32) else { continue };
                     Pose { p: c.p.map(|x| x * 0.1), m: c.m }
                 } else {
@@ -815,5 +914,197 @@ pub(crate) mod pruebas {
         m[64 + 32] = 200; // primer trozo fuera de la tabla
         assert!(!cargar_de(&m));
         assert!(defs().is_empty() && !golpear(0, 1, [0.0; 3]));
+    }
+
+    /// El cuaternión (x, y, z, w) de unos ejes por filas.
+    fn cuaternion(m: &[[f32; 3]; 3]) -> [f32; 4] {
+        let t = [1.0 + m[0][0] - m[1][1] - m[2][2], 1.0 - m[0][0] + m[1][1] - m[2][2], 1.0 - m[0][0] - m[1][1] + m[2][2], 1.0 + m[0][0] + m[1][1] + m[2][2]];
+        let k = (0..4).max_by(|&a, &b| t[a].total_cmp(&t[b])).unwrap();
+        let (a, b, c) = (m[1][2] - m[2][1], m[2][0] - m[0][2], m[0][1] - m[1][0]);
+        let (d, e, f) = (m[0][1] + m[1][0], m[2][0] + m[0][2], m[1][2] + m[2][1]);
+        let q = [[t[0], d, e, a], [d, t[1], f, b], [e, f, t[2], c], [a, b, c, t[3]]][k];
+        let l = q.iter().map(|x| x * x).sum::<f32>().sqrt();
+        q.map(|x| x / l)
+    }
+
+    /// Lo que se separan dos poses en un trozo de radio `r` (m).
+    fn lejos(a: &Pose, b: &Pose, r: f32) -> f32 {
+        let d = |k: usize| [0, 1, 2].map(|j| a.p[j] - b.p[j] + if k < 3 { (a.m[k][j] - b.m[k][j]) * r } else { 0.0 });
+        (0..4).map(|k| punto(d(k), d(k)).sqrt()).fold(0.0, f32::max)
+    }
+
+    /// Un camino (una pose por actualización, cuadros 2, 4, ...; la primera, el 0) en las menos claves que no se apartan más de `tol`.
+    fn claves_de(c: &[Pose], r: f32, tol: f32) -> Vec<Hecha> {
+        let mut q: Vec<[f32; 4]> = c.iter().map(|x| cuaternion(&x.m)).collect();
+        for i in 1..q.len() {
+            if (0..4).map(|k| q[i][k] * q[i - 1][k]).sum::<f32>() < 0.0 {
+                q[i] = q[i].map(|x| -x);
+            }
+        }
+        let k = |i: usize| Hecha { p: c[i].p.map(|x| (x / PASO_P).round().clamp(-32768.0, 32767.0) as i16), q: q[i].map(|x| (x * 127.0).round() as i8), cuadro: (i * 2) as u8, _p: 0 };
+        let mut s = vec![k(0)];
+        let mut i = 0;
+        while i + 1 < c.len() {
+            let vale = |j: usize| {
+                let par = [k(i), k(j)];
+                (i + 1..j).all(|n| lejos(&hecha(&par, n as i32 * 2, None), &c[n], r) <= tol)
+            };
+            let mut j = i + 1;
+            while j + 1 < c.len() && vale(j + 1) {
+                j += 1;
+            }
+            s.push(k(j));
+            i = j;
+        }
+        s
+    }
+
+    /// Todas las poses de los trozos del objeto `i` roto con `golpe`, desde el cuadro 0. Por trozo, una por actualización.
+    fn caida(i: usize, golpe: [f32; 3], semilla: u32) -> Vec<Vec<Pose>> {
+        reiniciar();
+        sembrar(semilla);
+        let d = defs()[i];
+        let suyos = d.trozo0 as usize..(d.trozo0 + d.trozos) as usize;
+        let mut c: Vec<Vec<Pose>> = if son_hechas() { suyos.clone().map(|_| Vec::new()).collect() } else { suyos.clone().map(|k| {
+            let p = &piezas()[k];
+            let a = animar(p, 0.0);
+            vec![if p.rigido != 0 { Pose { p: a.p, m: IDENT } } else { a }]
+        }).collect() };
+        unsafe {
+            ROTOS |= 1 << i;
+            (*(&raw mut EST))[i] = Estado { cayendo: true, golpe, ..ENTERO };
+        }
+        loop {
+            paso();
+            let e = unsafe { (*(&raw const EST))[i] };
+            if !e.cayendo {
+                break;
+            }
+            for (n, k) in suyos.clone().enumerate() {
+                let p = &piezas()[k];
+                let x = if son_hechas() {
+                    hecha(suyas(p, e.rumbo), e.cuadro, (p.rigido != 0).then_some(e.gira))
+                } else if p.rigido != 0 {
+                    // con la reserva llena no se ve: se queda donde estaba
+                    unsafe { (*(&raw const CUERPOS)).iter().find(|c| c.trozo == k as i32).map_or(*c[n].last().unwrap(), |c| Pose { p: c.p.map(|x| x * 0.1), m: c.m }) }
+                } else {
+                    animar(p, e.cuadro as f32)
+                };
+                c[n].push(x);
+            }
+        }
+        tomar_sucesos(|_| ());
+        c
+    }
+
+    const RUMBOS: [[f32; 3]; 4] = [[FUERZA, 0.0, 0.0], [0.0, 0.0, FUERZA], [-FUERZA, 0.0, 0.0], [0.0, 0.0, -FUERZA]];
+    fn semilla(i: usize, r: usize) -> u32 { (i as u32 * 4 + r as u32 + 1).wrapping_mul(0x9E37_79B1) }
+
+    /// Pasa a la versión 2 los e<NN>_esc.bin de la carpeta BT3_STAGES (data/stages) y los deja en BT3_HECHAS (Scripts/destruccion/hornear.sh). Sin esas
+    /// variables no hace nada. Comprueba cada uno: la caída leída de vuelta, contra la calculada.
+    #[test]
+    fn hornear() {
+        let (Ok(de), Ok(a)) = (std::env::var("BT3_STAGES"), std::env::var("BT3_HECHAS")) else { return };
+        let _c = crate::colision::pruebas::CERROJO.lock().unwrap_or_else(|e| e.into_inner());
+        for e in 0..35 {
+            let leer = |n: &str| std::fs::read(format!("{de}/e{e:02}/e{e:02}_{n}.bin")).ok();
+            let (Some(b), Some(col)) = (leer("esc"), leer("col")) else { continue };
+            assert!(crate::colision::cargar_de(&col), "e{e:02}: colisiones");
+            assert!(cargar_de(&b), "e{e:02}");
+            if son_hechas() {
+                println!("e{e:02}: ya estaba");
+                continue;
+            }
+            let mut ks: Vec<Hecha> = Vec::new();
+            let mut ps = piezas().to_vec();
+            let mut verdad = Vec::new();
+            let mut hecho = vec![false; ps.len()];
+            for i in 0..defs().len() {
+                let d = defs()[i];
+                let rumbos: Vec<_> = (0..4).map(|r| caida(i, RUMBOS[r], semilla(i, r))).collect();
+                for n in 0..d.trozos as usize {
+                    let k = d.trozo0 as usize + n;
+                    assert!(!core::mem::replace(&mut hecho[k], true), "un trozo de dos objetos");
+                    let p = &mut ps[k];
+                    p.clave0 = ks.len() as u32;
+                    let radio = p.radio.max(0.1);
+                    if p.rigido != 0 {
+                        let c = [0, 1, 2, 3].map(|r| claves_de(&rumbos[r][n], radio, (radio * 0.12).clamp(0.05, 0.15)));
+                        p.rigido = u32::from_le_bytes([0, 1, 2, 3].map(|r| c[r].len() as u8));
+                        c.iter().for_each(|c| ks.extend(c));
+                    } else {
+                        ks.extend(claves_de(&rumbos[0][n], radio, (radio * 0.03).clamp(0.02, 0.06)));
+                    }
+                    p.claves = ks.len() as u32 - p.clave0;
+                }
+                verdad.push(rumbos);
+            }
+            assert!(hecho.iter().all(|x| *x));
+            // ---- el archivo: la tabla de claves, cambiada; lo que va detrás, corrido
+            let (o, n) = (rd(&b, 36), rd(&b, 16) * 32);
+            assert!(rd(&b, 40) == o + n && rd(&b, 32) + ps.len() * 32 == o, "otro orden de tablas");
+            let mut s = b[..rd(&b, 32)].to_vec();
+            let bytes = |p: *const u8, n: usize| unsafe { core::slice::from_raw_parts(p, n) }.to_vec();
+            s.extend(bytes(ps.as_ptr() as *const u8, ps.len() * 32));
+            s.extend(bytes(ks.as_ptr() as *const u8, ks.len() * core::mem::size_of::<Hecha>()));
+            // los vértices los lee el GE: en múltiplos de 16, como estaban
+            let v = rd(&b, 44);
+            let mut mueve = s.len() as i64 - (o + n) as i64;
+            while (v as i64 + mueve) % 16 != v as i64 % 16 {
+                s.push(0);
+                mueve += 1;
+            }
+            s.extend(&b[o + n..]);
+            for (k, x) in [(4, 2), (16, ks.len() as i64), (40, rd(&b, 40) as i64 + mueve), (44, v as i64 + mueve)] {
+                s[k..k + 4].copy_from_slice(&(x as u32).to_le_bytes());
+            }
+            // ---- y de vuelta
+            assert!(cargar_de(&s) && son_hechas(), "e{e:02}: no carga");
+            let (mut peor, mut suma, mut cuantos) = (0.0f32, 0.0f64, 0usize);
+            for (i, v) in verdad.iter().enumerate() {
+                for r in 0..4 {
+                    for (n, c) in caida(i, RUMBOS[r], 1).iter().enumerate() {
+                        let radio = ps[defs()[i].trozo0 as usize + n].radio.max(0.1);
+                        assert_eq!(c.len() + 1, v[r][n].len());
+                        for (x, y) in c.iter().zip(&v[r][n][1..]) {
+                            let l = lejos(x, y, radio);
+                            (peor, suma, cuantos) = (peor.max(l), suma + l as f64, cuantos + 1);
+                        }
+                    }
+                }
+            }
+            std::fs::create_dir_all(format!("{a}/e{e:02}")).unwrap();
+            std::fs::write(format!("{a}/e{e:02}/e{e:02}_esc.bin"), &s).unwrap();
+            println!("e{e:02}: {} trozos, {} claves ({:.1} por caida), {} -> {} KB; se aparta {:.1} cm de media, {:.0} el que mas", ps.len(), ks.len(),
+                ks.len() as f32 / ps.iter().map(|p| if p.rigido != 0 { 4 } else { 1 }).sum::<usize>().max(1) as f32, b.len() / 1024, s.len() / 1024,
+                suma / cuantos.max(1) as f64 * 100.0, peor * 100.0);
+        }
+        crate::colision::quitar();
+        quitar();
+    }
+
+    #[test]
+    fn el_rumbo_y_la_fuerza_se_ponen_al_leer() {
+        // un camino hecho hacia +x: avanza 4 m; el golpe de verdad, a 30 grados y con otra fuerza
+        for (g, f) in [(30.0f32, 11.0), (100.0, 30.0), (200.0, 22.0), (300.0, 5.0)] {
+            let a = g.to_radians();
+            let (r, gira) = rumbo([a.cos() * f, 3.0, a.sin() * f]);
+            let d = RUMBOS[r as usize].map(|x| x / FUERZA * 4.0);
+            let k = |p: [f32; 3], cuadro| Hecha { p: p.map(|x| (x / PASO_P) as i16), q: [0, 0, 0, 127], cuadro, _p: 0 };
+            let x = hecha(&[k([10.0, 5.0, -7.0], 0), k([10.0 + d[0], 1.0, -7.0 + d[2]], 100)], 100, Some(gira)).p;
+            let e = [10.0 + a.cos() * 4.0 * f / FUERZA, 1.0, -7.0 + a.sin() * 4.0 * f / FUERZA];
+            assert!((0..3).all(|i| (x[i] - e[i]).abs() < 0.02), "{g}: {x:?} {e:?}");
+        }
+        assert_eq!(rumbo([0.0; 3]).1, [0.0; 2]);
+    }
+
+    #[test]
+    fn el_cuaternion_vuelve_a_los_mismos_ejes() {
+        for i in 0..200 {
+            let r = [i as f32 * 0.37, i as f32 * 0.91 + 1.0, i as f32 * 1.7 - 3.0];
+            let p = Pose { p: [1.0, 2.0, 3.0], m: giro(r) };
+            let k = claves_de(&[p, p], 1.0, 0.05);
+            assert!(lejos(&hecha(&k, 1, None), &p, 1.0) < 0.03, "{r:?}");
+        }
     }
 }

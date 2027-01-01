@@ -1,0 +1,398 @@
+# Русский. Una pareja por texto: «> inglés», que no se toca (es la clave), y «< traducción». \n es un salto de línea y | también, en los avisos del progreso.
+# Los %s, %d, %ls... tienen que ser los mismos y en el mismo orden. Se comprueba con: python3 Conversor/idiomas/comprobar.py
+
+> A file is missing: %ls\n\nClose the converter and open it again.
+< Не хватает файла: %ls\n\nЗакройте конвертер и откройте его снова.
+
+> I can't start the converter's engine.\nExtract the whole ZIP first, then open the .exe.
+< Не удаётся запустить конвертер.\nСначала распакуйте весь ZIP, затем откройте .exe.
+
+> Stopped. Nothing is lost: choose Convert\nand it will carry on from here.
+< Остановлено. Ничего не потеряно: выберите «Конвертировать»,\nи работа продолжится отсюда.
+
+> PS2 disc (ISO, or SLUS_216.78 in its folder)
+< Диск PS2 (ISO или SLUS_216.78 в его папке)
+
+> All files
+< Все файлы
+
+> Choose your PS2 disc image, or drop it here.
+< Выберите образ диска PS2 или перетащите его сюда.
+
+> Ready! Choose Convert.\nPSP found: it will be copied to %s
+< Готово! Выберите «Конвертировать».\nPSP найдена: игра будет скопирована в %s
+
+> Ready! Choose Convert.\nIt will be saved on this PC.
+< Готово! Выберите «Конвертировать».\nИгра сохранится на этом ПК.
+
+> Ready! Choose Convert.\nConnect your PSP now to copy it there too.
+< Готово! Выберите «Конвертировать».\nПодключите PSP сейчас, чтобы скопировать игру и на неё.
+
+> That's a memory card. Choose a folder on your PC:\nthe game is copied to the PSP by itself.
+< Это карта памяти. Выберите папку на ПК:\nна PSP игра копируется сама.
+
+> The game will be saved to\n%s
+< Игра будет сохранена в\n%s
+
+> Choose a folder on your PC, not on a card.
+< Выберите папку на ПК, а не на карте.
+
+> Temporary files will go to\n%s
+< Временные файлы будут в\n%s
+
+> Loading the menu from your disc...\n%s
+< Загрузка меню с вашего диска...\n%s
+
+> Cancel
+< Отмена
+
+> The game is made and kept on your PC here (you can change it):\n%s
+< Игра создаётся и хранится на ПК здесь (можно изменить):\n%s
+
+> Choose your own Budokai Tenkaichi 3 disc\n(PS2, USA), as an ISO or a folder.
+< Выберите свой диск Budokai Tenkaichi 3\n(PS2, USA): ISO или папку.
+
+> Your PS2 disc:\n%s
+< Ваш диск PS2:\n%s
+
+> Not copying to the PSP.\nChoose this to turn it back on.
+< Копирование на PSP выключено.\nВыберите это, чтобы включить снова.
+
+> PSP found! The game will be copied to\n%s
+< PSP найдена! Игра будет скопирована в\n%s
+
+> No PSP found. Connect it by USB, or put its\ncard in a reader, and it's detected by itself.
+< PSP не найдена. Подключите её по USB или вставьте её карту в картридер: она определится сама.
+
+> Open the folder with the finished game.\nRight-click anywhere for more options.
+< Открывает папку с готовой игрой.\nЩёлкните правой кнопкой в любом месте, чтобы увидеть другие параметры.
+
+> Stop converting? What's already done is kept, and it will carry on from there next time.
+< Остановить конвертацию? Всё сделанное сохранится, и в следующий раз она продолжится с этого места.
+
+> There's nothing to open yet.\nChoose Convert first.
+< Пока нечего открывать.\nСначала выберите «Конвертировать».
+
+> Connect your PSP by USB and choose Install aemu.
+< Подключите PSP по USB и выберите «Установить aemu».
+
+> This PC uses the Wi-Fi "%ls". Is it the one your PSP uses?\n\nIt has to be a 2.4 GHz network.
+< Этот ПК использует Wi-Fi «%ls». Ваша PSP использует ту же сеть?\n\nНужна сеть 2,4 ГГц.
+
+> Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.
+< Budokai Tenkaichi 3 для PS2, версия USA.\nФайл можно также перетащить сюда.
+
+> On the PC, open PPSSPP 1.20.1 or later. In Settings > Networking, turn on networking and choose this ad hoc server: %ls
+< На ПК откройте PPSSPP 1.20.1 или новее. В «Настройки» > «Сеть» включите сеть и выберите этот сервер ad hoc: %ls
+
+> PSP: you need custom firmware (ARK or PRO) and a 2.4 GHz Wi-Fi network. In Settings > Network Settings > Infrastructure Mode, create the connection and test it. If your Wi-Fi uses WPA2, turn on WPA2 Support in ARK first.
+< PSP: нужны кастомная прошивка (ARK или PRO) и Wi-Fi 2,4 ГГц. В «Настройки» > «Настройки сети» > «Режим инфраструктуры» создайте подключение и проверьте его. Если Wi-Fi использует WPA2, сначала включите WPA2 Support в ARK.
+
+> Connect the PSP by USB and choose Install aemu. It takes the PSP's ad hoc mode over the internet. Then restart the PSP.
+< Подключите PSP по USB и выберите «Установить aemu». Он передаёт режим ad hoc через интернет. Затем перезапустите PSP.
+
+> In the game: 1P VS 2P > Online. One player chooses Create Room and tells the code to the other, who writes it in Room and chooses Join Room.
+< В игре: 1P VS 2P > Online. Один игрок выбирает Create Room и сообщает код другому, а тот вводит его в Room и выбирает Join Room.
+
+> Both players need the same version of the game and the same server. The closer it is to both, the better.
+< Обоим игрокам нужны одна версия игры и один сервер. Чем он ближе к обоим, тем лучше.
+
+> Play online: PSP and PPSSPP
+< Игра по сети: PSP и PPSSPP
+
+> aemu is by Coldbird, Kethen and contributors (GPL-3.0 or later). Thank you!
+< Авторы aemu: Coldbird, Kethen и участники проекта (GPL-3.0 или новее). Спасибо!
+
+> Install aemu
+< Установить aemu
+
+> Back
+< Назад
+
+> Also make a ZIP file
+< Создать также файл ZIP
+
+> Start over (redo everything next time)
+< Начать заново (в следующий раз сделать всё с нуля)
+
+> Folder for temporary files...
+< Папка для временных файлов...
+
+> Copy to the PSP when it's connected
+< Копировать на PSP, когда она подключена
+
+> Music
+< Музыка
+
+> Full screen
+< Во весь экран
+
+> Language
+< Язык
+
+> It's still converting. Close anyway? What's already done is kept.
+< Конвертация ещё идёт. Всё равно закрыть? Всё сделанное сохранится.
+
+> Select Your ISO
+< Выбрать ISO
+
+> Found it! Loading the menu...\n%s
+< Найдено! Загрузка меню...\n%s
+
+> The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept.
+< Конвертеру пришлось закрыться (ошибка %lX, адрес %p).\nОткройте его снова: сделанное сохранено.
+
+> Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there.
+< Не хватает файлов. Распакуйте весь ZIP в папку и откройте .exe оттуда.
+
+> Loading the menu from your disc...
+< Загрузка меню с вашего диска...
+
+> Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.
+< Поиск вашего ISO с Budokai Tenkaichi 3...\nМожно также щёлкнуть и выбрать его.
+
+> Choose your Budokai Tenkaichi 3 disc image (PS2, USA)
+< Выберите образ диска Budokai Tenkaichi 3 (PS2, USA)
+
+> Choose your work folder: the PSP game is made and kept there
+< Выберите рабочую папку: игра для PSP создаётся и хранится в ней
+
+> Choose your PSP or its memory card
+< Выберите PSP или её карту памяти
+
+> Choose a folder for the temporary files
+< Выберите папку для временных файлов
+
+> Work Folder
+< Рабочая папка
+
+> PS2 Disc Image
+< Диск PS2
+
+> Find PSP
+< Найти PSP
+
+> Convert
+< Конвертировать
+
+> Open Result
+< Открыть результат
+
+> I can't find that disc image or folder.
+< Этот образ диска или папка не найдены.
+
+> This isn't Budokai Tenkaichi 3 for PS2 (USA). The converter needs the disc SLUS-21678.
+< Это не Budokai Tenkaichi 3 для PS2 (USA). Конвертеру нужен диск SLUS-21678.
+
+> This disc is a different version or is incomplete. The converter needs the USA disc, SLUS-21678.
+< Этот диск другой версии или неполный. Конвертеру нужен диск USA, SLUS-21678.
+
+> That file isn't a disc image I can read. Use an ISO of your PS2 disc, or its folder.
+< Этот файл не похож на читаемый образ диска. Используйте ISO вашего диска PS2 или его папку.
+
+> %s on this disc is damaged.
+< Файл %s на этом диске повреждён.
+
+> Reading your disc...
+< Чтение вашего диска...
+
+> Getting the game's menu ready...
+< Подготовка меню игры...
+
+> Ready!
+< Готово!
+
+> Something went wrong in %s: %s
+< Ошибка в %s: %s
+
+> The disc image ends too soon: it's damaged or incomplete.
+< Образ диска обрывается слишком рано: он повреждён или неполный.
+
+> %s.bin came out wrong. Run it again.
+< Файл %s.bin получился с ошибкой. Запустите конвертацию снова.
+
+> Not enough free space (%s): it needs %.1f GB and there are %.1f GB.
+< Недостаточно свободного места (%s): нужно %.1f ГБ, а есть %.1f ГБ.
+
+> The PSP programs inside the converter are damaged. Download it again.
+< Программы для PSP внутри конвертера повреждены. Скачайте его снова.
+
+> The loading pictures don't fit: %d bytes instead of %d.
+< Изображения загрузки не подходят: %d байт вместо %d.
+
+> I can't find the PSP folder. Connect the PSP or its memory card and try again.
+< Папка PSP не найдена. Подключите PSP или её карту памяти и попробуйте снова.
+
+> %s is missing from this disc image or folder.
+< В этом образе диска или папке нет %s.
+
+> The game is being saved on the PSP card itself. Choose a folder on your PC in Work Folder; it's copied to the PSP by itself.
+< Игра сохраняется прямо на карту PSP. Выберите папку на ПК в пункте «Рабочая папка»; на PSP игра копируется сама.
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Delete the BT3 working files folder in PSP/GAME on the card and try again.
+< На карте PSP нужно %.1f ГБ свободного места, а есть %.1f ГБ. Удалите на карте папку BT3 working files в PSP/GAME и попробуйте снова.
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Make some room, or right-click and turn off the copy to the PSP.
+< На карте PSP нужно %.1f ГБ свободного места, а есть %.1f ГБ. Освободите место или выключите копирование на PSP правой кнопкой мыши.
+
+> Getting the game data from your ISO...
+< Извлечение данных игры из вашего ISO...
+
+> Converting the characters and stages...
+< Конвертация персонажей и арен...
+
+> Converting the stages...|%d of %d
+< Конвертация арен...|%d из %d
+
+> Converting the characters...|%d of %d
+< Конвертация персонажей...|%d из %d
+
+> Converting the sounds and effects...|%d of %d
+< Конвертация звуков и эффектов...|%d из %d
+
+> Finishing the menus, music and movies...
+< Завершение меню, музыки и видео...
+
+> Putting everything in its folder...
+< Раскладывание файлов по папкам...
+
+> Putting everything in its folder...|%d of %d
+< Раскладывание файлов по папкам...|%d из %d
+
+> Making the light shadows...|%d of %d
+< Создание лёгких теней...|%d из %d
+
+> Making the light stages...|%d of %d
+< Создание лёгких арен...|%d из %d
+
+> Translating the game...|%d of %d
+< Перевод игры...|%d из %d
+
+> Packing the characters...|%d of %d
+< Упаковка персонажей...|%d из %d
+
+> %d files are missing, the first one is %s. Run it again; if it keeps happening, right-click and choose Start over.
+< Не хватает файлов: %d. Первый из них: %s. Запустите конвертацию снова; если это повторится, щёлкните правой кнопкой и выберите «Начать заново».
+
+> Making the ZIP file...
+< Создание файла ZIP...
+
+> The game is converted and saved on your PC, but copying it to the PSP failed (%s). Check the card and choose Convert again: it only copies what's missing.
+< Игра сконвертирована и сохранена на ПК, но скопировать её на PSP не удалось (%s). Проверьте карту и снова выберите «Конвертировать»: скопируется только то, чего не хватает.
+
+> Done in %d minutes!|It's on your PSP: open it from Game.
+< Готово за %d мин!|Игра на вашей PSP: откройте её в разделе «Игра».
+
+> Done in %d minutes!|%d files, %.1f GB
+< Готово за %d мин!|Файлов: %d, %.1f ГБ
+
+> Checking what your PSP already has...
+< Проверка того, что уже есть на PSP...
+
+> Removing the old loose files from your PSP...|%d of %d
+< Удаление старых отдельных файлов с PSP...|%d из %d
+
+> Copying the game to your PSP...|%d of %d MB
+< Копирование игры на PSP...|%d из %d МБ
+
+> Copying the game to your PSP...|%d of %d MB, %d min left
+< Копирование игры на PSP...|%d из %d МБ, осталось %d мин
+
+> Installing aemu on your PSP...
+< Установка aemu на PSP...
+
+> aemu is installed. Write the name of your Wi-Fi in the file that opens, save it and restart the PSP.
+< aemu установлен. Впишите имя вашей сети Wi-Fi в открывшийся файл, сохраните его и перезапустите PSP.
+
+> aemu is installed (Wi-Fi: %s). Eject the PSP from Windows and restart it.
+< aemu установлен (Wi-Fi: %s). Извлеките PSP в Windows и перезапустите её.
+
+> aemu is installed (Wi-Fi: %s). In the Recovery Menu, turn off Memory Stick Speedup and the ISO cache.
+< aemu установлен (Wi-Fi: %s). В Recovery Menu выключите Memory Stick Speedup и кэш ISO.
+
+> Windows says: %s
+< Сообщение Windows: %s
+
+> the game on this PC
+< игра на этом ПК
+
+> the working folder
+< рабочая папка
+
+> the ZIP file
+< файл ZIP
+
+> the game on your PSP
+< игра на PSP
+
+> Also make an ISO file
+< Создать также файл ISO
+
+> Customize
+< Оформление
+
+> Icon
+< Значок
+
+> Splash art
+< Заставка
+
+> Background
+< Фон
+
+> Menu music
+< Музыка в меню PSP
+
+> Menu video
+< Видео в меню PSP
+
+> The game's own
+< Из самой игры
+
+> My own file...
+< Свой файл...
+
+> None
+< Ничего
+
+> The PSP will show nothing there.\nChoose Convert to make the game like this.
+< PSP ничего там не покажет.\nВыберите «Конвертировать», чтобы создать игру так.
+
+> The game's own will be used.\nChoose Convert to make the game like this.
+< Будет использовано из самой игры.\nВыберите «Конвертировать», чтобы создать игру так.
+
+> This file will be used. Choose Convert to make the game with it:\n%s
+< Будет использован этот файл. Выберите «Конвертировать», чтобы создать игру с ним:\n%s
+
+> Pictures
+< Изображения
+
+> Music, or a video with music
+< Музыка или видео с музыкой
+
+> Videos
+< Видео
+
+> Choose the icon (144 x 80)
+< Выберите значок (144 x 80)
+
+> Choose the splash art (310 x 180; it can be transparent)
+< Выберите заставку (310 x 180; может быть прозрачной)
+
+> Choose the background (480 x 272)
+< Выберите фон (480 x 272)
+
+> Choose the music (the first 29 seconds are used)
+< Выберите музыку (используются первые 29 секунд)
+
+> Choose the video (the first 12 seconds are used)
+< Выберите видео (используются первые 12 секунд)
+
+> I can't use this file: %s\nChoose another one, or the game's own.
+< Не могу использовать этот файл: %s\nВыберите другой или из самой игры.
+
+> Making the ISO file...
+< Создаю файл ISO...
+
+> the ISO file
+< файл ISO

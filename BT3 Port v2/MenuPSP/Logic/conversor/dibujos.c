@@ -64,7 +64,7 @@ static s32 sHayLogo;
 s32 Escena_Dibujos(void)
 {
     sHayLogo = 0;
-    return gAnotaN + 1;
+    return gAnotaN + 1 + Programa_Extras();
 }
 
 static void logotipo(Dibujo *d)
@@ -102,6 +102,10 @@ void Escena_Dibujo(s32 i, Dibujo *d)
     /* el logotipo va detrás de lo del título, antes que lo que venga después: se da en el sitio del último */
     if (i == gAnotaN) {
         logotipo(d);
+        return;
+    }
+    if (i > gAnotaN) {
+        Programa_Extra(i - gAnotaN - 1, d);
         return;
     }
     a = &gAnota[i];

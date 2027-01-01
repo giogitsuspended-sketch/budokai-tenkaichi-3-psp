@@ -16,6 +16,10 @@ PRUEBA = "[city]\\nauto = si\\np1 = 14\\np2 = 10\\nmapa = 29\\nready = no\\ndebu
 if os.environ.get("PELEA"):
     p1, p2, mapa = os.environ["PELEA"].split()
     PRUEBA = PRUEBA.replace("p1 = 14", "p1 = " + p1).replace("p2 = 10", "p2 = " + p2).replace("mapa = 29", "mapa = " + mapa) + "p1_infinito = si\\np2_infinito = si\\n"
+# LUCHA="p1 forma p2 forma": otros dos luchadores en la pelea de siempre, sin barras sin fin (Goku SSJ4 contra Vegeta: "21 3 10 0")
+if os.environ.get("LUCHA"):
+    p1, f1, p2, f2 = os.environ["LUCHA"].split()
+    PRUEBA = PRUEBA.replace("p1 = 14", "p1 = %s\\np1_forma = %s" % (p1, f1)).replace("p2 = 10", "p2 = %s\\np2_forma = %s" % (p2, f2))
 # LIBRE=<actualizaciones>: la pelea y el guion salen de pruebas.txt y guion.txt, junto a los datos del juego, y dura eso. Para medir una técnica
 # suelta (p1_tecnica) sin compilar para cada una: medir_tecnicas.ps1
 LIBRE = int(os.environ.get("LIBRE") or 0)

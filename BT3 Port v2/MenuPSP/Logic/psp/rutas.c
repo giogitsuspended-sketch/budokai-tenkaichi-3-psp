@@ -40,6 +40,16 @@ void Rutas_De(char *ruta, u32 tam, const char *raiz, const char *nombre)
     snprintf(ruta, tam, "%s/%s%s", raiz, carpeta, nombre);
 }
 
+s32 Rutas_EnDisco(const char *ruta)
+{
+    return strncmp(ruta, "disc0:", 6) == 0;
+}
+
+const char *Rutas_Escribible(const char *base)
+{
+    return Rutas_EnDisco(base) ? RUTAS_TARJETA : base;
+}
+
 s32 Rutas_Raiz(char *raiz, u32 tam, const char *base)
 {
     FILE *f;

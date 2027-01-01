@@ -4,6 +4,8 @@
 #include "sys/save.h"
 #ifdef MENU_PSP
 #include "anclajes.h"
+#include "menu_mods.h"
+extern void Voice_StopWithLip(void);
 #endif
 
 /* The screen's work (overlay .data, 0x3B0E80). */
@@ -19,6 +21,27 @@ MainMenu *gMainMenu = NULL;
 
 /* The item under the cursor. */
 #define MAINMENU_CUR(m) ((m)->items[((m)->top + (m)->cursor + 1) % (m)->itemCount])
+
+/* The icon of an item. «Mods» takes the one of the item the game never lists, 4 («Dragon Net Battle»). */
+#ifdef MENU_PSP
+#define MAINMENU_ICON(item) ((item) == MAINMENU_MODS ? 4 : (item))
+#else
+#define MAINMENU_ICON(item) (item)
+#endif
+
+/* A random guide reads out the current item. */
+static void MainMenu_ReadItem(void) {
+    gMainMenu->guide = Rand_Range(4);
+#ifdef MENU_PSP
+    if (MAINMENU_CUR(gMainMenu) == MAINMENU_MODS) { /* nobody recorded it: only the text */
+        Voice_StopWithLip();
+        gMainMenu->voiceLine = MenuMods_Linea((u32 *)gMainMenu->msgText);
+        return;
+    }
+#endif
+    gMainMenu->voiceLine = MAINMENU_CUR(gMainMenu) * 4 + gMainMenu->guide + 0x10;
+    Voice_PlayWithSubtitle(gMainMenu->subtitles, MAINMENU_VOICE_BASE, gMainMenu->voiceLine);
+}
 
 /* Starts the idle loop of the seven dragon balls (all seven collected). */
 void MainMenu_StartBallLoops(void) {
@@ -144,7 +167,16 @@ void MainMenu_Init(s32 section) {
             continue;
         }
         gMainMenu->items[gMainMenu->itemCount++] = i;
+#ifdef MENU_PSP
+        if (i == 9) { /* below Options */
+            gMainMenu->items[gMainMenu->itemCount++] = MAINMENU_MODS;
+        }
+#endif
     }
+#ifdef MENU_PSP
+    MenuMods_Preparar(gMainMenu->tex[8] + 0x40, 0);
+    MenuMods_Preparar(gMainMenu->tex[12] + 0x40, 1);
+#endif
     gMainMenu->top = gMainMenu->itemCount - 1;
     for (i = 0; i < gMainMenu->itemCount; i++) {
         if (gMainMenu->items[i] == gProgress->mainMenuItem) {
@@ -244,22 +276,22 @@ void MainMenu_Draw(void) {
             Flash_FindLabel(flash, name, "mc_menu_text_on", &ref);
             Flash_ClipSetUv(flash, &ref, &uv);
             Flash_ClipSetTex(flash, &ref, item / 8);
-            uv.x0 = (item % 4) * 0x40;
-            uv.y0 = (item / 4) * 0x40;
+            uv.x0 = (MAINMENU_ICON(item) % 4) * 0x40;
+            uv.y0 = (MAINMENU_ICON(item) / 4) * 0x40;
             uv.x1 = uv.x0 + 0x40;
             uv.y1 = uv.y0 + 0x40;
             Flash_FindLabel(flash, name, "mc_icon_off", &ref);
             Flash_ClipSetUv(flash, &ref, &uv);
             uv.x0 = 0;
-            uv.y0 = (item % 10) * 0x30;
+            uv.y0 = (MAINMENU_ICON(item) % 10) * 0x30;
             uv.x1 = 0x30;
             uv.y1 = uv.y0 + 0x30;
             Flash_FindLabel(flash, name, "mc_icon_play", &ref);
             Flash_ClipSetUv(flash, &ref, &uv);
-            Flash_ClipSetTex(flash, &ref, item / 10);
+            Flash_ClipSetTex(flash, &ref, MAINMENU_ICON(item) / 10);
             if (item == MAINMENU_CUR(gMainMenu)) {
                 FlashAnim_Sheet(flash, &ref, &gMainMenu->iconTimer, &gMainMenu->iconFrame, &uv,
-                                cols[MAINMENU_CUR(gMainMenu)], 1, MAINMENU_CUR(gMainMenu) == 3 ? 3 : 6);
+                                cols[MAINMENU_ICON(MAINMENU_CUR(gMainMenu))], 1, MAINMENU_CUR(gMainMenu) == 3 ? 3 : 6);
             }
         }
     }
@@ -276,19 +308,19 @@ void MainMenu_Draw(void) {
         Flash_FindLabel(flash, "mc_menu_plate_7", "mc_menu_text_on", &ref);
         Flash_ClipSetUv(flash, &ref, &uv);
         Flash_ClipSetTex(flash, &ref, item / 8);
-        uv.x0 = (item % 4) * 0x40;
-        uv.y0 = (item / 4) * 0x40;
+        uv.x0 = (MAINMENU_ICON(item) % 4) * 0x40;
+        uv.y0 = (MAINMENU_ICON(item) / 4) * 0x40;
         uv.x1 = uv.x0 + 0x40;
         uv.y1 = uv.y0 + 0x40;
         Flash_FindLabel(flash, "mc_menu_plate_7", "mc_icon_off", &ref);
         Flash_ClipSetUv(flash, &ref, &uv);
         uv.x0 = 0;
-        uv.y0 = (item % 10) * 0x30;
+        uv.y0 = (MAINMENU_ICON(item) % 10) * 0x30;
         uv.x1 = 0x30;
         uv.y1 = uv.y0 + 0x30;
         Flash_FindLabel(flash, "mc_menu_plate_7", "mc_icon_play", &ref);
         Flash_ClipSetUv(flash, &ref, &uv);
-        Flash_ClipSetTex(flash, &ref, item / 10);
+        Flash_ClipSetTex(flash, &ref, MAINMENU_ICON(item) / 10);
     }
 
     for (i = 0; i < 2; i++) {
@@ -351,9 +383,7 @@ void MainMenu_Update(void) {
     if (gMainMenu->flags & MAINMENU_GREETED) {
         if (gMainMenu->voiceLine == gMainMenu->guide + 0xC || gMainMenu->voiceLine == gMainMenu->guide + 0x3C) {
             if (Voice_GetStat(0) == 5) {
-                gMainMenu->guide = Rand_Range(4);
-                gMainMenu->voiceLine = MAINMENU_CUR(gMainMenu) * 4 + gMainMenu->guide + 0x10;
-                Voice_PlayWithSubtitle(gMainMenu->subtitles, MAINMENU_VOICE_BASE, gMainMenu->voiceLine);
+                MainMenu_ReadItem();
             }
         }
     }
@@ -429,11 +459,15 @@ void MainMenu_Input(s32 *result) {
         { extern int gVitaMenuMoves; gVitaMenuMoves++; } /* (the test runs' log: the moves the menu took) */
 #endif
         MainMenu_PlateGoto(0, "fl_on_start");
-        gMainMenu->guide = Rand_Range(4);
-        gMainMenu->voiceLine = MAINMENU_CUR(gMainMenu) * 4 + gMainMenu->guide + 0x10;
-        Voice_PlayWithSubtitle(gMainMenu->subtitles, MAINMENU_VOICE_BASE, gMainMenu->voiceLine);
+        MainMenu_ReadItem();
         Snd_PlaySe(1, 0);
     } else if (gPad[0].gamePressed & 0x200) {
+#ifdef MENU_PSP
+        if (MAINMENU_CUR(gMainMenu) == MAINMENU_MODS) { /* a page on top of this screen: nothing to load */
+            MenuMods_Abrir();
+            return;
+        }
+#endif
         switch (MAINMENU_CUR(gMainMenu)) {
         case 0:
             MAINMENU_CHOOSE(6);
@@ -515,6 +549,9 @@ s32 MainMenu_Run(s32 section) {
             MainMenu_Update();
         }
         MainMenu_Draw();
+#ifdef MENU_PSP
+        MenuMods_Dibujar();
+#endif
         ColorFade_Draw();
         Gfx_EndFrame(1);
         Dma_Flush();
@@ -547,6 +584,10 @@ s32 MainMenu_Run(s32 section) {
                 ColorFade_StartOut(0, 0, 0, 0x14);
                 gProgress->mainMenuItem = MAINMENU_CUR(gMainMenu);
             }
+#ifdef MENU_PSP
+        } else if (MenuMods_Abierto()) {
+            MenuMods_Paso();
+#endif
         } else {
             MainMenu_Input(&result);
         }

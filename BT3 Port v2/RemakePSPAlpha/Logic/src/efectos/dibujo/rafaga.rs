@@ -44,6 +44,9 @@ impl Modulo {
             sys::sceGuBlendFunc(BlendOp::Add, BlendFactor::SrcAlpha, BlendFactor::Fix, 0, 0xffff_ffff);
             sys::sceGumMatrixMode(sys::MatrixMode::Model);
             sys::sceGumLoadIdentity();
+            let pv = crate::ptcl::proy_vista();
+            // EftRay_DrawClipped y EftRay_DrawQuad2D: la z de todos los vértices es la más cercana; ni el suelo ni las rocas las cortan
+            sys::sceGuDisable(GuState::DepthTest);
             let fwd = norm(res(mira, ojo));
             let der = norm(cruz(arriba, fwd));
             let arr = norm(cruz(fwd, der));
@@ -78,18 +81,34 @@ impl Modulo {
                 }
                 let k = |v: f32| v.clamp(0.0, 255.0) as u32;
                 let rgb = k(a.color[0]) | k(a.color[1]) << 8 | k(a.color[2]) << 16;
-                for (i, r) in rayos.iter().enumerate() {
+                let mut nr = 0;
+                for r in rayos.iter() {
                     let (s, co) = (psp::math::sinf(r.ang), psp::math::cosf(r.ang));
                     let ancho = sum(esc(x, co), esc(y, s));
                     let fuera = sum(esc(x, s), esc(y, -co));
                     let cerca = a.dentro + r.desde;
                     let color = rgb | k(r.alfa * f * 2.0) << 24;
+                    if !a.pantalla {
+                        const UV: [[f32; 2]; 4] = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [1.0, 1.0]];
+                        let q = UV.map(|[u, v]| {
+                            let p = sum(c, sum(esc(ancho, (u * 2.0 - 1.0) * r.ancho), esc(fuera, cerca + v * r.largo)));
+                            [p[0] * 10.0, p[1] * -10.0, p[2] * -10.0]
+                        });
+                        if crate::ptcl::si_no_cabe(&pv, &q, &UV, [[0, 1, 2], [2, 1, 3]], [color; 2], st) {
+                            continue;
+                        }
+                    }
                     for (j, (u, v)) in [(0.0f32, 0.0f32), (1.0, 0.0), (0.0, 1.0), (0.0, 1.0), (1.0, 0.0), (1.0, 1.0)]
                         .into_iter().enumerate()
                     {
                         let p = sum(c, sum(esc(ancho, (u * 2.0 - 1.0) * r.ancho), esc(fuera, cerca + v * r.largo)));
-                        *vt.add(i * 6 + j) = Vt { u, v, color, x: p[0], y: p[1], z: p[2] };
+                        *vt.add(nr * 6 + j) = Vt { u, v, color, x: p[0], y: p[1], z: p[2] };
                     }
+                    nr += 1;
+                }
+                let n = nr;
+                if n == 0 {
+                    continue;
                 }
                 let formato = VertexType::TEXTURE_32BITF | VertexType::COLOR_8888 | VertexType::VERTEX_32BITF;
                 if a.pantalla {
@@ -98,11 +117,9 @@ impl Modulo {
                         (*vt.add(i)).u *= 32.0;
                         (*vt.add(i)).v *= 32.0;
                     }
-                    sys::sceGuDisable(GuState::DepthTest);
                     sys::sceGuDrawArray(GuPrimitive::Triangles, formato | VertexType::TRANSFORM_2D, (n * 6) as i32,
                         core::ptr::null_mut(), vt as *const c_void);
                 } else {
-                    sys::sceGuEnable(GuState::DepthTest);
                     sys::sceGumDrawArray(GuPrimitive::Triangles, formato | VertexType::TRANSFORM_3D, (n * 6) as i32,
                         core::ptr::null_mut(), vt as *const c_void);
                 }

@@ -7,7 +7,7 @@
 
 enum { RED_CERRADA, RED_BUSCANDO, RED_CONECTADA, RED_ERROR };
 
-/* grupo: ocho caracteres. Devuelve el estado. */
+/* grupo: ocho caracteres. Devuelve el estado. Con el wifi ya encendido no espera: se entra en cuanto se sale del grupo de antes. */
 s32 Red_Abrir(s32 anfitrion, const char *grupo);
 /* Una vez por cuadro: mira quién hay en el grupo. RED_CONECTADA: hay alguien, aunque aún no se sepa si es el otro jugador. */
 s32 Red_Avanzar(void);
@@ -28,6 +28,31 @@ s32 Red_DelOtro(void);
 /* A quien envió el último paquete recibido, sea quien sea. */
 void Red_Responder(const void *datos, s32 tam);
 void Red_Cerrar(void);
+
+/* ---- Varios servidores (linea.c) ----
+ * En una PSP con aemu el servidor está en ms0:/seplugins/server.txt, y aquí se cambia. En PPSSPP lo elige el jugador en sus ajustes. */
+
+typedef struct {
+    char clave;                         /* su letra en el código de una sala */
+    const char *nombre, *lugar;
+    s32 ping;                           /* ms, o -1 si no contesta */
+} RedServidor;
+
+/* Se puede cambiar de servidor desde el juego. */
+s32 Red_Cambia(void);
+/* El de server.txt, o "" si no se sabe. */
+void Red_Servidor(char *nombre, s32 tam);
+/* Medir solo sirve si se puede cambiar: si no, se quedan sin ping. Estas dos tardan segundos: van en otro hilo, y mientras Red_Trabajando no se puede usar nada más. Encienden el wifi si no lo estaba. */
+void Red_Medir(RedServidor *s, s32 n);
+void Red_Cambiar(const char *servidor);
+s32 Red_Trabajando(void);
+/* Se deja el grupo sin apagar el wifi. */
+void Red_Salir(void);
+/* Los grupos que hay en el servidor: Red_Buscar deja el grupo y empieza; Red_Grupos, -1 mientras llegan, -2 si no contesta, o cuántos. */
+void Red_Buscar(void);
+s32 Red_Grupos(char (*grupos)[9], s32 cuantos);
+/* La memoria libre fuera del heap del juego, en KB: es la que usan el wifi y aemu. */
+s32 Red_Libre(void);
 /* Qué falló y con qué código. */
 const char *Red_Fallo(s32 *codigo);
 /* El interruptor del wifi está puesto. */

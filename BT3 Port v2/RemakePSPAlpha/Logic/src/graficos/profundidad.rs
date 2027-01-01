@@ -5,11 +5,11 @@
 //! (vídeo del usuario del 2026-12-25, City Ruins). El doble de plano cercano es el doble de precisión, sin coste para el GE.
 //!
 //! Mientras se dibuja se apunta la menor profundidad de lo que cae en pantalla (`mira`, `mira_triangulo`): los triángulos del escenario
-//! que pasan por la CPU, los lotes que van enteros y los peleadores. El cuadro siguiente la usa con margen; si la cámara salta o gira
+//! que pasan por la CPU, los lotes que van enteros, los peleadores y los trazos largos de los efectos (`ptcl::acerca_el_plano`). El cuadro siguiente la usa con margen; si la cámara salta o gira
 //! mucho, vuelve a `MINIMO`. Escrito por Claude, petición del usuario.
 
 pub const MINIMO: f32 = 0.2;
-/// En la pelea: los efectos (polvo, chispas) no se apuntan, y con más se cortarían los que pasan junto a la cámara.
+/// En la pelea: los efectos pequeños (polvo, chispas) no se apuntan, y con más se cortarían los que pasan junto a la cámara.
 pub const TOPE_PELEA: f32 = 1.0;
 /// En las vistas del escenario y las poses.
 pub const TOPE_VISTA: f32 = 3.0;

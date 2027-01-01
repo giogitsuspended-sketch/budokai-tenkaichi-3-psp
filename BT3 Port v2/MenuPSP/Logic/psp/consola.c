@@ -4,6 +4,7 @@
 #include "archivos.h"
 #include "consola.h"
 #include "dib.h"
+#include "memoria.h"
 #include "programa.h"
 #include "sala.h"
 #include "sonido.h"
@@ -28,6 +29,7 @@ s64 sceKernelGetSystemTimeWide(void);   /* las cabeceras del SDK definen u32 com
 void Juego_Iniciar(const char *datos)
 {
     Heap_Init();
+    Memoria_Recuperar();
     Archivos_Iniciar(datos);
     Sonido_Datos(datos);
     Common_Init();

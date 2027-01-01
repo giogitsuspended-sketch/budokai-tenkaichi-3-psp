@@ -1,0 +1,398 @@
+# Deutsch. Una pareja por texto: «> inglés», que no se toca (es la clave), y «< traducción». \n es un salto de línea y | también, en los avisos del progreso.
+# Los %s, %d, %ls... tienen que ser los mismos y en el mismo orden. Se comprueba con: python3 Conversor/idiomas/comprobar.py
+
+> A file is missing: %ls\n\nClose the converter and open it again.
+< Eine Datei fehlt: %ls\n\nSchließe den Konverter und öffne ihn erneut.
+
+> I can't start the converter's engine.\nExtract the whole ZIP first, then open the .exe.
+< Der Konverter kann nicht gestartet werden.\nEntpacke zuerst das ganze ZIP und öffne dann die .exe.
+
+> Stopped. Nothing is lost: choose Convert\nand it will carry on from here.
+< Angehalten. Nichts geht verloren: Wähle Umwandeln,\ndann geht es hier weiter.
+
+> PS2 disc (ISO, or SLUS_216.78 in its folder)
+< PS2-Disc (ISO oder SLUS_216.78 in ihrem Ordner)
+
+> All files
+< Alle Dateien
+
+> Choose your PS2 disc image, or drop it here.
+< Wähle das Image deiner PS2-Disc oder zieh es hierher.
+
+> Ready! Choose Convert.\nPSP found: it will be copied to %s
+< Bereit! Wähle Umwandeln.\nPSP gefunden: Das Spiel wird kopiert nach %s
+
+> Ready! Choose Convert.\nIt will be saved on this PC.
+< Bereit! Wähle Umwandeln.\nDas Spiel wird auf diesem PC gespeichert.
+
+> Ready! Choose Convert.\nConnect your PSP now to copy it there too.
+< Bereit! Wähle Umwandeln.\nVerbinde jetzt deine PSP, um es auch dorthin zu kopieren.
+
+> That's a memory card. Choose a folder on your PC:\nthe game is copied to the PSP by itself.
+< Das ist eine Speicherkarte. Wähle einen Ordner auf deinem PC:\nDas Spiel wird automatisch auf die PSP kopiert.
+
+> The game will be saved to\n%s
+< Das Spiel wird gespeichert in\n%s
+
+> Choose a folder on your PC, not on a card.
+< Wähle einen Ordner auf deinem PC, nicht auf einer Karte.
+
+> Temporary files will go to\n%s
+< Temporäre Dateien kommen nach\n%s
+
+> Loading the menu from your disc...\n%s
+< Das Menü wird von deiner Disc geladen...\n%s
+
+> Cancel
+< Abbrechen
+
+> The game is made and kept on your PC here (you can change it):\n%s
+< Das Spiel wird auf deinem PC hier erstellt und gespeichert (du kannst es ändern):\n%s
+
+> Choose your own Budokai Tenkaichi 3 disc\n(PS2, USA), as an ISO or a folder.
+< Wähle deine eigene Disc von Budokai Tenkaichi 3\n(PS2, USA), als ISO oder als Ordner.
+
+> Your PS2 disc:\n%s
+< Deine PS2-Disc:\n%s
+
+> Not copying to the PSP.\nChoose this to turn it back on.
+< Es wird nicht auf die PSP kopiert.\nWähle dies, um es wieder einzuschalten.
+
+> PSP found! The game will be copied to\n%s
+< PSP gefunden! Das Spiel wird kopiert nach\n%s
+
+> No PSP found. Connect it by USB, or put its\ncard in a reader, and it's detected by itself.
+< Keine PSP gefunden. Verbinde sie per USB oder steck ihre Karte in ein Lesegerät: Sie wird automatisch erkannt.
+
+> Open the folder with the finished game.\nRight-click anywhere for more options.
+< Öffnet den Ordner mit dem fertigen Spiel.\nRechtsklick irgendwo für weitere Optionen.
+
+> Stop converting? What's already done is kept, and it will carry on from there next time.
+< Umwandlung anhalten? Was schon fertig ist, bleibt erhalten, und beim nächsten Mal geht es dort weiter.
+
+> There's nothing to open yet.\nChoose Convert first.
+< Es gibt noch nichts zu öffnen.\nWähle zuerst Umwandeln.
+
+> Connect your PSP by USB and choose Install aemu.
+< Verbinde die PSP per USB und wähle aemu installieren.
+
+> This PC uses the Wi-Fi "%ls". Is it the one your PSP uses?\n\nIt has to be a 2.4 GHz network.
+< Dieser PC nutzt das WLAN „%ls“. Nutzt deine PSP dasselbe?\n\nEs muss ein 2,4-GHz-Netz sein.
+
+> Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.
+< Budokai Tenkaichi 3 für PS2, USA-Version.\nDu kannst die Datei auch hierher ziehen.
+
+> On the PC, open PPSSPP 1.20.1 or later. In Settings > Networking, turn on networking and choose this ad hoc server: %ls
+< Öffne auf dem PC PPSSPP 1.20.1 oder neuer. Schalte unter Einstellungen > Netzwerk das Netzwerk ein und wähle diesen Ad-hoc-Server: %ls
+
+> PSP: you need custom firmware (ARK or PRO) and a 2.4 GHz Wi-Fi network. In Settings > Network Settings > Infrastructure Mode, create the connection and test it. If your Wi-Fi uses WPA2, turn on WPA2 Support in ARK first.
+< PSP: Du brauchst eine Custom Firmware (ARK oder PRO) und ein 2,4-GHz-WLAN. Erstelle unter Einstellungen > Netzwerkeinstellungen > Infrastrukturmodus die Verbindung und teste sie. Bei einem WLAN mit WPA2 schalte vorher in ARK WPA2 Support ein.
+
+> Connect the PSP by USB and choose Install aemu. It takes the PSP's ad hoc mode over the internet. Then restart the PSP.
+< Verbinde die PSP per USB und wähle aemu installieren. Es leitet den Ad-hoc-Modus der PSP über das Internet. Starte danach die PSP neu.
+
+> In the game: 1P VS 2P > Online. One player chooses Create Room and tells the code to the other, who writes it in Room and chooses Join Room.
+< Im Spiel: 1P VS 2P > Online. Ein Spieler wählt Create Room und nennt dem anderen den Code. Dieser gibt ihn bei Room ein und wählt Join Room.
+
+> Both players need the same version of the game and the same server. The closer it is to both, the better.
+< Beide Spieler brauchen dieselbe Version des Spiels und denselben Server. Je näher er bei beiden liegt, desto besser.
+
+> Play online: PSP and PPSSPP
+< Online spielen: PSP und PPSSPP
+
+> aemu is by Coldbird, Kethen and contributors (GPL-3.0 or later). Thank you!
+< aemu stammt von Coldbird, Kethen und Mitwirkenden (GPL-3.0 oder neuer). Danke!
+
+> Install aemu
+< aemu installieren
+
+> Back
+< Zurück
+
+> Also make a ZIP file
+< Auch eine ZIP-Datei erstellen
+
+> Start over (redo everything next time)
+< Von vorn beginnen (nächstes Mal alles neu erstellen)
+
+> Folder for temporary files...
+< Ordner für temporäre Dateien...
+
+> Copy to the PSP when it's connected
+< Auf die PSP kopieren, wenn sie verbunden ist
+
+> Music
+< Musik
+
+> Full screen
+< Vollbild
+
+> Language
+< Sprache
+
+> It's still converting. Close anyway? What's already done is kept.
+< Die Umwandlung läuft noch. Trotzdem schließen? Was schon fertig ist, bleibt erhalten.
+
+> Select Your ISO
+< ISO auswählen
+
+> Found it! Loading the menu...\n%s
+< Gefunden! Das Menü wird geladen...\n%s
+
+> The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept.
+< Der Konverter musste beendet werden (Fehler %lX bei %p).\nÖffne ihn erneut: Das Umgewandelte bleibt erhalten.
+
+> Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there.
+< Es fehlen Dateien. Entpacke das ganze ZIP in einen Ordner und öffne die .exe von dort.
+
+> Loading the menu from your disc...
+< Das Menü wird von deiner Disc geladen...
+
+> Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.
+< Deine ISO von Budokai Tenkaichi 3 wird gesucht...\nDu kannst auch klicken, um sie auszuwählen.
+
+> Choose your Budokai Tenkaichi 3 disc image (PS2, USA)
+< Wähle das Image deiner Disc von Budokai Tenkaichi 3 (PS2, USA)
+
+> Choose your work folder: the PSP game is made and kept there
+< Wähle den Arbeitsordner: Das PSP-Spiel wird dort erstellt und gespeichert
+
+> Choose your PSP or its memory card
+< Wähle deine PSP oder ihre Speicherkarte
+
+> Choose a folder for the temporary files
+< Wähle einen Ordner für die temporären Dateien
+
+> Work Folder
+< Arbeitsordner
+
+> PS2 Disc Image
+< PS2-Disc
+
+> Find PSP
+< PSP suchen
+
+> Convert
+< Umwandeln
+
+> Open Result
+< Ergebnis öffnen
+
+> I can't find that disc image or folder.
+< Dieses Disc-Image oder dieser Ordner wurde nicht gefunden.
+
+> This isn't Budokai Tenkaichi 3 for PS2 (USA). The converter needs the disc SLUS-21678.
+< Das ist nicht Budokai Tenkaichi 3 für PS2 (USA). Der Konverter braucht die Disc SLUS-21678.
+
+> This disc is a different version or is incomplete. The converter needs the USA disc, SLUS-21678.
+< Diese Disc ist eine andere Version oder unvollständig. Der Konverter braucht die USA-Disc SLUS-21678.
+
+> That file isn't a disc image I can read. Use an ISO of your PS2 disc, or its folder.
+< Diese Datei ist kein lesbares Disc-Image. Nimm eine ISO deiner PS2-Disc oder ihren Ordner.
+
+> %s on this disc is damaged.
+< %s ist auf dieser Disc beschädigt.
+
+> Reading your disc...
+< Deine Disc wird gelesen...
+
+> Getting the game's menu ready...
+< Das Menü des Spiels wird vorbereitet...
+
+> Ready!
+< Fertig!
+
+> Something went wrong in %s: %s
+< Bei %s ist etwas schiefgegangen: %s
+
+> The disc image ends too soon: it's damaged or incomplete.
+< Das Disc-Image endet zu früh: Es ist beschädigt oder unvollständig.
+
+> %s.bin came out wrong. Run it again.
+< %s.bin ist fehlerhaft. Starte die Umwandlung erneut.
+
+> Not enough free space (%s): it needs %.1f GB and there are %.1f GB.
+< Nicht genug freier Speicher (%s): Es werden %.1f GB gebraucht, frei sind %.1f GB.
+
+> The PSP programs inside the converter are damaged. Download it again.
+< Die PSP-Programme im Konverter sind beschädigt. Lade ihn erneut herunter.
+
+> The loading pictures don't fit: %d bytes instead of %d.
+< Die Ladebilder passen nicht: %d Bytes statt %d.
+
+> I can't find the PSP folder. Connect the PSP or its memory card and try again.
+< Der PSP-Ordner wurde nicht gefunden. Verbinde die PSP oder ihre Speicherkarte und versuche es erneut.
+
+> %s is missing from this disc image or folder.
+< %s fehlt in diesem Disc-Image oder Ordner.
+
+> The game is being saved on the PSP card itself. Choose a folder on your PC in Work Folder; it's copied to the PSP by itself.
+< Das Spiel wird direkt auf der PSP-Karte gespeichert. Wähle bei Arbeitsordner einen Ordner auf deinem PC; auf die PSP wird es automatisch kopiert.
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Delete the BT3 working files folder in PSP/GAME on the card and try again.
+< Die Karte deiner PSP braucht %.1f GB frei und hat %.1f GB. Lösche auf der Karte den Ordner BT3 working files in PSP/GAME und versuche es erneut.
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Make some room, or right-click and turn off the copy to the PSP.
+< Die Karte deiner PSP braucht %.1f GB frei und hat %.1f GB. Schaffe Platz oder schalte das Kopieren auf die PSP per Rechtsklick aus.
+
+> Getting the game data from your ISO...
+< Die Spieldaten werden aus deiner ISO geholt...
+
+> Converting the characters and stages...
+< Charaktere und Schauplätze werden umgewandelt...
+
+> Converting the stages...|%d of %d
+< Schauplätze werden umgewandelt...|%d von %d
+
+> Converting the characters...|%d of %d
+< Charaktere werden umgewandelt...|%d von %d
+
+> Converting the sounds and effects...|%d of %d
+< Töne und Effekte werden umgewandelt...|%d von %d
+
+> Finishing the menus, music and movies...
+< Menüs, Musik und Videos werden fertiggestellt...
+
+> Putting everything in its folder...
+< Alles kommt in seinen Ordner...
+
+> Putting everything in its folder...|%d of %d
+< Alles kommt in seinen Ordner...|%d von %d
+
+> Making the light shadows...|%d of %d
+< Leichte Schatten werden erstellt...|%d von %d
+
+> Making the light stages...|%d of %d
+< Leichte Schauplätze werden erstellt...|%d von %d
+
+> Translating the game...|%d of %d
+< Spiel wird übersetzt...|%d von %d
+
+> Packing the characters...|%d of %d
+< Charaktere werden gepackt...|%d von %d
+
+> %d files are missing, the first one is %s. Run it again; if it keeps happening, right-click and choose Start over.
+< Es fehlen %d Dateien, die erste ist %s. Starte die Umwandlung erneut; wenn es wieder passiert, wähle per Rechtsklick Von vorn beginnen.
+
+> Making the ZIP file...
+< Die ZIP-Datei wird erstellt...
+
+> The game is converted and saved on your PC, but copying it to the PSP failed (%s). Check the card and choose Convert again: it only copies what's missing.
+< Das Spiel ist umgewandelt und auf deinem PC gespeichert, aber das Kopieren auf die PSP ist fehlgeschlagen (%s). Prüfe die Karte und wähle erneut Umwandeln: Es wird nur kopiert, was fehlt.
+
+> Done in %d minutes!|It's on your PSP: open it from Game.
+< In %d Minuten fertig!|Es ist auf deiner PSP: Öffne es unter Spiel.
+
+> Done in %d minutes!|%d files, %.1f GB
+< In %d Minuten fertig!|%d Dateien, %.1f GB
+
+> Checking what your PSP already has...
+< Es wird geprüft, was schon auf deiner PSP ist...
+
+> Removing the old loose files from your PSP...|%d of %d
+< Alte einzelne Dateien werden von deiner PSP entfernt...|%d von %d
+
+> Copying the game to your PSP...|%d of %d MB
+< Das Spiel wird auf deine PSP kopiert...|%d von %d MB
+
+> Copying the game to your PSP...|%d of %d MB, %d min left
+< Das Spiel wird auf deine PSP kopiert...|%d von %d MB, noch %d Min.
+
+> Installing aemu on your PSP...
+< aemu wird auf deiner PSP installiert...
+
+> aemu is installed. Write the name of your Wi-Fi in the file that opens, save it and restart the PSP.
+< aemu ist installiert. Schreib den Namen deines WLANs in die Datei, die sich öffnet, speichere sie und starte die PSP neu.
+
+> aemu is installed (Wi-Fi: %s). Eject the PSP from Windows and restart it.
+< aemu ist installiert (WLAN: %s). Wirf die PSP in Windows aus und starte sie neu.
+
+> aemu is installed (Wi-Fi: %s). In the Recovery Menu, turn off Memory Stick Speedup and the ISO cache.
+< aemu ist installiert (WLAN: %s). Schalte im Recovery Menu Memory Stick Speedup und den ISO-Cache aus.
+
+> Windows says: %s
+< Windows meldet: %s
+
+> the game on this PC
+< das Spiel auf diesem PC
+
+> the working folder
+< der Arbeitsordner
+
+> the ZIP file
+< die ZIP-Datei
+
+> the game on your PSP
+< das Spiel auf deiner PSP
+
+> Also make an ISO file
+< Auch eine ISO-Datei erstellen
+
+> Customize
+< Anpassen
+
+> Icon
+< Symbol
+
+> Splash art
+< Splash-Art
+
+> Background
+< Hintergrund
+
+> Menu music
+< Musik im PSP-Menü
+
+> Menu video
+< Video im PSP-Menü
+
+> The game's own
+< Aus dem Spiel
+
+> My own file...
+< Eigene Datei...
+
+> None
+< Nichts
+
+> The PSP will show nothing there.\nChoose Convert to make the game like this.
+< Die PSP zeigt dort nichts an.\nWähle Umwandeln, um das Spiel so zu erstellen.
+
+> The game's own will be used.\nChoose Convert to make the game like this.
+< Es wird das aus dem Spiel verwendet.\nWähle Umwandeln, um das Spiel so zu erstellen.
+
+> This file will be used. Choose Convert to make the game with it:\n%s
+< Diese Datei wird verwendet. Wähle Umwandeln, um das Spiel damit zu erstellen:\n%s
+
+> Pictures
+< Bilder
+
+> Music, or a video with music
+< Musik oder ein Video mit Musik
+
+> Videos
+< Videos
+
+> Choose the icon (144 x 80)
+< Wähle das Symbol (144 x 80)
+
+> Choose the splash art (310 x 180; it can be transparent)
+< Wähle die Splash-Art (310 x 180; darf transparent sein)
+
+> Choose the background (480 x 272)
+< Wähle den Hintergrund (480 x 272)
+
+> Choose the music (the first 29 seconds are used)
+< Wähle die Musik (die ersten 29 Sekunden werden verwendet)
+
+> Choose the video (the first 12 seconds are used)
+< Wähle das Video (die ersten 12 Sekunden werden verwendet)
+
+> I can't use this file: %s\nChoose another one, or the game's own.
+< Diese Datei kann ich nicht verwenden: %s\nWähle eine andere oder das aus dem Spiel.
+
+> Making the ISO file...
+< ISO-Datei wird erstellt...
+
+> the ISO file
+< die ISO-Datei

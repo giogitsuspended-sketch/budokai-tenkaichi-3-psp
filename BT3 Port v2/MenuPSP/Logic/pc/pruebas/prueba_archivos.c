@@ -14,6 +14,11 @@
 #include "../../comun/traspaso.h"    /* junto a las cabeceras del juego: los tipos no deben chocar */
 #include "sys/heap.h"
 
+void Registro(const char *formato, ...)      /* la pide idioma.c */
+{
+    (void)formato;
+}
+
 static s32 fallan_abrir, error_abrir;       /* cuántas aperturas fallan aún, y con qué errno */
 static s32 lecturas_buenas, fallan_leer;    /* cuántas lecturas van bien antes de que fallen las siguientes */
 static s32 abiertos;

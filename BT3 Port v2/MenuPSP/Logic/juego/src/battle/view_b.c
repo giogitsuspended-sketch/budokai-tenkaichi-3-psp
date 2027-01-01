@@ -240,7 +240,11 @@ void TextBox_AttachLine(Flash *flash, FlashRef *ref, s32 x, s32 y, s32 line, Tex
         Flash_ClipSetCallbackC(flash, ref, NULL, NULL);
         return;
     }
+#ifdef MENU_PSP /* un texto propio (ajustes.c) puede estar en la memoria antes que su tabla: la suma da la vuelta */
+#define TB_ATTACH_STR(str, box) str = (u16 *)((u32)TB(box)->text + ((((u32 *)TB(box)->text)[line + 1] >> 2) << 2));
+#else
 #define TB_ATTACH_STR(str, box) str = (u16 *)((u8 *)TB(box)->text + ((((u32 *)TB(box)->text)[line + 1] >> 2) << 2));
+#endif
     TB_ATTACH(flash, ref, x, y, str, box);
 #undef TB_ATTACH_STR
 }

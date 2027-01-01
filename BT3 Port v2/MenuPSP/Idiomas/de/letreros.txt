@@ -1,0 +1,56 @@
+PSP Settings	PSP-Optionen
+Menus	Menüs
+Clashes	Duelle
+Unlock All	Alles frei
+Mods	Mods
+16:9	16:9
+4:3	4:3
+Stick	Stick
+Square	Quadrat
+ON	Ein
+OFF	Aus
+Back	Zurück
+CPU Level	CPU-Stufe
+Normal	Normal
+Hard	Schwer
+Extreme	Extrem
+Filter	Filter
+CRT	CRT
+PS2	PS2
+Clock	Takt
+222 MHz	222 MHz
+333 MHz	333 MHz
+443 MHz	443 MHz
+Debug Info	Debug-Info
+64 MB Mode	64-MB-Modus
+Username	Name
+Map Quality	Kartenqualität
+Auto	Auto
+30 FPS	30 FPS
+Auto Save	Autom. speichern
+Blur	Unschärfe
+Text	Sprache
+Full	Voll
+Subtitles	Untertitel
+Big	Groß
+Video	Video
+Preset	Profil
+Framerate	Bildrate
+Intro	Intro
+Fidelity	Qualität
+Performance	Leistung
+60 FPS	60 FPS
+Custom	Eigenes
+Outline	Umriss
+Shadows	Schatten
+Aura	Aura
+Glare	Sonnenblendung
+Effects	Effekte
+Quality	Detailgrad
+High	Hoch
+Low	Niedrig
+Local	Lokal
+Online	Online
+Create Room	Raum erstellen
+Join Room	Raum beitreten
+Room	Raum

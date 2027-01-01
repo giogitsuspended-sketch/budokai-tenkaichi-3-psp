@@ -1,5 +1,333 @@
 # Cambios del port
 
+## Personajes que no se veían con un disco modificado (31-12-2026, escrito por Claude a petición del usuario; área: datos, conversor)
+
+- **Fallo**: con «DBZ BT3 VL Final», 16 personajes (3 a 8, 10, 11, 18, 34 a 36, 38, 51, 52 y 57; por ejemplo, Goku GT) salían sin modelo, técnicas ni animaciones. `paquetes.rs` admitía 48 archivos por paquete y el conversor, al añadir
+  las sombras de Blender, hacía algunos de hasta 55. Un paquete con más de los que caben no se lee. Con el disco original hay 47 como mucho: no pasaba.
+- **Arreglo**: 64 (`DENTRO` de `paquetes.rs` y de `pack_data.py`, `EN_PERSONAJE` de `paquete.c`). `pack_data.py` da error si un personaje tiene más, en vez de hacer un paquete que el juego no lee. Cuesta 2 KB.
+- **Probado** en PPSSPP con ese juego: los 16, lanzando una técnica en City Ruins, y Goku GT con sus cuatro trajes y a las tres horas del día. Simulador, 620 de 620. **Sin probar** en la PSP real.
+- Instalado en el juego de `RESULTADO` y en el conversor; lo anterior, en `RESPALDO_PSP_2026-12-31_antes_de_los_paquetes`.
+
+## El conversor hace las sombras y los mapas ligeros, con un Blender reducido (31-12-2026, escrito por Claude a petición del usuario; área: conversor)
+
+- **`Conversor/reducir_blender.py`**: de Blender 5.0.1, solo lo que usan sus mallas (Decimate, bmesh, mathutils), sin ventana: 465 MB de 920. Todos los archivos son los originales. Decimate está dentro de `blender.exe`, que no arranca sin
+  las bibliotecas de vídeo, sonido, Cycles y USD. Con otras vacías en su lugar bastaban 160 MB, pero Windows Defender tomó una por un virus (`Wacatac.C!ml`): **no volver a hacerlo**. El guion comprueba que un Decimate sale idéntico al
+  del Blender entero. Lleva sus licencias (GPL 3) y dónde está el código fuente.
+- **`Conversor/ligeros.py`**: lo mismo que `sombras.sh`, `blender_todos.sh` y `montar_todos.sh`, sin WSL y con cada paso guardado. `convertir.py` lo llama; si falla, lo dice en el registro y el juego usa lo normal. Los guiones que hacen las formas no cambian.
+- **Comprobado** con el disco original: las 732 sombras y las 35 mallas de los mapas ligeros, idénticas byte a byte a las instaladas. Las texturas ligeras solo cambian donde ya cambian las normales (los modelos de lejos).
+- **Tiempo** en un PC de 8 hilos: 4 minutos las sombras y menos de 3 los mapas. Al repetir, nada.
+- **Probado**: la conversión con el programa entero (sin ventana), y cuatro peleas en PPSSPP con las sombras de Blender y los mapas ligeros puestos (5, 19, 22 y 31). Con un Blender que no arranca, la conversión sigue. **Sin probar**: en un PC sin Blender
+  instalado, en uno de cuatro núcleos y en la PSP. Instalado en el conversor de `RESULTADO` sin `empaquetar.sh`, que tampoco se ha ejecutado con lo nuevo; lo anterior, en `RESPALDO_CONVERSOR_2026-12-31_antes_de_blender`.
+- **Sigue sin hacer**: los modelos de lejos de `Scripts/lejanos` con sus sombras, las caídas ya hechas (`roturas`) y el hindi. El juego funciona sin ellos.
+
+## Online: cambiar de servidor a mano con R (31-12-2026, escrito por Claude a petición del usuario; área: menú, Online)
+
+**Compilado e instalado** en el juego de `RESULTADO` y en el conversor. Lo anterior, en `RESPALDO_PSP_2026-12-31_antes_de_cambiar_servidor`.
+
+- En el menú de Online y en la lista de partidas, «Change server (R)» («Cambiar servidor (R)» en español). R abre los servidores que contestan, por ping, con «Automatic» el primero, que es como hasta ahora.
+- Con uno elegido, crear, buscar y la partida rápida son solo en ese. Entrar con un código sigue yendo al servidor del código, y al volver al menú se vuelve al elegido. Si el elegido no contesta, se usa el más cercano.
+- Se guarda en `ajustes_psp.txt` (`servidor=<letra>`), porque el menú arranca de cero después de cada pelea. En PPSSPP no se puede cambiar desde el juego: R dice dónde se hace.
+- `linea.c`, `ajustes.c`, `ajustes.h` y los `propios.txt` de los siete idiomas. Prueba nueva en `prueba_sala.c` (dos consolas eligen el mismo a mano), **sin ejecutar**: pide Linux.
+- **El rótulo y el servidor actual con su ping** van al pie del panel: arriba, donde estaba el ping, los tapaba la barra de «1P VS 2P».
+- **Probado en PPSSPP**, en inglés y en español: el rótulo, el aviso de que ahí se cambia en sus ajustes y, con pings inventados, la lista, elegir uno, que se guarda y que se crea la partida en él. **Sin probar**: en la PSP, con servidores de verdad.
+- **`construir.sh`**: el pspdev del 3-12-2026 dejaba tres funciones de `sceNetInet` fuera de sitio («stubs out of order»), también con el código de antes. Se piden por adelantado, como `sceUtilityGetSystemParamInt`; ya no avisa.
+- **Textos**: `texto.bin` de seis idiomas (y `fuente.bin` del japonés), puestos en el juego. En hindi, los seis textos nuevos salen en inglés: aquí no se pueden componer sus letras.
+- **El conversor, entero**, con el disco original: 8 minutos, sin errores, y `comprobar_juego.py` lo da por completo; cuatro peleas en PPSSPP. Sigue sin hacer las mallas de sombra (`*_suelo.bin`), los mapas ligeros, las caídas ya hechas ni el hindi.
+
+## La llama del cohete de Mr. Satan y la vista bajo el agua (31-12-2026, escrito por Claude a petición del usuario; área: efectos, escenario)
+
+Comprobado en el código de `SLUS_216.78`, desensamblado. Archivos nuevos: `efectos/propulsor.rs`, `graficos/agua_ge.rs`.
+
+- **Propulsor** (`BtlFx_UpdateCharaFx`, 0x1D1298; `EftCharaFx`, 0x174220): un conjunto de emisores pegado al cuerpo en vuelo y fuera del agua. Lo llevan Mr. Satan (dos llamas, a 1,5 unidades del nodo 0x38) y las dos máquinas de Pilaf
+  (152 y 153). Datos: `c<N>_jet.bin`, la entrada 9 de r5 (`export_psp_efectos.py`), 28 KB como mucho, que solo se apartan con ellos. **Simplificado**: las peticiones 0x3A y 0x3B (encender y apagar por acción) van por grupos de acciones.
+- **Bajo el agua** (`GfxWater_Draw`, 0x109324): con la cámara por debajo del nivel, la escena se vuelve a dibujar en una rejilla de 10 x 6 que ondula, con el color de la lista 0x90 del escenario (2, 10, 11, 12, 14, 22 y 33). Es lo que
+  oscurece a los luchadores. El HUD queda igual. La copia usa la memoria de la profundidad, que se borra después: no gasta VRAM. **Sin portar**: `StgDepthTint_Draw`, que solo tiñe el fondo según la distancia.
+- **Choque de rush contra rush**: ya estaba (0xFA). Probado con 18 técnicas: empieza en 17, con su icono del stick. La otra, Hell Flash (tipo 10), tampoco lo tiene en la PS2. El segundo tiene que lanzar el suyo después de la
+  presentación del primero, que lo para (ahí no se lee el mando), y antes de que lo alcance.
+- **Probado**: simulador, 620 de 620; en PPSSPP, con fotos, los mapas 2, 10, 11 y 22, Mr. Satan volando, en dash y saliendo del agua, y las dos máquinas de Pilaf. **Sin probar**: la PSP real, ni cuánto le cuesta la vista bajo el agua (dos
+  pasadas de pantalla entera).
+- **Instalado** en el juego de `RESULTADO` (`COMBATE.PBP` y los paquetes de 55, 152 y 153, ya con su llama) y en el conversor (el programa, `export_psp_efectos.py`, `convertir.py` y `juego_completo.txt`), sin `empaquetar.sh`: solo cambian
+  esos cuatro archivos. Lo anterior está en `RESPALDO_PSP_2026-12-31_antes_de_las_llamas`. Comprobado: el juego está completo, y el conversor, con su Python, saca los tres archivos iguales y monta el mismo `COMBATE.PBP`. **Sin probar**: una
+  conversión entera. La ISO de `RESULTADO/VL Final` sigue con el programa anterior. Dos consolas solo juegan juntas con el mismo programa.
+
+## Ki en Max Power, ki blasts contra los rush y rayos de cerca (31-12-2026, escrito por Claude a petición del usuario; área: combate)
+
+Comprobado en el código de `SLUS_216.78`, desensamblado (las direcciones van en los comentarios).
+
+- **En Max Power bajaba el ki** al esquivar pagando, desvanecerse, aparecer detrás, tirar ki blasts en dash, en salto o cargados, aguantar o parar golpes y recuperarse. `BtlMember_SpendKi` (0x1CEC40) sin forzar no gasta nada en Max Power,
+  y de sus llamadas solo son forzadas las técnicas y las habilidades que cuestan ki. En el port había sitios que restaban el ki a mano, y `rival::Rival` (quien encaja golpes) no miraba el modo. Ahora todos pasan por `Batalla::gastar_ki` o
+  `Rival::pagar_ki`; fuera de Max Power, los primeros también vacían la barra a medio llenar, como en el juego.
+  - Una técnica en Max Power sigue gastando ki y acabando el modo: es así en la PS2 (0x1CECA4). La transformación no toca ni el ki ni la barra (prueba nueva).
+- **Un ki blast paraba los rush de técnica**, de los dos lados. `BtlColl_HitByBlast` (0x1CB6A0) sale sin daño ni reacción si quien lo recibe está en una técnica (0x105..0x132). El combo de □ sí se corta: sus animaciones no llevan el flag 0x100.
+- **De cerca, el rayo acababa en el suelo sin dar al rival** (`Batalla::rayo_del_efecto`). El registro va de la cola a la cabeza (`EftBlast_AddHit`, 0x1556A4), y al salir la cola es el pecho. El port empezaba en la mano: un rival pegado quedaba
+  detrás. Y los rayos de cápsula probaban el escenario desde la boca en cada actualización, cuando el juego solo prueba lo que avanza la cabeza (`EftDet_TestStage`, 0x1B0F78).
+- **Sin portar**: un golpe que roba ki vacía la barra de Max Power del que lo recibe (`BtlMember_DrainKi`, 0x1CECC8); y al final de un golpe cargado, ya sin golpes por dar, un ki blast normal sí hace reaccionar (0x1CB87C).
+- **Probado**: simulador, 619 de 619, con seis pruebas nuevas; cinco de ellas fallaban antes del arreglo. En PPSSPP, con el mismo `guion.txt` y el programa de antes: un ki blast cortaba el rush de Goku (Early) en el cuadro 60 y ahora conecta en el 67; un ki blast en dash en Max Power
+  bajaba el ki a 95 440 y ahora sigue en 100 000.
+- **Sin cerrar**: el usuario ve técnicas de cerca que acaban en el suelo y el rival, de pie, se libra. Los dos fallos de arriba dan ese resultado en pruebas hechas a medida. Lanzadas en PPSSPP a 1,5 m en cuestas de 23 mapas (unas 85
+  técnicas de todas las clases, unos 135 combates), todos los rayos dan todos sus golpes. Las que no: fuera del ring del Torneo no se pierde vida (t49/06), un saliente más alto que Kid Gohan, el suelo de Islands que se rompe bajo
+  Recoome, la mano de Dr. Wheelo, que queda por delante del rival, y el regalo de Hercule con el rival 2 m más abajo. Sin comparar con una grabación de la PS2. **Sin probar**: la PSP real.
+- Instalado con la sección de arriba.
+
+## El conversor admite el disco modificado «DBZ BT3 VL Final» (31-12-2026, escrito por Claude a petición del usuario; área: conversor, exportadores)
+
+El disco lleva el mismo SLUS-21678, byte a byte: cambian los datos (1155 archivos de `PZS3US1.AFS` y 17 260 de `PZS3US2.AFS`). La conversión se paraba en la música del menú y dejaba fuera 48 trajes, sin decirlo.
+
+- **`Scripts/extraccion/normalizar_disco.py` (nuevo)**: antes de exportar, deja los dos AFS como los del original. Con el disco original no hace nada. Pruebas en `test_normalizar_disco.py`, con archivos inventados.
+  - **Audio**: 17 126 voces en estéreo pasan a un canal y 24 000 Hz, como las del original, y 41 músicas y efectos pasan de la cabecera ADX 3 a la 4, la única que lee `sonido.c`.
+  - **Modelos**: 67 trajes usan trozos de una textura, o los píxeles de una con la paleta de otra. El juego lo admite (`MdlTex_RebaseChain`, 0x114860, resta el menor TBP y el menor CBP por separado); los exportadores no. Se leen
+    montando la memoria de vídeo de la PS2 y se añaden como texturas enteras. Lo que el modelo no sube se toma de otro traje del personaje: ahí **no se sabe** qué enseña la PS2.
+- **Exportadores**: `extract_model.origen` (de qué textura sale una añadida), que usan brillos y casillas. Labios y formas: si las pistas de dos trajes no coinciden, avisan y usan las del primero. `menu_batalla`: salta las líneas «!» sueltas.
+  `exportar_todo.py`: un traje que está en el disco y falla sale en los avisos.
+- **Conversor**: el espacio que pide depende del disco. Si a un disco modificado le faltan archivos de técnicas o de cámaras que sus datos ya no usan, lo anota y sigue (aquí, 6: Bardock y Raditz gran mono). Con el original siguen siendo un error.
+- **Idiomas**: las traducciones se buscan por la suma del texto inglés, y este disco lo trae en español. `sumas_textos.txt` dice, por su sitio, qué suma iba en cada uno (sin ningún texto del juego). El idioma en que ya está el disco no se
+  traduce: con «Español» se ven los textos del mod. Y las fuentes del archivo 5 se buscan por su tabla, no en una posición fija.
+- **Kami's Lookout (5)**: `empaquetar.sh` no copiaba `laboratorio_ps2/impostor_templo` y el conversor se quedaba sin los edificios sencillos, con cualquier disco.
+- **Probado**: conversión completa desde la ISO y desde la carpeta, con el mismo resultado (868 trajes; el original tiene 698). En PPSSPP, como PSP-2000: los 208 trajes nuevos o corregidos, cargados uno a uno; cuatro peleas entre CPU con
+  técnicas; y del arranque a la primera pelea de la historia, con sus subtítulos. Con el disco original, 3034 archivos: solo cambia Kami's Lookout, por lo de arriba (y `ICON1` y la letra rusa, que ya salían distintos cada vez).
+- **Sin probar**: la PSP real. En una PSP-1000, el traje 4 de Trunks (39 y 40) pide 700 KB, más de los 640 de su arena: si no hay sitio para un bloque aparte, saldrá sin la cara animada o sin el sombreado.
+- `test_limites_psp.py` falla desde antes: `MODELO_MAX` ya no es un producto de enteros en `modelo.rs`.
+
+## Los sonidos de los luchadores en las escenas a media pelea (31-12-2026, escrito por Claude a petición del usuario; área: sonido, historia)
+
+**COMBATE.PBP lo lleva: el juego de `RESULTADO` y el conversor.** Los anteriores están en `RESPALDO_PSP_2026-12-31_antes_del_sonido_de_escenas`. Dos consolas solo juegan juntas con el mismo programa: hay que actualizar las dos.
+
+- **Se veía**: en la historia, Vegeta cargaba ki en su escena (pelea 2, suceso 1) sin sonido.
+- **Causa**: los sonidos se miran cuando `!bat.en_tick()`. El guion corre en el paso en que `en_tick` es verdadero; si ahí empieza una escena, los luchadores dejan de avanzar y se queda así hasta que acaba. No sonaba nada de ellos en
+  ninguna escena empezada a media pelea. En la primera de cada pelea sí, porque empieza con `en_tick` falso.
+- **Ahora** (`sonidos::toca_mirar`): en las escenas y las poses manda `paso_juego`, una vez cada dos pasos de 60 Hz. Peleando, como antes. En la primera escena se miraban en todos los pasos, el doble de lo debido.
+- **Probado**: simulador, 613 de 613. En PPSSPP, la escena de Vegeta: el bucle 0x16 del rival arranca con la carga y para al acabar (visto en la memoria, con el audio apagado); con el programa anterior no arrancaba. Y las peleas 1, 2,
+  4 y 14 enteras, con la vida del rival a 300. **Sin probar**: de oído, y la PSP real.
+- **Compilado en Windows, sin WSL**: Rust `x86_64-pc-windows-gnu` y cargo-psp en el mismo commit, sin los colores de sus mensajes (`clap` sin `color`), que pedían un ensamblador que Rust no trae. Con `RUSTFLAGS=--remap-path-prefix=<carpeta del usuario>=/root`: sin eso, el programa lleva dentro el nombre de usuario de Windows.
+
+## «Dragon Ball Z: Budokai Tenkaichi 3 Definitive»: nombre, ajustes de fábrica, técnicas forzadas e idiomas en el conversor (31-12-2026, escrito por Claude a petición del usuario; área: menú, historia, conversor)
+
+- **Nombre**: el título del EBOOT, de la partida guardada, de la ISO y del conversor. La carpeta de `PSP/GAME` y la de `%LOCALAPPDATA%` del conversor no cambian, para no perder ajustes ni copiar el juego dos veces.
+- **Ajustes de fábrica**: Fidelity con Blur en ON, filtro PS2, «64 MB Mode» encendido (en una PSP-2000 o posterior: mapas normales, y la consola no se duerme en la pelea) y «Map Quality: Auto» (bit 25 de `reservado`). Auto pone los mapas normales si la pelea arranca con la memoria extendida, y si no los ligeros. En una PSP-1000
+  van siempre los ligeros, sin aviso y sin poder cambiarlo. Un `ajustes_psp.txt` que ya exista manda sobre todo esto, menos sobre el mapa de la PSP-1000.
+- **Técnicas forzadas por el guion** (`guia.rs`): el rival se queda quieto hasta que la técnica impacta o acaba, y no 10 s. Kid Buu podía esquivar la Genkidama de la pelea 18. Y si el guion le da ki al rival mientras
+  encaja un golpe (peleas 1 y 33), ya no se pierde.
+- **Conversor**: genera los idiomas de «Text» (lleva SciPy, DejaVu y `labelart.py`). El hindi se queda fuera si Pillow no puede componer sus sílabas. Sigue sin generar lo que necesita Blender (mapas ligeros, modelos de lejos y
+  sombras) ni las caídas ya hechas de los objetos rompibles (`roturas`, que necesita Rust): sin ellos el juego usa los mapas normales, los modelos de los exportadores y la física de siempre.
+- **Conversor y `generar_todo.sh`**: aceptan `PZS3US1.AFS` de cualquier tamaño, para los discos modificados con el mismo SLUS-21678 (el latino). **Sin probar con uno.**
+- **COMBATE.PBP** lleva todo lo de las secciones siguientes que decía «sin compilar».
+- **Probado**: simulador, 612 de 612; pruebas del menú en PC, con las de los ajustes nuevos; y en PPSSPP, como PSP-1000 y como PSP-2000, del arranque a la pelea de demostración. **Sin probar**: la PSP real, los mapas
+  normales con la memoria extendida (PPSSPP no la da al pasar del menú a la pelea) y la Genkidama contra Kid Buu.
+
+## La espada de luz de Super Vegito y los rayos ya no salen cortados (31-12-2026, escrito por Claude a petición del usuario; área: efectos)
+
+Zona protegida (`efectos/`, `ptcl.rs`), tocada a petición del usuario. **Sin compilar en COMBATE.PBP**, como la sección siguiente.
+
+- **Causa**: el GE descarta entero el triángulo que se sale de su banda o cruza el plano cercano, y el juego lo recorta. En Beam Sword Slash (Blast 2) la espada acababa en un borde recto.
+- `ptcl::si_no_cabe` recorta el cuadro en la CPU, con un color por extremo. Lo usan los dibujos que no lo hacían: cintas (la espada), cadenas, rayos, orbes y ráfagas; los trazos usan `dibujar_recortado`. `animado.rs` mira ahora también el plano cercano.
+- **Partículas alargadas (forma 0)**: se recortan siempre. El juego descarta la que tiene una esquina muy lejos si no lleva la flag 2: esto **no es del juego**.
+- **Ráfagas (`rafaga.rs`)**: sin prueba de profundidad, como `EftRay_DrawClipped` y `EftRay_DrawQuad2D`. Antes las cortaban el suelo y las rocas.
+- **Plano cercano**: los trazos largos junto a la cámara también lo acercan (`ptcl::acerca_el_plano`); podía estar a 1 m y cortarlos.
+- **Igual que en el juego**: los resplandores y explosiones se cortan contra el suelo. La punta de la cinta de la espada se ve recta un instante, tras el segundo golpe.
+- **Probado** en PPSSPP, por software: Beam Sword Slash antes y después, y después Final Kamehameha, Galick Gun y la Ultimate de Goku SSJ4. Simulador, 612 de 612. **Sin probar**: el resto de técnicas y la PSP real, donde el recorte cuesta CPU.
+
+## Las caídas de los objetos rompibles, ya hechas (31-12-2026, escrito por Claude a petición del usuario; área: escenario)
+
+- **Antes** la consola calculaba en cada actualización la física de cada trozo (`destructibles::mover`) y, al dibujar, buscaba su cuerpo entre 128 o sacaba senos y cosenos de sus claves. **Ahora** lee su camino, guardado en
+  claves de 12 bytes: `e<NN>_esc.bin`, versión 2.
+- `sh generar_todo.sh roturas` (`Scripts/destruccion/hornear.sh`) las hace en el PC con el mismo código. Los trozos con claves del juego guardan esa animación; los rígidos, la física del port (no la de 10 subpasos del original, que
+  nunca se portó), una por cada uno de cuatro rumbos del golpe. El rumbo exacto y la fuerza se ponen al leer.
+- **Cambia**: el mismo objeto golpeado desde el mismo lado se rompe siempre igual (antes había azar), con un golpe muy inclinado en una cuesta un trozo puede quedar algo hundido o alto, y ya no hay tope de 128 trozos.
+- **CPU en PPSSPP** (`ROTURA=1 LIBRE=600 sh prueba_city.sh`, tres objetos cada segundo y medio, media por vez, µs):
+
+  | | City Ruins | | Rocky Area | |
+  |---|---|---|---|---|
+  | | antes | ahora | antes | ahora |
+  | Paso, 30 veces por segundo | 281 | 2,7 | 383 | 1,8 |
+  | Paso, el peor | 3751 | 17 | 3324 | 17 |
+  | Poses, por cuadro | 124 | 102 | 191 | 134 |
+  | Dibujo entero, por cuadro (con las poses) | 724 | 731 | 1383 | 1496 |
+  | Trozos a la vez | 67 | 69 | 85 | 97 |
+
+- Se apartan unos 6 cm de media de lo calculado. Memoria: de -132 KB (5) a +134 KB (1, 25 y 26).
+- Un archivo de la versión 1 sigue con la física. **Al revés no**: un programa anterior no lee la versión 2 y se queda sin objetos rompibles. **Falta la PSP real.**
+
+## El suelo de la Hyperbolic Time Chamber y la profundidad del humo, el vapor y las barreras (31-12-2026, escrito por Claude a petición del usuario; área: cielo, efectos)
+
+Zona protegida (`cielo.rs`), tocada a petición del usuario. **Está en el código, pero sin compilar en COMBATE.PBP: ni el juego de `RESULTADO` ni el conversor lo llevan todavía.**
+
+- **Hyperbolic Time Chamber (8)**: el suelo es transparente y debajo, a 10 m, van las nubes del cielo. El GE descartaba enteras las que cruzaban el plano cercano o su banda de guarda, y se veía un hueco en el suelo.
+  `cielo::recortar_bajo` las recorta en la CPU (`Lote::bajo`, a menos de 60 m del centro). Simulado en los 35 mapas: solo pasaba en este, en el 35 % de las cámaras. Cuesta unos 0,7 ms de CPU en PPSSPP.
+- **Humo, géiseres y barrera del límite**: se dibujaban después de las auras y las técnicas, que no escriben profundidad, y lo lejano salía por delante. Ahora van justo antes (`humo_del_escenario` en `main.rs`).
+- **Barrera**: cada triángulo se recorta en la CPU (`pared_ge.rs`), porque el que cruzaba el plano cercano desaparecía.
+- **Probado** en PPSSPP, por software: el hueco ya no sale y el juego sigue a 60 FPS. En las fotos con el aura delante de un géiser y de la barrera no se aprecia diferencia clara con lo de antes. Simulador, 612 de 612. **Sin probar**: la PSP real.
+- **Kami's Lookout (5) y Outer Space (16), sin resolver**: el usuario ve mal la altura del suelo. En 900 puntos pisables de cada uno, el choque y lo dibujado coinciden; al caer al vacío se para a -55 m, el límite que trae el disco. No se ha encontrado la causa.
+- **Conversor**: lleva el COMBATE.PBP de las 02:21 (sombras ligeras) y los guiones al día. No se ha compilado nada.
+
+## Sombras ligeras de los luchadores, rehechas con Blender y sin agujeros (31-12-2026, escrito por Claude a petición del usuario; área: gráficos)
+
+La del ajuste «Low». La detallada no cambia. Herramienta y detalles, en `Scripts/sombras/LEEME.md`; `sh generar_todo.sh sombras`.
+
+- **732 modelos** (295 formas) traen la suya en `<modelo>_suelo.bin`: 957 mil triángulos en total antes y 1,05 millones ahora, +10 % como mucho en cada uno. Van en tiras: Goku (Early), de 3639 a 2443 vértices.
+  Cinco objetos de técnica (`p148_r4`, `p151_r2`, `p55_k3`, `p55_r3` y `p90_r4`, de 22 a 63 triángulos) siguen con la de antes, que en ellos es igual o mejor.
+- **Silueta**, contra el modelo entero y en 24 posturas: el error medio baja de 13,5 % a 2,8 % y los píxeles de agujero, de 11,7 a 1,6 por silueta. Con el corte de alfa nuevo, en el suelo quedan 0,26 encerrados.
+- **Programa**: `modelo::suelo_blender` las pone al cargar, en el sitio de siempre; sin archivo, o con otro modelo (mods), se calcula como antes. `lector.rs` las lee por adelantado. El corte de alfa de la página
+  es 8 en vez de 127, solo con la ligera.
+- **El conversor de Windows no las genera** (necesitan Blender): su juego lleva las calculadas.
+- **Probado**: simulador, 609 de 609; en PPSSPP, seis luchadores con «Software Rendering». **Sin probar**: la PSP real, y la pelea abierta desde el menú.
+
+## Sombras en el suelo en todos los mapas (31-12-2026, escrito por Claude a petición del usuario; área: escenario)
+
+Zona protegida, tocada a petición del usuario. Solo `e<NN>_obj.bin`; el programa no cambia. `Scripts/lejanos/sombras.py` (detalles en su LEEME) y `sh generar_todo.sh lejanos`.
+
+- **29 escenarios** ganan las que les faltaban: árboles (también los de decoración) con la silueta de su impostor, y edificios, rocas y vehículos con una figura de pocos lados. Los escenarios 5, 9, 29 y 30 ya las tenían; 14 y 16 no llevan.
+- **Sin pelearse por la profundidad de 16 bits**: recortadas contra el terreno, en su mismo plano; nada bajo la huella de los objetos, y las de edificios no se pisan.
+- De 2 a 70 KB por mapa y de 60 a 2 000 triángulos en total; solo se dibujan las que se ven.
+- **PPSSPP**, también con «Software Rendering» (profundidad de 16 bits): 60 FPS y sin parpadeo a la vista en los mapas 13, 17, 19 y 20. **Falta la PSP real.**
+
+## El juego en una ISO, y el conversor con ISO y presentación propia (31-12-2026, escrito por Claude a petición del usuario; área: menú, conversor)
+
+- **ISO**: `Conversor/hacer_iso.py`. El menú va en `SYSDIR/EBOOT.BIN` y los datos en `USRDIR/`. Lo que se escribe (ajustes, repeticiones, traspaso, sesión de red y registro) va a `ms0:/BT3PSP/`: `Rutas_Escribible` en el menú y
+  `traspaso::propia` en el combate, que `parche_combate.py` pone en `registro.rs` y `red.rs`. El salto usa `COMBATE.BIN` (sin PBP) y solo `sceKernelLoadExec`. Desde la ISO no hay mods ni 64 MB.
+- **Presentación**: `Conversor/presentacion.py` hace ICON0, PIC0, PIC1, SND0 e ICON1, del disco o de un archivo del usuario. `Conversor/atrac3.py` es un codificador de ATRAC3 propio, porque FFmpeg solo lo lee.
+- **El conversor no se podía empaquetar** desde que el menú usa `linea.c`, `menu_mods.c` y `memalign`: arreglado. También faltaba `data/packs/comunes.bin` en lo que generaba.
+- **Al abrirlo sin disco**, pregunta primero por la ISO de PS2.
+- **Lo que el conversor aún no genera**: `data/idiomas/`, `data/stages_low/` y los modelos de lejos nuevos (`Scripts/lejanos`), que necesitan SciPy o Blender.
+- **Probado** en PPSSPP: título, pelea de demostración y vuelta al menú desde la ISO. **Sin probar en la PSP real**, y el vídeo ICON1.PMF solo comprobado con FFmpeg.
+
+## Los modelos de lejos de todos los mapas, rehechos con Blender y un 70 % más lejos (31-12-2026, escrito por Claude a petición del usuario; área: escenario)
+
+Zona protegida, tocada a petición del usuario. El programa no cambia: solo `e<NN>_obj.bin` y sus texturas. Herramienta y detalles, en `Scripts/lejanos/LEEME.md`; `sh generar_todo.sh lejanos`.
+
+- **34 escenarios** (el 7 no tiene edificios que rehacer: solo árboles y piezas fijas). Los árboles no cambian. Las dos distancias de cambio de cada modelo, x 1,7. En los que tenían carteles planos (11 a 22, 31, 32 y 34),
+  modelos 3D nuevos, con (14 + 2,2 x tamaño) x 1,7 m.
+- **Forma**: Decimate de Blender sobre el modelo del juego, 2 px de error como mucho a la distancia de cambio. **Imagen**: horneada del original en una sola capa, o la textura del juego en las rocas con vetas.
+- **Parpadeo por la profundidad de 16 bits**: lo que sobresale menos de lo que distingue queda pintado en lo de detrás, y los coches son una carcasa cerrada. Simulado con el plano cercano a 0,45 m: 0 a 1 % de los píxeles en casi
+  todos; los peores, los postes del 8 (4,7 %), las sombrillas del 4 (4 %) y la nave del 6 (3,5 %), que son muy finos.
+- **Kami's Lookout**: el edificio pasa de un modelo por trozos a uno por objeto (`Parte::suelto`): al romperse se ve la versión rota del juego, como en City Ruins. Romperlo no se ha probado.
+- **Memoria**: de -153 KB (12) a +192 KB (9, 29 y 30).
+- **PPSSPP**: 10 s de pelea en cada uno de los 34, a 60 FPS y sin errores. **Falta la PSP real**: hay más triángulos en pantalla que antes.
+- `prueba_city.py`: `LUCHA="p1 forma p2 forma"` cambia los luchadores de la pelea de 30 segundos.
+
+## Online más suave: las dos consolas a la par, retardo que se adapta y 30 FPS (30-12-2026, escrito por Claude a petición del usuario; área: red, bucle)
+
+- **Por qué iba a tirones**: tras esperar los botones del otro, la consola corría para recuperar el tiempo (`deuda`), volvía a llegar antes de tiempo y a esperar. En la PSP-1000 del usuario, hasta 209 esperas cada 320
+  actualizaciones con 170 ms de ping. Ahora lo esperado no se recupera (`protocolo::sin_parados`).
+- **A la par**: cada consola mide con cuánta antelación le llegan los botones (`Holgura`) y se lo dice a la otra. La que va adelantada pierde un vblank de vez en cuando (`frenadas` en el registro).
+- **Retardo de los botones**: el de cada consola sube si las peores llegadas van justas (hasta 8 actualizaciones, 267 ms) y baja tras unos diez segundos de calma. No hay que acordarlo: cada entrada dice de qué actualización es.
+- **30 FPS siempre** en Online, elija lo que elija el jugador. Local no cambia en nada de esto.
+- Paquetes de la pelea, versión 2, con hasta 16 actualizaciones en vez de 8. `red_sesion.bin` lleva ese número: menú y pelea tienen que ser de la misma tanda.
+- **Probado**: con dos consolas simuladas y ping variable con cortes, de 553 esperas a 83 en 100 s, y con mucha variación sin cortes, de 726 a 12 (`el_ritmo_no_se_corta`). Entre dos PPSSPP por el servidor de Brasil, de 7-191 esperas
+  cada 320 actualizaciones a 0-3, y la misma pelea en las dos. Simulador, 606 de 606. **Sin probar en la PSP real.** Un corte del wifi de medio segundo se sigue viendo como una parada.
+
+## Online: partida rápida, crear, explorar y sala privada, con el servidor más cercano (30-12-2026, escrito por Claude a petición del usuario; área: red, menú)
+
+- **Al entrar en Online** se mide el ping a 12 servidores públicos con repetidor (`SERVIDORES`, en `MenuPSP/Logic/psp/linea.c`) y se usa el menor. En una PSP el juego escribe `ms0:/seplugins/server.txt`
+  y hace que aemu lo lea otra vez (`reset_server_ip_cache`, de su biblioteca `sceNetAdhocInternal`: `red_aemu.S`). **En PPSSPP no se puede**: ni se mide ni se cambia, vale el de sus ajustes.
+- **Partida rápida**: mapa al azar y 180 s. **Crear partida**: mapa y tiempo. **Explorar partidas**: las creadas y las rápidas de otros, con su mapa y su tiempo. **Sala privada**: con un código de seis, cuya primera
+  letra es el servidor. En todas, Single, Team o DP.
+- **Sin servidor propio**: una partida pública es un grupo ad hoc con las reglas en el nombre (`D`, Q o C, tipo, mapa, tiempo y tres al azar), y los grupos los lista cualquier servidor. Si en el más cercano no hay
+  nada se mira en otros cuatro, por ping y hasta 400 ms; cada cambio vuelve a conectar el wifi.
+- **Dos que buscan a la vez** crean cada uno la suya: vuelven a mirar cada pocos segundos, y entra siempre el de nombre mayor en la del menor.
+- **El mapa ya elegido** (`Sala_Mapa`) salta esa pantalla en las dos elecciones de personaje. La pelea y la vuelta van en un grupo que sale de su semilla, fuera de la lista.
+- **Memoria**: un reinicio de la PSP-1000 del usuario tras una pelea Online, sin causa confirmada. El menú reservaba 16 MB y dejaba 2 253 KB para el sonido, el wifi y aemu. Ahora el heap son 13 + 3 MB y el
+  segundo trozo se presta al wifi (`memoria.h`): en PPSSPP, de 1 944 a 5 016 KB antes de encenderlo. Las pantallas de Online piden su memoria al heap. Y entre dos consolas una PSP-1000 lleva siempre los mapas
+  ligeros. El registro dice ahora la memoria libre al entrar en Online, en cada sala y cada 320 actualizaciones de la pelea.
+- Paquetes de la sala, versión 4: **las dos consolas necesitan este programa.** Textos en los ocho idiomas, sin revisar por hablantes nativos.
+- **Probado**: `prueba_sala`, con tres consolas y varios servidores simulados (diez casos, cinco veces). Entre dos PPSSPP por el servidor de Brasil: una rápida entera hasta la pelea (960 actualizaciones iguales),
+  crear y explorar, y una rápida por equipos. **Sin probar en la PSP real: ni la medida del ping ni el cambio de servidor, que en PPSSPP no se pueden probar.**
+
+## La Bomba de Espíritu sale de la mano, la Llamarada Solar ciega y el preset «PS2» (30-12-2026, escrito por Claude a petición del usuario; área: efectos, técnicas, menú)
+
+- **La bola que se quedaba en la mano** (Goku (Early), Yamcha y las demás Ultimates con efecto de clase 9): `mover9` (`efectos/rush.rs`, zona protegida, tocado a petición del
+  usuario) sacaba la velocidad de la cabecera del paquete (+0x2C), que en estas técnicas vale 0. El juego usa la de la técnica y solo toma la otra si la cabecera lleva el bit 4
+  (`EftRushShot_Init`, `EftEmit_HasWidth2`). De cerca no se notaba: al conectar empieza la escena. Ahora la bola también acaba donde choca, con su explosión (`Batalla::acaba_bola`).
+  Con la velocidad a 0: c0, c3, c16, c18, c26, c47, c49, c55, c94, c115, c119 y c133.
+- **Llamarada Solar** (habilidad de id 1: c0, c7, c25, c27, c105, c106 y c109): el rival solo se tambaleaba. Ahora queda ciego lo que dura la habilidad, 1,8 o 2,5 s: sin objetivo fijado
+  aunque esté cerca, sin poder buscar, con los ojos cerrados y, si es el jugador, con la pantalla en blanco menos el HUD (+0xFF8 / +0xFFC, `BtlAct_UpdateTimers`, `EftBlind_DrawOverlay`).
+  Sin portar: las formas inmunes (0x1000000 << forma).
+- **Lanzar hacia arriba y seguir** (↑ + △, X, △): sin cambios. Ocho guiones (`t70.py`) en PCSX2 y en el port dan las mismas acciones en las mismas actualizaciones. X vale desde el golpe hasta que
+  acaba el remate, unas 25 actualizaciones; △, durante la persecución, unas 12. X y △ a la vez no dan el golpe en ninguno de los dos.
+- **«Preset: PS2»** (PSP Settings > Video): Fidelity con el filtro PS2 y los menús y los vídeos en 4:3. Al pasar a otro preset vuelven los que había. En los ocho idiomas.
+- `Scripts/laboratorio_ps2/pasar_pcsx2.ps1`, nuevo: pasa las ranuras preparadas en una copia portátil de PCSX2, por PINE, sin tocar la del usuario.
+- **El bucle principal está al límite**: `psp_main_inner` ocupa unos 640 KB y la unión con el menú dejó de compilar («out of range PC16 fixup»). Varias funciones de `efectos/` y de `main.rs`
+  llevan ahora `#[inline(never)]`. Al añadir código a ese bucle, ponerlo en una función aparte y comprobar siempre con `union`.
+- Simulador, 605 de 605. En PPSSPP: las bolas de c0, c1 y c26 a 90 m, la Llamarada dada, recibida y de lejos, y el menú en español con el preset nuevo. **Sin probar en la PSP real.** La página
+  «Video» con el preset, solo en las pruebas del PC. Las traducciones son de Claude, sin revisar.
+
+## «Mods» en el menú principal (30-12-2026, escrito por Claude a petición del usuario; área: menú, mods)
+
+- **Mods**, debajo de Options: la lista de las carpetas de `mods/`, cada una con ON u OFF (equis). L abre la ayuda: cómo se instala un mod, qué necesita, tamaños y límites, y qué hacer si algo falla.
+  En los ocho idiomas (**traducciones de Claude, sin revisar por hablantes de cada idioma**).
+- **No salen** los efectos ligeros del propio port (`mods/Rendimiento`, que se eligen en PSP Settings > Video), las carpetas que empiezan por `_` o por un punto ni los nombres de más de 39 letras.
+- **Los apagados** están en `mods_apagados.txt`, junto al EBOOT, uno por línea. Lo leen el menú (`MenuPSP/Logic/psp/mods.c`) y el combate (`datos/mods.rs`). Un mod nuevo sale encendido. No se
+  cambia el nombre de la carpeta porque el juego puede tener abierto un archivo suyo, como la música.
+- Caben 8 a la vez, contando `Rendimiento`: los que sobran salen en OFF. El menú ya no cuenta `Rendimiento` ni sus archivos, que podían llenarle la lista de 1024.
+- La página (`menu_mods.c`) va encima del menú principal y no carga nada. El letrero va en la fila libre de la textura (`Scripts/letrero_mods.py`) y el icono es el de «Dragon Net Battle», que el juego no enseña.
+- **Arreglado de paso**: con un idioma de textos grandes guardado (español, portugués, alemán...), el menú no arrancaba («sin memoria para memoria del juego»): los textos no dejaban sitio a los 16 MB. `HEAP_KB`, en
+  `sistema.c`, tiene ahora 768 KB de margen en vez de 512, y quedan 1945 KB libres para lo demás.
+- **Sin arreglar**: con esos idiomas, `letras.bin` no cabe en ese margen y los letreros de PSP Settings salen en inglés. Y un archivo de un mod dentro de las carpetas de `data/`
+  (`mods/X/characters/c0/...`) se apunta, pero se busca en `mods/X/`: por eso la ayuda pide los de la pelea sueltos y los del menú en `menu/`.
+- Prueba nueva: `prueba_mods`. Visto en PPSSPP; **sin probar en la PSP real.**
+
+## El juego ya no vuelve a los logotipos al acabar una pelea de la historia, y cargar ki suena en las escenas (30-12-2026, escrito por Claude a petición del usuario; área: unión con el menú, sonido)
+
+- **Los logotipos**: la historia tiene un archivo más abierto, el de sus voces, y llega a los 10 que deja la PSP. Si al salir seguían los 10, `traspaso::volver` no podía escribir el resultado, y el menú
+  encontraba el traspaso de la ida («traspaso de sentido 1») y empezaba de cero. Ahora se sueltan antes los archivos de sonido (`mezclador::soltar_todo`). PPSSPP no tiene ese tope, así que ahí no se veía.
+- **Cargar ki posando**: las escenas (órdenes 808 y 810) y las entradas encendían el aura sin pedir su sonido. Ahora piden el bucle 0x16 y el estallido 0x17, como `BtlAct_Action01` y los flags 0x101 y 0x102
+  (`Vista::posa_carga` y `posa_estallido`). Prueba nueva: `cargar_ki_en_una_escena_suena_y_calla_al_acabar`.
+- Probado en PPSSPP con el tope de 10 de `prueba_tope.py`: la misma salida, antes a los logotipos y ahora al modo historia. **Sin probar en la PSP real.**
+
+## «Text»: el juego en ocho idiomas (30-12-2026, escrito por Claude a petición del usuario; área: menú, historia, HUD)
+
+- **Text** (PSP Settings): English, Español, Português (de Brasil), Deutsch, Français, ruso, japonés e hindi. Solo salen los que tienen su carpeta.
+- **Qué está traducido**: los textos de los menús, las 3616 frases de la historia, las listas de técnicas, el menú de pausa y los letreros dibujados de las pantallas.
+  **Traducciones de Claude, sin revisar por hablantes de cada idioma.** Las fichas de personajes son algo más breves que las inglesas. Las voces no cambian.
+- **A propósito en inglés, por petición del usuario**: los avisos de batalla (Ready, Fight, K.O., etc.); Claude aplicó lo mismo a WIN/LOSE, YOU WIN, GAME OVER, CLEAR/FAILED,
+  MISSION COMPLETE y BATTLE. «Dragon Ball» se queda como nombre; los objetos llevan el de cada país. Los nombres de las técnicas especiales tampoco se traducen.
+- **Sin traducir**: los letreros inclinados «Welcome!», «Unlocked!» y «Complete!», y 45 nombres de actores de voz.
+- **Cómo va**: `data/idiomas/<código>/` (14 MB). El menú cambia cada texto por la suma del inglés (`idioma.c`, desde `Font_*` de `col_c.c`) y pone encima de cada pantalla
+  los trozos de textura que cambian (`.dib`). El combate usa la carpeta como un mod más, detrás de los del jugador y aunque estén apagados (`datos/mods.rs`).
+- **Letras que el juego no tiene** (`MenuPSP/Scripts/letras_idioma.py`): `fuente.bin` en el menú, en el tercer hueco de fuentes; en el combate, `letra_idioma.bin` (pausa y listas) y
+  `letra_historia_<n>.bin` (lo demás de cada pelea de la historia). Son hojas como las del juego, solo con las letras que se usan: en japonés, 1205 en el menú (130 KB) y de 9 a 34 KB
+  por pelea. Se reservan aparte: en inglés no ocupan nada. El hindi va por sílabas ya compuestas, con códigos de la zona privada. El cirílico del juego está muy separado y se hace también.
+- El japonés se parte entre letras, no por espacios (`idiomas_textos.py` y `trozos` de `guia.rs`, con la misma regla).
+- Arreglado de paso: los subtítulos «PS2» de los idiomas salían en una sola línea; y «Volver al juego» de Dragon Sim, hueco.
+- `mods::iniciar` se llama ahora antes de leer el traspaso: el guion de la historia se abría sin mirar los mods, así que uno que lo cambiase tampoco habría valido.
+- **Se hacen** con `sh generar_todo.sh idiomas`, de `MenuPSP/Idiomas/<código>/*.txt`: ahí solo va la suma del texto inglés y la traducción, nada del disco. El japonés y el hindi
+  necesitan Yu Gothic y Nirmala UI, que trae Windows, o las Noto equivalentes.
+
+## El conversor de Windows, en ocho idiomas y con la página «Online» (30-12-2026, escrito por Claude a petición del usuario; área: conversor)
+
+- **Idiomas**: inglés, español, portugués, japonés, alemán, francés, ruso e hindi. Sale en el de Windows y se cambia con el botón de arriba o con la L. Los textos, en `Conversor/idiomas/<código>.txt`;
+  `comprobar.py` mira que no falte ninguno. Los leen la ventana (`lengua.c`) y `convertir.py --idioma`. **Traducciones de Claude: sin revisar por hablantes nativos.**
+- **Letras** (`rotulos.c`): las dibuja Windows, porque la fuente del juego solo tiene ASCII. Se parten y se encogen solas; antes los textos largos se cortaban.
+- **Online**: los pasos y un botón que instala aemu en la PSP (`convertir.py online`, con `Online/instalar_aemu.py`). Propone el wifi del PC, y pregunta.
+- **`Conversor/empaquetar.sh`**, nuevo: monta el programa entero. No había nada para hacerlo. Mínimo, 32 bits para la ventana: el código del juego guarda punteros en `u32`.
+- Arreglado: `conversor.ico` había perdido 9 bytes en alguna copia y no compilaba; y con el controlador de AMD la ventana salía en blanco hasta cambiarla de tamaño. El primer arranque se dibujaba a baja resolución: ahora también usa OpenGL.
+- Probado en Windows: las ocho ventanas y sus páginas, el instalador de aemu en tarjetas simuladas (ARK y PRO) y el primer arranque desde el disco. Una conversión completa se paró a petición del usuario en el paso 279 de 280, sin
+  errores hasta ahí: **el final (ordenar, empaquetar y copiar a la PSP) está sin probar con estos cambios.**
+
+## aemu, incluido en el proyecto (30-12-2026, escrito por Claude a petición del usuario; área: red)
+
+- **Primera partida de verdad entre una PSP-1000 (ARK) y PPSSPP**, por un servidor público: más de 1280 actualizaciones sin separarse, 3571 KB libres y la CPU a 333 MHz con el wifi encendido.
+  Con el servidor en Francia (520 ms de ida y vuelta) iba a tirones; con el de Brasil, el usuario dice que funciona.
+- `Online/aemu/`: los programas de aemu 2026-11-15 sin cambios, con su licencia (GPL-3.0 o posterior), sus fuentes y los créditos (`CREDITOS.md`).
+- `sh generar_todo.sh juntar` (y `todo`) lo deja en `RESULTADO/aemu_para_la_tarjeta`; `WIFI=<wifi> sh generar_todo.sh aemu E:` lo instala en la tarjeta sin perder los plugins que haya.
+- El servidor de una instalación nueva está en `Online/servidor.txt`. Los dos jugadores necesitan el mismo, y cerca de los dos: cada botón pasa por él.
+
+## «Map Quality» y los 35 mapas ligeros (30-12-2026, escrito por Claude a petición del usuario; área: escenario, menú)
+
+- **Map Quality** (PSP Settings > Video): High, los mapas de siempre; Low, los de `data/stages_low/`, para dejar sitio al Online en una PSP-1000. De serie, High. No toca el preset ni «Quality».
+- **Qué cambia**: solo `e<NN>_mapa.bin` y sus paquetes de texturas. Colisiones, objetos y caminos son los mismos archivos: entre dos PPSSPP, uno en High y otro en Low, World Tournament,
+  1249 actualizaciones iguales con mandos al azar.
+- **Cómo se hacen** (`Scripts/mapas_ligeros`, o `sh generar_todo.sh mapas-ligeros`): texturas de 16 KB o más, a la mitad de ancho y de alto con paleta nueva; mallas por Blender 5.3
+  (`ciudad_blender.py`, 3 px de forma, 8 de textura y 40 de color), que quita en torno a un 10 % (de casi nada en Wasteland - Night a un 27 % en Planet Namek): las del juego ya van justas. Lo lejano, en sectores, como en City Ruins.
+- **Memoria libre con el mapa cargado, en PPSSPP**: World Tournament, de 1108 a 4049 KB; Hyperbolic Time Chamber, de 1615 a 4641; el que menos deja en Low, Planet Namek, 3837.
+- La carga los elige en `datos/lector_esc.rs`; `escenario.rs` y los exportadores del equipo de escenarios no se han tocado. Si falta un ligero, se usa el normal; un mod del jugador va por delante.
+- Los 35, vistos en PPSSPP al empezar la pelea, High y Low lado a lado. Simulador, 602 de 602. **Sin medir en la PSP real, ni con aemu cargado.**
+
+## «PSP Settings», en la primera página de Options (30-12-2026, escrito por Claude a petición del usuario; área: menú)
+
+- Estaba dentro de Controller, que se queda solo con Control Type y Default. Las filas de la primera página van un poco más juntas para que quepa.
+- `view_b.c` buscaba los textos de la ventana con una suma que daba la vuelta en las pruebas del PC: arreglado, y las 13 de `prueba_opciones` pasan. En la PSP no cambia nada.
+- Visto en imágenes del PC, con las transiciones. Sin ver en PPSSPP ni en la consola.
+
 ## El fondo del escenario, por debajo de la música, y la canción elegida suena en las peleas (30-12-2026, escrito por Claude a petición del usuario; área: sonido, menú)
 
 - **El ambiente sonaba más fuerte que la música**: `StgAmb_SetBgmVolume` (0x2435C0) multiplica por 0,1 y `volumen_ambiente` no lo hacía. En City Ruins, de -2,5 a unos -18 dB; la música,

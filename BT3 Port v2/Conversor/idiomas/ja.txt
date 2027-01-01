@@ -1,0 +1,398 @@
+# 日本語. Una pareja por texto: «> inglés», que no se toca (es la clave), y «< traducción». \n es un salto de línea y | también, en los avisos del progreso.
+# Los %s, %d, %ls... tienen que ser los mismos y en el mismo orden. Se comprueba con: python3 Conversor/idiomas/comprobar.py
+
+> A file is missing: %ls\n\nClose the converter and open it again.
+< ファイルが見つかりません: %ls\n\nコンバーターを閉じて、もう一度開いてください。
+
+> I can't start the converter's engine.\nExtract the whole ZIP first, then open the .exe.
+< 変換エンジンを起動できません。\n先にZIPをすべて展開してから、.exeを開いてください。
+
+> Stopped. Nothing is lost: choose Convert\nand it will carry on from here.
+< 停止しました。途中までの分は残っています。\n「変換」を選ぶと、ここから続けます。
+
+> PS2 disc (ISO, or SLUS_216.78 in its folder)
+< PS2ディスク（ISO、またはフォルダー内のSLUS_216.78）
+
+> All files
+< すべてのファイル
+
+> Choose your PS2 disc image, or drop it here.
+< PS2のディスクイメージを選ぶか、ここにドロップしてください。
+
+> Ready! Choose Convert.\nPSP found: it will be copied to %s
+< 準備完了！「変換」を選んでください。\nPSPを検出しました。コピー先: %s
+
+> Ready! Choose Convert.\nIt will be saved on this PC.
+< 準備完了！「変換」を選んでください。\nこのPCに保存されます。
+
+> Ready! Choose Convert.\nConnect your PSP now to copy it there too.
+< 準備完了！「変換」を選んでください。\n今PSPを接続すれば、PSPにもコピーします。
+
+> That's a memory card. Choose a folder on your PC:\nthe game is copied to the PSP by itself.
+< それはメモリーカードです。PCのフォルダーを選んでください。\nゲームはPSPへ自動でコピーされます。
+
+> The game will be saved to\n%s
+< ゲームの保存先:\n%s
+
+> Choose a folder on your PC, not on a card.
+< カードではなく、PCのフォルダーを選んでください。
+
+> Temporary files will go to\n%s
+< 一時ファイルの保存先:\n%s
+
+> Loading the menu from your disc...\n%s
+< ディスクからメニューを読み込んでいます...\n%s
+
+> Cancel
+< キャンセル
+
+> The game is made and kept on your PC here (you can change it):\n%s
+< ゲームはPCのここに作成・保存されます（変更できます）:\n%s
+
+> Choose your own Budokai Tenkaichi 3 disc\n(PS2, USA), as an ISO or a folder.
+< お持ちのBudokai Tenkaichi 3のディスク\n（PS2、USA版）を、ISOかフォルダーで選んでください。
+
+> Your PS2 disc:\n%s
+< PS2ディスク:\n%s
+
+> Not copying to the PSP.\nChoose this to turn it back on.
+< PSPにはコピーしません。\nこれを選ぶと元に戻ります。
+
+> PSP found! The game will be copied to\n%s
+< PSPを検出しました！ゲームのコピー先:\n%s
+
+> No PSP found. Connect it by USB, or put its\ncard in a reader, and it's detected by itself.
+< PSPが見つかりません。USBで接続するか、カードをリーダーに入れてください。自動で検出します。
+
+> Open the folder with the finished game.\nRight-click anywhere for more options.
+< 完成したゲームのフォルダーを開きます。\n右クリックでその他のオプションを表示します。
+
+> Stop converting? What's already done is kept, and it will carry on from there next time.
+< 変換を中止しますか？終わった分は残り、次回はそこから続けます。
+
+> There's nothing to open yet.\nChoose Convert first.
+< まだ開くものがありません。\n先に「変換」を選んでください。
+
+> Connect your PSP by USB and choose Install aemu.
+< PSPをUSBで接続し、「aemuを入れる」を選んでください。
+
+> This PC uses the Wi-Fi "%ls". Is it the one your PSP uses?\n\nIt has to be a 2.4 GHz network.
+< このPCはWi-Fi「%ls」を使っています。PSPも同じWi-Fiですか？\n\n2.4 GHzのネットワークが必要です。
+
+> Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.
+< PS2版Budokai Tenkaichi 3（USA版）。\nここにファイルをドロップすることもできます。
+
+> On the PC, open PPSSPP 1.20.1 or later. In Settings > Networking, turn on networking and choose this ad hoc server: %ls
+< PCでPPSSPP 1.20.1以降を開き、「設定」>「ネットワーク」でネットワークを有効にして、このアドホックサーバーを選びます: %ls
+
+> PSP: you need custom firmware (ARK or PRO) and a 2.4 GHz Wi-Fi network. In Settings > Network Settings > Infrastructure Mode, create the connection and test it. If your Wi-Fi uses WPA2, turn on WPA2 Support in ARK first.
+< PSP: カスタムファームウェア（ARKまたはPRO）と2.4 GHzのWi-Fiが必要です。「設定」>「ネットワーク設定」>「インフラストラクチャーモード」で接続を作り、テストしてください。WPA2のWi-Fiなら、先にARKのWPA2 Supportをオンにします。
+
+> Connect the PSP by USB and choose Install aemu. It takes the PSP's ad hoc mode over the internet. Then restart the PSP.
+< PSPをUSBで接続し、「aemuを入れる」を選びます。PSPのアドホック通信をインターネット経由にします。その後、PSPを再起動してください。
+
+> In the game: 1P VS 2P > Online. One player chooses Create Room and tells the code to the other, who writes it in Room and chooses Join Room.
+< ゲーム内で 1P VS 2P > Online を選びます。一人がCreate Roomを選んでコードを伝え、もう一人はRoomにコードを入力してJoin Roomを選びます。
+
+> Both players need the same version of the game and the same server. The closer it is to both, the better.
+< 二人とも同じバージョンのゲームと同じサーバーが必要です。サーバーは二人に近いほど快適です。
+
+> Play online: PSP and PPSSPP
+< オンラインで遊ぶ: PSPとPPSSPP
+
+> aemu is by Coldbird, Kethen and contributors (GPL-3.0 or later). Thank you!
+< aemuの作者: Coldbird、Kethen、協力者の皆さん（GPL-3.0以降）。ありがとうございます！
+
+> Install aemu
+< aemuを入れる
+
+> Back
+< 戻る
+
+> Also make a ZIP file
+< ZIPファイルも作る
+
+> Start over (redo everything next time)
+< 最初からやり直す（次回すべて作り直す）
+
+> Folder for temporary files...
+< 一時ファイル用のフォルダー...
+
+> Copy to the PSP when it's connected
+< PSPが接続されていればコピーする
+
+> Music
+< 音楽
+
+> Full screen
+< 全画面表示
+
+> Language
+< 言語
+
+> It's still converting. Close anyway? What's already done is kept.
+< まだ変換中です。閉じてもよろしいですか？終わった分は残ります。
+
+> Select Your ISO
+< ISOを選ぶ
+
+> Found it! Loading the menu...\n%s
+< 見つかりました！メニューを読み込んでいます...\n%s
+
+> The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept.
+< コンバーターを終了しました（エラー %lX、位置 %p）。\nもう一度開いてください。変換した分は残っています。
+
+> Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there.
+< ファイルが足りません。ZIPをすべてフォルダーに展開し、そこから.exeを開いてください。
+
+> Loading the menu from your disc...
+< ディスクからメニューを読み込んでいます...
+
+> Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.
+< Budokai Tenkaichi 3のISOを探しています...\nクリックして選ぶこともできます。
+
+> Choose your Budokai Tenkaichi 3 disc image (PS2, USA)
+< Budokai Tenkaichi 3のディスクイメージを選択（PS2、USA版）
+
+> Choose your work folder: the PSP game is made and kept there
+< 作業フォルダーを選択: PSP用ゲームはここに作成・保存されます
+
+> Choose your PSP or its memory card
+< PSPまたはそのメモリーカードを選択
+
+> Choose a folder for the temporary files
+< 一時ファイル用のフォルダーを選択
+
+> Work Folder
+< 作業フォルダー
+
+> PS2 Disc Image
+< PS2ディスク
+
+> Find PSP
+< PSPを探す
+
+> Convert
+< 変換
+
+> Open Result
+< 結果を開く
+
+> I can't find that disc image or folder.
+< そのディスクイメージまたはフォルダーが見つかりません。
+
+> This isn't Budokai Tenkaichi 3 for PS2 (USA). The converter needs the disc SLUS-21678.
+< PS2版Budokai Tenkaichi 3（USA版）ではありません。ディスクSLUS-21678が必要です。
+
+> This disc is a different version or is incomplete. The converter needs the USA disc, SLUS-21678.
+< このディスクは別のバージョンか、不完全です。USA版のディスクSLUS-21678が必要です。
+
+> That file isn't a disc image I can read. Use an ISO of your PS2 disc, or its folder.
+< このファイルは読み込めるディスクイメージではありません。PS2ディスクのISOか、そのフォルダーを使ってください。
+
+> %s on this disc is damaged.
+< このディスクの%sが壊れています。
+
+> Reading your disc...
+< ディスクを読み込んでいます...
+
+> Getting the game's menu ready...
+< ゲームのメニューを準備しています...
+
+> Ready!
+< 完了！
+
+> Something went wrong in %s: %s
+< %sで問題が発生しました: %s
+
+> The disc image ends too soon: it's damaged or incomplete.
+< ディスクイメージが途中で終わっています。壊れているか不完全です。
+
+> %s.bin came out wrong. Run it again.
+< %s.binが正しく作られませんでした。もう一度変換してください。
+
+> Not enough free space (%s): it needs %.1f GB and there are %.1f GB.
+< 空き容量が足りません（%s）。必要: %.1f GB、空き: %.1f GB
+
+> The PSP programs inside the converter are damaged. Download it again.
+< コンバーター内のPSP用プログラムが壊れています。もう一度ダウンロードしてください。
+
+> The loading pictures don't fit: %d bytes instead of %d.
+< ロード画面の画像が合いません: %dバイト（正しくは%dバイト）
+
+> I can't find the PSP folder. Connect the PSP or its memory card and try again.
+< PSPフォルダーが見つかりません。PSPかメモリーカードを接続して、もう一度試してください。
+
+> %s is missing from this disc image or folder.
+< このディスクイメージまたはフォルダーに%sがありません。
+
+> The game is being saved on the PSP card itself. Choose a folder on your PC in Work Folder; it's copied to the PSP by itself.
+< ゲームの保存先がPSPのカードになっています。「作業フォルダー」でPCのフォルダーを選んでください。PSPへは自動でコピーされます。
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Delete the BT3 working files folder in PSP/GAME on the card and try again.
+< PSPのカードに%.1f GBの空きが必要ですが、%.1f GBしかありません。カードのPSP/GAMEにあるBT3 working filesフォルダーを削除して、もう一度試してください。
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Make some room, or right-click and turn off the copy to the PSP.
+< PSPのカードに%.1f GBの空きが必要ですが、%.1f GBしかありません。空きを増やすか、右クリックでPSPへのコピーをオフにしてください。
+
+> Getting the game data from your ISO...
+< ISOからゲームデータを取り出しています...
+
+> Converting the characters and stages...
+< キャラクターとステージを変換しています...
+
+> Converting the stages...|%d of %d
+< ステージを変換しています...|%d / %d
+
+> Converting the characters...|%d of %d
+< キャラクターを変換しています...|%d / %d
+
+> Converting the sounds and effects...|%d of %d
+< サウンドとエフェクトを変換しています...|%d / %d
+
+> Finishing the menus, music and movies...
+< メニュー、音楽、ムービーを仕上げています...
+
+> Putting everything in its folder...
+< ファイルを整理しています...
+
+> Putting everything in its folder...|%d of %d
+< ファイルを整理しています...|%d / %d
+
+> Making the light shadows...|%d of %d
+< 軽い影を作成しています...|%d / %d
+
+> Making the light stages...|%d of %d
+< 軽いステージを作成しています...|%d / %d
+
+> Translating the game...|%d of %d
+< ゲームを翻訳しています...|%d / %d
+
+> Packing the characters...|%d of %d
+< キャラクターをまとめています...|%d / %d
+
+> %d files are missing, the first one is %s. Run it again; if it keeps happening, right-click and choose Start over.
+< ファイルが%d個足りません。最初の一つ: %s。もう一度変換してください。続くようなら、右クリックして「最初からやり直す」を選んでください。
+
+> Making the ZIP file...
+< ZIPファイルを作っています...
+
+> The game is converted and saved on your PC, but copying it to the PSP failed (%s). Check the card and choose Convert again: it only copies what's missing.
+< ゲームは変換してPCに保存しましたが、PSPへのコピーに失敗しました（%s）。カードを確認して、もう一度「変換」を選んでください。足りない分だけコピーします。
+
+> Done in %d minutes!|It's on your PSP: open it from Game.
+< %d分で完了しました！|PSPに入っています。「ゲーム」から開いてください。
+
+> Done in %d minutes!|%d files, %.1f GB
+< %d分で完了しました！|ファイル%d個、%.1f GB
+
+> Checking what your PSP already has...
+< PSPにあるファイルを確認しています...
+
+> Removing the old loose files from your PSP...|%d of %d
+< PSPから古いファイルを削除しています...|%d / %d
+
+> Copying the game to your PSP...|%d of %d MB
+< ゲームをPSPにコピーしています...|%d / %d MB
+
+> Copying the game to your PSP...|%d of %d MB, %d min left
+< ゲームをPSPにコピーしています...|%d / %d MB、残り%d分
+
+> Installing aemu on your PSP...
+< PSPにaemuを入れています...
+
+> aemu is installed. Write the name of your Wi-Fi in the file that opens, save it and restart the PSP.
+< aemuを入れました。これから開くファイルにWi-Fiの名前を書いて保存し、PSPを再起動してください。
+
+> aemu is installed (Wi-Fi: %s). Eject the PSP from Windows and restart it.
+< aemuを入れました（Wi-Fi: %s）。WindowsでPSPを取り外してから、再起動してください。
+
+> aemu is installed (Wi-Fi: %s). In the Recovery Menu, turn off Memory Stick Speedup and the ISO cache.
+< aemuを入れました（Wi-Fi: %s）。Recovery MenuでMemory Stick SpeedupとISOキャッシュをオフにしてください。
+
+> Windows says: %s
+< Windowsからのメッセージ: %s
+
+> the game on this PC
+< このPCのゲーム
+
+> the working folder
+< 作業フォルダー
+
+> the ZIP file
+< ZIPファイル
+
+> the game on your PSP
+< PSPのゲーム
+
+> Also make an ISO file
+< ISOファイルも作る
+
+> Customize
+< カスタマイズ
+
+> Icon
+< アイコン
+
+> Splash art
+< スプラッシュアート
+
+> Background
+< 背景
+
+> Menu music
+< PSPメニューの音楽
+
+> Menu video
+< PSPメニューの動画
+
+> The game's own
+< ゲームのものを使う
+
+> My own file...
+< 自分のファイル...
+
+> None
+< なし
+
+> The PSP will show nothing there.\nChoose Convert to make the game like this.
+< PSPはそこに何も表示しません。\n「変換」を選ぶと、この設定でゲームを作ります。
+
+> The game's own will be used.\nChoose Convert to make the game like this.
+< ゲームのものを使います。\n「変換」を選ぶと、この設定でゲームを作ります。
+
+> This file will be used. Choose Convert to make the game with it:\n%s
+< このファイルを使います。「変換」を選ぶと、これでゲームを作ります:\n%s
+
+> Pictures
+< 画像
+
+> Music, or a video with music
+< 音楽、または音楽入りの動画
+
+> Videos
+< 動画
+
+> Choose the icon (144 x 80)
+< アイコンを選んでください (144 x 80)
+
+> Choose the splash art (310 x 180; it can be transparent)
+< スプラッシュアートを選んでください (310 x 180、透過も可)
+
+> Choose the background (480 x 272)
+< 背景を選んでください (480 x 272)
+
+> Choose the music (the first 29 seconds are used)
+< 音楽を選んでください (最初の29秒を使います)
+
+> Choose the video (the first 12 seconds are used)
+< 動画を選んでください (最初の12秒を使います)
+
+> I can't use this file: %s\nChoose another one, or the game's own.
+< このファイルは使えません: %s\n別のファイルか、ゲームのものを選んでください。
+
+> Making the ISO file...
+< ISOファイルを作っています...
+
+> the ISO file
+< ISOファイル

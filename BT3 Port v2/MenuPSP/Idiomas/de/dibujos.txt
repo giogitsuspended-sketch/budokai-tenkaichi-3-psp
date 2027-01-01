@@ -1,0 +1,161 @@
+# Lo que se redibuja en las pantallas: archivo(s) de menu/ (sin «a01» ni «_s01»), sección.textura, alto de cada fila (y x lo que puede ocupar a lo ancho, si es más que lo del disco), i (izquierda) o c (centro), estilo de
+# las letras (dibujos_idioma.py; con /, en cursiva) y el texto de cada fila, separados por |; vacío: se queda como está.
+c1 8.0,8.1 32 i claro |||Kampfeinstellungen
+c1 8.2,8.3 32 i claro Einzelkampf|Teamkampf|DP-Kampf
+c1 13.0,13.1 32 i claro Dauer|CPU-Stufe|Schiedsrichter|Verwandlungen|Karten|:Standard
+c1 14.1 64 c azul Kampfeinstellungen
+c1 16.0,16.1 32 c claro Sehr schwach|Schwach|Mittel|Stark|Sehr stark
+c1 17.0,17.1 32 c claro EIN|AUS
+c1 17.2,17.3 32 c claro 1P:EIN|1P:AUS
+c1 17.4,17.5 32 c claro 2P:EIN|2P:AUS
+c1 18.0,18.1 32 c claro Rinderteufel||Kaioshin||Sprecher 1|Sprecher 2|Sprecher 3
+c1 24.1 64 i titulo Duellmenü
+c2 6.0 32 c claro/ START drücken
+c2 8.0,8.1 32 c claro Neues Spiel|Fortsetzen
+c3 5.0,5.1 32 i claro Welttournee|Frei|Weltturnier|Großes Turnier|Cell-Spiele|Jenseitsturnier|Yamchu-Spiel|
+c3 9.0 64 i claro Weltturnier|Großes Weltturnier|Cell-Spiele|Jenseitsturnier
+c3 9.1 64 i claro Yamchu-Spiel
+c3 13.1 32 i claro Kämpfe|Sieg|Finalist
+c3 22.1 64 i titulo Dragon-Welttournee
+c4 3.6,3.7 32 c claro Dragon-Sim|Mission 100|Survival|Disc-Fusion||||
+c4 4.1 64 i titulo Ultimativer Kampf
+c5 3.1 64 i titulo Evolution Z
+c5 5.0,5.1 32 i claro Anpassen|Laden|Was ist Evolution Z?
+c6 4.3,5.3 32 i claro Zufall|
+c6 13.0 32 c azul Lautstärke: Musik
+c6 13.1 32 c azul Lautstärke: Stimmen
+c6 14.0,14.2 32 c claro EIN|AUS|Speichern|Laden|Stereo|Mono|Englisch|Japanisch
+c6 14.1,14.3 32 c claro ||Normal|Eigene|Einfach
+c6 16.0,16.2 32 i claro Speichern|Bildschirm|Ton|Controller|Kamera|Wackeln|Bild anpassen|Lautsprecher
+c6 16.1,16.3 32 i claro Lautstärke|Musik|Stimmen|Steuerungstyp|Vibration
+c6 18.1 64 i titulo Optionen
+c6 18.2 64 i titulo Bildschirm
+c6 18.3 64 i titulo Ton
+c6 18.4 64 i titulo Musik
+c6 18.5 64 i titulo Controller
+c6 27.0,27.1 32x150 i claro ENDE|Standard
+c7,c8,c9,ca,cb 6.0 32 i color 1. Runde|2. Runde|3. Runde|Halbfinale|
+c7,c8,c9,ca,cb 6.1 128 c color Frei
+c7,c8,c9,ca,cb 32.0 128 c brillo Ausgeschieden|Sieg
+c7 27.0 32 i color Weltturnier
+c7 27.1 128 c color Weltturnier
+c8 27.0 32 i color Großes Weltturnier
+c8 27.1 128 c color Großes Weltturnier
+c9 27.0 32 i color Cell-Spiele
+c9 27.1 128 c color Cell-Spiele
+ca 27.0 32 i color Jenseitsturnier
+ca 27.1 128 c color Jenseitsturnier
+cb 27.0 32 i color Yamchu-Spiel
+cb 27.1 128 c color Yamchu-Spiel
+cc 8.0,8.1 32 i claro Passwörter|Replays|Kämpfer|
+cc 9.1 64 i titulo Datenzentrum
+cd 9.1 32 c azul Schwierigkeit
+cd 9.2,9.3 32 c claro Leicht|Normal|Schwer|
+cd 9.4,9.5 32 c claro Kapitel wählen|Stufe wählen
+cd 9.6 32x250 c todo Saiyajin-Saga|Freezer-Saga|Cyborg-Saga|Majin-Buu-Saga|Spezial-Saga|Dragon-Ball-GT-Saga|Dragon-Ball-Saga|Was-wäre-wenn-Saga
+cd 9.7 32 c todo Abspann|
+cd 9.8 32x100 i todo Geschafft
+cd 11.1 64 i titulo Dragon-Geschichte
+ce 5.1 64 i titulo Training
+ce 5.2 64 i titulo Lektionen
+ce 5.3 64 i titulo Übung
+ce 8.0 64 i titulo Einfach|Mittel|Schwer|
+ce 9.0,9.4 32 i claro Lektionen|Übung
+ce 9.1,9.5 32 i claro Einzeln|Team
+ce 9.2,9.6 32 i claro Einfach|Mittel|Schwer|
+d0 4.1 64 i titulo Kämpfer
+d0 8.0,8.1 32 i claro Profil|Stimme hören|Chi-Chis Meinung|Modell ansehen
+d0 10.0 64 c azul Kämpfer
+d1 2.0 32x250 c todo Saiyajin-Saga
+d1 2.1 64x272 c fino Gemeinsamer Feind|Gokus stille Wut|Die Entscheidungsschlacht|
+d2 2.0 32x250 c todo Freezer-Saga
+d2 2.1 64x272 c fino Super-Saiyajin?!|Freezers ultimative\Verwandlung!|Besiege Freezer!|Der legendäre Super-Saiyajin
+d3 2.0 32x250 c todo Cyborg-Saga
+d3 2.1 64x272 c fino Wütender Cyborg|Vegetas Neugier|Der perfekte Körper|Die Cell-Spiele beginnen
+d3 2.2 64x272 c fino Gohan explodiert!|Der letzte Kampf|Frieden in der Zukunft|
+d4 2.0 32x250 c todo Majin-Buu-Saga
+d4 2.1 64x272 c fino Schicksalskampf:\Goku gegen Vegeta|Abschied vom\stolzen Krieger|Die letzte Fusion|Kampf ums Universum
+d4 2.2 64x272 c fino Abschluss
+d5 2.0 32x250 c todo Spezial-Saga
+d5 2.1 64x272 c fino Allein in den letzten Kampf|Der Stärkste der Welt|Endkampf um die Erde|Super-Saiyajin Goku
+d5 2.2 64x272 c fino Zerstört den Makyo-Stern|Der Stärkste gegen\den Stärksten|Duell der Krieger|Ultimativer Kampf!\Drei Super-Saiyajin
+d5 2.3 64x272 c fino Der legendäre Super-Saiyajin|Lodere!\Der brennende Kampf|Krise der Galaxis|Ich beschütze die Erde!
+d5 2.4 64x272 c fino Gefährliches Duo!\Der Krieger schläft nie|Das unschuldige Monster|Fusion!\Goku und Vegeta|Drachenfaust!\Wenn nicht Goku, wer?
+d6 2.0 32x250 c todo Dragon-Ball-GT-Saga
+d6 2.1 64x272 c fino Das unsterbliche Monster|Der ultimative Cyborg|Sonnenkrieger:\6000 Grad!|Ultimativer Super-Gogeta
+d6 2.2 64x272 c fino Rettung durch ein Wunder!
+d7 2.0 32x250 c todo Dragon-Ball-Saga
+d7 2.1 64x272 c fino Decke gegen Boden|Kampf im Quittenturm|Goku schlägt zurück|Pinguindorf
+d8 2.0 32x250 c todo Was-wäre-wenn-Saga
+d8 2.1 64x272 c fino Traumduell!\Goku gegen Arale|Der liebevolle Cyborg|Kampf der Galaxis|Unerwartete Hilfe
+d9 3.0,3.1 32 c claro Bestätigen|Abbrechen|Erklärung|
+db 23.1,23.2 32 c fino Weiterspielen|Z-Items ansehen|Beenden|
+dc 2.1 64 i titulo Rangliste
+dc 3.19 128 c color/ Neuer Gegner!!
+dd 2.1 64 i titulo Etappen
+dd 3.6 32 c color ENDE|Start
+dd 3.7 64 i color/ Neuer Rekord|Neuer Rekord!
+dd 3.15 32 i claro/ Zeit|Punkte|Z-Punkte|Besiegt
+c1_2 6.0 64x340 c claro Ödland - Tag|Felsgebiet - Tag|Planet Namek|Sterbendes Namek
+c1_2 6.1 64x380 c claro Weltturnier - Tag|Gottes Palast|Cell-Spiele - Abend|Welt der Kaioshin
+c1_2 6.2 64x340 c claro Raum von Geist und Zeit|Stadtruinen - Tag|Bergstraße - Tag|Inseln
+c1_2 6.3 64 c claro |Planet - Nacht|Gletscher|Zerstörte Erde
+c1_2 6.4 64 c claro Weltraum|Pinguindorf|Hölle|Wüste - Tag
+c1_2 6.5 64 c claro Königsschloss|Muscle Tower|Berg Paozu|Ödland - Abend
+c1_2 6.6 64x380 c claro Ödland - Nacht|Felsgebiet - Abend|Felsgebiet - Nacht|Weltturnier - Abend
+c1_2 6.7 64x340 c claro Cell-Spiele - Tag|Stadtruinen - Abend|Stadtruinen - Nacht|Wüste - Abend
+c1_2 6.8 64 c claro Wüste - Nacht|Bergstraße - Abend|Planet - Abend|Zufall
+c1_2 28.0,28.1 32 c claro Normal|Eigene 1|Eigene 2|Eigene 3
+c1_2 36.0,36.1 32 c claro/ ENDE
+c1_2 48.0 32 c azul Farbe wählen
+c1_2 48.1 32 c azul Team wählen
+c1_2 49.0 32 c vivo Farbe wählen
+c1_2 49.1 32 c vivo Team wählen
+c1_2 55.1 64 i titulo Karten
+c1_2 55.2 64 i titulo Musik
+c2_2 5.0,6.0 32 i claro Dragon-Geschichte|Ultimativer Kampf|Welttournee|Duell|Dragon Net Battle|Evolution Z|Training|Datenzentrum
+c2_2 5.1,6.1 32 i claro Kämpfer|Optionen||
+c2_2 23.1 64x300 i titulo Hauptmenü
+c4_2 8.1 64 i titulo Mission 100
+c4_2 9.1 64x260 i titulo Survival
+c4_3 4.8 32 i color/ Gesundheit|Max. COMBO|Max. Schaden|Besiegt|Bonus|||
+c4_3 4.13 64 c color/ Neues Z-Item!
+c4_3 4.41,4.42 32 c claro/ Ja|Nein
+c4_3 4.43 64 c color/ In Z-Punkte!
+c4_3 8.1 64 i titulo Dragon-Sim
+c4_5 2.6 64 c color/ Verlauf
+c4_5 2.7 64 c halo/ Verlauf
+c4_5 2.8 64 i color/ So spielt man Dragon-Sim
+c4_5 2.18,2.19 32 i claro Start|Verlauf|Erklärung|
+c4_6 4.1 64x330 i titulo Disc-Fusion
+c5_2 3.0,3.1 32 i claro Items tauschen|Liste
+c5_2 14.0 32 i claro Alle|Werte|Fähigkeit|Strategie
+c5_2 20.1 64 i titulo Laden
+c5_2 28.0,28.1 32 c claro Ja|Nein|Erklärung|
+c5_3 4.0,4.1 32 i claro Ausrüsten|Passwort|Punkte verteilen|
+c5_3 4.2,4.3 32 c claro Eigene 1|Eigene 2|Eigene 3|Z-Punkte verteilen
+c5_3 6.0 20 i claro/ Spezial|Angriff|Abwehr|Ki|Blast|
+c5_3 6.1 32 i claro Typ|||
+c5_3 11.0 32 i claro |Limit
+c5_3 11.1 128 c claro Limit erhöht!
+c5_3 11.2 32 i claro Z-Punkte nutzen|Z-Punkte des Kämpfers
+c5_3 30.0 64 c claro Tauschen|Erklärung|Eins ablegen|Alle ablegen
+cc_2 4.0 20 i claro/ Spezial|Angriff|Abwehr|Ki|Blast|
+cc_2 4.2,4.3 32 d claro Z-Items|Passwort|Daten löschen|
+cc_2 4.4 64 i titulo Kämpfer
+cc_3 2.2,2.3 64 c claro OK|Ende|Groß|Klein
+cc_3 2.6 64 c titulo Passwort
+cc_3 4.2 64 i color Registrierung
+cc_3 4.3 128 c color Ein Krieger erscheint!
+cc_4 4.0 32 c claro Nummer|||
+cc_4 4.2,4.3 32 c claro Ansehen|Speichern
+cc_4 4.5 64 c vivo KEINE DATEN
+cc_4 4.6 64 c color Replays
+cd_3 3.0 32 i claro Erhaltene Z-Punkte|Z-Punkte gesamt
+pausa 0 32 c color 1P PAUSE|2P PAUSE|BEENDEN?|CPU-Optionen
+pausa 79 32 i color Lektion
+c1 25/3.0,25/3.1 32 c claro Ja|Nein
+c5_3 38/3.0 64 c color Passwort
+c7 42/4.0 64x420 i claro Neue Figur!|Neue Karte!|Neues Item!|Z-Punkte erhalten!
+c7 42/4.1 64x420 i claro Neues Kapitel!|Neuer Kampf!|Ein Dragonball!|
+rotulo 1 32 c claro/ START drücken

@@ -9,6 +9,7 @@
 
 #include "archivos.h"
 #include "fondo.h"
+#include "idioma.h"
 #include "mods.h"
 #include "paquete.h"
 #include "rutas.h"
@@ -53,12 +54,15 @@ void Archivos_Ruta(char *ruta, u32 tam, const char *nombre)
         Rutas_De(ruta, tam, sRaiz, nombre);
 }
 
-/* Lo mismo, y qué trozo de él es: puede estar en un paquete (paquete.h). */
-static void sitio(char *ruta, u32 tam, const char *nombre, Trozo *t)
+/* Lo mismo, y qué trozo de él es: puede estar en un paquete (paquete.h). 1 si es de un mod. */
+static s32 sitio(char *ruta, u32 tam, const char *nombre, Trozo *t)
 {
     t->desde = t->tam = 0;
-    if (!Mods_Ruta(ruta, tam, nombre) && !Paquete_Menu(ruta, tam, nombre, t))
+    if (Mods_Ruta(ruta, tam, nombre))
+        return 1;
+    if (!Paquete_Menu(ruta, tam, nombre, t))
         Rutas_De(ruta, tam, sRaiz, nombre);
+    return 0;
 }
 
 static u32 palabra(const u8 *p, u32 n)
@@ -165,14 +169,17 @@ static u8 *cargar(const char *nombre, void *buf, u32 esperado, u32 *tam_leido)
 {
     char ruta[sizeof sRaiz + 48];
     u8 *destino = NULL;
-    s32 r, reintentos;
+    s32 r, reintentos, de_mod;
     Trozo t;
 
-    sitio(ruta, sizeof ruta, nombre, &t);
+    de_mod = sitio(ruta, sizeof ruta, nombre, &t);
     for (reintentos = 0;; reintentos++) {
         r = intentar(ruta, &t, buf, esperado, &destino, tam_leido);
-        if (r == LEIDO)
+        if (r == LEIDO) {
+            if (!de_mod && Idioma_Dibujos(nombre, destino, *tam_leido))
+                volcar_cache(destino, *tam_leido);
             return destino;
+        }
         if (r == SIN_MEMORIA)
             Error_Memoria(nombre, *tam_leido);
         if (reintentos == REINTENTOS || (r == NO_VALE && !Archivos_Esperar(0)))

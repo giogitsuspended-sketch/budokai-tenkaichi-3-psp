@@ -18,6 +18,8 @@ void Sala_PonerOnline(s32 online);
 s32 Sala_Correr(void);
 /* Con un 1, y ya cerrada la pantalla: desde el cuadro que viene los dos menús van a la vez. */
 void Sala_Empezar(void);
+/* El escenario de esta pelea si ya se eligió antes de entrar, o -1: se elige después de los personajes. */
+s32 Sala_Mapa(void);
 /* Las dos consolas van a la vez. */
 s32 Sala_Activa(void);
 /* Un cuadro: `mio`, los botones de aquí; par, los de los dos. Espera a los del otro. 0 si se ha perdido. */

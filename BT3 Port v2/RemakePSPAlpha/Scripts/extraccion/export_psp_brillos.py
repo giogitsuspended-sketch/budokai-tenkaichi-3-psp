@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from afs_list import read_id  # noqa: E402
 import bt3tex  # noqa: E402
-from extract_model import members, parse_pmdl, find_texfile, tex0_info  # noqa: E402
+from extract_model import members, parse_pmdl, find_texfile, tex0_info, origen  # noqa: E402
 from export_psp_model import leer_seam  # noqa: E402
 
 PERSONAJES, TEX = 161, 32
@@ -52,6 +52,7 @@ def traje(a):
     ids = sorted(sizes)
     if len(ids) > TEX:
         raise SystemExit("personaje %d, traje %d: %d texturas" % (c, t, len(ids)))
+    ids = [origen(tf, i) for i in ids]
     return bytes(alfa[casilla[i]] if i in casilla and i != sin else 0 for i in ids).ljust(TEX, b"\0")
 
 

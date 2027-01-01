@@ -144,6 +144,9 @@ pub struct Vista {
     pub rota: bool,
     /// Carga 0..1 de una técnica cargable (0x10F..0x111, BtlAct_SuperChargeHandler).
     pub carga_tec: f32,
+    /// Posando (una entrada o una escena de la historia): carga ki en esta actualización, y suelta el estallido.
+    pub posa_carga: bool,
+    pub posa_estallido: bool,
     /// Tipo del ki blast en curso (BtlKiBlast_GetType), o −1.
     pub ki_blast: i8,
     /// Choque 0xFC: ha pulsado el botón pedido (+0xE58 >= 0).
@@ -179,6 +182,13 @@ pub struct Voz {
     pub primera: i16,
     pub cuantas: i16,
     pub espera: f32,
+}
+
+/// ¿Se miran los sonidos en este paso de 60 Hz? Una vez por actualización de 30 Hz, al acabarla. En las escenas y las poses los luchadores no
+/// avanzan y su fase se queda como estaba: en las que empiezan a media pelea, en `en_tick`, y no sonaba nada de ellos. Ahí manda `paso_juego`.
+#[inline(never)]
+pub fn toca_mirar(posando: bool, paso_juego: bool, en_tick: bool) -> bool {
+    if posando { paso_juego } else { !en_tick }
 }
 
 pub struct Sonidos {
@@ -223,7 +233,7 @@ impl Sonidos {
             agua: crate::agua::Agua { hundido: false, superficie: false }, recolocado: false, fijado: false,
             cerca: false, de_cara: false, congelado: false, muerto: false, unk0: 0, flags: 0, tamano: 0, silbido: 0, ya_toco: false, voz: 0,
             carga: 0.0, desvanecido: false, ranura: -1, flags_tec: 0, rapida: false, secuencia: false,
-            arma: false, recibe: false, tec_cargada: false, en_bucle: false, rota: false, carga_tec: 0.0, ki_blast: -1, acierto: false, mudo: false, cuerpo: [0.0; 3], cabeza: [0.0; 3],
+            arma: false, recibe: false, tec_cargada: false, en_bucle: false, rota: false, carga_tec: 0.0, posa_carga: false, posa_estallido: false, ki_blast: -1, acierto: false, mudo: false, cuerpo: [0.0; 3], cabeza: [0.0; 3],
         };
         Sonidos {
             cuadro: 0, historia: false, texto: false, lista: [None; 16], n: 0, tabla: None, ultima: [[0; VOCES]; 2], espera: [[0; VOCES]; 2],
@@ -365,6 +375,13 @@ impl Sonidos {
             v.id = 0xDE;
         }
         self.antes[l] = v;
+        // BtlAct_Action01 (las entradas) y la acción de las escenas (flags 0x101 y 0x102): piden el sonido ellas, sin pasar por la 0x37
+        if v.posa_carga {
+            self.aura(l, &v, 1);
+        }
+        if v.posa_estallido {
+            self.aura(l, &v, 2);
+        }
         if v.congelado {
             return;
         }
@@ -1164,6 +1181,36 @@ mod pruebas {
         s.tocar(&mut f, &OIDO);
         // se paran el bucle y el grito
         assert_eq!(f.parados.len(), 2);
+    }
+
+    #[test]
+    fn cargar_ki_en_una_escena_suena_y_calla_al_acabar() {
+        let mut s = nuevo();
+        let mut f = Falsa::default();
+        let quieto = Vista { id: 0xB, ranura: -1, ..Vista::default() };
+        for _ in 0..5 {
+            s.mirar(0, Vista { posa_carga: true, congelado: true, ..quieto });
+            s.tocar(&mut f, &OIDO);
+        }
+        // el bucle 0x16, una sola vez, y sin el principio (0x15) ni el estallido (0x17)
+        assert_eq!(f.tocados.iter().map(|t| t.1).collect::<Vec<_>>(), [0x16]);
+        assert!(f.parados.is_empty());
+        s.mirar(0, Vista { posa_estallido: true, ..quieto });
+        s.tocar(&mut f, &OIDO);
+        assert_eq!(f.tocados.iter().filter(|t| t.1 == 0x17).count(), 1);
+        assert_eq!(f.parados.len(), 1);
+    }
+
+    #[test]
+    fn en_una_escena_los_sonidos_no_dependen_de_la_fase_de_los_luchadores() {
+        // la fase se queda fija en las escenas, y puede quedarse en cualquiera de las dos: una vez cada dos pasos, siempre
+        for en_tick in [false, true] {
+            let veces = (0..60).filter(|n| toca_mirar(true, n % 2 == 0, en_tick)).count();
+            assert_eq!(veces, 30);
+        }
+        // peleando, al acabar la actualización de los luchadores
+        assert!(toca_mirar(false, true, false) && toca_mirar(false, false, false));
+        assert!(!toca_mirar(false, true, true) && !toca_mirar(false, false, true));
     }
 
     #[test]

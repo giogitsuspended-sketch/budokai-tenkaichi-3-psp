@@ -1,11 +1,15 @@
 #include "versus.h"
 
+#include <stdlib.h>
 #include <string.h>
 
+#include "ajustes.h"
 #include "dib.h"
+#include "idioma.h"
 #include "programa.h"
 #include "sys/heap.h"
 
+#include "letreros.h"
 #include "ajustes_letras_versus.h"
 
 #define ANCHO 512
@@ -34,6 +38,9 @@ s32 Versus_Iniciar(void *entradas[2])
 {
     u32 marca, tex0[2];
     s32 i, x, y;
+    const Letrero *l = LETREROS_VERSUS;
+    const u8 *datos = LETRAS_VERSUS;
+    Letras *otro;
 
     Versus_Acabar();
     for (i = 0; i < 2; i++) {
@@ -56,19 +63,25 @@ s32 Versus_Iniciar(void *entradas[2])
         memcpy(sEntrada[i] + 0x30, tex0, 8);
         memcpy(sEntrada[i] + 0x38, &sPix[i], sizeof sPix[i]);
     }
+    otro = Ajustes_Letras();
+    if (otro != NULL) {
+        l = Letras_Grupo(otro, LETRAS_VERSUS_);
+        datos = Letras_Datos(otro);
+    }
     for (i = 0; i < (s32)(sizeof LETREROS_VERSUS / sizeof LETREROS_VERSUS[0]); i++) {
-        const u8 *letras = LETRAS_VERSUS + LETREROS_VERSUS[i].datos;
-        const s32 marcado = LETREROS_VERSUS[i].textura == 3, ancho = LETREROS_VERSUS[i].ancho;
+        const u8 *letras = datos + l[i].datos;
+        const s32 marcado = l[i].textura == 3, ancho = l[i].ancho;
 
-        if (i == 0 || LETREROS_VERSUS[i].textura != LETREROS_VERSUS[i - 1].textura)
-            memset(sPix[marcado] + 0x60, LETREROS_VERSUS[i].vacio, ANCHO * ALTO);
+        if (i == 0 || l[i].textura != l[i - 1].textura)
+            memset(sPix[marcado] + 0x60, l[i].vacio, ANCHO * ALTO);
         for (y = 0; y < 32; y++)
             for (x = 0; x < ancho; x++) {
-                const s32 ty = LETREROS_VERSUS[i].y + y;
+                const s32 ty = l[i].y + y;
 
                 sPix[marcado][0x60 + (ty / 8 * 32 + x / 16) * 128 + ty % 8 * 16 + x % 16] = letras[y * ancho + x];
             }
     }
+    free(otro);
     return 1;
 }
 
@@ -101,7 +114,7 @@ void *Versus_Texto(const char *texto, s32 *linea)
     p = a.texto[1 + turno];
     *p++ = 0xFEFF;
     for (i = 0; i < 157 && texto[i] != 0; i++)
-        *p++ = (u8)texto[i];
+        *p++ = Idioma_Letra((u8)texto[i]);  /* puede llevar un trozo ya traducido (Idioma_Formato) */
     *p = 0;
     *linea = 1 + turno;
     return &a;

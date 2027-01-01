@@ -1,7 +1,7 @@
 # Dos jugadores: ad hoc e internet (estudio de viabilidad)
 
-Escrito por Claude, 24-12-2026, como estudio antes de tocar el combate. **Desde el 30-12-2026 está programado**, ad hoc y Online («Online» en `CAMBIOS.md`); falta
-probarlo por internet y en la PSP real.
+Escrito por Claude, 24-12-2026, como estudio antes de tocar el combate. **Desde el 30-12-2026 está programado**, ad hoc y Online («Online» en `CAMBIOS.md`); y ese
+día se jugó entre una PSP-1000 y PPSSPP por internet. aemu va incluido en el proyecto (`Online/`).
 
 ## Resumen
 
@@ -45,8 +45,9 @@ plena pelea (se vuelve a «Versus Menu» con el aviso). Sin comprobar: PSP de ve
 
 ## Cómo se juega en Online (30-12-2026, escrito por Claude)
 
-1. Los dos eligen el mismo servidor con repetidor: en PPSSPP (1.20.1 o posterior), en los ajustes de red; en la PSP, en la configuración del complemento aemu.
-2. «1P VS 2P», Online, tipo de pelea y «Create Room»: sale un código de 5 letras o números. El otro lo escribe en «Room» y entra con «Join Room».
+0. En la PSP, una vez: `WIFI=<tu wifi> sh generar_todo.sh aemu E:` instala aemu en la tarjeta. La consola necesita una conexión de Modo Infraestructura a ese wifi.
+1. En la PSP el juego elige el servidor con menos ping de su lista; con R se elige otro a mano, y se queda guardado (31-12-2026). En PPSSPP (1.20.1 o posterior) lo elige el jugador en los ajustes de red, y para verse tiene que ser el mismo.
+2. «1P VS 2P», Online, y una de las cuatro: Quick Match, Create Match, Find a Match o Private Room («Online» en `CAMBIOS.md`). En la privada sale un código de seis; el otro lo escribe en «Join with a code».
 
 Por dentro es el mismo ad hoc que Local. Cambian el nombre del grupo (`BT3` y el código), la cadencia de los reenvíos y los textos.
 
@@ -67,7 +68,8 @@ versiones de la misma pelea que hay que casar. Con los botones, el combo, el des
 posición y el azar se envían una vez por segundo, solo para **comprobar**.
 
 Paquete, en little-endian y de menos de 64 bytes: versión (u8), tipo (u8), sesión (u16), actualización (u32), última recibida del otro (u32), hora de envío y
-eco (u16 y u16), y los botones de las últimas 8 actualizaciones (u16, i8 y i8 de cada una). Repetir las 8 hace que perder paquetes sueltos no importe.
+eco (u16 y u16), y los botones de las últimas 8 actualizaciones (u16, i8 y i8 de cada una). Repetir las 8 hace que perder paquetes sueltos no importe. (Desde el 30-12-2026 son hasta 16,
+y va también lo que sobra o falta en cada consola: `Holgura`, en `red/protocolo.rs`.)
 
 ### Qué tiene que cumplir el juego para que aemu sirva
 
@@ -77,7 +79,7 @@ aemu sustituye las funciones ad hoc del sistema y lleva sus paquetes por el wifi
 - Un código de producto fijo de 9 caracteres (A-Z y 0-9): es lo que agrupa a los jugadores en el servidor.
 - Solo `sceNetAdhocctl*`, PDP y, si acaso, PTP. Nada de `sceNetAdhocMatching*` al principio: es otra pieza que puede fallar.
 - Paquetes pequeños y a 30 por segundo; aguantar que lleguen en grupo o tarde, porque el repetidor va por TCP.
-- El servidor lo elige cada jugador en el archivo de configuración del complemento. El juego no lleva ninguna dirección puesta.
+- El servidor está en el archivo de configuración del complemento. Desde el 30-12-2026 lo cambia el juego, con una lista de servidores públicos (`linea.c`).
 
 Los servidores son de voluntarios: pueden cerrar o cambiar. Cualquiera puede poner otro (el programa es libre), también en su propio PC.
 

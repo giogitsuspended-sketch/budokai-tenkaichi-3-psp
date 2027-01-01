@@ -36,8 +36,8 @@ pc() {
         gcc $san $juego $cab -c "$fuente" -o "$salida/obj/$(echo "$fuente" | tr / _).o" &
         pids="$pids $!"
     done
-    for fuente in Logic/juego/src/globales.c Logic/psp/ajustes.c Logic/psp/anclajes.c Logic/psp/archivos.c Logic/psp/bordes.c Logic/psp/combate.c Logic/psp/consola.c Logic/psp/faltantes.c \
-        Logic/psp/mando.c Logic/psp/medidas.c Logic/psp/memoria.c Logic/psp/memoria64.c Logic/psp/autoguardado.c Logic/psp/mods.c Logic/psp/paquete.c Logic/psp/rutas.c Logic/psp/recoloca.c Logic/psp/repeticiones.c Logic/psp/sala.c Logic/psp/respaldo.c Logic/psp/retorno.c Logic/psp/simulado.c Logic/psp/sonido.c Logic/psp/tarjeta.c Logic/psp/trozos.c Logic/psp/versus.c \
+    for fuente in Logic/juego/src/globales.c Logic/psp/ajustes.c Logic/psp/anclajes.c Logic/psp/archivos.c Logic/psp/bordes.c Logic/psp/combate.c Logic/psp/consola.c Logic/psp/faltantes.c Logic/psp/idioma.c \
+        Logic/psp/mando.c Logic/psp/medidas.c Logic/psp/memoria.c Logic/psp/memoria64.c Logic/psp/autoguardado.c Logic/psp/mods.c Logic/psp/menu_mods.c Logic/psp/paquete.c Logic/psp/rutas.c Logic/psp/recoloca.c Logic/psp/repeticiones.c Logic/psp/sala.c Logic/psp/linea.c Logic/psp/respaldo.c Logic/psp/retorno.c Logic/psp/simulado.c Logic/psp/sonido.c Logic/psp/tarjeta.c Logic/psp/trozos.c Logic/psp/versus.c \
         Logic/pc/dib_anota.c Logic/pc/escena_pc.c Logic/pc/fondo_pc.c Logic/pc/guardado_pc.c Logic/pc/pintor.c Logic/pc/programa_pc.c Logic/pc/red_pc.c Logic/pc/sonido_pc.c Logic/pc/teclado_pc.c Logic/pc/video_pc.c; do
         gcc $san $nuevo $cab -c "$fuente" -o "$salida/obj/$(echo "$fuente" | tr / _).o" &
         pids="$pids $!"
@@ -57,7 +57,7 @@ pc() {
 
 # eboot <carpeta de salida> <título> <fuentes y opciones de gcc...>
 # (sceUtilityGetSystemParamInt la pide la biblioteca de C, que va la última: así entra con las demás de sceUtility. Si no, psp-fixup-imports
-# avisa «stubs out of order» y la consola enlaza esa función en el sitio de la primera de la biblioteca siguiente)
+# avisa «stubs out of order» y la consola enlaza esa función en el sitio de la primera de la biblioteca siguiente. Con el pspdev de diciembre de 2026 pasa también con tres de sceNetInet)
 eboot() {
     destino=$1
     titulo=$2
@@ -67,8 +67,8 @@ eboot() {
     psp-gcc -std=gnu99 -Os -G0 -Wall -Wextra -D_PSP_FW_VERSION=600 \
         -I"$PSPDEV/psp/include" -I"$PSPSDK/include" -L"$PSPDEV/psp/lib" -L"$PSPSDK/lib" \
         -specs="$PSPSDK/lib/prxspecs" -Wl,-q,-T"$PSPSDK/lib/linkfile.prx" -Wl,-zmax-page-size=128 \
-        "$@" "$PSPSDK/lib/prxexports.o" -o "$destino/programa.elf" -Wl,-u,sceUtilityGetSystemParamInt \
-        -lpspsystemctrl_user -lpspkubridge -lpspgu -lpspaudio -lpsppower -lpsprtc -lpspdebug -lpspdisplay -lpspge -lpspctrl -lpsputility -lpspjpeg -lpspnet_adhocctl -lpspnet_adhoc -lpspnet -lpspwlan -lpspsdk
+        "$@" "$PSPSDK/lib/prxexports.o" -o "$destino/programa.elf" -Wl,-u,sceUtilityGetSystemParamInt,-u,sceNetInetRecv,-u,sceNetInetSend,-u,sceNetInetGetErrno \
+        -lpspsystemctrl_user -lpspkubridge -lpspgu -lpspaudio -lpsppower -lpsprtc -lpspdebug -lpspdisplay -lpspge -lpspctrl -lpsputility -lpspjpeg -lpspnet_adhocctl -lpspnet_adhoc -lpspnet_inet -lpspnet_resolver -lpspnet -lpspwlan -lpspsdk
     psp-fixup-imports "$destino/programa.elf"
     psp-prxgen "$destino/programa.elf" "$destino/programa.prx"
     # sin MEMSIZE=1: el menú cabe en los 24 MB de siempre (en la PSP real quedaban los mismos 23 libres con él, DECISIONES_FASES_0_Y_1), y
@@ -139,8 +139,8 @@ comparar() {
     for f in Textura Plano Letra TextoEmpezar TextoAcabar Recorte Velo EmpezarCuadro TerminarCuadro Esperar; do
         ge="$ge -DDib_$f=Ge_$f"
     done
-    compilar_juego Logic/salida/comparar Logic/psp/ajustes.c Logic/psp/mods.c Logic/psp/paquete.c Logic/psp/rutas.c Logic/psp/anclajes.c Logic/psp/archivos.c Logic/psp/bordes.c Logic/psp/consola.c Logic/psp/faltantes.c Logic/psp/memoria.c Logic/psp/memoria64.c Logic/psp/autoguardado.c \
-        Logic/psp/recoloca.c Logic/psp/respaldo.c Logic/psp/sonido.c Logic/psp/tarjeta.c Logic/psp/trozos.c Logic/psp/versus.c Logic/psp/repeticiones.c Logic/psp/sala.c Logic/psp/retorno.c Logic/pc/dib_anota.c Logic/pc/escena_pc.c \
+    compilar_juego Logic/salida/comparar Logic/psp/ajustes.c Logic/psp/idioma.c Logic/psp/mods.c Logic/psp/menu_mods.c Logic/psp/paquete.c Logic/psp/rutas.c Logic/psp/anclajes.c Logic/psp/archivos.c Logic/psp/bordes.c Logic/psp/consola.c Logic/psp/faltantes.c Logic/psp/memoria.c Logic/psp/memoria64.c Logic/psp/autoguardado.c \
+        Logic/psp/recoloca.c Logic/psp/respaldo.c Logic/psp/sonido.c Logic/psp/tarjeta.c Logic/psp/trozos.c Logic/psp/versus.c Logic/psp/repeticiones.c Logic/psp/sala.c Logic/psp/linea.c Logic/psp/retorno.c Logic/pc/dib_anota.c Logic/pc/escena_pc.c \
         Logic/pc/guardado_pc.c Logic/pc/red_pc.c Logic/pc/teclado_pc.c Logic/pc/video_pc.c Logic/psp/fondo_psp.c Logic/psp/simulado.c \
         Logic/psp/pruebas/comparar.c || return 1
     psp-gcc -std=gnu99 -Wall -Wextra $comunes $ge -I"$PSPSDK/include" -c Logic/psp/dib_ge.c Logic/psp/filtro.c Logic/psp/depura.c -o "$salida/obj/ge.o" || return 1
@@ -156,7 +156,7 @@ azar() {
         psp-gcc -std=gnu99 -Wall -Wextra $comunes -DMENU_AZAR -I"$PSPSDK/include" -c Logic/psp/$f.c \
             -o "$salida/obj/Logic_psp_$f.c.o" || return 1
     done
-    eboot "$salida" "BT3 Menu (azar)" "$salida/obj/"*.o
+    eboot "$salida" "BT3 Menu (azar)" "$salida/obj/"*.o Logic/psp/red_aemu.S
 }
 
 menu() {
@@ -165,7 +165,7 @@ menu() {
     mkdir -p BT3Assets/psp
     rm -f BT3Assets/psp/EBOOT.PBP
     compilar_juego Logic/salida/menu Logic/psp/*.c || return 1
-    eboot "$salida" "BT3 Juego" "$salida/obj/"*.o
+    eboot "$salida" "Dragon Ball Z: Budokai Tenkaichi 3 Definitive" "$salida/obj/"*.o Logic/psp/red_aemu.S
     cp "$salida/EBOOT.PBP" BT3Assets/psp/EBOOT.PBP
     psp-size "$salida/programa.elf"
 }

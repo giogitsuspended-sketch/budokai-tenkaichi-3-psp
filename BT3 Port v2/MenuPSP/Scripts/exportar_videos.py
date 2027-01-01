@@ -7,7 +7,7 @@ Salida, en BT3Assets/psp/assets/menu/:
     intro.vid, final.vid    a 30 cuadros por segundo y sin sonido. Con --formato 4:3 (lo normal), la imagen completa y, a los lados, su luz
                             desenfocada, que se apaga hacia los bordes. Con --formato 16:9 llena la pantalla sin deformarse: de los 360
                             puntos de alto se ven los 272 del centro (44 menos por arriba y por abajo). El logotipo cabe entero.
-    af001.adx, af002.adx    su música, copia exacta de la del disco; la toca Logic/psp/sonido.c
+    af001.adx, af002.adx    su música, copia exacta de la del disco (la original); la toca Logic/psp/sonido.c
 
 Un .vid (little endian):
     +0x00 "VID1"   +0x04 u32 cuadros   +0x08 u16 ancho, u16 alto   +0x0C u32 lo que ocupa el mayor, redondeado
@@ -27,6 +27,9 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(RAIZ), "RemakePSPAlpha", "Scripts", "extraccion"))
+from normalizar_disco import adx_normal  # noqa: E402
+
 DISCO = os.path.join(os.path.dirname(RAIZ), "PSP_prueba", "BT3PSP", "disc", "DATA")
 SALIDA = os.path.join(RAIZ, "BT3Assets", "psp", "assets", "menu")
 VIDEOS = (("ZS3USOP", "intro", 0xF001), ("ZS3USED", "final", 0xF002))
@@ -120,6 +123,7 @@ def convertir(disco, salida, formato, origen, nombre, ident):
         adx = f.read()
     if adx[:2] != b"\x80\0" or adx[7] != 2:
         raise ValueError("%s.ADX: no es un ADX estéreo" % origen)
+    adx = adx_normal(adx)       # la cabecera de un disco modificado puede ser de la versión 3, que Logic/psp/sonido.c no lee
     for fichero, datos in ((nombre + ".vid", video), ("a%04x.adx" % ident, adx)):
         with open(os.path.join(salida, fichero), "wb") as f:
             f.write(datos)

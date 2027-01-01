@@ -192,6 +192,16 @@ fn lanzar(m: &mut Menu, app: &mut App, p: crate::pruebas::Prueba, i: usize) {
         ("vaciar lo agrupado antes de saltar", "/// Añade una línea: los trozos se escriben seguidos y se termina con un salto de línea.\npub fn linea(",
          "/// Escribe lo que quede agrupado: el programa va a acabar.\npub fn cerrar_grupo() {\n    agrupar(false);\n}\n\n"
          "/// Añade una línea: los trozos se escriben seguidos y se termina con un salto de línea.\npub fn linea("),
+        # en una ISO, lo que se escribe va a la tarjeta (traspaso::propia)
+        ("el registro, donde se pueda escribir", "sys::sceIoOpen(b\"registro.txt\\0\".as_ptr(), IoOpenFlags::WR_ONLY | IoOpenFlags::CREAT | IoOpenFlags::APPEND, 0o777)", "sys::sceIoOpen(crate::traspaso::propia(b\"registro.txt\\0\").as_ptr(), IoOpenFlags::WR_ONLY | IoOpenFlags::CREAT | IoOpenFlags::APPEND, 0o777)"),
+        ("los archivos propios que se crean", "pub fn archivo(ruta: &[u8], trozos: &[&[u8]]) {\n",
+         "pub fn archivo(ruta: &[u8], trozos: &[&[u8]]) {\n    let ruta = crate::traspaso::propia(ruta);\n"),
+        ("los que se borran", "pub fn borrar(ruta: &[u8]) {\n", "pub fn borrar(ruta: &[u8]) {\n    let ruta = crate::traspaso::propia(ruta);\n"),
+        ("los que se amplían", "pub fn anadir_a(ruta: &[u8], trozos: &[&[u8]]) {\n",
+         "pub fn anadir_a(ruta: &[u8], trozos: &[&[u8]]) {\n    let ruta = crate::traspaso::propia(ruta);\n"),
+    ],
+    "src/red/red.rs": [
+        ("la sesión que deja el menú", "crate::pruebas::leer(a, &mut b)", "crate::pruebas::leer(&crate::traspaso::propia(a), &mut b)"),
     ],
     "Psp.toml": [("el título", 'title = "BudokaiTenkaichi 3 Dev"', 'title = "BT3 Combate (se abre desde BT3 Menu)"')],
 }

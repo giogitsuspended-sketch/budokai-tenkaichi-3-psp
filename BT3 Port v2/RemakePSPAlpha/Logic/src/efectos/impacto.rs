@@ -191,6 +191,7 @@ impl Impactos {
 
     /// EftImpactMgr_Init con `comun_eft.bin` (None: sin impactos). `id`: identificador de dibujo de los 14 conjuntos.
     /// Devuelve si se leyeron los 14.
+    #[inline(never)]
     pub fn cargar(&mut self, arch: Option<Archivo>, id: u8) -> bool {
         self.vaciar();
         let mut n = 0;
@@ -202,6 +203,7 @@ impl Impactos {
     }
 
     /// Sin tareas (BtlScene_Reset); los conjuntos se quedan.
+    #[inline(never)]
     pub fn vaciar(&mut self) {
         self.t = [IMP0; TAREAS];
     }

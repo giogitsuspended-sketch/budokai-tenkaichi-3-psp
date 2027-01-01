@@ -1,0 +1,161 @@
+# Lo que se redibuja en las pantallas: archivo(s) de menu/ (sin «a01» ni «_s01»), sección.textura, alto de cada fila (y x lo que puede ocupar a lo ancho, si es más que lo del disco), i (izquierda) o c (centro), estilo de
+# las letras (dibujos_idioma.py; con /, en cursiva) y el texto de cada fila, separados por |; vacío: se queda como está.
+c1 8.0,8.1 32 i claro |||Ajustes de luta
+c1 8.2,8.3 32 i claro Individual|Em equipe|Luta DP
+c1 13.0,13.1 32 i claro Duração|Nível CPU|Árbitro|Transformações|Mapas|:Padrão
+c1 14.1 64 c azul Ajustes de luta
+c1 16.0,16.1 32 c claro Muito fraco|Fraco|Médio|Forte|Muito forte
+c1 17.0,17.1 32 c claro SIM|NÃO
+c1 17.2,17.3 32 c claro 1P:SIM|1P:NÃO
+c1 17.4,17.5 32 c claro 2P:SIM|2P:NÃO
+c1 18.0,18.1 32 c claro Rei Cutelo||Kaioshin||Locutor 1|Locutor 2|Locutor 3
+c1 24.1 64 i titulo Menu de duelo
+c2 6.0 32 c claro/ Aperte START
+c2 8.0,8.1 32 c claro Novo jogo|Continuar
+c3 5.0,5.1 32 i claro Turnê mundial|Livre|Torneio Mundial|Grande Torneio|Jogo de Cell|Torneio do Outro Mundo|Jogo de Yamcha|
+c3 9.0 64 i claro Torneio Mundial|Grande Torneio Mundial|Jogo de Cell|Torneio do Outro Mundo
+c3 9.1 64 i claro Jogo de Yamcha
+c3 13.1 32 i claro Lutas|Vitória|Finalista
+c3 22.1 64 i titulo Turnê mundial Dragon
+c4 3.6,3.7 32 c claro Sim Dragon|Missão 100|Sobrevivência|Fusão de discos||||
+c4 4.1 64 i titulo Batalha Suprema
+c5 3.1 64 i titulo Evolução Z
+c5 5.0,5.1 32 i claro Personalizar|Loja|O que é Evolução Z
+c6 4.3,5.3 32 i claro Aleatório|
+c6 13.0 32 c azul Volume: música
+c6 13.1 32 c azul Volume: vozes
+c6 14.0,14.2 32 c claro SIM|NÃO|Salvar|Carregar|Estéreo|Mono|Inglês|Japonês
+c6 14.1,14.3 32 c claro ||Normal|Próprio|Simples
+c6 16.0,16.2 32 i claro Salvar|Tela|Som|Controle|Câmera|Tremor|Ajustar tela|Alto-falante
+c6 16.1,16.3 32 i claro Volume|Música|Vozes|Tipo de controle|Vibração
+c6 18.1 64 i titulo Opções
+c6 18.2 64 i titulo Tela
+c6 18.3 64 i titulo Som
+c6 18.4 64 i titulo Música
+c6 18.5 64 i titulo Controle
+c6 27.0,27.1 32x150 i claro SAIR|Padrão
+c7,c8,c9,ca,cb 6.0 32 i color 1ª rodada|2ª rodada|3ª rodada|Semifinal|
+c7,c8,c9,ca,cb 6.1 128 c color Livre
+c7,c8,c9,ca,cb 32.0 128 c brillo Eliminado|Vitória
+c7 27.0 32 i color Torneio Mundial
+c7 27.1 128 c color Torneio Mundial
+c8 27.0 32 i color Grande Torneio Mundial
+c8 27.1 128 c color Grande Torneio Mundial
+c9 27.0 32 i color Jogo de Cell
+c9 27.1 128 c color Jogo de Cell
+ca 27.0 32 i color Torneio do Outro Mundo
+ca 27.1 128 c color Torneio do Outro Mundo
+cb 27.0 32 i color Jogo de Yamcha
+cb 27.1 128 c color Jogo de Yamcha
+cc 8.0,8.1 32 i claro Senhas|Replays|Lutadores|
+cc 9.1 64 i titulo Centro de dados
+cd 9.1 32 c azul Dificuldade
+cd 9.2,9.3 32 c claro Fácil|Normal|Difícil|
+cd 9.4,9.5 32 c claro Escolher capítulo|Escolher dificuldade
+cd 9.6 32x250 c todo Saga dos Saiyajins|Saga Freeza|Saga dos androides|Saga Majin Buu|Saga especial|Saga Dragon Ball GT|Saga Dragon Ball|Saga E se...?
+cd 9.7 32 c todo Créditos|
+cd 9.8 32x100 i todo Completo
+cd 11.1 64 i titulo História Dragon
+ce 5.1 64 i titulo Treinamento
+ce 5.2 64 i titulo Lições
+ce 5.3 64 i titulo Prática
+ce 8.0 64 i titulo Básico|Intermediário|Avançado|
+ce 9.0,9.4 32 i claro Lições|Prática
+ce 9.1,9.5 32 i claro Individual|Em equipe
+ce 9.2,9.6 32 i claro Básico|Intermediário|Avançado|
+d0 4.1 64 i titulo Lutadores
+d0 8.0,8.1 32 i claro Apresentação|Ouvir vozes|Chi-Chi opina|Ver modelo
+d0 10.0 64 c azul Lutadores
+d1 2.0 32x250 c todo Saga dos Saiyajins
+d1 2.1 64x272 c fino Inimigo comum|A fúria silenciosa de Goku|A batalha decisiva|
+d2 2.0 32x250 c todo Saga Freeza
+d2 2.1 64x272 c fino Super Saiyajin?!|A transformação\suprema de Freeza|Derrote Freeza!|O Super Saiyajin Lendário
+d3 2.0 32x250 c todo Saga dos androides
+d3 2.1 64x272 c fino O androide furioso|A curiosidade de Vegeta|O corpo perfeito|Começa o Jogo de Cell
+d3 2.2 64x272 c fino Gohan explode!|A batalha final|O futuro de paz|
+d4 2.0 32x250 c todo Saga Majin Buu
+d4 2.1 64x272 c fino Luta do destino:\Goku contra Vegeta|Adeus ao\guerreiro orgulhoso|A última fusão|A batalha pelo universo
+d4 2.2 64x272 c fino Conclusão
+d5 2.0 32x250 c todo Saga especial
+d5 2.1 64x272 c fino Sozinho na batalha final|O mais forte do mundo|A batalha pela Terra|Goku Super Saiyajin
+d5 2.2 64x272 c fino Destrua a Estrela Makyo|O mais forte\contra o mais forte|Duelo de guerreiros|Batalha suprema!\Três Super Saiyajins
+d5 2.3 64x272 c fino O Super Saiyajin Lendário|Queime! A batalha\mais ardente|Crise na galáxia|Eu vou proteger a Terra!
+d5 2.4 64x272 c fino Dupla perigosa! O grande\guerreiro não dorme|O monstro inocente|A Fusão renasce!\Goku e Vegeta|Punho do Dragão!\Se não for Goku, quem?
+d6 2.0 32x250 c todo Saga Dragon Ball GT
+d6 2.1 64x272 c fino O monstro imortal|O androide supremo|O guerreiro do sol:\6000 graus!|O supremo Super Gogeta
+d6 2.2 64x272 c fino Salvos por um milagre!
+d7 2.0 32x250 c todo Saga Dragon Ball
+d7 2.1 64x272 c fino Céu contra terra|Batalha na Torre de Karin|O contra-ataque de Goku|Vila Pinguim
+d8 2.0 32x250 c todo Saga E se...?
+d8 2.1 64x272 c fino Luta dos sonhos!\Goku contra Arale|O androide carinhoso|A batalha da galáxia|Uma ajuda inesperada
+d9 3.0,3.1 32 c claro Aceitar|Cancelar|Explicação|
+db 23.1,23.2 32 c fino Voltar ao jogo|Ver itens Z|Sair|
+dc 2.1 64 i titulo Classificação
+dc 3.19 128 c color/ Novo rival!!
+dd 2.1 64 i titulo Por etapas
+dd 3.6 32 c color SAIR|Começar
+dd 3.7 64 i color/ Novo recorde|Novo recorde!
+dd 3.15 32 i claro/ Tempo|Pontos|Pontos Z|Vencidos
+c1_2 6.0 64x340 c claro Deserto rochoso - Dia|Área rochosa - Dia|Planeta Namekusei|Namekusei agonizante
+c1_2 6.1 64x380 c claro Torneio Mundial - Dia|Templo de Kami|Jogo de Cell - Tarde|Mundo dos Kaioshin
+c1_2 6.2 64x340 c claro Sala do Tempo|Cidade em ruínas - Dia|Estrada - Dia|Ilhas
+c1_2 6.3 64 c claro |Planeta - Noite|Geleira|Terra em ruínas
+c1_2 6.4 64 c claro Espaço sideral|Vila Pinguim|Inferno|Deserto - Dia
+c1_2 6.5 64 c claro Castelo do Rei|Torre Muscle|Monte Paozu|Deserto rochoso - Tarde
+c1_2 6.6 64x380 c claro Deserto rochoso - Noite|Área rochosa - Tarde|Área rochosa - Noite|Torneio Mundial - Tarde
+c1_2 6.7 64x340 c claro Jogo de Cell - Dia|Cidade em ruínas - Tarde|Cidade em ruínas - Noite|Deserto - Tarde
+c1_2 6.8 64 c claro Deserto - Noite|Estrada - Tarde|Planeta - Tarde|Aleatório
+c1_2 28.0,28.1 32 c claro Normal|Próprio 1|Próprio 2|Próprio 3
+c1_2 36.0,36.1 32 c claro/ FIM
+c1_2 48.0 32 c azul Escolher cor
+c1_2 48.1 32 c azul Escolher equipe
+c1_2 49.0 32 c vivo Escolher cor
+c1_2 49.1 32 c vivo Escolher equipe
+c1_2 55.1 64 i titulo Mapas
+c1_2 55.2 64 i titulo Música
+c2_2 5.0,6.0 32 i claro História Dragon|Batalha Suprema|Turnê mundial|Duelo|Dragon Net Battle|Evolução Z|Treinamento|Centro de dados
+c2_2 5.1,6.1 32 i claro Lutadores|Opções||
+c2_2 23.1 64x300 i titulo Menu principal
+c4_2 8.1 64 i titulo Missão 100
+c4_2 9.1 64x260 i titulo Sobrevivência
+c4_3 4.8 32 i color/ Vida|COMBO máx.|Dano máx.|Vencidos|Extra|||
+c4_3 4.13 64 c color/ Novo item Z!
+c4_3 4.41,4.42 32 c claro/ Sim|Não
+c4_3 4.43 64 c color/ Virou Pontos Z!
+c4_3 8.1 64 i titulo Sim Dragon
+c4_5 2.6 64 c color/ Histórico
+c4_5 2.7 64 c halo/ Histórico
+c4_5 2.8 64 i color/ Como jogar o Sim Dragon
+c4_5 2.18,2.19 32 i claro Começar|Histórico|Explicação|
+c4_6 4.1 64x330 i titulo Fusão de discos
+c5_2 3.0,3.1 32 i claro Trocar itens|Lista
+c5_2 14.0 32 i claro Todos|Capacidade|Habilidade|Estratégia
+c5_2 20.1 64 i titulo Loja
+c5_2 28.0,28.1 32 c claro Sim|Não|Explicação|
+c5_3 4.0,4.1 32 i claro Equipar|Senha|Dar pontos|
+c5_3 4.2,4.3 32 c claro Próprio 1|Próprio 2|Próprio 3|Dar Pontos Z
+c5_3 6.0 20 i claro/ Especial|Ataque|Defesa|Ki|Blast|
+c5_3 6.1 32 i claro Tipo|||
+c5_3 11.0 32 i claro |Limite
+c5_3 11.1 128 c claro Mais limite!
+c5_3 11.2 32 i claro Usar Pontos Z|Pontos Z do lutador
+c5_3 30.0 64 c claro Trocar|Explicação|Tirar um|Tirar todos
+cc_2 4.0 20 i claro/ Especial|Ataque|Defesa|Ki|Blast|
+cc_2 4.2,4.3 32 d claro Itens Z|Senha|Apagar dados|
+cc_2 4.4 64 i titulo Lutadores
+cc_3 2.2,2.3 64 c claro Aceitar|Sair|Maiúsculas|Minúsculas
+cc_3 2.6 64 c titulo Senha
+cc_3 4.2 64 i color Registro
+cc_3 4.3 128 c color Surge um guerreiro!
+cc_4 4.0 32 c claro Número|||
+cc_4 4.2,4.3 32 c claro Ver|Salvar
+cc_4 4.5 64 c vivo SEM DADOS
+cc_4 4.6 64 c color Replays
+cd_3 3.0 32 i claro Pontos Z obtidos|Total de Pontos Z
+pausa 0 32 c color 1P PAUSA|2P PAUSA|SAIR?|Ajustes CPU
+pausa 79 32 i color Lição
+c1 25/3.0,25/3.1 32 c claro Sim|Não
+c5_3 38/3.0 64 c color Senha
+c7 42/4.0 64x420 i claro Novo personagem!|Novo mapa!|Novo item!|Pontos Z obtidos!
+c7 42/4.1 64x420 i claro Novo capítulo!|Nova luta!|Esfera do Dragão!|
+rotulo 1 32 c claro/ Aperte START

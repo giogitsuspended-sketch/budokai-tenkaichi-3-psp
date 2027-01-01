@@ -8,8 +8,8 @@ BEGIN
   BEGIN
     BLOCK "040904E4"
     BEGIN
-      VALUE "FileDescription", "BT3 PSP Converter (unofficial)"
-      VALUE "ProductName", "BT3 PSP Converter"
+      VALUE "FileDescription", "Dragon Ball Z: Budokai Tenkaichi 3 Definitive - Converter (unofficial)"
+      VALUE "ProductName", "Dragon Ball Z: Budokai Tenkaichi 3 Definitive"
       VALUE "FileVersion", "1.0"
       VALUE "ProductVersion", "1.0"
     END

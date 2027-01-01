@@ -11,7 +11,7 @@ Lo copiado de `port/` conserva además su aviso original dentro del archivo.
 | `Logic/juego/include/{common,include_asm,types}.h` | `BT3_2026-11-30/repo/include/` | Ninguno |
 | `Logic/juego/include/sys/{heap,align,bpe}.h` | `BT3_2026-11-30/repo/include/sys/` | Ninguno |
 | `Logic/juego/include/port_compat.h` | `BT3_2026-11-30/repo/port/include/port_compat.h` | Con `MENU_PSP` no renombra `malloc` |
-| `Logic/psp/ajustes_letras.h`, `Scripts/generar_letras_ajustes.py` | Los letreros los dibuja `port/vita/tools/labelart.py` del port de Vita, que no se incluye; los colores salen de la textura del juego | AGPL-3.0 |
+| `Logic/psp/ajustes_letras.h`, `Scripts/generar_letras_ajustes.py` | Los letreros los dibuja `port/vita/tools/labelart.py` del port de Vita, incluido sin cambios en `Scripts/labelart/` con su licencia; los colores salen de la textura del juego | AGPL-3.0 |
 | `Logic/juego/src/menu/{menu_a,menu_a_c}.c` | `BT3_2026-11-30/repo/src/menu/` | Con `MENU_PSP`: `Init` pone la tabla de anclajes de la pantalla y `Term` la quita |
 | `Logic/juego/src/menu/menu_a_b.c` | `BT3_2026-11-30/repo/src/menu/` | Con `MENU_PSP`: tras la demostración se vuelve al título, y un modo que no existe vuelve al menú principal |
 | `Logic/juego/src/sys/{gfxm_d,ramp,rand,save,mem_read,game_pad}.c` | `BT3_2026-11-30/repo/src/sys/` | Ninguno |
@@ -70,6 +70,8 @@ No nombra `port/psp/`. Su propio README solo remite al README y a la licencia de
 | `Logic/psp/sonido.c`, la lectura de las tablas del banco y el nivel de una voz | Siguen a `REPO/port/src/gs/snd_se.c` | La misma situación que el anterior |
 | `Logic/construir.sh`, las opciones de compilación del código del juego | De `REPO/port/psp/build.py` | Sin aclarar |
 | `Logic/psp/sonido.c`, los descodificadores y el mezclador; `Scripts/exportar_menu.py`, `Scripts/probar_ppsspp.ps1` y `Scripts/comparar_pcsx2.ps1`, lo indicado en la tabla de arriba | `RemakePSPAlpha` | Sin aclarar: no se ha encontrado una licencia en ese proyecto |
+| `../Online/aemu/` (programas, licencia y fuentes) | aemu y aemu_postoffice, de Kethen, Coldbird y colaboradores: `../Online/aemu/CREDITOS.md` | GPL-3.0 o posterior; aemu_postoffice, GPL-3.0. Sin cambios |
+| Lo que `../Conversor/empaquetar.sh` pone en el programa de Windows | Python (PSF), NumPy (BSD), Pillow (MIT-CMU), FFmpeg de gyan.dev (GPL v3) y DejaVu Sans, sin cambios | La de cada uno, en el paquete |
 | Lo demás de `Logic/` y `Scripts/` | Escrito para este proyecto | Sin aclarar |
 
 No se ha copiado nada de `REPO/port/psp/exc/` ni de `REPO/port/third_party/sandstone_prof`.
@@ -107,3 +109,11 @@ Aproximado, porque depende de los programas del segundo procesador de la PS2, qu
 - `repeticiones.c`: los flujos son los de `sys/mcflow_a.c`; el archivo, escrito aquí.
 - `escena3d.c`: `battle/view_b_d.c` (ShenScene) y `battle/view_a_d.c` (ChrView). Los datos salen del disco de cada uno con `exportar_escenas3d.py`.
 - Las letras de «Movies», «Full», «Subtitles» y «Big» están compuestas con las que ya había en `ajustes_letras.h` (`Scripts/letrero_de_letras.py`).
+
+## Los idiomas (30-12-2026)
+
+- `Idiomas/<código>/*.txt` (es, pt, de, fr, ru, ja, hi): traducciones hechas por Claude. Cada línea lleva la suma del texto inglés, no el texto; `propios.txt` sí lleva el inglés, porque es el que añade el port.
+- `Scripts/dibujos_idioma.py`: escrito aquí. La forma de las letras es de DejaVu Sans (licencia libre); en japonés e hindi, de Yu Gothic y Nirmala UI, del Windows de cada uno. Y los colores salen de la textura del disco de cada uno.
+- `letras.bin` (`Scripts/letreros_idioma.py`) se dibuja con `labelart.py`, como `ajustes_letras.h` (AGPL-3.0).
+- `Scripts/letras_idioma.py`: escrito aquí. `fuente.bin` y `letra_*.bin` son letras ya dibujadas con esas fuentes (y Segoe UI para el ruso): no se comparten, ni las fuentes tampoco.
+- `data/idiomas/` y `BT3Assets/idiomas/` llevan texturas y guiones del juego: no se comparten.

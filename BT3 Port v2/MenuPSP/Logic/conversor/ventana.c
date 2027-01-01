@@ -12,6 +12,7 @@
 #include <shlobj.h>
 #include <shobjidl.h>
 #include <windowsx.h>
+#include <wlanapi.h>
 
 #include <math.h>
 #include <stdarg.h>
@@ -23,10 +24,13 @@
 #include "../psp/sonido.h"
 #include "etiquetas.h"
 #include "gl.h"
+#include "lengua.h"
+#include "rotulos.h"
 #include "pinta.h"
 #include "sys/pad.h"
 
-#define NOMBRE L"BT3 PSP Converter"
+#define NOMBRE L"Dragon Ball Z: Budokai Tenkaichi 3 Definitive"
+#define CARPETA L"BT3 PSP Converter"      /* la de %LOCALAPPDATA%: la de siempre, para no perder los ajustes */
 #define RUTA 1200
 #define BLOQUES 5
 #define M_ZIP 1
@@ -36,18 +40,28 @@
 #define M_CERO 5
 #define M_QUITAR_PSP 6
 #define M_LLENA 7
+#define M_ONLINE 8
+#define M_ISO 9
+#define M_IDIOMA 20             /* y los siete siguientes */
+#define M_ARTE 40               /* tres por cada cosa: la del juego, un archivo o nada */
+#define ARTES 5
 
 static HWND sV;
 static wchar_t sApp[RUTA], sLocal[RUTA], sIni[RUTA], sCache[RUTA];
 static wchar_t sDisco[RUTA], sSalida[RUTA], sPsp[RUTA], sTrabajo[RUTA], sFin[RUTA];
 static s32 sSinPsp;                         /* the user turned off the copy to the PSP */
-static s32 sZip, sSinMusica, sDeCero, sLlena, sHayGl, sEscena, sPuesta, sAcabado;
+static wchar_t sArte[ARTES][RUTA];          /* lo que enseña la PSP en su menú: vacío, lo del juego; «no», nada; o un archivo */
+static const wchar_t *const ARTE_CLAVE[ARTES] = { L"icon", L"splash", L"background", L"xmb_music", L"xmb_video" };
+static s32 sIso, sZip, sSinMusica, sDeCero, sLlena, sHayGl, sEscena, sPuesta, sAcabado;
 static CRITICAL_SECTION sCerrojo;           /* el sonido */
-static volatile LONG sDialogo, sTrabajando, sBuscando; /* un diálogo abierto; 1 el menú, 2 el juego; se busca el disco */
+static volatile LONG sDialogo, sTrabajando, sBuscando, sBuscado; /* un diálogo abierto; 1 el menú, 2 el juego, 3 aemu; se busca el disco */
 static HANDLE sProceso, sTarea;
 static u32 sPad;
 static LARGE_INTEGER sFrecuencia;
-static char sUltimo[400];
+static char sUltimo[1200];
+static volatile s32 sPagina;                /* la página «Online» está abierta */
+static f32 sRatonX = -1, sRatonY = -1;      /* en 480 x 272 */
+static wchar_t sServidor[100] = L"socom.cc", sFaltaWifi[RUTA], sWifi[40];
 static volatile s32 sMil;                   /* el progreso, en tantos por mil */
 static volatile s32 sListo;                 /* el menú del juego ya está sacado */
 
@@ -58,25 +72,28 @@ void Registro(const char *f, ...)
     (void)f;
 }
 
+/* `f`, en inglés: sale en el idioma elegido. El texto lo dibuja Rotulo_Mensaje; el del juego solo tiene ASCII y se deja vacío. */
 static void decir(const char *f, ...)
 {
+    char t[sizeof sUltimo];
     va_list a;
 
     va_start(a, f);
-    vsnprintf(sUltimo, sizeof sUltimo, f, a);
+    vsnprintf(t, sizeof t, T(f), a);
     va_end(a);
-    Escena_Texto(sUltimo);
+    t[sizeof t - 1] = 0;
+    memcpy(sUltimo, t, sizeof t);
 }
 
 void Error_Archivo(const char *nombre)
 {
-    wchar_t t[400], n[200];
+    wchar_t t[600], n[200];
 
     /* la copia del menú está mal: se vuelve a sacar la próxima vez */
     swprintf(t, 400, L"%ls\\listo.txt", sCache);
     DeleteFileW(t);
     MultiByteToWideChar(CP_UTF8, 0, nombre, -1, n, 200);
-    swprintf(t, 400, L"A file is missing: %ls\n\nClose the converter and open it again.", n);
+    swprintf(t, 600, TW("A file is missing: %ls\n\nClose the converter and open it again."), n);
     MessageBoxW(sV, t, NOMBRE, MB_ICONERROR);
     ExitProcess(1);
 }
@@ -146,7 +163,7 @@ static void elegir_salida(void)
         r[0] = (wchar_t)(L'A' + i);
         if ((unidades >> i & 1) && GetDriveTypeW(r) == DRIVE_FIXED && libre(r) > mas) {
             mas = libre(r);
-            swprintf(sSalida, RUTA, L"%lc:\\BT3 PSP Converter - finished game", r[0]);
+            swprintf(sSalida, RUTA, L"%lc:\\Dragon Ball Z - Budokai Tenkaichi 3 Definitive", r[0]);
         }
     }
 }
@@ -194,6 +211,12 @@ static void leer_ajustes(void)
     if (en_tarjeta(sTrabajo))
         sTrabajo[0] = 0;
     sZip = GetPrivateProfileIntW(L"BT3", L"zip", 0, sIni);
+    sIso = GetPrivateProfileIntW(L"BT3", L"iso", 0, sIni);
+    for (n = 0; n < ARTES; n++) {
+        GetPrivateProfileStringW(L"BT3", ARTE_CLAVE[n], L"", sArte[n], RUTA, sIni);
+        if (wcscmp(sArte[n], L"no") != 0 && GetFileAttributesW(sArte[n]) == INVALID_FILE_ATTRIBUTES)
+            sArte[n][0] = 0;
+    }
     sSinMusica = GetPrivateProfileIntW(L"BT3", L"mute_music", 0, sIni);
     if (sDisco[0] != 0 && GetFileAttributesW(sDisco) == INVALID_FILE_ATTRIBUTES)
         sDisco[0] = 0;
@@ -334,20 +357,12 @@ static void linea(char *l, HANDLE diario)
         for (l = p; *l != 0; l++)
             if (*l == '|')
                 *l = '\n';
-        decir("%s", p);
+        decir("%s", p);         /* ya viene en el idioma */
     } else if (strncmp(l, "@ERROR ", 7) == 0) {
-        char t[400];
-        s32 col = 0, i;
-
-        /* en líneas de lo que cabe en la ventana */
-        snprintf(t, sizeof t, "%s", l + 7);
-        for (i = 0; t[i] != 0; i++, col++)
-            if (col > 40 && t[i] == ' ') {
-                t[i] = '\n';
-                col = 0;
-            }
-        decir("%s", t);
+        decir("%s", l + 7);
         sAcabado = -1;
+    } else if (strncmp(l, "@WIFI ", 6) == 0) {
+        MultiByteToWideChar(CP_UTF8, 0, l + 6, -1, sFaltaWifi, RUTA);
     } else if (strncmp(l, "@FIN ", 5) == 0) {
         MultiByteToWideChar(CP_UTF8, 0, l + 5, -1, sFin, RUTA);
         sAcabado = 1;
@@ -421,6 +436,10 @@ static DWORD WINAPI convertir(void *orden)
             sListo = 1;
         else
             sDisco[0] = 0;
+    } else if (que == 3) {
+        sMil = 0;
+        if (sAcabado == 1 && sFaltaWifi[0] != 0)
+            ShellExecuteW(sV, L"open", L"notepad.exe", sFaltaWifi, NULL, SW_SHOWNORMAL);
     } else {
         Escena_Ocupado(0);
         if (sAcabado == 1) {
@@ -438,17 +457,31 @@ static DWORD WINAPI convertir(void *orden)
 
 static void lanzar(s32 que)
 {
+    static const wchar_t *const ORDEN[ARTES] = { L" --icono", L" --splash", L" --fondo", L" --musica", L" --video" };
     wchar_t *o;
+    s32 i;
 
     if (InterlockedCompareExchange(&sTrabajando, que, 0) != 0)
         return;
-    o = calloc(RUTA * 7, sizeof *o);
-    swprintf(o, RUTA, L"\"%ls\\python\\python.exe\" -B -X utf8 \"%ls\\Conversor\\convertir.py\" %ls", sApp, sApp, que == 1 ? L"menu" : L"juego");
-    wcscat(o, L" --disco");
-    poner(o, sDisco);
+    o = calloc(RUTA * 12, sizeof *o);
+    swprintf(o, RUTA, L"\"%ls\\python\\python.exe\" -B -X utf8 \"%ls\\Conversor\\convertir.py\" %ls", sApp, sApp, que == 1 ? L"menu" : que == 2 ? L"juego" : L"online");
+    wcscat(o, L" --idioma ");
+    wcscat(o, Lengua_Codigo(Lengua_Cual()));
+    if (que != 3) {
+        wcscat(o, L" --disco");
+        poner(o, sDisco);
+    }
     if (que == 1) {
         wcscat(o, L" --cache");
         poner(o, sCache);
+    } else if (que == 3) {
+        sFaltaWifi[0] = 0;
+        wcscat(o, L" --psp");
+        poner(o, sPsp);
+        if (sWifi[0] != 0) {
+            wcscat(o, L" --wifi");
+            poner(o, sWifi);
+        }
     } else {
         wcscat(o, L" --salida");
         poner(o, sSalida);
@@ -468,6 +501,13 @@ static void lanzar(s32 que)
         }
         if (sZip)
             wcscat(o, L" --zip");
+        if (sIso)
+            wcscat(o, L" --iso");
+        for (i = 0; i < ARTES; i++)
+            if (sArte[i][0] != 0) {
+                wcscat(o, ORDEN[i]);
+                poner(o, sArte[i]);
+            }
         if (sDeCero)
             wcscat(o, L" --de-cero");
         Escena_Ocupado(1);
@@ -486,13 +526,18 @@ static void cancelar(void)
 
 /* ---- Diálogos: en su propio hilo, para que el menú siga moviéndose y sonando ---- */
 
-typedef enum { D_DISCO, D_SALIDA, D_PSP, D_TRABAJO } Pregunta;
+typedef enum { D_DISCO, D_SALIDA, D_PSP, D_TRABAJO, D_ARTE } Pregunta;        /* D_ARTE, y las cuatro siguientes: una por cada sArte */
 
 static s32 elegir(Pregunta que, wchar_t *sal)
 {
-    static const COMDLG_FILTERSPEC DISCOS[] = { { L"PS2 disc (ISO, or SLUS_216.78 in its folder)", L"*.iso;*.bin;*.img;SLUS_216.78" }, { L"All files", L"*.*" } };
-    static const wchar_t *const TITULOS[] = { L"Choose your Budokai Tenkaichi 3 disc image (PS2, USA)", L"Choose your work folder: the PSP game is made and kept there",
-                                              L"Choose your PSP or its memory card", L"Choose a folder for the temporary files" };
+    const COMDLG_FILTERSPEC DISCOS[] = { { TW("PS2 disc (ISO, or SLUS_216.78 in its folder)"), L"*.iso;*.bin;*.img;SLUS_216.78" }, { TW("All files"), L"*.*" } };
+    const COMDLG_FILTERSPEC IMAGENES[] = { { TW("Pictures"), L"*.png;*.jpg;*.jpeg;*.bmp;*.webp;*.gif;*.tif;*.tiff" }, { TW("All files"), L"*.*" } },
+                            SONIDOS[] = { { TW("Music, or a video with music"), L"*.mp3;*.wav;*.ogg;*.flac;*.m4a;*.aac;*.opus;*.wma;*.at3;*.mp4;*.mkv;*.webm" }, { TW("All files"), L"*.*" } },
+                            VIDEOS[] = { { TW("Videos"), L"*.mp4;*.mkv;*.webm;*.avi;*.mov;*.wmv;*.mpg;*.gif" }, { TW("All files"), L"*.*" } };
+    static const char *const TITULOS[] = { "Choose your Budokai Tenkaichi 3 disc image (PS2, USA)", "Choose your work folder: the PSP game is made and kept there",
+                                           "Choose your PSP or its memory card", "Choose a folder for the temporary files", "Choose the icon (144 x 80)",
+                                           "Choose the splash art (310 x 180; it can be transparent)", "Choose the background (480 x 272)",
+                                           "Choose the music (the first 29 seconds are used)", "Choose the video (the first 12 seconds are used)" };
     IFileOpenDialog *d;
     IShellItem *cual;
     DWORD op;
@@ -502,10 +547,12 @@ static s32 elegir(Pregunta que, wchar_t *sal)
     if (FAILED(CoCreateInstance(&CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER, &IID_IFileOpenDialog, (void **)&d)))
         return 0;
     IFileOpenDialog_GetOptions(d, &op);
-    IFileOpenDialog_SetOptions(d, op | FOS_NOCHANGEDIR | FOS_FORCEFILESYSTEM | (que == D_DISCO ? FOS_FILEMUSTEXIST : FOS_PICKFOLDERS));
-    IFileOpenDialog_SetTitle(d, TITULOS[que]);
+    IFileOpenDialog_SetOptions(d, op | FOS_NOCHANGEDIR | FOS_FORCEFILESYSTEM | (que == D_DISCO || que >= D_ARTE ? FOS_FILEMUSTEXIST : FOS_PICKFOLDERS));
+    IFileOpenDialog_SetTitle(d, TW(TITULOS[que]));
     if (que == D_DISCO)
         IFileOpenDialog_SetFileTypes(d, 2, DISCOS);
+    else if (que >= D_ARTE)
+        IFileOpenDialog_SetFileTypes(d, 2, que < D_ARTE + 3 ? IMAGENES : que == D_ARTE + 3 ? SONIDOS : VIDEOS);
     if (SUCCEEDED(IFileOpenDialog_Show(d, sV)) && SUCCEEDED(IFileOpenDialog_GetResult(d, &cual))) {
         if (SUCCEEDED(IShellItem_GetDisplayName(cual, SIGDN_FILESYSPATH, &ruta))) {
             if (wcslen(ruta) < RUTA - 100) {
@@ -526,9 +573,13 @@ static void siguiente(void)
         decir("Choose your PS2 disc image, or drop it here.");
     else if (buscar_psp())
         decir("Ready! Choose Convert.\nPSP found: it will be copied to %s", corta(sPsp));
+    else if (sSinPsp)
+        decir("Ready! Choose Convert.\nIt will be saved on this PC.");
     else
-        decir("Ready! Choose Convert.\n%s", sSinPsp ? "It will be saved on this PC." : "Connect your PSP now to copy it there too.");
+        decir("Ready! Choose Convert.\nConnect your PSP now to copy it there too.");
 }
+
+static DWORD WINAPI buscar(void *x);
 
 static DWORD WINAPI preguntar(void *x)
 {
@@ -547,6 +598,10 @@ static DWORD WINAPI preguntar(void *x)
             }
         } else if (que == D_PSP) {
             (void)r;
+        } else if (que >= D_ARTE) {
+            wcscpy(sArte[que - D_ARTE], r);
+            guardar(ARTE_CLAVE[que - D_ARTE], r);
+            decir("This file will be used. Choose Convert to make the game with it:\n%s", corta(r));
         } else if (que == D_TRABAJO) {
             if (en_tarjeta(r)) {
                 decir("Choose a folder on your PC, not on a card.");
@@ -568,6 +623,12 @@ static DWORD WINAPI preguntar(void *x)
     }
     CoUninitialize();
     InterlockedExchange(&sDialogo, 0);
+    /* al empezar se pregunta por la ISO; si se cierra sin elegir ninguna, se busca, una sola vez */
+    if (que == D_DISCO && sDisco[0] == 0 && !sEscena && InterlockedCompareExchange(&sBuscado, 1, 0) == 0) {
+        decir("Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.");
+        sBuscando = 1;
+        CloseHandle(CreateThread(NULL, 0, buscar, NULL, 0, NULL));
+    }
     return 0;
 }
 
@@ -581,7 +642,13 @@ static void abrir_dialogo(Pregunta que)
 
 const Imagen *Programa_Etiqueta(s32 opcion, s32 encendida)
 {
-    return Etiquetas_Buscar(opcion == OPC_CONVERTIR && sTrabajando == 2 ? ETI_CANCELAR : opcion, encendida);
+    static const char *const NOMBRES[] = { "Work Folder", "PS2 Disc Image", "Find PSP", "Convert", NULL, "Open Result" };
+
+    if (opcion == ETI_TITULO)
+        return Etiquetas_Buscar(opcion, encendida);
+    if (opcion == OPC_CONVERTIR && sTrabajando == 2)
+        return Rotulo_Etiqueta(30, TW("Cancel"), encendida);
+    return opcion >= 0 && opcion <= OPC_ABRIR && NOMBRES[opcion] != NULL ? Rotulo_Etiqueta(opcion, TW(NOMBRES[opcion]), encendida) : NULL;
 }
 
 static void explicar(s32 opcion)
@@ -615,8 +682,10 @@ static void explicar(s32 opcion)
 
 void Programa_Opcion(s32 opcion)
 {
+    if (sTrabajando == 3)
+        return;
     if (sTrabajando == 2) {
-        if (opcion == OPC_CONVERTIR && MessageBoxW(sV, L"Stop converting? What's already done is kept, and it will carry on from there next time.", NOMBRE,
+        if (opcion == OPC_CONVERTIR && MessageBoxW(sV, TW("Stop converting? What's already done is kept, and it will carry on from there next time."), NOMBRE,
                                                    MB_YESNO | MB_ICONQUESTION) == IDYES)
             cancelar();
         return;
@@ -671,31 +740,290 @@ static void pantalla_llena(void)
     }
 }
 
+/* ---- Online: los pasos, y aemu a la tarjeta (Online/instalar_aemu.py) ---- */
+
+static void abrir_pagina(s32 si)
+{
+    sPagina = si;
+    if (si) {
+        if (sTrabajando == 0)
+            decir("Connect your PSP by USB and choose Install aemu.");
+    } else if (sTrabajando == 0) {
+        explicar(Escena_Opcion());
+    }
+}
+
+/* El nombre del wifi de este PC, si Windows lo dice. */
+static s32 wifi_del_pc(wchar_t *sal, s32 cabe)
+{
+    WLAN_INTERFACE_INFO_LIST *lista = NULL;
+    HANDLE h;
+    DWORD v, n;
+    s32 bien = 0;
+
+    if (WlanOpenHandle(2, NULL, &v, &h) != ERROR_SUCCESS)
+        return 0;
+    if (WlanEnumInterfaces(h, NULL, &lista) == ERROR_SUCCESS && lista != NULL) {
+        DWORD i;
+
+        for (i = 0; i < lista->dwNumberOfItems && !bien; i++) {
+            WLAN_CONNECTION_ATTRIBUTES *c = NULL;
+
+            if (lista->InterfaceInfo[i].isState != wlan_interface_state_connected ||
+                WlanQueryInterface(h, &lista->InterfaceInfo[i].InterfaceGuid, wlan_intf_opcode_current_connection, NULL, &n, (void **)&c, NULL) != ERROR_SUCCESS)
+                continue;
+            n = c->wlanAssociationAttributes.dot11Ssid.uSSIDLength;
+            if (n > 0 && n <= 32) {
+                v = MultiByteToWideChar(CP_UTF8, 0, (char *)c->wlanAssociationAttributes.dot11Ssid.ucSSID, n, sal, cabe - 1);
+                sal[v] = 0;
+                bien = v > 0;
+            }
+            WlanFreeMemory(c);
+        }
+        WlanFreeMemory(lista);
+    }
+    WlanCloseHandle(h, NULL);
+    return bien;
+}
+
+static void instalar_aemu(void)
+{
+    const s32 antes = sSinPsp;
+    wchar_t t[1200], f[60];
+    WIN32_FILE_ATTRIBUTE_DATA a;
+    s32 hay;
+
+    if (sTrabajando != 0)
+        return;
+    sSinPsp = 0;                        /* aquí la PSP hace falta aunque el juego no se copie */
+    hay = buscar_psp();
+    sSinPsp = antes;
+    if (!hay) {
+        decir("No PSP found. Connect it by USB, or put its\ncard in a reader, and it's detected by itself.");
+        return;
+    }
+    sWifi[0] = 0;
+    swprintf(f, 60, L"%lc:\\seplugins\\hotspot.txt", sPsp[0]);
+    /* si la tarjeta ya lo tiene puesto no se pregunta */
+    if ((!GetFileAttributesExW(f, GetFileExInfoStandard, &a) || a.nFileSizeLow == 0) && wifi_del_pc(sWifi, 40)) {
+        s32 r;
+
+        swprintf(t, 1200, TW("This PC uses the Wi-Fi \"%ls\". Is it the one your PSP uses?\n\nIt has to be a 2.4 GHz network."), sWifi);
+        r = MessageBoxW(sV, t, NOMBRE, MB_YESNOCANCEL | MB_ICONQUESTION);
+        if (r == IDCANCEL)
+            return;
+        if (r != IDYES)
+            sWifi[0] = 0;
+    }
+    lanzar(3);
+}
+
+static void poner_idioma(s32 cual)
+{
+    Lengua_Poner(cual);
+    guardar(L"language", Lengua_Codigo(cual));
+    Rotulo_Olvidar();
+    if (sTrabajando != 0)
+        return;                         /* lo que diga el proceso sigue en el de antes hasta que acabe */
+    if (sPagina)
+        abrir_pagina(1);
+    else if (sEscena)
+        explicar(Escena_Opcion());
+    else
+        decir("Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.");
+}
+
+static HMENU lista_de_idiomas(void)
+{
+    HMENU m = CreatePopupMenu();
+    s32 i;
+
+    for (i = 0; i < IDIOMAS; i++)
+        AppendMenuW(m, MF_STRING | (i == Lengua_Cual() ? MF_CHECKED : 0), M_IDIOMA + i, Lengua_Nombre(i));
+    return m;
+}
+
+static void elegir_idioma(void)
+{
+    HMENU m = lista_de_idiomas();
+    POINT p;
+    s32 cual;
+
+    GetCursorPos(&p);
+    cual = TrackPopupMenu(m, TPM_RETURNCMD, p.x, p.y, 0, sV, NULL);
+    DestroyMenu(m);
+    if (cual >= M_IDIOMA)
+        poner_idioma(cual - M_IDIOMA);
+}
+
+/* ---- Lo que va encima de la escena, en 480 x 272: el mensaje, los dos botones de arriba y la página «Online» ---- */
+
+typedef struct { f32 x, y, w, h; } Caja;
+static const Caja C_MENSAJE = { 14, 204, 392, 62 }, C_IDIOMA = { 236, 6, 118, 21 }, C_ONLINE = { 236, 32, 118, 21 }, C_PERSONAL = { 236, 58, 118, 21 }, C_PAGINA = { 8, 6, 464, 260 },
+                  C_INSTALAR = { 22, 222, 214, 21 }, C_ATRAS = { 340, 222, 118, 21 };
+
+static s32 dentro_de(const Caja *c)
+{
+    return sRatonX >= c->x && sRatonX < c->x + c->w && sRatonY >= c->y && sRatonY < c->y + c->h;
+}
+
+s32 Programa_Extras(void)
+{
+    return sPagina ? 8 : 4;
+}
+
+static void poner_caja(Dibujo *d, const Imagen *im, const Caja *c)
+{
+    s32 i;
+
+    if (im == NULL)
+        return;
+    d->piezas = 1;
+    d->im = im;
+    for (i = 0; i < 4; i++) {
+        d->v[0][i].x = c->x + (i & 1 ? c->w : 0);
+        d->v[0][i].y = c->y + (i & 2 ? c->h : 0);
+        d->v[0][i].u = i & 1 ? 1 : 0;
+        d->v[0][i].v = i & 2 ? 1 : 0;
+    }
+    d->caja[0] = d->caja[1] = 0;
+    d->caja[2] = REC_ANCHO;
+    d->caja[3] = REC_ALTO;
+}
+
+static const Imagen *pagina(void)
+{
+    static wchar_t paso3[700];
+    const wchar_t *pasos[5];
+
+    swprintf(paso3, 700, TW("On the PC, open PPSSPP 1.20.1 or later. In Settings > Networking, turn on networking and choose this ad hoc server: %ls"), sServidor);
+    pasos[0] = TW("PSP: you need custom firmware (ARK or PRO) and a 2.4 GHz Wi-Fi network. In Settings > Network Settings > Infrastructure Mode, create the connection and "
+                  "test it. If your Wi-Fi uses WPA2, turn on WPA2 Support in ARK first.");
+    pasos[1] = TW("Connect the PSP by USB and choose Install aemu. It takes the PSP's ad hoc mode over the internet. Then restart the PSP.");
+    pasos[2] = paso3;
+    pasos[3] = TW("In the game: 1P VS 2P > Online. One player chooses Create Room and tells the code to the other, who writes it in Room and chooses Join Room.");
+    pasos[4] = TW("Both players need the same version of the game and the same server. The closer it is to both, the better.");
+    return Rotulo_Pagina(TW("Play online: PSP and PPSSPP"), pasos, 5, TW("aemu is by Coldbird, Kethen and contributors (GPL-3.0 or later). Thank you!"), C_PAGINA.w, C_PAGINA.h, 180);
+}
+
+void Programa_Extra(s32 i, Dibujo *d)
+{
+    static wchar_t texto[1300];
+    static const Caja AVISO = { 22, 186, 436, 34 };
+
+    switch (i) {
+    case 0:
+        if (!sPagina) {
+            MultiByteToWideChar(CP_UTF8, 0, sUltimo, -1, texto, 1300);
+            poner_caja(d, Rotulo_Mensaje(texto, C_MENSAJE.w, C_MENSAJE.h), &C_MENSAJE);
+        }
+        break;
+    case 1: poner_caja(d, Rotulo_Boton(0, Lengua_Nombre(Lengua_Cual()), C_IDIOMA.w, C_IDIOMA.h, !sPagina && dentro_de(&C_IDIOMA)), &C_IDIOMA); break;
+    case 2: poner_caja(d, Rotulo_Boton(1, TW("Online"), C_ONLINE.w, C_ONLINE.h, !sPagina && dentro_de(&C_ONLINE)), &C_ONLINE); break;
+    case 3: poner_caja(d, Rotulo_Boton(4, TW("Customize"), C_PERSONAL.w, C_PERSONAL.h, !sPagina && dentro_de(&C_PERSONAL)), &C_PERSONAL); break;
+    case 4: poner_caja(d, pagina(), &C_PAGINA); break;
+    case 5:
+        MultiByteToWideChar(CP_UTF8, 0, sUltimo, -1, texto, 1300);
+        poner_caja(d, Rotulo_Mensaje(texto, AVISO.w, AVISO.h), &AVISO);
+        break;
+    case 6: poner_caja(d, Rotulo_Boton(2, TW("Install aemu"), C_INSTALAR.w, C_INSTALAR.h, dentro_de(&C_INSTALAR)), &C_INSTALAR); break;
+    case 7: poner_caja(d, Rotulo_Boton(3, TW("Back"), C_ATRAS.w, C_ATRAS.h, dentro_de(&C_ATRAS)), &C_ATRAS); break;
+    }
+}
+
 void Bgm_Play(s32 id);
 void Adx_StopAll(void);
+
+/* Lo que enseña la PSP al ponerse sobre el juego (Conversor/presentacion.py). */
+static HMENU lista_de_arte(s32 quieto)
+{
+    static const char *const NOMBRES[] = { "Icon", "Splash art", "Background", "Menu music", "Menu video" };
+    HMENU m = CreatePopupMenu();
+    s32 i;
+
+    for (i = 0; i < ARTES; i++) {
+        const s32 cual = sArte[i][0] == 0 ? 0 : wcscmp(sArte[i], L"no") == 0 ? 2 : 1;
+        HMENU s = CreatePopupMenu();
+        wchar_t t[RUTA + 100];
+
+        AppendMenuW(s, MF_STRING, M_ARTE + 3 * i, TW("The game's own"));
+        if (cual == 1)
+            swprintf(t, RUTA + 100, L"%ls  (%ls)", TW("My own file..."), wcsrchr(sArte[i], L'\\') != NULL ? wcsrchr(sArte[i], L'\\') + 1 : sArte[i]);
+        AppendMenuW(s, MF_STRING, M_ARTE + 3 * i + 1, cual == 1 ? t : TW("My own file..."));
+        AppendMenuW(s, MF_STRING, M_ARTE + 3 * i + 2, TW("None"));
+        CheckMenuRadioItem(s, M_ARTE + 3 * i, M_ARTE + 3 * i + 2, M_ARTE + 3 * i + cual, MF_BYCOMMAND);
+        AppendMenuW(m, MF_POPUP | quieto, (UINT_PTR)s, TW(NOMBRES[i]));
+    }
+    return m;
+}
+
+static void poner_arte(s32 cual)
+{
+    const s32 i = cual / 3;
+
+    if (cual % 3 == 1) {
+        abrir_dialogo((Pregunta)(D_ARTE + i));
+        return;
+    }
+    wcscpy(sArte[i], cual % 3 == 2 ? L"no" : L"");
+    guardar(ARTE_CLAVE[i], sArte[i]);
+    if (cual % 3 == 2)
+        decir("The PSP will show nothing there.\nChoose Convert to make the game like this.");
+    else
+        decir("The game's own will be used.\nChoose Convert to make the game like this.");
+}
+
+static void personalizar(void)
+{
+    const s32 quieto = sTrabajando == 0 ? 0 : MF_GRAYED;
+    HMENU m = lista_de_arte(quieto);
+    POINT p;
+    s32 cual;
+
+    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(m, MF_STRING | (sIso ? MF_CHECKED : 0) | quieto, M_ISO, TW("Also make an ISO file"));
+    GetCursorPos(&p);
+    cual = TrackPopupMenu(m, TPM_RETURNCMD, p.x, p.y, 0, sV, NULL);
+    DestroyMenu(m);
+    if (cual == M_ISO)
+        guardar_si(L"iso", sIso = !sIso);
+    else if (cual >= M_ARTE)
+        poner_arte(cual - M_ARTE);
+}
 
 static void mas_opciones(void)
 {
     HMENU m = CreatePopupMenu();
     POINT p;
     s32 cual, quieto = sTrabajando == 0 ? 0 : MF_GRAYED;
+    wchar_t t[200];
 
-    AppendMenuW(m, MF_STRING | (sZip ? MF_CHECKED : 0) | quieto, M_ZIP, L"Also make a ZIP file");
-    AppendMenuW(m, MF_STRING | (sDeCero ? MF_CHECKED : 0) | quieto, M_CERO, L"Start over (redo everything next time)");
-    AppendMenuW(m, MF_STRING | quieto, M_TRABAJO, L"Folder for temporary files...");
-    AppendMenuW(m, MF_STRING | quieto | (sSinPsp ? 0 : MF_CHECKED), M_QUITAR_PSP, L"Copy to the PSP when it's connected");
+    AppendMenuW(m, MF_STRING | (sZip ? MF_CHECKED : 0) | quieto, M_ZIP, TW("Also make a ZIP file"));
+    AppendMenuW(m, MF_STRING | (sIso ? MF_CHECKED : 0) | quieto, M_ISO, TW("Also make an ISO file"));
+    AppendMenuW(m, MF_POPUP, (UINT_PTR)lista_de_arte(quieto), TW("Customize"));
+    AppendMenuW(m, MF_STRING | (sDeCero ? MF_CHECKED : 0) | quieto, M_CERO, TW("Start over (redo everything next time)"));
+    AppendMenuW(m, MF_STRING | quieto, M_TRABAJO, TW("Folder for temporary files..."));
+    AppendMenuW(m, MF_STRING | quieto | (sSinPsp ? 0 : MF_CHECKED), M_QUITAR_PSP, TW("Copy to the PSP when it's connected"));
     AppendMenuW(m, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(m, MF_STRING | (sSinMusica ? 0 : MF_CHECKED), M_MUSICA, L"Music");
-    AppendMenuW(m, MF_STRING | (sLlena ? MF_CHECKED : 0), M_LLENA, L"Full screen\tF11");
+    AppendMenuW(m, MF_STRING | (sSinMusica ? 0 : MF_CHECKED), M_MUSICA, TW("Music"));
+    swprintf(t, 200, L"%ls\tF11", TW("Full screen"));
+    AppendMenuW(m, MF_STRING | (sLlena ? MF_CHECKED : 0), M_LLENA, t);
+    AppendMenuW(m, MF_SEPARATOR, 0, NULL);
+    swprintf(t, 200, L"%ls\tO", TW("Online"));
+    AppendMenuW(m, MF_STRING | (sEscena ? 0 : MF_GRAYED), M_ONLINE, t);
+    swprintf(t, 200, Lengua_Cual() == ID_EN ? L"%ls" : L"%ls (Language)", TW("Language"));
+    AppendMenuW(m, MF_POPUP, (UINT_PTR)lista_de_idiomas(), t);
     GetCursorPos(&p);
     cual = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON, p.x, p.y, 0, sV, NULL);
     DestroyMenu(m);
     switch (cual) {
     case M_ZIP: guardar_si(L"zip", sZip = !sZip); break;
+    case M_ISO: guardar_si(L"iso", sIso = !sIso); break;
     case M_CERO: sDeCero = !sDeCero; break;
     case M_TRABAJO: abrir_dialogo(D_TRABAJO); break;
     case M_QUITAR_PSP: guardar_si(L"no_psp", sSinPsp = !sSinPsp); explicar(OPC_PSP); break;
     case M_LLENA: pantalla_llena(); break;
+    case M_ONLINE: abrir_pagina(1); break;
     case M_MUSICA:
         guardar_si(L"mute_music", sSinMusica = !sSinMusica);
         if (sEscena) {
@@ -704,6 +1032,12 @@ static void mas_opciones(void)
             else
                 Bgm_Play(0x10B16);
         }
+        break;
+    default:
+        if (cual >= M_ARTE)
+            poner_arte(cual - M_ARTE);
+        else if (cual >= M_IDIOMA)
+            poner_idioma(cual - M_IDIOMA);
         break;
     }
 }
@@ -728,8 +1062,27 @@ static void raton(LPARAM l, s32 pulsado)
     RECT r;
 
     marco(&r);
-    if (r.right > r.left)
-        Escena_Raton((GET_X_LPARAM(l) - r.left) * 480.0f / (r.right - r.left), (GET_Y_LPARAM(l) - r.top) * 272.0f / (r.bottom - r.top), pulsado);
+    if (r.right <= r.left)
+        return;
+    sRatonX = (GET_X_LPARAM(l) - r.left) * 480.0f / (r.right - r.left);
+    sRatonY = (GET_Y_LPARAM(l) - r.top) * 272.0f / (r.bottom - r.top);
+    if (sPagina) {
+        if (pulsado && dentro_de(&C_ATRAS))
+            abrir_pagina(0);
+        else if (pulsado && dentro_de(&C_INSTALAR))
+            instalar_aemu();
+    } else if (dentro_de(&C_IDIOMA) || (sEscena && (dentro_de(&C_ONLINE) || dentro_de(&C_PERSONAL)))) {
+        if (pulsado && dentro_de(&C_IDIOMA))
+            elegir_idioma();
+        else if (pulsado && dentro_de(&C_PERSONAL))
+            personalizar();
+        else if (pulsado)
+            abrir_pagina(1);
+    } else if (sEscena) {
+        Escena_Raton(sRatonX, sRatonY, pulsado);
+    } else if (pulsado && sTrabajando == 0) {
+        abrir_dialogo(D_DISCO);
+    }
 }
 
 static u32 boton(WPARAM k)
@@ -750,24 +1103,33 @@ static LRESULT CALLBACK ventana(HWND v, UINT m, WPARAM w, LPARAM l)
     case WM_KEYDOWN:
         if (w == VK_F11)
             pantalla_llena();
+        else if ((w == VK_ESCAPE || w == VK_BACK) && sPagina)
+            abrir_pagina(0);
         else if (w == VK_ESCAPE && sLlena)
             pantalla_llena();
-        sPad |= boton(w);
+        else if (w == 'L')
+            elegir_idioma();
+        else if (w == 'P' && sEscena && !sPagina)
+            personalizar();
+        else if (w == 'O' && sEscena)
+            abrir_pagina(!sPagina);
+        else if (w == VK_RETURN && sPagina && !(l & 1 << 30))
+            instalar_aemu();
+        if (!sPagina)
+            sPad |= boton(w);
         return 0;
     case WM_KEYUP: sPad &= ~boton(w); return 0;
     case WM_KILLFOCUS: sPad = 0; return 0;
     case WM_MOUSEMOVE: raton(l, 0); return 0;
     case WM_LBUTTONDOWN:
         raton(l, 1);
-        if (!sEscena && sTrabajando == 0)
-            abrir_dialogo(D_DISCO);
         return 0;
     case WM_RBUTTONUP: mas_opciones(); return 0;
     case WM_GETMINMAXINFO: ((MINMAXINFO *)l)->ptMinTrackSize = (POINT){ 500, 320 }; return 0;
     case WM_ERASEBKGND: return 1;
     case WM_DROPFILES: soltada((HDROP)w); return 0;
     case WM_CLOSE:
-        if (sTrabajando == 2 && MessageBoxW(v, L"It's still converting. Close anyway? What's already done is kept.", NOMBRE, MB_YESNO | MB_ICONQUESTION) != IDYES)
+        if (sTrabajando == 2 && MessageBoxW(v, TW("It's still converting. Close anyway? What's already done is kept."), NOMBRE, MB_YESNO | MB_ICONQUESTION) != IDYES)
             return 0;
         cancelar();
         ExitProcess(0);
@@ -826,7 +1188,7 @@ void Programa_Cuadro(void)
 
     mensajes();
     Escena_Botones(sPad);
-    if (sTrabajando != 2 && Escena_Opcion() != antes) {
+    if (sTrabajando != 2 && !sPagina && Escena_Opcion() != antes) {
         if (antes >= 0 || !sPuesta)
             explicar(Escena_Opcion());
         antes = Escena_Opcion();
@@ -836,7 +1198,17 @@ void Programa_Cuadro(void)
     GetClientRect(sV, &r);
     if (r.right > 0 && r.bottom > 0) {
         if (sHayGl) {
+            static s32 cuadros;
+
             Gl_Escena(r.right, r.bottom);
+            /* con algunos controladores (AMD) la ventana se queda en blanco hasta que cambia de tamaño: un punto más, y como estaba */
+            if (++cuadros == 3 || cuadros == 5) {
+                RECT v;
+
+                GetWindowRect(sV, &v);
+                if (!IsZoomed(sV) && !IsIconic(sV) && !sLlena)
+                    SetWindowPos(sV, NULL, 0, 0, v.right - v.left, v.bottom - v.top + (cuadros == 3 ? 1 : -1), SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+            }
         } else {
             Pinta_Escena(px, 480, 272);
             mostrar(px, 480, 272);
@@ -905,12 +1277,12 @@ static void pegar(u32 *px, const Imagen *im, s32 cx, s32 cy, f32 luz)
 
 static void escribir_texto(HDC d, const wchar_t *t, s32 y, s32 tam)
 {
-    HFONT f = CreateFontW(-tam, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, ANTIALIASED_QUALITY, 0, L"Tahoma"), antes = SelectObject(d, f);
+    HFONT f = CreateFontW(-tam, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, ANTIALIASED_QUALITY, 0, Lengua_Cual() == ID_JA ? L"Yu Gothic UI" : Lengua_Cual() == ID_HI ? L"Nirmala UI" : L"Tahoma"), antes = SelectObject(d, f);
     RECT r = { 30, y, PW - 30, PH };
 
     SetBkMode(d, TRANSPARENT);
     SetTextColor(d, RGB(176, 176, 184));
-    DrawTextW(d, t, -1, &r, DT_CENTER | DT_TOP | DT_NOPREFIX);
+    DrawTextW(d, t, -1, &r, DT_CENTER | DT_TOP | DT_NOPREFIX | DT_WORDBREAK);
     SelectObject(d, antes);
     DeleteObject(f);
 }
@@ -925,7 +1297,7 @@ static void bienvenida(void)
 
     SelectObject(d, m);
     while (!sListo) {
-        wchar_t texto[400];
+        wchar_t texto[1300];
 
         mensajes();
         n++;
@@ -946,9 +1318,11 @@ static void bienvenida(void)
                     }
             }
         } else {
-            pegar(px, Etiquetas_Buscar(ETI_ELEGIR, 1), PW / 2, 250, 0.9f + 0.1f * sinf(n * 0.1f));
+            pegar(px, Rotulo_Etiqueta(31, TW("Select Your ISO"), 1), PW / 2, 250, 0.9f + 0.1f * sinf(n * 0.1f));
         }
-        MultiByteToWideChar(CP_UTF8, 0, sUltimo, -1, texto, 400);
+        /* el idioma, en el mismo sitio que tendrá después */
+        pegar(px, Rotulo_Boton(0, Lengua_Nombre(Lengua_Cual()), C_IDIOMA.w, C_IDIOMA.h, dentro_de(&C_IDIOMA)), (s32)(C_IDIOMA.x + C_IDIOMA.w / 2) * 2, (s32)(C_IDIOMA.y + C_IDIOMA.h / 2) * 2, 1);
+        MultiByteToWideChar(CP_UTF8, 0, sUltimo, -1, texto, 1300);
         escribir_texto(d, texto, 310, 20);
         GdiFlush();
         mostrar(px, PW, PH);
@@ -961,7 +1335,7 @@ static void bienvenida(void)
 
 /* ---- Buscar el disco: primero cerca del programa y en los sitios de siempre, y luego más adentro ---- */
 
-#define TAM_AFS1 1462016000u        /* el de convertir.py: con otro tamaño es otra versión, o un disco modificado */
+#define IMAGEN_MINIMA 1000000000u   /* por debajo no puede ser el disco: ni se abre. Lo que mida PZS3US1.AFS da igual: hay discos modificados, como el latino */
 
 static s32 leer_sector(FILE *f, s32 sector, s32 cabeza, u32 n, u8 *b)
 {
@@ -1005,7 +1379,7 @@ static s32 es_la_imagen(const wchar_t *ruta)
             continue;
         memcpy(&raiz, b + 156 + 2, 4);
         si = entrada_iso(f, s, c, raiz, "SLUS_216.78", e) &&
-             (entrada_iso(f, s, c, raiz, "PZS3US1.AFS", e) || (entrada_iso(f, s, c, raiz, "DATA", datos) && entrada_iso(f, s, c, datos[0], "PZS3US1.AFS", e))) && e[1] == TAM_AFS1;
+             (entrada_iso(f, s, c, raiz, "PZS3US1.AFS", e) || (entrada_iso(f, s, c, raiz, "DATA", datos) && entrada_iso(f, s, c, datos[0], "PZS3US1.AFS", e)));
         break;
     }
     fclose(f);
@@ -1024,7 +1398,7 @@ static s32 es_la_carpeta(const wchar_t *carpeta)
         return 0;
     for (i = 0; i < 2; i++) {
         swprintf(t, RUTA + 40, L"%ls\\%ls", carpeta, SITIO[i]);
-        if (GetFileAttributesExW(t, GetFileExInfoStandard, &d) && d.nFileSizeLow == TAM_AFS1)
+        if (GetFileAttributesExW(t, GetFileExInfoStandard, &d) && !(d.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
             return 1;
     }
     return 0;
@@ -1059,7 +1433,7 @@ static s32 mirar(const wchar_t *carpeta, s32 hondo, wchar_t *sal, DWORD tope)
                 if (hondo > 0 && _wcsicmp(d.cFileName, L"Windows") != 0 && _wcsnicmp(d.cFileName, L"Program", 7) != 0)
                     bien = mirar(t, hondo - 1, sal, tope);
             } else if (punto != NULL && (_wcsicmp(punto, L".iso") == 0 || _wcsicmp(punto, L".bin") == 0 || _wcsicmp(punto, L".img") == 0) &&
-                       ((u64)d.nFileSizeHigh << 32 | d.nFileSizeLow) > TAM_AFS1 && es_la_imagen(t)) {
+                       ((u64)d.nFileSizeHigh << 32 | d.nFileSizeLow) > IMAGEN_MINIMA && es_la_imagen(t)) {
                 wcscpy(sal, t);
                 bien = 1;
             }
@@ -1129,7 +1503,7 @@ static void soltada(HDROP h)
         if (sEscena) {
             siguiente();
         } else {
-            decir("Loading the menu...\n%s", corta(sDisco));
+            decir("Loading the menu from your disc...\n%s", corta(sDisco));
             lanzar(1);
         }
         InterlockedExchange(&sDialogo, 0);
@@ -1141,9 +1515,9 @@ static void soltada(HDROP h)
 
 static LONG WINAPI caida(EXCEPTION_POINTERS *e)
 {
-    wchar_t t[200];
+    wchar_t t[600];
 
-    swprintf(t, 200, L"The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept.", e->ExceptionRecord->ExceptionCode,
+    swprintf(t, 600, TW("The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept."), e->ExceptionRecord->ExceptionCode,
              (void *)((char *)e->ExceptionRecord->ExceptionAddress - (size_t)GetModuleHandleW(NULL)));
     MessageBoxW(NULL, t, NOMBRE, MB_ICONERROR);
     ExitProcess(3);
@@ -1166,15 +1540,32 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE antes, LPSTR orden, int como)
     *wcsrchr(sApp, L'\\') = 0;
     wcscat(sApp, L"\\app");
     SHGetFolderPathW(NULL, CSIDL_LOCAL_APPDATA, NULL, 0, sLocal);
-    wcscat(sLocal, L"\\" NOMBRE);
+    wcscat(sLocal, L"\\" CARPETA);
+    if (_wgetenv(L"BT3_LOCAL") != NULL)          /* para las pruebas: otra carpeta de ajustes */
+        wcscpy(sLocal, _wgetenv(L"BT3_LOCAL"));
     CreateDirectoryW(sLocal, NULL);
     swprintf(sIni, RUTA, L"%ls\\settings.ini", sLocal);
     swprintf(sCache, RUTA, L"%ls\\menu", sLocal);
     leer_ajustes();
+    {
+        wchar_t codigo[8];
+
+        GetPrivateProfileStringW(L"BT3", L"language", L"", codigo, 8, sIni);
+        swprintf(t, RUTA + 40, L"%ls\\Conversor\\idiomas", sApp);
+        Lengua_Iniciar(t, codigo);
+        Rotulo_Iniciar(sApp);
+        /* el servidor de Online/servidor.txt, el mismo que pone instalar_aemu.py */
+        swprintf(t, RUTA + 40, L"%ls\\Online\\servidor.txt", sApp);
+        f = _wfopen(t, L"r");
+        if (f != NULL) {
+            fwscanf(f, L"%99ls", sServidor);
+            fclose(f);
+        }
+    }
     swprintf(t, RUTA + 40, L"%ls\\etiquetas.bin", sApp);
     f = _wfopen(t, L"rb");
     if (f == NULL || !Etiquetas_Abrir(f)) {
-        MessageBoxW(NULL, L"Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there.", NOMBRE, MB_ICONERROR);
+        MessageBoxW(NULL, TW("Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there."), NOMBRE, MB_ICONERROR);
         return 1;
     }
     fclose(f);
@@ -1196,19 +1587,32 @@ int WINAPI WinMain(HINSTANCE h, HINSTANCE antes, LPSTR orden, int como)
             decir("Loading the menu from your disc...");
             lanzar(1);
         } else {
-            decir("Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.");
-            sBuscando = 1;
-            CloseHandle(CreateThread(NULL, 0, buscar, NULL, 0, NULL));
+            decir("Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.");
+            abrir_dialogo(D_DISCO);     /* primero se elige la ISO, y con ella se carga el menú */
         }
         bienvenida();
     }
     sHayGl = getenv("BT3_SIN_GL") == NULL && Gl_Abrir(sV);
+    if (!sHayGl && getenv("BT3_SIN_GL") == NULL) {
+        /* una ventana en la que ya se ha dibujado con GDI (la primera pantalla) puede no valer para OpenGL: otra igual, en su sitio */
+        const HWND vieja = sV;
+        RECT v;
+
+        GetWindowRect(vieja, &v);
+        sV = CreateWindowExW(0, c.lpszClassName, NOMBRE, WS_OVERLAPPEDWINDOW, v.left, v.top, v.right - v.left, v.bottom - v.top, NULL, NULL, h, NULL);
+        DragAcceptFiles(sV, TRUE);
+        Gl_Cerrar();
+        sHayGl = Gl_Abrir(sV);
+        ShowWindow(sV, IsZoomed(vieja) ? SW_SHOWMAXIMIZED : SW_SHOW);
+        DestroyWindow(vieja);
+    }
     CloseHandle(CreateThread(NULL, 0, lector, NULL, 0, NULL));
     CloseHandle(CreateThread(NULL, 0, altavoz, NULL, 0, NULL));
     SetCurrentDirectoryW(sCache);       /* así las rutas del juego son cortas y sin letras raras */
     sEscena = 1;
     sMil = 0;
     Escena_SinMusica(sSinMusica);
+    Escena_Texto(" ");
     siguiente();
     Escena_Correr(".");
     return 0;

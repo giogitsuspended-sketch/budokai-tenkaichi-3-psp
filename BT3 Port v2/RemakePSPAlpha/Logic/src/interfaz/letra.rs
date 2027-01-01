@@ -35,6 +35,8 @@ pub struct Glifo {
     pub w: i32,
     pub h: i32,
     pub pal: usize,
+    /// 0, la del juego; 1 y 2, las de `EXTRAS`.
+    pub hoja: usize,
 }
 
 /// FontIconDef con sus caracteres.
@@ -67,6 +69,32 @@ pub fn r16(b: &[u8], o: usize) -> u16 {
 
 pub fn r32(b: &[u8], o: usize) -> usize {
     r16(b, o) as usize | (r16(b, o + 2) as usize) << 16
+}
+
+/// Los glifos que añade el idioma, por orden de letra como los del juego: los de siempre y los de la pelea de la historia (letra_ge.rs, cargar_extra).
+pub static mut EXTRAS: [&[u8]; 2] = [&[]; 2];
+
+fn buscar(t: &[u8], c: u32, hoja: usize) -> Option<Glifo> {
+    let (mut a, mut z) = (0, t.len() / 6);
+    while a < z {
+        let m = (a + z) / 2;
+        match (r16(t, 6 * m) as u32).cmp(&c) {
+            core::cmp::Ordering::Less => a = m + 1,
+            core::cmp::Ordering::Greater => z = m,
+            core::cmp::Ordering::Equal => {
+                let (u, v) = (r16(t, 6 * m + 2) as i32, r16(t, 6 * m + 4) as i32);
+                return Some(Glifo {
+                    u: (u & 0x3FF) as i16,
+                    v: (v & 0x3FF) as i16,
+                    w: u >> 10 & 0x1F,
+                    h: v >> 10 & 0x1F,
+                    pal: ((v >> 15) << 1 | u >> 15) as usize,
+                    hoja,
+                });
+            }
+        }
+    }
+    None
 }
 
 /// `menu_batalla.bin` ya leído.
@@ -109,28 +137,11 @@ impl Letra {
 
     /// Font_FindGlyph.
     pub fn glifo(&self, c: char) -> Option<Glifo> {
-        let c = c as u32;
+        // el espacio que no separa es un espacio
+        let c = if c == '\u{A0}' { ' ' } else { c } as u32;
         let t = self.p[0] + 4;
-        let (mut a, mut z) = (0, self.n);
-        while a < z {
-            let m = (a + z) / 2;
-            let o = t + 6 * m;
-            match (r16(self.b, o) as u32).cmp(&c) {
-                core::cmp::Ordering::Less => a = m + 1,
-                core::cmp::Ordering::Greater => z = m,
-                core::cmp::Ordering::Equal => {
-                    let (u, v) = (r16(self.b, o + 2) as i32, r16(self.b, o + 4) as i32);
-                    return Some(Glifo {
-                        u: (u & 0x3FF) as i16,
-                        v: (v & 0x3FF) as i16,
-                        w: u >> 10 & 0x1F,
-                        h: v >> 10 & 0x1F,
-                        pal: ((v >> 15) << 1 | u >> 15) as usize,
-                    });
-                }
-            }
-        }
-        None
+        buscar(&self.b[t..(t + 6 * self.n).min(self.b.len())], c, 0)
+            .or_else(|| unsafe { *(&raw const EXTRAS) }.iter().enumerate().find_map(|(k, e)| buscar(e, c, k + 1)))
     }
 
     /// Font_MeasureLine: cada letra se trunca por separado.
@@ -211,7 +222,9 @@ mod pruebas {
     fn letras_y_botones() {
         let l = de_prueba(&[0, 0]);
         assert_eq!((l.alto, l.texto(0), l.texto(1)), (20, "AB CA", ""));
-        assert_eq!(l.glifo('C'), Some(Glifo { u: 0, v: 0, w: 7, h: 17, pal: 1 }));
+        assert_eq!(l.glifo('C'), Some(Glifo { u: 0, v: 0, w: 7, h: 17, pal: 1, hoja: 0 }));
+        assert_eq!(l.glifo('\u{A0}'), l.glifo(' '));
+        assert_eq!(buscar(&[0x3F, 4, 3, 4 | 0x80, 5, 0x50], 0x43F, 2), Some(Glifo { u: 3, v: 5, w: 1, h: 20, pal: 1, hoja: 2 }));
         assert_eq!((l.glifo('?'), l.ancho("AB CA", 1.0), l.ancho("AB CA", 0.95)), (None, 46, 41));
         assert_eq!(l.encaja("AB CA", 47), 1.0);
         assert!((l.encaja("AB CA", 42) - 0.99).abs() < 0.001); // 9 + 9 + 8 + 6 + 9

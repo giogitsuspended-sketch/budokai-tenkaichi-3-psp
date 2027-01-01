@@ -355,10 +355,16 @@ void Font_InitEx(s32 unused, s32 maxCmds) {
     boot = gCommonRes->boot;
     Font_SetFont(0, (FontData *)(boot + (boot[1] >> 2)));
     Font_SetFont(1, (FontData *)(boot + (boot[2] >> 2)));
+#ifdef MENU_PSP
+    Idioma_Fuente(gFontSlots);
+#endif
 }
 
 /* Frees everything Font_InitEx allocated. */
 void Font_Term(void) {
+#ifdef MENU_PSP
+    Idioma_Fuente(NULL);
+#endif
     if (gFontSlots != NULL) {
         Heap_Free(gFontSlots);
         gFontSlots = NULL;
@@ -491,6 +497,9 @@ s32 Font_MeasureWidthEx(void *str, s32 kind, f32 scale) {
         str = Vita_TextFix(str, kind);
     }
 #endif
+#ifdef MENU_PSP
+    str = Idioma_Texto(str, &kind);
+#endif
 
     while (1) {
         ch = Font_ReadChar(kind, str);
@@ -550,6 +559,9 @@ s32 Font_CountLinesEx(void *str, s32 kind) {
         extern void *Vita_TextFix(void *str, s32 kind);
         str = Vita_TextFix(str, kind);
     }
+#endif
+#ifdef MENU_PSP
+    str = Idioma_Texto(str, &kind);
 #endif
 
     for (;;) {
@@ -1110,7 +1122,11 @@ u16 Font_ReadChar(s32 kind, void *p) {
     case FONT_CMD_STR16:
         return *(u16 *)p;
     case FONT_CMD_STR8:
+#ifdef MENU_PSP
+        return Idioma_Letra(*(u8 *)p);
+#else
         return *(s8 *)p;
+#endif
     default:
         return *(u16 *)p;
     }
@@ -1157,6 +1173,17 @@ FontGlyph *Font_FindGlyph(u16 ch, FontSlot **slotOut) {
     FontSlot *slot = gFontSlots;
     s32 i;
 
+#ifdef MENU_PSP /* las del idioma, primero: lleva también letras que la fuente del juego tiene muy anchas */
+    if (ch >= 0x80 && gFontSlots[2].data != NULL) {
+        glyph = Font_SearchGlyph(&gFontSlots[2], ch);
+        if (glyph != NULL) {
+            if (slotOut != NULL) {
+                *slotOut = &gFontSlots[2];
+            }
+            return glyph;
+        }
+    }
+#endif
     for (i = 0; i < FONT_SLOT_COUNT; i++, slot++) {
         if (slot->data != NULL) {
             glyph = Font_SearchGlyph(slot, ch);
@@ -1216,6 +1243,11 @@ FontCmd *Font_NewCmd(s32 arg, s32 digits, s32 x, s32 y, s32 homeX, s32 kind) {
 #ifdef PORT_VITA
     if (kind == FONT_CMD_STR16 || kind == FONT_CMD_STR8) {
         arg = (s32)Vita_TextFix((void *)arg, kind);
+    }
+#endif
+#ifdef MENU_PSP
+    if (kind == FONT_CMD_STR16 || kind == FONT_CMD_STR8) {
+        arg = (s32)Idioma_Texto((void *)arg, &kind);
     }
 #endif
 

@@ -197,6 +197,9 @@ mod volea;
 mod aire;
 #[path = "../../../../Logic/src/efectos/humo.rs"]
 mod humo;
+#[path = "../../../../Logic/src/efectos/propulsor.rs"]
+#[allow(dead_code)]
+mod propulsor;
 #[path = "../../../../Logic/src/efectos/absorber.rs"]
 mod absorber;
 #[path = "../../../../Logic/src/efectos/kb_sueltos.rs"]
@@ -2420,6 +2423,45 @@ mod pruebas_suelo {
         assert_eq!(b.proyectiles[0].unwrap().cabeza, c);
     }
 
+    /// EftBlast_AddHit (0x1556A4): el primer registro va de la cola, que al salir es el pecho, a la boca: un rival pegado, por detrás de la mano,
+    /// recibe el rayo en vez de quedarse mirando cómo da en el suelo.
+    #[test]
+    fn el_rayo_da_al_rival_pegado() {
+        let Some(_m) = mapa() else { return };
+        let y = suelo_en(0.0, 0.0);
+        let mut b = Batalla::nuevo();
+        // la mano, a 1.6 m del pecho; el rival, a 0.5
+        b.probar_rayo_tec([0.0, y + 1.2, -1.6], 0, 0);
+        b.opp = [0.0, y, -0.5];
+        b.efe.rayo = Some(([0.0, y + 1.2, -1.6], [0.0, y + 1.2, 0.0], 0.1));
+        b.golpes_de_efectos();
+        assert!(matches!(b.efe.resultado, Some((true, _))), "{:?}", b.efe.resultado);
+    }
+
+    /// EftDet_TestStage con cápsulas (0x1B0F78): el escenario solo se prueba en lo que avanza la cabeza, no otra vez desde la boca; y si la
+    /// cabeza toca, gana lo que esté más cerca de la boca (EftDet_FighterPass, 0x1B011C).
+    #[test]
+    fn el_rayo_largo_no_se_corta_en_lo_que_ya_paso() {
+        let Some(_m) = mapa() else { return };
+        // la cara de `rayo_cortado_en_roca`
+        let (cen, n) = ([0.0f32, 8.05, 82.80], [0.78f32, 0.47, -0.40]);
+        let l = (n[0] * n[0] + n[1] * n[1] + n[2] * n[2]).sqrt();
+        let q = |k: f32| [cen[0] + n[0] / l * k, cen[1] + n[1] / l * k, cen[2] + n[2] / l * k];
+        let rayo = |cola: f32, cab: f32, rival: f32| {
+            let mut b = Batalla::nuevo();
+            b.probar_rayo_tec(q(cola), 0, 0);
+            b.opp = q(rival);
+            b.opp[1] -= 0.9;
+            (b.efe.boca, b.efe.rayo) = (Some(q(6.0)), Some((q(cab), q(cola), 0.1)));
+            b.golpes_de_efectos();
+            b.efe.resultado.map(|r| r.0)
+        };
+        assert_eq!(rayo(-0.5, -1.5, -1.5), Some(true), "la cabeza ya había pasado la cara");
+        assert_eq!(rayo(1.0, -1.5, 3.0), Some(true), "el rival, delante de la cara");
+        assert_eq!(rayo(1.0, -3.0, -3.0), Some(false), "el rival, detrás de la cara");
+        assert_eq!(rayo(-0.5, -1.5, 30.0), None, "nadie");
+    }
+
     #[test]
     fn blast_limite_del_mapa() {
         // a 100 m del centro (más que 1.5 × 55 del escenario de prueba, menos que 1.5 × 120 del Yermo) sigue vivo
@@ -2782,6 +2824,26 @@ mod pruebas_efectos {
         s.n(1, Entrada { transformar_p: true, ..Entrada::default() });
         assert_eq!(s.b.accion, batalla::Accion::Transformacion);
         assert!((s.b.rumbo - s.b.yaw).abs() < 1e-6, "rumbo {} yaw {}", s.b.rumbo, s.b.yaw);
+    }
+
+    /// La transformación solo gasta Blast (BtlMember_SubBlast): ni el ki ni la barra de Max Power, que además se para (flag 0xBB).
+    #[test]
+    fn la_transformacion_no_gasta_ki_ni_max_power() {
+        let mut s = Sim::new(false);
+        s.log = false;
+        s.b.cambios = otra_forma(100000);
+        (s.b.ki, s.b.blast, s.b.max_power, s.b.potenciado) = (batalla::KI_MAX, 300000, 20000, true);
+        s.n(1, Entrada { transformar_p: true, ..Entrada::default() });
+        assert_eq!(s.b.accion, batalla::Accion::Transformacion);
+        let barra = s.b.max_power;
+        let mut pasos = 0;
+        while s.b.accion == batalla::Accion::Transformacion && pasos < 600 {
+            assert_eq!((s.b.ki, s.b.potenciado), (batalla::KI_MAX, true));
+            assert!(barra - s.b.max_power <= 100, "{} de {barra}", s.b.max_power);
+            s.frame(Entrada::default());
+            pasos += 1;
+        }
+        assert!(pasos > 10 && pasos < 600 && s.b.blast < 300000, "{pasos} {}", s.b.blast);
     }
 
     #[test]
@@ -3922,6 +3984,43 @@ mod pruebas_efectos {
         p.paso();
     }
 
+    /// La Bomba de Espíritu, la bola espiritual de Yamcha y las demás de clase 9: tras el FIRE la bola sale de la mano a la velocidad de la
+    /// técnica y acaba donde da. Antes se quedaba en la mano en las que traen un 0 en la cabecera (+0x2C).
+    #[test]
+    fn la_bola_de_clase_9_sale_de_la_mano() {
+        let (mut vistas, mut goku, mut yamcha) = (0, false, false);
+        for c in 0..161 {
+            for ra in 2..=4 {
+                let Some((mut r, mut p, d)) = ranura_de(c, ra) else { continue };
+                if d.clase != 9 || d.flags & 2 != 0 || d.velocidad <= 0.0 {
+                    continue;
+                }
+                paso_c(&mut r, &mut p, 0x200);
+                paso_c(&mut r, &mut p, 0x400);
+                let Some((q0, true)) = r.bola(ra) else { panic!("c{c}_r{ra}: no sale") };
+                let mut lejos = 0.0f32;
+                for _ in 0..6 {
+                    paso_c(&mut r, &mut p, 0);
+                    let Some((q, _)) = r.bola(ra) else { break };
+                    lejos = lejos.max(((q[0] - q0[0]).powi(2) + (q[1] - q0[1]).powi(2) + (q[2] - q0[2]).powi(2)).sqrt());
+                }
+                assert!(lejos > 5.0, "c{c}_r{ra} (0x{:X}): la bola se queda en la mano ({lejos})", d.id);
+                r.resultado(ra, tecnicas::Resultado::Escenario([1.0, 2.0, 3.0]));
+                assert_eq!(r.bola(ra), Some(([1.0, 2.0, 3.0], false)));
+                assert_eq!(r.tomar_impacto().is_some(), d.suelo >= 0);
+                for _ in 0..200 {
+                    paso_c(&mut r, &mut p, 0);
+                }
+                assert!(r.bola(ra).is_none(), "c{c}_r{ra}: no se apaga");
+                vistas += 1;
+                goku |= c == 0;
+                yamcha |= c == 26;
+            }
+        }
+        assert!(vistas == 0 || goku && yamcha, "{vistas}");
+        println!("{vistas} tecnicas de clase 9");
+    }
+
     /// EftShot_GetAttrPair (eft_g.c:1584).
     #[test]
     fn par_de_nodos_del_evento() {
@@ -4180,6 +4279,33 @@ mod pruebas_efectos {
             assert!(fuego.is_some());
         }
         assert_eq!(golpes, [0, 1], "sin efecto / con efecto");
+    }
+
+    /// La llama del cohete de Mr. Satan (y de los otros dos que la llevan): sale al volar, sigue mientras vuela y se va en el acto al dejarlo.
+    #[test]
+    fn el_propulsor_se_enciende_al_volar() {
+        for c in [55, 152, 153] {
+            let Some(a) = (unsafe { emisor::cargar_ruta(&ruta(&format!("c{c}_jet.bin")), buf(48 * 1024)) }) else { return };
+            let mut q = propulsor::Propulsor::nuevo();
+            (q.conj, q.chara) = (emisor::Conjunto::leer(a, 1, 1), c);
+            assert!(q.conj.is_some() && propulsor::lleva(c) && !propulsor::lleva(56));
+            let mut p = Box::new(emisor::Partes::nuevo());
+            let nodo = |n: i32| Some([0.0, -10.0 - (n & 1) as f32, 0.0]);
+            let nada = |_: i32| None;
+            let ctx = emisor::Ctx { nodo: &nodo, nodo_rival: &nada, escala: 1.0, cuerpo: [1.0; 2], rival_sin_ki: false, dir: [0.0, 1.0, 0.0],
+                pos: [0.0; 3] };
+            let mut paso = |on: bool, p: &mut emisor::Partes| {
+                q.paso(on, [1.0, 0.0, 0.0], &ctx, p);
+                p.paso();
+                (q.encendido(), p.ptcl.emisores_vivos() + p.sprite.vivos())
+            };
+            assert_eq!(paso(false, &mut p), (false, 0));
+            let n: Vec<usize> = (0..60).map(|_| paso(true, &mut p).1).collect();
+            assert!(n[2..].iter().all(|&x| x > 0), "c{c}: {n:?}");
+            assert!(!paso(false, &mut p).0);
+            let fin: Vec<usize> = (0..40).map(|_| paso(false, &mut p).1).collect();
+            assert_eq!(fin[39], 0, "c{c}: {fin:?}");
+        }
     }
 
     /// El rayo de una ranura con efecto lo dibuja el efecto original: sin el cilindro sustituto de escena.rs.

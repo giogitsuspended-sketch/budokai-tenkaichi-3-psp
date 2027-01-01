@@ -1,5 +1,5 @@
 /* Lo escribe Scripts/generar_letras_ajustes.py --versus. Índices de la paleta de la textura, filas de `ancho`, 32 de alto. */
-static const struct { u8 textura, vacio; s16 x, y, ancho; s32 datos; } LETREROS_VERSUS[] = {
+static const Letrero LETREROS_VERSUS[] = {
     { 1, 0, 0, 0, 96, 0 }, /* Local */
     { 1, 0, 0, 32, 112, 3072 }, /* Online */
     { 1, 0, 0, 64, 208, 6656 }, /* Create Room */

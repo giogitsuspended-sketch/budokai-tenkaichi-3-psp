@@ -16,9 +16,11 @@ s32 Memoria64_Hay(void)
     return modelo >= 1 && modelo < 100;
 }
 #else
+s32 gPc1000;                            /* 1: las pruebas, como en una PSP-1000 */
+
 s32 Memoria64_Hay(void)
 {
-    return 1;
+    return !gPc1000;
 }
 #endif
 

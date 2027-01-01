@@ -5,7 +5,7 @@
 
 /* 1326 files in the four packs */
 #define MAX_MENU 1400
-#define EN_PERSONAJE 48
+#define EN_PERSONAJE 64         /* DENTRO of Logic/src/datos/paquetes.rs */
 #define FICHA 40                /* char name[32]; u32 where, size */
 
 static char sRaiz[256];
@@ -91,7 +91,7 @@ s32 Paquete_Menu(char *ruta, u32 tam_ruta, const char *nombre, Trozo *t)
 s32 Paquete_Personaje(char *ruta, u32 tam_ruta, const char *raiz, const char *nombre, Trozo *t)
 {
     const char *solo = strrchr(nombre, '/');
-    u8 fichas[EN_PERSONAJE * FICHA];
+    static u8 fichas[EN_PERSONAJE * FICHA];
     u32 n, i;
     int c;
     FILE *f;

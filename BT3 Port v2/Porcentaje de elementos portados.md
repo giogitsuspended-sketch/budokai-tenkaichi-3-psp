@@ -1,6 +1,6 @@
 # Porcentaje de elementos portados
 
-Port de *Dragon Ball Z: Budokai Tenkaichi 3* (PS2, EE. UU., SLUS-21678) a PSP, segunda versión. Estado a 29-12-2026.
+Port de *Dragon Ball Z: Budokai Tenkaichi 3* (PS2, EE. UU., SLUS-21678) a PSP: *Dragon Ball Z: Budokai Tenkaichi 3 Definitive*. Estado a 29-12-2026.
 
 Compara lo que las guías en línea dicen que tiene el juego de PS2 con lo que hay en el código y en los datos del port.
 
@@ -58,7 +58,7 @@ Qué modos abren una pelea de verdad y devuelven su resultado al menú, vistos e
 | Duelo por equipos | V | Sí | Dos contra dos por el menú; repeticiones con equipos también. Sin medir la memoria con cinco por lado en una PSP |
 | Duelo por puntos (DP) | D | Sí | Abierto por el menú con dos por lado |
 | Duelo, consola contra consola | D | Sí |  |
-| Dos jugadores | V, W | Parte | Sala, nombres, selección y pelea por ad hoc, entre dos emuladores. Online, con código de sala, programado y sin probar por internet. Sin probar entre dos PSP. La pantalla partida no se hará: hay un solo mando |
+| Dos jugadores | V, W | Parte | Sala, nombres, selección y pelea por ad hoc, entre dos emuladores. Online, con código de sala, jugado entre una PSP-1000 y PPSSPP. Sin probar entre dos PSP. La pantalla partida no se hará: hay un solo mando |
 | Mission 100: las 100 misiones | W, G, C | Sí | Una misión entera por el menú, con su rango y sus puntos. Las otras 99, sin jugar |
 | Survival: hasta 50 rivales seguidos | W, G, C | Sí | 24 rivales seguidos y una partida perdida, con su récord |
 | Sim Dragon: 7 combates en 70 turnos | W, V | Sí | Hasta la primera pelea y su vuelta con la puntuación |

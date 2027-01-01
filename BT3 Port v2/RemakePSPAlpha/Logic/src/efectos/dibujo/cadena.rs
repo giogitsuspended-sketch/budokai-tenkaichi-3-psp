@@ -3,7 +3,7 @@
 //!
 //! Diferencias: la capa de la tabla de orden (EftArcParam.layer) se aproxima como en las partículas: impar aditiva,
 //! par normal; EFT_ARC_WHITE (z 0xFFFFFF, delante de todo) es sin prueba de profundidad; las dos variantes (tira
-//! de 4 vértices o recortada en triángulos) se dibujan igual, el recorte lo hace el GE. uv (0,0) (0,1) (1,0) (1,1)
+//! de 4 vértices o recortada en triángulos) se dibujan igual, recortadas en la CPU (`ptcl::si_no_cabe`). uv (0,0) (0,1) (1,0) (1,1)
 //! como el paquete; color del nodo en las dos esquinas de su lado. Con la capa aditiva el alfa por encima de 0x80
 //! (el GS lo deja pasar de 1×) se reparte en una segunda pasada del tramo (`alfas_tramo`, como las partículas).
 
@@ -34,6 +34,7 @@ impl Modulo {
         let c8 = |x: f32| (x.max(0.0) as u32).min(255);
         let rgb = |p: [f32; 4]| c8(p[0]) | c8(p[1]) << 8 | c8(p[2]) << 16;
         let mut hay = false;
+        let mut pv = [[0.0f32; 4]; 4];
         for (h, w) in self.cadenas.iter().enumerate() {
             if w.flags & F_ON == 0 || w.flags & F_FRONT != 0 && !crate::ptcl::a_la_vista(w.hoja) {
                 continue;
@@ -77,6 +78,7 @@ impl Modulo {
                             sys::sceGuTexOffset(0.0, 0.0);
                             sys::sceGumMatrixMode(sys::MatrixMode::Model);
                             sys::sceGumLoadIdentity();
+                            pv = crate::ptcl::proy_vista();
                         }
                         if !listo {
                             listo = true;
@@ -107,6 +109,9 @@ impl Modulo {
                             continue;
                         }
                         let (ca, cb) = (ra | pa_ << 24, rb | pb_ << 24);
+                        if unsafe { crate::ptcl::si_no_cabe(&pv, &q.esq, &UV, [[0, 1, 2], [1, 2, 3]], [ca, cb], st) } {
+                            continue;
+                        }
                         let vt = unsafe { sys::sceGuGetMemory((6 * core::mem::size_of::<Vt>()) as i32) as *mut Vt };
                         for (k, j) in [0usize, 1, 2, 1, 2, 3].into_iter().enumerate() {
                             let e = q.esq[j];

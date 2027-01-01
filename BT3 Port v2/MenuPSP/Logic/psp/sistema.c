@@ -1,7 +1,8 @@
 /* El programa del menú en la PSP: arranque, lectura del mando, registro, errores y salida. Lo que el juego pide en cada
  * cuadro está en consola.c, y el dibujo, en dib_ge.c.
  *
- * Todo cuelga de la carpeta del EBOOT (argv[0]): assets/menu/, traspaso.bin, registro.txt y registro_anterior.txt. */
+ * Todo cuelga de la carpeta del EBOOT (argv[0]): assets/menu/, traspaso.bin, registro.txt y registro_anterior.txt. En una ISO, los datos
+ * están en su USRDIR y lo que se escribe va a la tarjeta (rutas.h). */
 #define PSP_LEGACY_TYPES_DEFINED        /* los tipos u8, s32... son los del juego (port_compat.h) */
 #include <pspctrl.h>
 #include <pspdebug.h>
@@ -41,9 +42,9 @@
 PSP_MODULE_INFO("BT3MENU", PSP_MODULE_USER, 1, 0);
 PSP_MAIN_THREAD_ATTR(PSP_THREAD_ATTR_USER | PSP_THREAD_ATTR_VFPU);
 PSP_MAIN_THREAD_STACK_SIZE_KB(256);
-/* Los 16 MB del heap del juego (memoria.c) y medio más para la biblioteca de C, que lo reserva todo antes de main. Lo demás
- * queda para el sonido. */
-#define HEAP_KB (16 * 1024 + 512)
+/* Los 13 MB del primer trozo del heap del juego (memoria.c) y 768 KB más para la biblioteca de C, que lo reserva todo antes de main. Lo demás
+ * queda para el sonido. Con 512, los textos de un idioma (unos 400 KB, idioma.c) no dejaban sitio a los 16 MB y el juego no arrancaba. */
+#define HEAP_KB (13 * 1024 + 768)
 PSP_HEAP_SIZE_KB(HEAP_KB);
 
 #define ESPERA_SALIDA 2000000           /* µs que tiene el programa para cerrar en orden tras HOME */
@@ -82,6 +83,7 @@ extern const u8 *gProgress;
 #define PROGRESS_MODE 0x18              /* ViewProgress.mode (battle/view_a.h) */
 
 static char sBase[200];                 /* carpeta del EBOOT, con la barra final, o vacía */
+static const char *sEscribe = "";      /* donde se escribe: sBase, o la tarjeta si el juego es una ISO */
 static char sRutaRegistro[256];
 static s32 sRegistroMal;
 static SceUID sRegistroAbierto = -1;     /* entre registro_seguido(1) y registro_seguido(0) */
@@ -97,7 +99,7 @@ static u32 sInicioJuego;
 
 static void ruta_de(char *ruta, s32 tam, const char *archivo)
 {
-    snprintf(ruta, tam, "%s%s", sBase, archivo);
+    snprintf(ruta, tam, "%s%s", sEscribe, archivo);
 }
 
 /* Se abre y se cierra en cada línea: si el programa se cuelga, lo anotado ya está en la tarjeta, y al salir no queda nada
@@ -363,7 +365,7 @@ static void pelear(const char *traspaso)
         Simulado_Correr(no);
         return;
     }
-    if (!Memoria64_Poner(eboot, gAjustes.mem64 && Memoria64_Hay()) && gAjustes.mem64)
+    if (!Rutas_EnDisco(eboot) && !Memoria64_Poner(eboot, gAjustes.mem64 && Memoria64_Hay()) && gAjustes.mem64)
         Registro("64 MB: el programa del combate no los puede pedir");
     sSaltando = 1;
     if (sSalir)                 /* HOME justo antes: gana HOME */
@@ -379,7 +381,7 @@ static void pelear(const char *traspaso)
         Registro("ERROR: no se pudo escribir el traspaso");
         error_salto();
     }
-    Salto_Lanzar(eboot, sBase);
+    Salto_Lanzar(eboot, sEscribe);
     remove(traspaso);
     error_salto();
 }
@@ -542,6 +544,11 @@ static void iniciar_base(const char *eboot)
         barra[1] = 0;
     else
         sBase[0] = 0;
+    if (Rutas_EnDisco(sBase))
+        strcpy(sBase, RUTAS_DISCO);     /* el programa está en SYSDIR y los datos, en USRDIR */
+    sEscribe = Rutas_Escribible(sBase);
+    if (sEscribe != sBase)
+        sceIoMkdir("ms0:/BT3PSP", 0777);
 }
 
 static void anotar_memoria(const char *cuando)
@@ -579,8 +586,8 @@ int main(int argc, char **argv)
     if (Rutas_Raiz(datos, sizeof datos, sBase))
         Registro("datos: carpeta data");
     Rutas_De(icono, sizeof icono, datos, "icono_partida.png");
-    Guardado_Iniciar(sBase, icono, "0000");
-    Repeticiones_Iniciar(sBase);
+    Guardado_Iniciar(sEscribe, icono, "0000");
+    Repeticiones_Iniciar(sEscribe);
     Sala_Iniciar(sBase);
     Escena3D_Iniciar(sBase);
     Ajustes_Iniciar(sBase);

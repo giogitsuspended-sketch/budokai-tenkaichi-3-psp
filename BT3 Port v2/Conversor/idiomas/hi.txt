@@ -1,0 +1,398 @@
+# हिन्दी. Una pareja por texto: «> inglés», que no se toca (es la clave), y «< traducción». \n es un salto de línea y | también, en los avisos del progreso.
+# Los %s, %d, %ls... tienen que ser los mismos y en el mismo orden. Se comprueba con: python3 Conversor/idiomas/comprobar.py
+
+> A file is missing: %ls\n\nClose the converter and open it again.
+< एक फ़ाइल नहीं मिली: %ls\n\nकन्वर्टर बंद करके फिर से खोलें।
+
+> I can't start the converter's engine.\nExtract the whole ZIP first, then open the .exe.
+< कन्वर्टर का इंजन शुरू नहीं हो रहा।\nपहले पूरा ZIP निकालें, फिर .exe खोलें।
+
+> Stopped. Nothing is lost: choose Convert\nand it will carry on from here.
+< रुक गया। कुछ नहीं खोया: "कन्वर्ट करें" चुनें,\nकाम यहीं से आगे चलेगा।
+
+> PS2 disc (ISO, or SLUS_216.78 in its folder)
+< PS2 डिस्क (ISO, या उसके फ़ोल्डर में SLUS_216.78)
+
+> All files
+< सभी फ़ाइलें
+
+> Choose your PS2 disc image, or drop it here.
+< अपनी PS2 डिस्क की इमेज चुनें या उसे यहाँ छोड़ें।
+
+> Ready! Choose Convert.\nPSP found: it will be copied to %s
+< तैयार! "कन्वर्ट करें" चुनें।\nPSP मिला: गेम यहाँ कॉपी होगा: %s
+
+> Ready! Choose Convert.\nIt will be saved on this PC.
+< तैयार! "कन्वर्ट करें" चुनें।\nगेम इसी PC पर सेव होगा।
+
+> Ready! Choose Convert.\nConnect your PSP now to copy it there too.
+< तैयार! "कन्वर्ट करें" चुनें।\nPSP पर भी कॉपी करने के लिए उसे अभी जोड़ें।
+
+> That's a memory card. Choose a folder on your PC:\nthe game is copied to the PSP by itself.
+< यह मेमोरी कार्ड है। अपने PC का कोई फ़ोल्डर चुनें:\nगेम PSP पर अपने आप कॉपी होता है।
+
+> The game will be saved to\n%s
+< गेम यहाँ सेव होगा:\n%s
+
+> Choose a folder on your PC, not on a card.
+< कार्ड का नहीं, अपने PC का कोई फ़ोल्डर चुनें।
+
+> Temporary files will go to\n%s
+< अस्थायी फ़ाइलें यहाँ रहेंगी:\n%s
+
+> Loading the menu from your disc...\n%s
+< आपकी डिस्क से मेनू लोड हो रहा है...\n%s
+
+> Cancel
+< रद्द करें
+
+> The game is made and kept on your PC here (you can change it):\n%s
+< गेम आपके PC पर यहाँ बनता और रहता है (आप इसे बदल सकते हैं):\n%s
+
+> Choose your own Budokai Tenkaichi 3 disc\n(PS2, USA), as an ISO or a folder.
+< Budokai Tenkaichi 3 की अपनी डिस्क\n(PS2, USA) चुनें: ISO या फ़ोल्डर।
+
+> Your PS2 disc:\n%s
+< आपकी PS2 डिस्क:\n%s
+
+> Not copying to the PSP.\nChoose this to turn it back on.
+< PSP पर कॉपी नहीं होगा।\nइसे फिर से चालू करने के लिए यह चुनें।
+
+> PSP found! The game will be copied to\n%s
+< PSP मिला! गेम यहाँ कॉपी होगा:\n%s
+
+> No PSP found. Connect it by USB, or put its\ncard in a reader, and it's detected by itself.
+< PSP नहीं मिला। उसे USB से जोड़ें या उसका कार्ड रीडर में लगाएँ: वह अपने आप पहचाना जाएगा।
+
+> Open the folder with the finished game.\nRight-click anywhere for more options.
+< तैयार गेम का फ़ोल्डर खोलें।\nऔर विकल्पों के लिए कहीं भी राइट-क्लिक करें।
+
+> Stop converting? What's already done is kept, and it will carry on from there next time.
+< कन्वर्ट करना रोकें? जो हो चुका है वह बना रहेगा, और अगली बार काम वहीं से आगे चलेगा।
+
+> There's nothing to open yet.\nChoose Convert first.
+< अभी खोलने के लिए कुछ नहीं है।\nपहले "कन्वर्ट करें" चुनें।
+
+> Connect your PSP by USB and choose Install aemu.
+< PSP को USB से जोड़ें और "aemu इंस्टॉल करें" चुनें।
+
+> This PC uses the Wi-Fi "%ls". Is it the one your PSP uses?\n\nIt has to be a 2.4 GHz network.
+< यह PC "%ls" Wi-Fi इस्तेमाल करता है। क्या आपका PSP भी यही इस्तेमाल करता है?\n\nनेटवर्क 2.4 GHz का होना चाहिए।
+
+> Budokai Tenkaichi 3 for PS2, USA version.\nYou can also drop the file here.
+< PS2 के लिए Budokai Tenkaichi 3, USA संस्करण।\nआप फ़ाइल यहाँ छोड़ भी सकते हैं।
+
+> On the PC, open PPSSPP 1.20.1 or later. In Settings > Networking, turn on networking and choose this ad hoc server: %ls
+< PC पर PPSSPP 1.20.1 या नया संस्करण खोलें। Settings > Networking में नेटवर्क चालू करें और यह ad hoc सर्वर चुनें: %ls
+
+> PSP: you need custom firmware (ARK or PRO) and a 2.4 GHz Wi-Fi network. In Settings > Network Settings > Infrastructure Mode, create the connection and test it. If your Wi-Fi uses WPA2, turn on WPA2 Support in ARK first.
+< PSP: आपको कस्टम फ़र्मवेयर (ARK या PRO) और 2.4 GHz Wi-Fi चाहिए। Settings > Network Settings > Infrastructure Mode में कनेक्शन बनाएँ और उसे जाँचें। अगर आपका Wi-Fi WPA2 है, तो पहले ARK में WPA2 Support चालू करें।
+
+> Connect the PSP by USB and choose Install aemu. It takes the PSP's ad hoc mode over the internet. Then restart the PSP.
+< PSP को USB से जोड़ें और "aemu इंस्टॉल करें" चुनें। यह PSP के ad hoc मोड को इंटरनेट से चलाता है। फिर PSP को रीस्टार्ट करें।
+
+> In the game: 1P VS 2P > Online. One player chooses Create Room and tells the code to the other, who writes it in Room and chooses Join Room.
+< गेम में: 1P VS 2P > Online। एक खिलाड़ी Create Room चुनकर दूसरे को कोड बताता है। दूसरा उसे Room में लिखकर Join Room चुनता है।
+
+> Both players need the same version of the game and the same server. The closer it is to both, the better.
+< दोनों खिलाड़ियों के पास गेम का एक ही संस्करण और एक ही सर्वर होना चाहिए। सर्वर दोनों के जितना पास हो, उतना अच्छा।
+
+> Play online: PSP and PPSSPP
+< ऑनलाइन खेलें: PSP और PPSSPP
+
+> aemu is by Coldbird, Kethen and contributors (GPL-3.0 or later). Thank you!
+< aemu के निर्माता: Coldbird, Kethen और सहयोगी (GPL-3.0 या बाद का)। धन्यवाद!
+
+> Install aemu
+< aemu इंस्टॉल करें
+
+> Back
+< वापस
+
+> Also make a ZIP file
+< ZIP फ़ाइल भी बनाएँ
+
+> Start over (redo everything next time)
+< शुरू से करें (अगली बार सब कुछ दोबारा बनेगा)
+
+> Folder for temporary files...
+< अस्थायी फ़ाइलों का फ़ोल्डर...
+
+> Copy to the PSP when it's connected
+< PSP जुड़ा हो तो उस पर कॉपी करें
+
+> Music
+< संगीत
+
+> Full screen
+< पूरी स्क्रीन
+
+> Language
+< भाषा
+
+> It's still converting. Close anyway? What's already done is kept.
+< अभी कन्वर्ट हो रहा है। फिर भी बंद करें? जो हो चुका है वह बना रहेगा।
+
+> Select Your ISO
+< अपना ISO चुनें
+
+> Found it! Loading the menu...\n%s
+< मिल गया! मेनू लोड हो रहा है...\n%s
+
+> The converter had to close (error %lX at %p).\nOpen it again: what was converted is kept.
+< कन्वर्टर को बंद होना पड़ा (त्रुटि %lX, स्थान %p)।\nउसे फिर से खोलें: जो कन्वर्ट हुआ है वह बना रहेगा।
+
+> Some files are missing. Extract the whole ZIP into a folder, then open the .exe from there.
+< कुछ फ़ाइलें नहीं हैं। पूरा ZIP किसी फ़ोल्डर में निकालें और .exe वहीं से खोलें।
+
+> Loading the menu from your disc...
+< आपकी डिस्क से मेनू लोड हो रहा है...
+
+> Looking for your Budokai Tenkaichi 3 ISO...\nYou can also click to choose it.
+< Budokai Tenkaichi 3 का आपका ISO खोजा जा रहा है...\nआप क्लिक करके भी उसे चुन सकते हैं।
+
+> Choose your Budokai Tenkaichi 3 disc image (PS2, USA)
+< Budokai Tenkaichi 3 की अपनी डिस्क की इमेज चुनें (PS2, USA)
+
+> Choose your work folder: the PSP game is made and kept there
+< काम का फ़ोल्डर चुनें: PSP का गेम यहीं बनता और रहता है
+
+> Choose your PSP or its memory card
+< अपना PSP या उसका मेमोरी कार्ड चुनें
+
+> Choose a folder for the temporary files
+< अस्थायी फ़ाइलों के लिए फ़ोल्डर चुनें
+
+> Work Folder
+< काम का फ़ोल्डर
+
+> PS2 Disc Image
+< PS2 डिस्क
+
+> Find PSP
+< PSP खोजें
+
+> Convert
+< कन्वर्ट करें
+
+> Open Result
+< नतीजा खोलें
+
+> I can't find that disc image or folder.
+< वह डिस्क इमेज या फ़ोल्डर नहीं मिला।
+
+> This isn't Budokai Tenkaichi 3 for PS2 (USA). The converter needs the disc SLUS-21678.
+< यह PS2 का Budokai Tenkaichi 3 (USA) नहीं है। कन्वर्टर को SLUS-21678 डिस्क चाहिए।
+
+> This disc is a different version or is incomplete. The converter needs the USA disc, SLUS-21678.
+< यह डिस्क किसी और संस्करण की है या अधूरी है। कन्वर्टर को USA डिस्क SLUS-21678 चाहिए।
+
+> That file isn't a disc image I can read. Use an ISO of your PS2 disc, or its folder.
+< यह फ़ाइल पढ़ने लायक डिस्क इमेज नहीं है। अपनी PS2 डिस्क का ISO या उसका फ़ोल्डर इस्तेमाल करें।
+
+> %s on this disc is damaged.
+< इस डिस्क पर %s ख़राब है।
+
+> Reading your disc...
+< आपकी डिस्क पढ़ी जा रही है...
+
+> Getting the game's menu ready...
+< गेम का मेनू तैयार हो रहा है...
+
+> Ready!
+< तैयार!
+
+> Something went wrong in %s: %s
+< %s में गड़बड़ी हुई: %s
+
+> The disc image ends too soon: it's damaged or incomplete.
+< डिस्क इमेज समय से पहले ख़त्म हो जाती है: वह ख़राब या अधूरी है।
+
+> %s.bin came out wrong. Run it again.
+< %s.bin ठीक से नहीं बनी। फिर से कन्वर्ट करें।
+
+> Not enough free space (%s): it needs %.1f GB and there are %.1f GB.
+< ख़ाली जगह काफ़ी नहीं है (%s): %.1f GB चाहिए, जबकि %.1f GB है।
+
+> The PSP programs inside the converter are damaged. Download it again.
+< कन्वर्टर के अंदर के PSP प्रोग्राम ख़राब हैं। उसे फिर से डाउनलोड करें।
+
+> The loading pictures don't fit: %d bytes instead of %d.
+< लोडिंग की तस्वीरें मेल नहीं खातीं: %d बाइट हैं, %d होनी चाहिए।
+
+> I can't find the PSP folder. Connect the PSP or its memory card and try again.
+< PSP फ़ोल्डर नहीं मिला। PSP या उसका मेमोरी कार्ड जोड़कर फिर से कोशिश करें।
+
+> %s is missing from this disc image or folder.
+< इस डिस्क इमेज या फ़ोल्डर में %s नहीं है।
+
+> The game is being saved on the PSP card itself. Choose a folder on your PC in Work Folder; it's copied to the PSP by itself.
+< गेम सीधे PSP के कार्ड पर सेव हो रहा है। "काम का फ़ोल्डर" में अपने PC का कोई फ़ोल्डर चुनें; PSP पर वह अपने आप कॉपी होता है।
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Delete the BT3 working files folder in PSP/GAME on the card and try again.
+< PSP के कार्ड पर %.1f GB ख़ाली जगह चाहिए, जबकि %.1f GB है। कार्ड पर PSP/GAME से BT3 working files फ़ोल्डर मिटाकर फिर से कोशिश करें।
+
+> Your PSP card needs %.1f GB free and has %.1f GB. Make some room, or right-click and turn off the copy to the PSP.
+< PSP के कार्ड पर %.1f GB ख़ाली जगह चाहिए, जबकि %.1f GB है। जगह बनाएँ, या राइट-क्लिक करके PSP पर कॉपी करना बंद करें।
+
+> Getting the game data from your ISO...
+< आपके ISO से गेम का डेटा निकाला जा रहा है...
+
+> Converting the characters and stages...
+< पात्र और स्टेज कन्वर्ट हो रहे हैं...
+
+> Converting the stages...|%d of %d
+< स्टेज कन्वर्ट हो रहे हैं...|%d / %d
+
+> Converting the characters...|%d of %d
+< पात्र कन्वर्ट हो रहे हैं...|%d / %d
+
+> Converting the sounds and effects...|%d of %d
+< आवाज़ें और इफ़ेक्ट कन्वर्ट हो रहे हैं...|%d / %d
+
+> Finishing the menus, music and movies...
+< मेनू, संगीत और वीडियो पूरे हो रहे हैं...
+
+> Putting everything in its folder...
+< फ़ाइलें अपने फ़ोल्डर में रखी जा रही हैं...
+
+> Putting everything in its folder...|%d of %d
+< फ़ाइलें अपने फ़ोल्डर में रखी जा रही हैं...|%d / %d
+
+> Making the light shadows...|%d of %d
+< हल्की परछाइयाँ बन रही हैं...|%d / %d
+
+> Making the light stages...|%d of %d
+< हल्के स्टेज बन रहे हैं...|%d / %d
+
+> Translating the game...|%d of %d
+< गेम का अनुवाद हो रहा है...|%d / %d
+
+> Packing the characters...|%d of %d
+< पात्र पैक हो रहे हैं...|%d / %d
+
+> %d files are missing, the first one is %s. Run it again; if it keeps happening, right-click and choose Start over.
+< %d फ़ाइलें नहीं हैं, पहली है %s। फिर से कन्वर्ट करें; अगर ऐसा फिर हो, तो राइट-क्लिक करके "शुरू से करें" चुनें।
+
+> Making the ZIP file...
+< ZIP फ़ाइल बन रही है...
+
+> The game is converted and saved on your PC, but copying it to the PSP failed (%s). Check the card and choose Convert again: it only copies what's missing.
+< गेम कन्वर्ट होकर आपके PC पर सेव हो गया है, पर PSP पर कॉपी नहीं हो सका (%s)। कार्ड जाँचें और फिर से "कन्वर्ट करें" चुनें: सिर्फ़ बाक़ी फ़ाइलें कॉपी होंगी।
+
+> Done in %d minutes!|It's on your PSP: open it from Game.
+< %d मिनट में पूरा हुआ!|गेम आपके PSP पर है: उसे Game से खोलें।
+
+> Done in %d minutes!|%d files, %.1f GB
+< %d मिनट में पूरा हुआ!|%d फ़ाइलें, %.1f GB
+
+> Checking what your PSP already has...
+< देखा जा रहा है कि PSP पर क्या पहले से है...
+
+> Removing the old loose files from your PSP...|%d of %d
+< PSP से पुरानी अलग-अलग फ़ाइलें हट रही हैं...|%d / %d
+
+> Copying the game to your PSP...|%d of %d MB
+< गेम PSP पर कॉपी हो रहा है...|%d / %d MB
+
+> Copying the game to your PSP...|%d of %d MB, %d min left
+< गेम PSP पर कॉपी हो रहा है...|%d / %d MB, %d मिनट बाक़ी
+
+> Installing aemu on your PSP...
+< PSP पर aemu इंस्टॉल हो रहा है...
+
+> aemu is installed. Write the name of your Wi-Fi in the file that opens, save it and restart the PSP.
+< aemu इंस्टॉल हो गया। खुलने वाली फ़ाइल में अपने Wi-Fi का नाम लिखें, उसे सेव करें और PSP को रीस्टार्ट करें।
+
+> aemu is installed (Wi-Fi: %s). Eject the PSP from Windows and restart it.
+< aemu इंस्टॉल हो गया (Wi-Fi: %s)। Windows से PSP को इजेक्ट करके रीस्टार्ट करें।
+
+> aemu is installed (Wi-Fi: %s). In the Recovery Menu, turn off Memory Stick Speedup and the ISO cache.
+< aemu इंस्टॉल हो गया (Wi-Fi: %s)। Recovery Menu में Memory Stick Speedup और ISO कैश बंद करें।
+
+> Windows says: %s
+< Windows का संदेश: %s
+
+> the game on this PC
+< इस PC पर गेम
+
+> the working folder
+< काम का फ़ोल्डर
+
+> the ZIP file
+< ZIP फ़ाइल
+
+> the game on your PSP
+< PSP पर गेम
+
+> Also make an ISO file
+< ISO फ़ाइल भी बनाएँ
+
+> Customize
+< अपनी पसंद का बनाएँ
+
+> Icon
+< आइकन
+
+> Splash art
+< स्प्लैश आर्ट
+
+> Background
+< बैकग्राउंड
+
+> Menu music
+< PSP मेनू का संगीत
+
+> Menu video
+< PSP मेनू का वीडियो
+
+> The game's own
+< गेम का अपना
+
+> My own file...
+< मेरी अपनी फ़ाइल...
+
+> None
+< कुछ नहीं
+
+> The PSP will show nothing there.\nChoose Convert to make the game like this.
+< PSP वहाँ कुछ नहीं दिखाएगा।\nगेम को ऐसे बनाने के लिए «कन्वर्ट करें» चुनें।
+
+> The game's own will be used.\nChoose Convert to make the game like this.
+< गेम का अपना इस्तेमाल होगा।\nगेम को ऐसे बनाने के लिए «कन्वर्ट करें» चुनें।
+
+> This file will be used. Choose Convert to make the game with it:\n%s
+< यह फ़ाइल इस्तेमाल होगी। इसके साथ गेम बनाने के लिए «कन्वर्ट करें» चुनें:\n%s
+
+> Pictures
+< तस्वीरें
+
+> Music, or a video with music
+< संगीत, या संगीत वाला वीडियो
+
+> Videos
+< वीडियो
+
+> Choose the icon (144 x 80)
+< आइकन चुनें (144 x 80)
+
+> Choose the splash art (310 x 180; it can be transparent)
+< स्प्लैश आर्ट चुनें (310 x 180; पारदर्शी भी हो सकता है)
+
+> Choose the background (480 x 272)
+< बैकग्राउंड चुनें (480 x 272)
+
+> Choose the music (the first 29 seconds are used)
+< संगीत चुनें (पहले 29 सेकंड इस्तेमाल होंगे)
+
+> Choose the video (the first 12 seconds are used)
+< वीडियो चुनें (पहले 12 सेकंड इस्तेमाल होंगे)
+
+> I can't use this file: %s\nChoose another one, or the game's own.
+< मैं यह फ़ाइल इस्तेमाल नहीं कर सकता: %s\nकोई दूसरी चुनें, या गेम का अपना।
+
+> Making the ISO file...
+< ISO फ़ाइल बन रही है...
+
+> the ISO file
+< ISO फ़ाइल

@@ -58,6 +58,7 @@ impl Trazos {
         let der = norm(cruz(f, arriba));
         let abajo = norm(cruz(f, der)); // la y de la vista del juego (hacia abajo en pantalla, como el GS)
         let mut hay = false;
+        let mut pv = [[0.0f32; 4]; 4];
         for (h, c) in self.campos.iter().enumerate() {
             if c.flags & F_WORLD == 0 || c.flags & F_ALIVE == 0 {
                 continue;
@@ -89,6 +90,7 @@ impl Trazos {
                     sys::sceGuTexOffset(0.0, 0.0);
                     sys::sceGumMatrixMode(sys::MatrixMode::Model);
                     sys::sceGumLoadIdentity();
+                    pv = crate::ptcl::proy_vista();
                 }
                 // EftStreak_StepTexture: la imagen de la textura 0 con la paleta del índice de color
                 if !tex.usar(0, c.color as usize) {
@@ -129,12 +131,22 @@ impl Trazos {
                     p[j] = [centro[0] + der[0] * vx + abajo[0] * vy, centro[1] + der[1] * vx + abajo[1] * vy,
                         centro[2] + der[2] * vx + abajo[2] * vy];
                 }
+                let q = p.map(|v| [v[0] * 10.0, v[1] * -10.0, v[2] * -10.0]);
+                if !q.iter().all(|v| crate::ptcl::cabe_en_el_ge(&pv, v)) {
+                    for col in cols.into_iter().filter(|c| *c != 0) {
+                        unsafe { crate::ptcl::dibujar_recortado(&pv, &q, &UV, [[0, 1, 2], [1, 2, 3]], col, st) };
+                    }
+                    continue;
+                }
                 for (col, j) in cols.into_iter().filter(|c| *c != 0).flat_map(|c| [0usize, 1, 2, 1, 2, 3].map(|j| (c, j))) {
                     unsafe {
                         *vt.add(k) = Vt { u: UV[j][0], v: UV[j][1], color: col, x: p[j][0], y: p[j][1], z: p[j][2] };
                     }
                     k += 1;
                 }
+            }
+            if k == 0 {
+                continue;
             }
             unsafe {
                 sys::sceGumDrawArray(GuPrimitive::Triangles,

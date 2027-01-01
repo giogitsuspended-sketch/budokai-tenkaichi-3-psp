@@ -818,9 +818,55 @@ unsafe fn llamar(dir: u32) {
 pub static mut SOMBRA_LIGERA: bool = true;
 
 /// Dónde está la malla ligera del lote de `nv` vértices (desde el primero): tras sus parámetros, en lo que dejó libre
-/// `a_16`; delante, su número de vértices (u32, 0 = no cupo).
+/// `a_16`; delante, su número de vértices (u32, 0 = no cupo; con `sombra_simple::TIRA`, en tira).
 fn pos_ligera(nv: usize) -> usize {
     crate::vertices16::pos_params(nv) + crate::vertices16::TAM_PARAMS
+}
+
+/// Pone en cada lote su malla ligera hecha con Blender (`<modelo>_suelo.bin`, Scripts/sombras), en vez de `a_ligera`. El archivo se lee en lo libre
+/// de la arena tras `usada`, solo durante la carga. `leidos`: lo que mide el modelo. false si no está, no cabe o no es la de este modelo.
+#[inline(never)]
+unsafe fn suelo_blender(arena: &mut [u8], modelo: &[u8; 32], leidos: usize, usada: usize) -> bool {
+    let at = (usada + 15) & !15;
+    let r = con_sufijo(modelo, b"_suelo.bin");
+    if at >= arena.len() || r == *modelo {
+        return false;
+    }
+    let (a, libre) = arena.split_at_mut(at);
+    let n = unsafe {
+        let fd = crate::lector::abrir(r.as_ptr(), IoOpenFlags::RD_ONLY, 0);
+        if fd.0 < 0 {
+            return false;
+        }
+        let n = crate::lector::leer(fd, libre.as_mut_ptr() as *mut c_void, libre.len() as u32);
+        crate::lector::cerrar(fd);
+        n.max(0) as usize
+    };
+    let (lotes, nlotes) = (CABECERA + rd32(a, 8) as usize * 16, rd32(a, 12) as usize);
+    let lote = |a: &[u8], l: usize| (rd32(a, lotes + l * 16 + 4) as usize, rd32(a, lotes + l * 16 + 8) as usize);
+    let vale = crate::sombra_simple::Suelo::leer(&libre[..n], nlotes, leidos).filter(|s| (0..nlotes).all(|l| {
+        let ((nv, vo), c) = (lote(a, l), s.cuenta(l));
+        c == 0 || pos_ligera(nv) + 4 + crate::sombra_simple::bytes(c) <= nv * 28
+            && crate::vertices16::params(&a[vo..], nv)[0] == s.escala(l)
+    }));
+    let Some(s) = vale else {
+        crate::registro::linea(&[b"sombra ligera: la de Blender no es de este modelo o no cabe"]);
+        return false;
+    };
+    let mut total = 0;
+    for (l, (c, v)) in s.lotes().enumerate() {
+        let (nv, vo) = lote(a, l);
+        let p = vo + pos_ligera(nv);
+        if nv == 0 || p + 4 > vo + nv * 28 {
+            continue;
+        }
+        a[p..p + 4].copy_from_slice(&c.to_le_bytes());
+        a[p + 4..p + 4 + v.len()].copy_from_slice(v);
+        total += v.len() / crate::sombra_simple::TAM;
+    }
+    let mut b = [0u8; 24];
+    crate::registro::linea(&[b"sombra ligera: de Blender, ", crate::registro::num(total as i64, &mut b), b" vertices"]);
+    true
 }
 
 /// Prepara la malla ligera de cada lote para la sombra en el suelo (graficos/sombra_simple.rs), tras `a_16`.
@@ -1341,7 +1387,9 @@ unsafe fn trabajar(en: usize, r: &[u8; 32], tope: usize) -> Option<Trabajo> {
         let cabeza = de_la_cabeza(arena, rd32(arena, 8) as usize, rd32(arena, 12) as usize);
         let ncajas = cajas(arena, rd32(arena, 8) as usize, rd32(arena, 12) as usize);
         a_16(arena, sombra, sombra_len);
-        a_ligera(arena, &tiras);
+        if !suelo_blender(&mut arena[..tope], r, leidos as usize, usada) {
+            a_ligera(arena, &tiras);
+        }
         let swz = a_swizzle(arena);
         let boca_ini = (usada + 15) & !15;
         let boca = cargar_boca(en, r, &mut usada);
@@ -1897,9 +1945,10 @@ impl Cargado {
                 let pl = vo + pos_ligera(nv as usize);
                 let ligera = if *(&raw const SOMBRA_LIGERA) && pos_ligera(nv as usize) + 4 <= nv as usize * 28 { rd32(b, pl) } else { 0 };
                 if ligera > 0 {
-                    sys::sceGumDrawArray(GuPrimitive::Triangles,
+                    let tira = ligera & crate::sombra_simple::TIRA != 0;
+                    sys::sceGumDrawArray(if tira { GuPrimitive::TriangleStrip } else { GuPrimitive::Triangles },
                         VertexType::WEIGHT_16BIT | VertexType::WEIGHTS2 | VertexType::VERTEX_16BIT | VertexType::TRANSFORM_3D,
-                        ligera as i32, ptr::null_mut(), self.base.add(pl + 4) as *const c_void);
+                        (ligera & !crate::sombra_simple::TIRA) as i32, ptr::null_mut(), self.base.add(pl + 4) as *const c_void);
                     st.llamadas += 1;
                     continue;
                 }
@@ -1943,7 +1992,9 @@ impl Cargado {
             sys::sceGuTexOffset(0.0, 0.0);
             sys::sceGuTexFlush();
             sys::sceGuEnable(sys::GuState::AlphaTest);
-            sys::sceGuAlphaFunc(sys::AlphaFunc::Greater, 0x7f, 0xff);
+            // con la ligera, basta con que un píxel vecino sea de la silueta: así no se ve ningún agujero de un píxel entre dos partes de la malla, y el contorno
+            // recupera el medio píxel que pierde al simplificarla
+            sys::sceGuAlphaFunc(sys::AlphaFunc::Greater, if *(&raw const SOMBRA_LIGERA) { 0x08 } else { 0x7f }, 0xff);
             sys::sceGuEnable(sys::GuState::Blend);
             let pasada = |marca: i32, (f, d): (u32, u32)| {
                 sys::sceGuBlendFunc(BlendOp::Add, BlendFactor::Fix, BlendFactor::Fix, f, d);

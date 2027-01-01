@@ -761,6 +761,7 @@ void Dib_Textura(const struct TexEntry *pix, const struct TexEntry *clut, const 
 /* ---- Textos repetidos ---- */
 
 #define TEXTOS 4                        /* a la vez no hay más de tres: el mensaje, y el título y el texto de una pregunta */
+#define TEXTO_HOJAS 3                   /* las dos fuentes del juego y la del idioma */
 #define TEXTO_LETRAS 1000               /* con contorno; uno más largo se dibuja siempre entero */
 
 static struct {
@@ -769,11 +770,11 @@ static struct {
     s32 tam_pedido;                     /* lo que será tam cuando acabe de guardarse */
     s32 n;
     u32 ultimo;                         /* cuadro en que se usó */
-    const u8 *pixeles, *paleta;
-    u32 formato;
+    struct { const u8 *pixeles, *paleta; u32 formato; } hoja[TEXTO_HOJAS];
+    s32 hojas;
     s32 caja[4];
     Vertice vertices[2 * TEXTO_LETRAS]; /* ya colocados y con su color */
-    u8 subpaleta[TEXTO_LETRAS];
+    u8 cual[TEXTO_LETRAS];              /* la hoja y su subpaleta: hoja * 4 + subpaleta */
 } sTextos[TEXTOS];
 static s32 sGraba = -1;                 /* el que se está guardando, o -1 */
 static s32 sGrabaDesde;                 /* dónde empieza en sLote.vertices */
@@ -804,7 +805,7 @@ s32 Dib_TextoEmpezar(const void *clave, s32 tam)
         sGraba = viejo;
         sGrabaDesde = sLote.usados;
         sTextos[viejo].tam = 0;
-        sTextos[viejo].n = 0;
+        sTextos[viejo].n = sTextos[viejo].hojas = 0;
         sTextos[viejo].ultimo = sCuadro;
         memcpy(sTextos[viejo].clave, clave, tam);
         sTextos[viejo].tam_pedido = tam;
@@ -818,9 +819,11 @@ s32 Dib_TextoEmpezar(const void *clave, s32 tam)
     poner_caja(sTextos[i].caja[0], sTextos[i].caja[1], sTextos[i].caja[2], sTextos[i].caja[3]);
     poner_mezcla(0);
     for (k = 0; k < sTextos[i].n; k = j) {
-        for (j = k + 1; j < sTextos[i].n && sTextos[i].subpaleta[j] == sTextos[i].subpaleta[k]; j++)
+        const s32 cual = sTextos[i].cual[k];
+
+        for (j = k + 1; j < sTextos[i].n && sTextos[i].cual[j] == cual; j++)
             ;
-        poner_textura(sTextos[i].pixeles, sTextos[i].paleta + sTextos[i].subpaleta[k] * 0x40, sTextos[i].formato, 0);
+        poner_textura(sTextos[i].hoja[cual / 4].pixeles, sTextos[i].hoja[cual / 4].paleta + cual % 4 * 0x40, sTextos[i].hoja[cual / 4].formato, 0);
         memcpy(sLote.vertices + sLote.usados, sTextos[i].vertices + 2 * k, 2 * (j - k) * sizeof(Vertice));
         sLote.usados += 2 * (j - k);
     }
@@ -831,16 +834,21 @@ s32 Dib_TextoEmpezar(const void *clave, s32 tam)
 /* Una letra del texto que se guarda, recién puesta en la lista. */
 static void grabar_letra(const u8 *pixeles, const u8 *paleta, u32 formato, s32 subpaleta)
 {
-    s32 n = sTextos[sGraba].n;
+    s32 n = sTextos[sGraba].n, h;
 
-    if (n >= TEXTO_LETRAS || (n > 0 && sTextos[sGraba].pixeles != pixeles)) {
+    for (h = 0; h < sTextos[sGraba].hojas && sTextos[sGraba].hoja[h].pixeles != pixeles; h++)
+        ;
+    if (n >= TEXTO_LETRAS || h >= TEXTO_HOJAS) {
         sGraba = -1;
         return;
     }
-    sTextos[sGraba].pixeles = pixeles;
-    sTextos[sGraba].paleta = paleta;
-    sTextos[sGraba].formato = formato;
-    sTextos[sGraba].subpaleta[n] = subpaleta;
+    if (h == sTextos[sGraba].hojas) {
+        sTextos[sGraba].hoja[h].pixeles = pixeles;
+        sTextos[sGraba].hoja[h].paleta = paleta;
+        sTextos[sGraba].hoja[h].formato = formato;
+        sTextos[sGraba].hojas = h + 1;
+    }
+    sTextos[sGraba].cual[n] = h * 4 + subpaleta;
     sTextos[sGraba].n = n + 1;
 }
 

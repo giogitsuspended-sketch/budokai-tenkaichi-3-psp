@@ -41,12 +41,12 @@ const USADO: u8 = 7;
 const RUTA: usize = 40;
 /// Los archivos de cada personaje, y si llevan el traje en el nombre. Primero los del modelo, que se monta mientras llegan los demás; luego las
 /// animaciones, que piden casi 1 MB seguido y detrás de los pequeños ya no lo encontraban.
-const SUFIJOS: [(&[u8], bool); 19] = [(b".bin", true), (b"_sombra.bin", true), (b"_boca.bin", true), (b"_anim.bin", false), (b"_abs.bin", false), (b"_param.bin", false), (b"_camtec.bin", false), (b"_cuerpo.bin", false),
+const SUFIJOS: [(&[u8], bool); 20] = [(b".bin", true), (b"_sombra.bin", true), (b"_boca.bin", true), (b"_suelo.bin", true), (b"_anim.bin", false), (b"_abs.bin", false), (b"_param.bin", false), (b"_camtec.bin", false), (b"_cuerpo.bin", false),
         (b"_cara.bin", false), (b"_lugar.bin", false), (b"_ia.bin", false), (b"_kb.bin", false), (b"_carga.bin", false),
         (b"_r0.bin", false), (b"_r1.bin", false), (b"_r2.bin", false), (b"_r3.bin", false), (b"_r4.bin", false),
         (b"_pmov.bin", true)];
 /// Los del modelo son los primeros de una forma y de un traje.
-const DEL_MODELO: usize = 3;
+const DEL_MODELO: usize = 4;
 /// Los comunes que se leen con ellos.
 const COMUNES: [&[u8]; 8] = [b"assets/comun_ataques.bin", b"assets/comun_vida.bin", b"assets/escenarios_lugar.bin", b"assets/cadenas.bin",
     b"assets/labios.bin", b"assets/formas.bin", b"assets/brillos.bin", b"assets/casillas.bin"];

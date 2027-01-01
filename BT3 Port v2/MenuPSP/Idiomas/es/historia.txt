@@ -1,0 +1,3616 @@
+b5bb4ed3	Vaya, has venido de verdad. Qué sorpresa.
+65d11572	¡Ya sabes a qué vengo! ¡Devuélveme a mi hijo!
+275bd8c3	¿Así que desafías a tu propio hermano?
+960ab188	¡Yo no tengo ningún hermano!
+6f10e874	Kakarot, te creía más listo. Qué decepción que seas tan necio.
+9fba1d46	No me digas que creéis que podéis ganar los dos. ¡Ridículo! ¡No tenéis ninguna posibilidad!
+0a3037fc	Hablar es fácil. Acabemos con esto.
+56a4cacd	¡No me hagas reír! ¿Y qué pensáis hacer con esa fuerza tan ridícula?
+fd1c47ea	¡Para ganar no basta con la fuerza! ¡Y nosotros tenemos una estrategia!
+e1a0b4ce	Ya me he cansado de tus impertinencias.
+7d7192d9	No pienso seguir intentando convencerte, hermano...
+c10832b7	¡Eres la vergüenza de toda nuestra raza! ¡¡Prepárate para morir!!
+2e350289	¡Es rápido! ¡Qué velocidad!
+f70a8016	¡Y vino de frente! ¡Apenas pude parpadear y ya estaba detrás de nosotros...!
+7e901163	Bueno, al menos sabéis defenderos un poco.
+53800035	Pero vuestra muerte es inevitable. ¡Poco a poco atacaré con más fuerza!
+d179db01	¿Cómo puede haber tanta diferencia...?
+d629bcc6	Ya sé... ¿Y si os cuento algo interesante antes de que muráis?
+9993f24f	Aparte de mí quedan otros dos Saiyans. ¡Y son aún más fuertes que yo!
+b87184d4	¡¡Ja, ja, ja, ja, ja!!
+07040a78	¡No hay esperanza! ¡Y ahora que por fin lo entendéis, ya es tarde!
+49ad1d41	Debiste unirte a mí cuando pudiste. ¡Pero elegiste la muerte!
+1834c955	¿Qué? ¿¡Dices que los otros dos Saiyans son más fuertes!?
+5c6b069b	¿Qué... podemos hacer...?
+4186361b	Esto es demasiado. Ojalá no lo hubiéramos oído.
+460ce447	Estarás emocionado, ¿no, Goku?
+481ae1e0	Je, je, lo siento, esta vez no. La verdad, ¡tengo tanto miedo que estoy temblando!
+ab9d2882	¡Aguanta, Gohan! ¡Papá va a rescatarte!
+cd829e7f	¡Ja, ja, ja, ja! ¡No digas tonterías! ¡No podréis salvarlo de ninguna manera!
+0d2bbb89	¡No si morís vosotros antes!
+2bc7595e	¡Muy bien, vamos allá!
+14e251bd	¡Parece que no hay otro remedio!
+d43a93eb	Je, je, je... ¡Hasta atacándome los dos a la vez dais pena!
+3b10c153	¡Vamos, Piccolo! ¡No te rindas!
+7452881e	¡Bah, no te emociones por un golpe de suerte!
+0e14789a	¿Estás bien, Piccolo?
+10c6d4af	¡Ja, ja, ja, ja! ¡Parece que por fin se acerca vuestra muerte!
+f31236e7	Goku, ¿tienes alguna técnica especial que yo no conozca?
+8356e7b8	Je, je, lo siento, me temo que no.
+2ed3eac4	Vago. Y yo mientras entrenando en serio y creando algo nuevo.
+b21ffde3	¡Ja, ja, ja, ja! ¿Qué andáis cuchicheando?
+b701cf0d	¡Ninguna estrategia os servirá! ¡Más os valdría caer muertos ahora mismo!
+4224206d	¿De verdad puedes hacer esa técnica con un solo brazo?
+aca1f9f7	Sí, pero necesito tiempo para reunir suficiente energía...
+d3e107d5	Mientras tanto, pelea tú solo con él y distráelo.
+a35b8fe1	¡Vale, será un buen reto! Ahora solo tengo que entretenerlo...
+be9807b0	¡Aguanta todo lo que puedas!
+e082e73e	¡Qué insistente eres!
+133ea27a	¡Tienes mucha cara!
+4af70b4a	¡Lo ha parado!
+d85b75a0	¿Qué clase de monstruo es este?
+004e1789	¡Ahora me toca a mí!
+fc8d9bf0	¡Muere!
+68769dc9	¡El que va a morir eres tú!
+a4033b7f	¡Me las pagarás! ¡Se acabó el juego!
+dbb73c8f	¡No! ¡Estamos perdidos!
+cd6ebf82	¡Voy a aniquilarte!
+63ec4a03	¡¡Muere!!
+88fee42a	¡Bien hecho, Goku!
+c54ea5bf	¡No estás a mi altura, necio! ¡Soy un guerrero de élite! ¡No me importa matar a mi propio hermano!
+5356e849	¡Y te lo voy a demostrar!
+1d1ce0f5	¡Qué te pasa, Kakarot! ¡Defiéndete!
+913eb73a	Ugh... ¡Qué ataques tan fuertes!
+e68bcdbe	Ugh... ¡Gusano!
+06cfe6e5	¡Imposible! ¡Su poder está subiendo!
+8f069d4b	¡Piccolo! ¡Rápido, tu técnica!
+fee9fe5e	¡La verdad es que la reservaba para ti, Goku!
+acfc3095	¡Rápido...! ¡Hazlo ya! ¡T-tengo las costillas rotas! ¡Ugh...! ¡Rápido...!
+a03aeac0	Siento haberte hecho esperar. ¿Estás listo?
+06ef8380	¡Hazlo!
+dc92ab71	¡E-espera!
+d9f20821	Maldición... Que a mí... me hayan vencido... unos debiluchos como estos...
+ccffbf3a	Jum, jum, jum... Pero todo lo que ha pasado les ha llegado a mis compañeros, en lo profundo del espacio...
+9901e69d	Dentro de un año vendrán. ¡Dos Saiyans aún más fuertes que yo!
+e34e15f4	Disfrutad lo que podáis este año que os queda... Jum, jum, jum...
+bbc20c0f	Je, je, je... Os ha durado poco la victoria, ¿eh? Gusanos patéticos...
+87b704d5	¡Zaaah!
+7cb2c29c	Siento acabar con tu sufrimiento, pero ya te he oído bastante...
+d082a5f1	¡Ja! ¡Los Saiyans no sois nada! ¡Toma esto!
+3afe8905	Je, je... Parece que hemos conseguido ganar... Vaya pelea, ¿eh...?
+64a76ea0	¡Ja, ja, ja, ja! ¡Eres la vergüenza de los Saiyans! ¡Eso te pasa por traicionar a tu hermano!
+39394f63	Bueno... ¿Qué hago...?
+04246018	Vaya. Parece que al final he ganado...
+9f662e93	Parece que este no piensa rendirse...
+250f7328	¡Ay, ay! ¡Esto se pone difícil!
+d2d07e28	¡Eso es! ¡Va por buen camino!
+488026cd	¡Cuidado! ¡¡No bajes la guardia!!
+374f1200	¡Eso es! ¡Así se hace!
+43ae8c86	¿Qué te pasa? ¡No te desconcentres!
+2df3dea1	¡Nooo! ¿¡Qué haces!?
+669d2892	¿Qué te pasa? ¿Ese es todo tu poder?
+dc74cebb	Bah. Siento haberte hecho esperar.
+69474729	¡Qué pesado!
+d5208575	Mmm... Parece que estamos igualados...
+bc4440d5	¡Aah! ¿¡Quién es este tipo!?
+ca095fce	Je... Es hora de ir en serio...
+e38bfa0f	¡Necio! ¡No apartes la vista del rival!
+4e1a727b	¡Si pierdes, se acabó! ¡Mantente firme!
+a793489c	¡Pero qué idiota! ¡Concéntrate!
+370fbffc	¡Aah! ¡Fui un necio por esperar más de ti!
+a50e8758	Je, je, je... Parece que esta la has perdido.
+bfe03e11	Te enseñaré el poder de un verdadero Saiyan... ¡Prepárate!
+079d22bc	¡Muajajaja! ¿¡Qué te parece eso!?
+1f52cef2	¿¡Cómo te atreves!?
+cf63b730	¿¡Qué es eso!? ¡Ridículo!
+e1cc0505	¡Ja, ja, ja! ¡Esta batalla está casi ganada!
+ffc1cf47	¿¡Eh!? ¡Deja de hacer el tonto! ¡Usa la cabeza!
+ec737108	¡Muy bien! ¡Así se presiona!
+242dfd2f	¡Necio! ¿¡Es que quieres morir!?
+afba8c92	¡Idiota! ¡Eres un blanco facilísimo!
+08b5e301	¡Guajajaja! ¡Ha llegado tu hora, necio!
+e4fa4e98	Dejádmelos a mí. Acabaré con los cinco en un abrir y cerrar de ojos.
+99c7389f	Oooh... ¡El s-suelo está temblando!
+74f0473e	¡No imaginaba que sería tan terrible!
+915be157	¡Ah, ahí viene!
+b10565b4	¡Ten Shin Han!
+08310cd2	¡Bah! Menuda panda de debiluchos.
+7ecedaa5	¡Ya va uno!
+8804a81a	¡Q-qué poder tiene!
+47dae7c5	¡Chaoz!
+c2b33ec5	¡Ugh! ¡Maldito enano...!
+5116d5a1	Adiós, Ten... Por favor, no mueras...
+019b0bec	¡¡Chaoz!!
+f1417208	¡Cha-Chaoz! ¡¡Chaoz!!
+df15db26	¡No te metas con Ten, calvorota!
+3de2ad22	Se hizo estallar y se llevó al Saiyan con él... Qué medida tan extrema...
+39005497	No creía que el pequeñajo fuera capaz.
+30670d70	Je, je... Qué estupidez. Parece que aún no entendéis lo fuertes que somos.
+cc7d95d5	Cuando acabe con el de los tres ojos os tocará a vosotros. ¡Je, je, os mataré a todos!
+028fdd7b	¡No te preocupes por tu amiguito! ¡Pronto lo verás en el otro mundo!
+f0001260	¡¡M-me las pagarás!!
+8dfb0f82	Uf... Casi me asustas...
+66fdc5df	¡M-monstruo...!
+addc45aa	N... No...
+be500ba6	Necio. Gastó todo su poder y murió para nada.
+105007d0	¡¡Goku!! ¡Date prisa!
+d3e78e51	¡I-imposible...!
+4dc05b3a	Eh, no te me mueras aún. Tienes que hablarnos de las Esferas del Dragón.
+29de608b	Je, je, je... Qué lástima. El mejor guerrero del planeta, ¡y cae de un solo golpe!
+12965377	Lo he hecho... ¡Lo he hecho! ¡Ten! ¡Lo he conseguido!
+7d2bf464	¡T-tú puedes! ¡No te rindas!
+732832c1	Oye, tú llevas sangre Saiyan, ¿eh? Podrás divertirme un rato.
+85dcadd1	Qué frío es tu padre... ¿Dejar morir así a su propio hijo? Je, je, je...
+023ae649	¡Eh, no te mueras todavía! Diviérteme un poco más.
+79386bc4	Je, je, ¡eso está mejor! ¡Ja, ja, ja!
+a25f4a59	Ah... Ah...
+ea699f94	Ay... I-increíble... ¿Podré con esto?
+0b6ffab7	¡Ja, ja, ja, ja! ¡Parece que te está costando, Nappa!
+8b56e61f	¡No subestimes a la Tierra!
+3c011bf1	¡M-maldito...! ¡Ahora sí que me he enfadado!
+e657468f	¡C-cuidado! ¡Va a hacer algo!
+77ae97c6	¿¡Q-qué es esto!?
+0a7bea29	¡E-es verdad! Ese poder... ¡Ya está aquí!
+1457b1b2	¡Ja! ¡No decís más que tonterías!
+a3581c30	Solo puede ser él. ¡Es Goku!
+b592898a	¡Es Goku! ¡Viene Goku! ¡Sabía que llegaría! Aunque ya le ha costado...
+01283bbb	¡Ah, viene mi papá!
+c11f0a51	Vegeta, ¿es verdad lo que dicen?
+3bdfef4b	No sé si será Kakarot, pero alguien llegará en unos cuatro minutos.
+554bda76	¡Alguien con un poder de 5000!
+e520e5e0	¿¡Cin... cinco mil!? ¡Eso es imposible!
+c73d337e	Je, je, je... Ya era hora de que estos Saiyans tuvieran miedo...
+7dfc5d93	¡Nappa! ¡Acaba con ellos! ¡No quiero que estorben!
+80b7a1f6	Bah. Kakarot no puede tener 5000. Será un fallo del rastreador...
+797adf05	¡Piccolo, huye! ¡Intentaré frenarlo hasta que llegue mi papá!
+5679d3b5	¡Porque si mueres tú, Piccolo, Dios también morirá y desaparecerán las Esferas del Dragón!
+7a2bfe20	¡No digas tonterías! ¡Tú solo no puedes detenerlo!
+5352e5e3	¿Detenerme a mí? ¡Sí, claro!
+1cd8300f	¡No me hagas reír, mocoso!
+593d76e1	¡No!
+4f19c79a	¡Ja, ja, ja, ja!
+9b5bf8bf	¡Enano! ¡Aquí se acaba todo!
+d3970e02	Papá... ¡He ganado!
+19ed118c	¡¡Muere!!
+83ae4ffb	No... Piccolo...
+7549025d	Vete de aquí... Gohan...
+495f3482	Piccolo... ¿P-por qué... me has salvado?
+0cf66214	T-te dije que te fueras... Rápido, o si no...
+be615b9b	¡N-no te mueras! ¡Papá llegará pronto!
+79b5aab9	¡Bah! Necio. Bueno, uno menos...
+5caff28f	Qué forma tan penosa de morir... Quién lo diría, yo, el malvado Rey Piccolo...
+7a08e1a4	Protegiendo a un niño... No hay nada peor... Je... Je, je...
+e79d3cbb	Ugh, es culpa tuya y de tu padre. Se me habrá pegado vuestro buen corazón.
+e856aca4	Gracias, Gohan... Eres el único que me trató como a un amigo...
+bc16b2c2	Gohan... Adiós, amigo mío... G... Gracias...
+ec22fc1f	¡¡Aaaaaah!!
+bdc2cf79	Para ser un niño haces cosas asombrosas, ¿eh? Je, je, je, me hormiguea un poco el brazo.
+8cc89aae	Su poder se ha desplomado. Parece que ha gastado toda su energía...
+b21de74c	S-son demasiado fuertes... Demasiado...
+c04855d3	Piccolo... Lo... lo siento...
+ce420346	¡Ja, ja, ja! ¡Qué ganas de ver la cara de Kakarot cuando vea así a su hijo!
+b5aa8fab	¡G-Goku!!
+2cd645dd	¡Por fin apareces!
+0785e370	¿Y esa cara? No me gusta.
+80fe5354	Je, je, je... ¿Tantas ganas tienes de que te mate?
+843cba83	¡Me las vais a pagar!
+c3cef6e0	¿E-eh...?
+706bf603	Poder 7000... 8000... ¡Imposible...!
+aeb9fd78	¡V-Vegeta! ¿Qué poder tiene Kakarot?
+1e825894	¡Es de más de 9000!
+aaa465b6	¿¡Más de 9000!? ¡Tiene que ser un error! ¡Está averiado!
+786bf1bd	¡No puedes plantarle cara a Nappa!
+5b947f40	Ugh... ¿C-cuándo te has puesto detrás de mí...?
+b8fcaef5	Para lo que presumías, no eres gran cosa.
+ed8bbfb7	¿¡Así que no soy gran cosa!?
+33a46714	¿Tú ves a mi papá?
+9d1082e7	N-no...
+f635fd35	Esa era por Chaoz.
+edaf9aa9	¡Esta por Yamcha!
+6b42ec6c	¡Maldito mocoso...!
+11514393	¡Esta por Ten Shin Han!
+6edd3912	¡Y esta por Piccolo!
+8160e419	¡¡Maldita sea!!
+20f3467b	Vaya, vaya... Impresionante. Eres mucho más duro de lo que pareces, ¿eh?
+614733e4	¡Soy un guerrero de élite! ¡No dejaré que me desprecie basura de clase baja como tú!
+2b59252f	¡Genial! ¡Eres genial, Goku! ¡Vas ganando! ¡Vas ganando!
+21d68dfc	¡Voy a cerrarte esa bocaza para siempre! ¡Estás acabado!
+d322469c	¿¡Qué clase de tipo es este!? ¡Contraatacó desde tan cerca en un instante!
+b19612bc	¡Uf, si me llega a dar de lleno habría sido un problema!
+cbc82575	¡I-imposible! ¡Mi ataque más fuerte, y lo has apartado como si nada...!
+96eb3c20	Ugh... V-Vegeta...
+bae3c9e4	No creo que pueda seguir peleando. Os doy una oportunidad: ¡llévatelo y marchaos de la Tierra ahora mismo!
+8d0cf5fe	V-Vegeta... a-ayúdame...
+729d5755	¡Ya no me sirves para nada!
+0198032d	Bah. Mucho hablar, pero dan pena.
+be64753d	¡Guajajaja! ¡Pronto será vuestro fin!
+e3a8f749	Yo... yo también... ¡Yo también puedo pelear!
+110b9df4	¡Ah! Increíble... ¿Podré vencerlo...? ¡Ten!
+fb7f0b83	¡Ja! ¡Le vas ganando! ¡Sigue así!
+512b50d0	¿Qué haces? ¡Sigue!
+2c1ab650	¡C-cuidado! ¡Ese trama algo!
+74d5eeaa	¡Vaya! No lo haces nada mal...
+fae51a62	¡Buena suerte! ¡Sigue así!
+885476f8	¡Cuidado! ¡Tus ataques no sirven!
+fb3c1336	¡N-no puede ser! ¡No tiene ni un rasguño! ¡E-es horrible! ¡Chaoz se sacrificó para nada!
+b94f557b	¡No me queda otra! ¡Tengo que hacerlo!
+d9ee3bca	No creía que fuera tan fuerte...
+6a9d195d	¡Aah! ¡Trama algo!
+1d269ab5	¡Idiota! ¡No te rindas!
+a3697b28	V-vaya... Que alguien esté a mi altura...
+1c1c9d09	Je. ¡No ha valido ni el esfuerzo!
+2699a72c	A Chaoz ya lo revivieron una vez con las Esferas del Dragón. ¡¡No pueden volver a revivirlo!!
+f071988e	¡Espérame, Chaoz! Pronto estaré contigo. No dejaré que tu sacrificio sea en vano. ¡¡Kikoho!!
+d7de0014	Uf, podría haber ganado cualquiera.
+e585c4cb	¡I-imposible! ¡Mi ataque más fuerte, y lo has apartado como si nada...!
+90a52079	No te cansas, ¿eh? Mi Kamehameha debería haberte hecho algo de daño.
+edd076c6	No creo que pueda seguir peleando. Os doy una oportunidad: ¡llévatelo y marchaos ya de la Tierra!
+c0872bf6	¿¡Qué ha sido eso!? ¡Por un instante aumentaron de golpe su velocidad y su fuerza!
+8cba8956	¡No necesito Saiyans que no se mueven! ¿¡Dónde está tu orgullo Saiyan!? ¡Eres una vergüenza!
+0c90f537	Bah. Mucho hablar, pero dan pena.
+7c44ceda	Vale, por aquí no hay personas ni animales.
+4dcb5f0d	Ya veo... Has elegido tu tumba, ¿eh?
+3011a207	Ja, ja, ja... Deberías alegrarte. Un guerrero de clase baja como tú...
+cb2ac56e	rara vez puede jugar con alguien de la élite.
+3ee0ccec	A todos los Saiyans se les mide su talento para el combate al nacer...
+a5d516a3	Y a ti te tiraron con el resto de la basura.
+27aa67b6	Y por eso vine a la Tierra, ¿no? Pues debería dar las gracias...
+cf745636	Además, con mucho esfuerzo hasta la clase baja puede superar a la élite.
+b6d498c4	Je, je, je... Eres muy gracioso.
+da113c1b	Te enseñaré el poder que ningún esfuerzo puede superar.
+37a6f022	¿¡Qué te pasa, Kakarot!? ¡Puedes hacerlo mejor!
+b7ecbbe4	¡Se te veía mejor contra Nappa!
+c0e6aa8e	Je, je, je... Si eso es todo lo que tienes, estoy más que decepcionado...
+c45968bd	¡I-increíble!
+19c43eb0	¡Esto pinta fatal, pero me lo estoy pasando en grande!
+48391547	Jum, jum, jum... Esa sonrisita se te va a borrar muy pronto.
+11635589	¡Qué poder! ¡Es como si temblara toda la Tierra!
+d3882ab4	¡Se acabó, Kakarot!
+ac9f5995	¡Necio! ¡Detrás de ti!
+95157674	Je, je, je... ¡Bien! ¡¡Lo has esquivado!!
+913db402	¡Vaya! ¡Qué fuerza y qué velocidad!
+40d77b48	Je, je, je...
+ba7a66f1	¿¡Qué te pasa, Kakarot!? ¡Ven a por mí! ¡Ja, ja, ja! ¿¡No te queda nada más!?
+644e8c62	¡Has elegido mal a tu rival! ¡Soy el más grande de los Saiyans, nadie puede superarme!
+fe9c0fbd	¡I-imposible! ¡S-su poder es mayor que el mío!
+20725ebb	Uf, qué duro es. Si no acabo pronto lo voy a pasar mal de verdad.
+b4467a15	¡B-bien hecho, Goku! ¡A-a lo mejor ganas!
+b8f15a77	¡Soy de la superélite! ¡No puede vencerme un guerrero de clase baja como él!
+60e71ca8	¡Porque soy el más grande del universo!
+f5da907c	¡Herido! Yo... ¿¡herido por esta basura de clase baja!?
+853f45d6	¡No lo soporto! ¡No pienso soportarlo!
+be4cdd6e	¡Ya no necesito este planeta! ¡Voy a pulverizarte a ti y a toda la Tierra!
+1706df26	¡Es imposible que pares mi Galick Gun!
+2e9d1001	¡¡Ay, madre!!
+fdb9f3ab	Si llego a saber que iba a morir así, habría comido más rosquillas.
+f5504135	Por fin he llegado...
+5788e16c	Ja, ja... Casi creí que no lo contaba...
+6888b0a2	¡Te he vencido, Kakarot! Eres divertido para ser de clase baja.
+a0e46338	¡Ja, ja, ja! ¿¡Qué te parece, Kakarot!? ¡Estás acabado!
+f4c00ad1	¡¡El... el Gran Simio...!! ¡¡El monstruo del Gran Simio...!!
+10834699	¡Te daré una buena noticia! ¡Como Gran Simio, el poder de un Saiyan se multiplica por diez!
+105ec52a	¡Ja, ja, ja! ¿¡Qué pasa!? ¿¡Huyes!?
+624f56c3	¿¡Cómo puede ser tan rápido siendo tan enorme!?
+a9966a36	¡Aaah! ¡M-mis ojos!
+10b7e0e0	¡Esta es la Genkidama! ¡De mi parte y de parte de la Tierra!
+778c28f4	¡Guajaja! ¡Estás acabado!
+9f69af24	¿Oh? ¿Aún respiras?
+eb31b8ee	¡Buajaja! ¡No pienso morir tan fácilmente!
+55790b0a	¿¡P-pero qué...!? ¡Totalmente... imposible!
+6145c09c	Je, je, je... ¡Parece que lo dominas con facilidad!
+11a0a0b4	¿Qué truco barato se guarda en la manga?
+3edf8d31	Soy el Príncipe de los Saiyans... ¡De la superélite!
+518c63d7	No puedes perder... ¡Ni se te ocurra perder!
+0df4f9d7	¿¡C-cómo puede ser!?
+0ce8cd74	¡Ja! ¡No sé cómo has llegado tan lejos! ¡¡Pero hasta aquí!!
+a0cf42ea	¡Je! Era mejor de lo que creía. ¡Pero no es rival para mí!
+5d8b7145	He... he ganado...
+8332f897	¿¡Q-qué!? ¡Es igual que mi Galick Gun!
+80a67bc3	¡Es imposible que pares mi Galick Gun!
+b753d8cd	Si llego a saber que iba a morir así, habría comido más rosquillas rellenas.
+84c53323	¡Ja...!
+437577d0	¡Iiih!
+16e32264	¿¡Q-qué!? ¡Es igual que mi Galick Gun!
+cf7cb30d	¡¡Por cuatro!!
+4e7b3b26	Ja, ja... Casi creí que no lo contaba...
+1f4fcab7	¡Te he vencido, Kakarot! Has sido divertido para ser de clase baja.
+9d741529	He... he ganado...
+2cf86adb	Con solo verte ya sé que no puedes ganarme.
+b18d8390	¡Voy a hacerte callar para siempre!
+1a486acf	¡¡Al ataque!!
+1074d491	¿¡H-ha desaparecido!?
+48ff288f	¿Qué ha pasado...? ¿Adónde ha ido?
+c7dd51cf	Eh, ¿qué pasa aquí?
+0adc8eb2	¡Ja... ja! ¡¡Pareces muy seguro de tu velocidad!!
+6d6fb0a0	¡Pero si solo huyes no puedes ganar!
+fe1ef9b1	Parece que solo Vegeta ha visto dónde estaba Goku.
+67f870e7	¿H-ha podido ver cómo se movía?
+45c594d6	No... no puedo creer lo que veo...
+7840c940	S-su poder... Está claro que no es un Saiyan normal...
+a5e1cd34	E-es como si no fuera el mismo con el que peleé en la Tierra...
+6e5a9ff5	¿Qué clase de entrenamiento especial ha hecho?
+08913f72	¿E-es verdad la leyenda?
+d2a8daf6	¿Es un Super Saiyan...?
+278e7289	Muy bien, si eso quieres, te enseñaré mi mejor técnica...
+a29effc7	¡¡Por mucho que corras!! ¡No te servirá de nada!
+85555cf4	¡Porque cuando acabe, todo saldrá volando!
+8640c7a1	Ahora veremos cuánto vale de verdad Kakarot...
+288ec0e9	¡Vosotros cuatro! ¡Vais a morir!
+7f744085	Recoome...
+87ad0009	Ultra...
+1972d193	Fighting...
+2fd2fa54	Ugh...
+4f5ac51d	Seas quien seas, te doy una oportunidad de marcharte sin más...
+3b505970	No está mal para ser un cabeza hueca.
+dbf304ae	He venido a ayudar.
+611d6721	¿¡P-Piccolo!?
+4b40adba	No, yo no soy ese Piccolo. Soy Nail. He venido a ayudaros.
+1676e22f	¿Nail, eh? ¡Gracias! ¡Yo soy Goku! ¡Vale, yo pelearé con el azul!
+8c100d27	Entendido. Entonces yo venceré al rojo.
+97324399	No te metas si sabes lo que te conviene, namekiano.
+f9814800	Basta de cháchara inútil.
+74f9621a	¡Allá voy!
+b3e02db4	¿¡Qué!? ¡Pero si mi poder es mucho mayor que el tuyo!
+b3e7e352	Oh... ¡¡maldición!!
+aecf06e7	La diferencia es que yo peleo por algo más grande que yo mismo.
+3be15677	Tengo el deber de proteger al Gran Patriarca.
+f6187640	¡Perdóname, pero voy a acabar este combate ahora mismo!
+7ca2b6a3	¡Nail! ¡Eres muy bueno!
+90175acc	¡Ja! ¡Tú pareces varias veces más fuerte que yo!
+ed541dc9	¡Nail! Veo que tú también has ganado al tuyo. ¡Muchas gracias!
+439148fc	Eres fuerte de verdad. ¡Algún día tenemos que pelear tú y yo!
+8b3985d3	Sí, cuando vuelva la paz a Namek.
+51cc4d99	De eso me encargaré yo.
+5a80ced4	¡Ha sido casualidad, un golpe de suerte! Recoome habrá bajado la guardia...
+b2b0d82a	Vaya... Nunca había visto así a Goku...
+596ab5b9	Sí, sí. Tiene que ser casualidad. Si su poder apenas ha cambiado.
+c0356136	¡Somos las Fuerzas Especiales Ginyu! ¡Haremos que no olvidéis ese nombre! ¡Allá vamos!
+bf651295	¿Así que no os vais?
+e147af27	¡Kakarot los supera!
+5d935947	¡Ahora veréis lo que pasa por meterse con las Fuerzas Ginyu!
+df3494fd	¿¡Qué!?
+31313348	¡¡Ja!!
+e4bfba54	¿¡Q-qué ha sido eso!? ¿¡Qué acabas de hacer!?
+c0c28b48	¡Me estoy enfadando! ¡No dejaré que ese enano se burle de mí!
+036033be	Jeice, ¿me oyes? ¡Lanza tu Crusher Ball!
+96992d8b	¡El Magma Rojo de las Fuerzas Ginyu: Jeice!
+72a73bfa	Lo que tú digas, pero ¿no os descuidáis demasiado?
+79091aea	¡Maldita sea!
+45ae8334	¡¡Detrás de ti, Burter!!
+776749fd	¡Hola!
+65df2e2f	¿¡C-cómo te has puesto ahí!?
+9390401d	¡Soy el más rápido del universo! ¿¡Cómo lo has hecho!?
+f6af5786	Entonces ahora serás el segundo, ¿no?
+2d03a9de	¿C-cómo es posible? Desvía mi Crusher Ball...
+25a52408	Y luego aparece detrás de Burter... Es como una pesadilla...
+d137f9ee	¿¡Quién eres!?
+e604ed1c	Soy un Saiyan de la Tierra...
+8f2444c1	...Supongo.
+77bca6cf	¡No digas tonterías! ¿¡Cómo va a ser tan rápido un Saiyan!?
+ed587ab5	¿Y yo qué sé?
+a663c2fe	Será que entreno más que vosotros...
+24ffc16f	¡Maldito...! No ganarás solo con velocidad, por mucho que pelees.
+5ca77a3d	¡Y menos huyendo! Pronto te cansarás
+78b87b88	y entonces morirás.
+c1fdee96	¡A ver si esquivas esto!
+a961c0c1	¡Nadie se burla de las Fuerzas Ginyu! ¡Nadie!
+2440a851	¿¡Quieres que te demuestre que no solo soy rápido!?
+a548eb78	¡Espero que ya lo entiendas! ¡Pelear conmigo es inútil!
+4e4aacb9	¿Cómo puede ser? ¡Somos las Fuerzas Ginyu! ¡No podemos perder!
+a25716f2	¡Y menos contra alguien de tan poco poder!
+02da8a01	¡Es una pesadilla! ¡Me van a machacar y no puedo hacer nada!
+5480e685	Hay que ver... Ha dejado tirados a sus amigos.
+c1141499	Tus amigos necesitan un médico enseguida. ¡Llévatelos y marchaos del planeta ahora mismo!
+dea6d852	Por un momento me asustó, pero no valía nada.
+9ab6e427	¡No puedo perder!
+e74d81af	Gran Patriarca... ¡Siempre te protegeré!
+929c24a1	Ya veo... Parece que tienes bastante fuerza...
+997c22f2	Está presionando... ¡Cuidado!
+70769d63	Ajá... Bien hecho. ¡Ya casi está!
+d055eb4b	¡Prepárate! ¡Ahí viene!
+d2b6684a	¡Levántate! ¡En pie! ¡No puedes rendirte!
+4dd33310	¿Qué haces? ¡No es momento de estar tumbado!
+6bb50e42	Lo que esperaba... ¡No eres rival!
+2e68e2d7	¡Cada vez tienes menos posibilidades! ¡Ríndete ya!
+11dd75f2	¡Juajaja, se acabó el recreo!
+fad18cca	¡Buajajaja! ¡Soy el mejor!
+0fc825c7	¡Ja! ¡No está mal! ¡Sigue siendo así de malo!
+900b1203	¡Ay, ay! Problemas...
+47f3f07f	¡Guajajaja! ¡Sí! ¡Sí, sí! ¡¡Vamos, vamos!!
+4cee8ef4	Eh, están haciendo algo.
+adee9799	¡Vamos, aguanta!
+f53679d2	¿¡Qué haces, estúpido!?
+9cd8ad82	¡Mala cosa!
+1116e95f	¡Guajaja! ¡Superalucinante!
+09fb7f3d	¡Te enseñaré la mayor velocidad del universo!
+0d338e38	Vaya, vaya... ¿Te has muerto? ¡Muajajaja!
+11f15360	¿¡Te atreves a burlarte de mi velocidad!?
+94695606	¡Imposible! ¡Tiene que haber un error!
+0a3745e9	¡Tú puedes! ¡Eres mucho más fuerte!
+dbfede23	¿Mmm? ¡Creo que trama algo!
+ef06edf0	¡Eh, déjame probar a mí!
+49b8bbf2	¡Aah! ¡Inútil!
+0be546e7	¡Ja, ja, ja! ¡Qué fácil eres!
+c411c0d8	Aah... Qué aburrimiento...
+4209f9ba	¡Teme el asombroso poder de Jeice!
+d88b2c15	¡Ja, ja, ja! ¡Pan comido!
+234ea959	Oh... ¿¡Cómo puede ser!?
+a530da64	Oye... ¿¡Crees que voy a aguantar esto!?
+13d01423	¡Vas a sentir el poder de las Fuerzas Ginyu!
+b905fd85	¿Está haciendo algo raro?
+bc1d949f	¿¡Qué pasa!? ¡Date prisa y a por ellos!
+c9c7a1cf	¿¡Qué demonios haces!?
+b92e2a2a	¡Venga! ¡¡Espabila!!
+98cbac5f	¡Bah! ¡Ha empezado la cuenta atrás de tu muerte!
+c303ce01	¡¡Piccolo!!
+284a2eeb	¡Ugh! ¿¡Puede ir esto aún peor!?
+888455f1	Ahora sí que la has hecho buena...
+8897c74c	Empecemos... Hacía tiempo que nadie me provocaba tanto...
+58d4be0d	¡La muerte está cada vez más cerca! ¡Pelea más!
+be44da9a	M-me las vais a pagar todos...
+ed3ba84d	¡Me las pagaréis, gusanos! ¡Os mataré despacio!
+86fd381c	Parece que sabes defenderte...
+98d1bd22	N-no está mal... ¡Pero!
+1e81cc2a	¡No dejaré escapar a ninguno! ¡Rezad lo que sepáis!
+80abfadb	Si crees que puedes deshacerte de mí sin más, Freezer, te vas a llevar una sorpresa.
+faff758a	E-esto es una pesadilla...
+0c8a545b	¡Q-qué poder...! ¡No p-podemos vencerlo de ninguna manera...!
+b58b36f9	Claro que no. ¡Soy el poderoso Freezer! ¡A mi lado no sois más que insectos!
+1e2f375e	¡Puedo vencerte! Porque me he convertido en lo que más temes: ¡un Super Saiyan!
+20fb2c89	Qué atrevido, Vegeta. Y qué necio. ¿Un Super Saiyan? Jum, jum, jum...
+8c4cdffb	¡Ja, ja, ja! ¡Por fin lo soy!
+6a5ab6a7	¡Soy el Super Saiyan de la leyenda!
+71efa1ba	Ya veo, así que no te lo inventabas del todo.
+3fac92a6	¡Transfórmate, Freezer! ¡Vamos! ¿¡Por qué no nos enseñas tu verdadero poder!?
+f84c74e2	Muy bien. Si tanta prisa tienes por morir, te lo enseñaré.
+5b30ae7e	Je, je, je... ¿Listo para morir?
+4c212a35	¿¡Q-qué!?
+32be0c14	¡Vamos! ¡Vas a caer!
+7ca26feb	¡¡Je, je!! ¡No vales ni el esfuerzo!
+51c9e4f0	Mira bien. Esto no se ve todos los días.
+52b0f375	¡S-su poder se está disparando!
+ba93c5ac	V-vamos a morir...
+6fd5f3f2	¡I-imposible! ¿Cómo puede ser...?
+aeb1e2b0	En ese caso, ya no seré tan amable como antes...
+9ae66217	Al fin y al cabo, ahora tengo mucho más poder. Quizá se me vaya un poco la mano.
+178304f1	Je, je, je... Por cierto, mi poder supera de sobra el millón...
+0adef10f	¿¡Legendario!? No lo creo...
+049db5b4	Se ve que nunca imaginaste que podría ser tan poderoso.
+0291b11e	¡Q-qué rápido!
+eb128312	Oh, perdona. Creo que me he pasado de fuerza.
+e8384d05	¡Q-qué velocidad!
+ba0ca9a8	¡L-lo he hecho! ¡He vencido a Freezer!
+7496ceb9	H-ha vencido a Freezer, cuando ni yo, el Príncipe de los Saiyans, pude...
+adb436f0	¿Significa que soy peor que ese payaso calvo?
+8edc05cb	¡¡Basta!!
+57d8a540	¿Quieres salvarlo? No sirve de nada. Pronto estará muerto.
+06bdf7d8	¿Por qué no te preocupas por ti?
+19db77ab	I-increíble... ¿¡Tanto poder saca ese niño cuando pierde los nervios!?
+0bf0b633	N-no me digas que él es el más cercano a ser un Super Saiyan...
+c37b0b27	Parece que no eres un niño normal. Reconozco que esa me ha dolido un poco.
+62217423	Te devolveré el dolor que me has causado, multiplicado. Jum, jum, jum...
+d714cf50	¡Idiota! ¡Sal de ahí!
+c24f24c3	Venga, no te me desmayes todavía. Ahora empieza lo divertido.
+cd7617e3	Esto no va bien...
+d95c8dc4	No tengas tanta prisa, Vegeta. ¡Jugaré contigo cuando acabe con los pequeños!
+f90349ce	S-se acabó...
+b99ff5e4	Bueno, ¿cómo quieres que te sirva?
+9af816a1	¡H-ha desaparecido!
+65fe8536	¡Aquí!
+316bc76a	¡Fin del trayecto! ¡Muere!
+556c8238	¿Qué pasa, Vegeta? ¿No vas a ayudarlo? No aguantará mucho más...
+91dd80b8	No me importa que muera ese niño...
+1cd879bd	...pero ¿qué hago con Freezer? ¡Es más poderoso de lo que imaginaba!
+dbd5edb3	Papá... ¡Lo he conseguido!
+8ddf488d	Ese niño ha vencido a Freezer... ¡No puede ser...!
+86c70b4b	¿Se ha convertido en Super Saiyan...?
+ec54bc4e	Siento la espera...
+8803beac	¡Menos mal! ¡Te estaba esperando, Piccolo!
+7e26ae16	Así que ese es Freezer, ¿eh? Es tan monstruoso como decían...
+c5ee4ce4	Vaya, si es el que matamos en la Tierra.
+bd6cb1f9	¡Quién diría que sabes pelear así! ¡Hagámoslo más interesante!
+8a43cc2c	¡Jo, jo, jo! ¿Qué te ocurre? ¿Eso es todo lo que tienes?
+3975f968	Di lo que quieras de mí. Pero no olvides una cosa...
+91bbcfc5	Cuando acabe con Freezer, serás el siguiente.
+c8900a35	F-Freezer está a otro nivel...
+a523d508	Así que aún queda un insecto namekiano por aplastar, ¿eh? Tú pareces distinto de los demás...
+e8b9c554	Quizá tenga que tomarte en serio. Pero no te ilusiones: vas a morir igual.
+3a26ff99	Bueno, limpiaré yo solo esta basura. Vosotros no os metáis.
+bebe360e	¿E-ese es el tal Piccolo? E-es igual que Nail...
+9889da97	¡E-es una locura! ¡No tiene ni idea de lo terrible que es Freezer!
+1cb641d0	Déjalo. Pronto lo aprenderá.
+8155ee7e	No es propio de Piccolo pelear sin conocer a su rival...
+6a8dc01c	¡Debe de creer de verdad que puede ganar!
+1eb7a8df	Gusanos...
+c591e0f4	¡Lo ha desviado!
+6ce98acb	¡M-maldito...!
+10820aa2	¡G-genial! ¡Pelea con Freezer de igual a igual!
+aacaf1af	N-no, lo hace aún mejor...
+48f6d295	¡E-eres increíble, Piccolo!
+3db1083f	¿Q-qué demonios está pasando...?
+e94f62f1	No hace tanto que lo matamos en la Tierra...
+51474615	¡Parece que saldremos vivos de esta, Gohan!
+84b52f0f	¡Ja, ja, ja! ¡Genial! ¡Es genial!
+015e6011	Jum, jum, jum... Perdona lo de antes. No te he valorado bastante.
+222e408e	Eres más capaz de lo que creía. Así que tendré que enseñarte algo más de poder.
+5db8e28e	Mi verdadero poder.
+f0723bb8	¡Su poder no tiene fin!
+a88b8f3d	¿De verdad pensaba pelear con ese monstruo...?
+9c812904	Y yo el mío. Se acabó contenerse.
+4795690f	¿¡Qué!?
+d2e254bf	¿Dices que hasta ahora no ibas con todo?
+685ee54a	Jum, jum, jum... No sabía que los namekianos erais tan graciosos.
+94da9859	Sí, tú ríete.
+16cb92ba	¡C-cuidado! ¡Atento!
+2756cd91	¡Esto es por todos los namekianos que has matado! ¡Lo pagarás!
+d3d6a9dc	¡Va a ganar!
+b5509e97	¡No lo entiendes! ¿De verdad creías que antes iba en serio?
+2c2f9ae9	Bien, primero te haré sentir impotencia y desesperación mientras se esfuman tus esperanzas...
+de8a9a28	¡Soy el poderoso Freezer! ¡Y con cada transformación soy aún más poderoso!
+ecfc67a1	Aún me quedan dos transformaciones. ¿Sabes lo que significa eso?
+16d2cbbc	¿¡Q... Qué...!?
+a6dd46bc	¿F-Freezer aún puede transformarse más...?
+a1b2bdd1	¡Te lo enseñaré! ¡Es un honor! ¡Sois los primeros en ver esta transformación!
+c241b46c	Bien, ¿lo intentamos otra vez?
+74f45ed2	¡Idiota! ¿No notas su poder? ¡No tiene nada que ver con el de hace un momento!
+c24c35d0	¡Ja, ja, ja! ¡Mirad bien! ¡Aquí viene mi segunda transformación!
+bbd9e98c	Pareces muy seguro de ella.
+87b42348	Pues vamos a verla.
+38c4d923	¡Si tú tienes fuerza, yo tengo velocidad! ¡No me alcanzarás en la vida!
+399bb57d	¡N-no puede ser!
+1d2d7bb4	¡E-es increíblemente rápido! ¡No podrá esquivarlo!
+b39bab8f	He podido defender mi tierra... Es una sensación familiar, y extrañamente agradable.
+a474bc41	Uf, me he puesto un poco sentimental.
+7f77a06e	¡Ya he oído bastante! ¡¡Todo mi poder!!
+bf05aa41	Mmm, qué raro. Ese pequeño no debería tener tanto poder...
+ff112eb4	Tras curarse de sus heridas es otra persona.
+2364fd7e	¡Ya lo entiendo! ¡El pequeño es un Saiyan!
+26f6c644	E-esa ráfaga que devolviste... Te has hecho más fuerte, Gohan.
+7e7ca146	Cu-cuánto me alegro...
+15d6d722	Pero no ha servido de nada. Puse todo mi poder,
+dba6dac6	y ni así funcionó contra Freezer...
+70952b2f	No puedo dejar vivo a ningún Saiyan. Hay que borrar por completo la sangre Saiyan.
+4890fdf9	¿¡Quién es este...!? ¡Es como si su poder no tuviera límite!
+f3216612	Muy bien. Jum, jum, jum...
+bc7c78f1	Podría haceros pedazos con esta forma sin problema,
+30f4024c	¡pero vais a ver un poder más temible que la propia muerte!
+7a60a335	¿¡Q-qué!? ¿¡Su poder definitivo!?
+298ced23	¡Os lo enseñaré sin cobraros nada! ¡Mi forma final... Mi verdadera forma!
+802f36e8	¿Y ahora qué? ¿Es Freezer...?
+2b7f7445	¡Está acabando de transformarse!
+ff5965a5	¡E-es un poder increíblemente enorme...!
+b9099a93	¡E-esto se va a poner mal! ¡Muy mal!
+87bb04bd	¡Adelante, Freezer! ¡Acabo de convertirme en Super Saiyan!
+f4eefcc0	¿Ese es el verdadero Freezer? Es más pequeño, más fino y parece menos malvado...
+57c39169	Las apariencias engañan. Los de antes parecen... majos a su lado.
+e176df33	Os hice una promesa, ¿no? Enseñaros un terror mayor que la muerte.
+132b5621	Sí, sonríe mientras puedas.
+4c11a32e	Jum, jum, jum... Como siempre, tus bromas van demasiado lejos.
+f5d52795	¿Qué es eso del «Super Saiyan»?
+94c95f6e	¡A Kakarot no le va a tocar ni pelear!
+9818fbe7	¡Te veo!
+8b1fc84d	O-otra vez no he podido ver cómo se movía ni cómo atacaba...
+1cd2dfad	Cuánta confianza, Vegeta. ¿O es que el miedo te ha vuelto loco?
+b582ae0a	Aumento mi velocidad un instante y ya no puedes seguirme, ¿eh?
+85962fee	¿Y te haces llamar Super Saiyan?
+4d5caf2a	I-imposible...
+7d01ca14	Vegeta, con una velocidad tan penosa no puedes vencerme.
+52577633	No me hagas reír. Eso del «Super Saiyan» no es más que una leyenda sin valor.
+0219fbe3	¿Empezamos este espectáculo de terror?
+81df14f2	¡S-soy un Super Saiyan!
+f5b0574b	¡¡Muere, Freezer!!
+59d61a8a	¿¡Quieres destruir el planeta entero, Vegeta!?
+621f15f1	Vegeta ha debido de lanzar ese ataque con todo su poder...
+0da1bae1	¡E-es más que increíble...!
+56f68fe5	Esta vez empezaré yo, con calma.
+65ef0328	¡Ugh...! Uf...
+a2742fd1	¡Gah!
+b09c36c8	Si quieres salvarlo, únete a él. ¡Os mandaré juntos al otro mundo!
+0408dcc8	¡Te pillé! ¡Te emocionaste y bajaste la guardia!
+3e914bb1	¡Le ha dado de lleno!
+7d672ba5	¡Te enseñaré lo que puede hacer un verdadero Saiyan!
+3c450ad3	¡Así es como debe ser!
+50e16d25	¡¡Menuda broma!!
+fb7a267d	Vaya, vaya, ¿ya se ha acabado?
+38e16b9c	¿¡Qué es esto!? ¡Rodeado de insectos!
+e007d2a6	No creía que nadie más pudiera pelear con tanta nobleza...
+9296e065	Je... ¡Que disfrutes del otro mundo, monstruo!
+ba6798eb	¡¡Quién diría que estaríamos en tanta desventaja!!
+c39ecae9	¿Así que tú eres Freezer? Te imaginaba mucho más grande.
+7cb6c7a4	¿Así que aún queda otra escoria?
+e7d14caa	K-Kakarot, eres tú...
+e5d65a66	¿Kakarot? Pero si ese es un nombre Saiyan...
+513cab42	¡Ya lo sé!
+87ef0ab8	Eres idéntico a aquel Saiyan que se me enfrentó cuando destruí el Planeta Vegeta.
+980a8ca5	Y-ya no es el Kakarot de antes... Por fin es lo que más temes...
+527c7534	¿¡Un Super Saiyan!?
+37796bd7	No dejaré vivo a ningún Saiyan. Qué necio. Podrías haberte limitado a temblar ante mí.
+88ca671f	Puede ser.
+dcc0a081	Eres un listillo.
+87e45f1e	Has hecho bien en seguirme el ritmo tanto tiempo.
+b5dfee2a	¿Qué pasa? ¡Diviérteme un poco más!
+7b012bc8	¿¡Qué haces!? ¡Muévete! ¡Espabila!
+4ec3d026	¿¡Qué pasa!? ¿¡Eso es todo lo que tienes!?
+da332fd2	Aah... Menudo reto...
+2d3470d2	Freezer... Más vale que pelees en serio...
+008845ce	¡S-se ha convertido en lo que más temes... un S-Super Saiyan!
+3ed5d575	¡Eso es! ¡El guerrero más poderoso, un Super Saiyan! Jum, jum, jum, Freezer, estás acabado.
+2e1b61f5	¡T-te lo mereces!
+efd15fa1	Sabes que odio las bromas sin gracia, ¿verdad?
+99d15fce	G-gah...
+d02604b6	¡Vegeta!
+0789e4db	¡Eh! ¡Vegeta apenas podía moverse! ¡No era una amenaza!
+262e2575	¡No había motivo para rematarlo!
+7acdb8d0	E-escúchame, Kakarot... Ah... nuestro planeta...
+280dfae2	El Planeta Vegeta... no lo destruyó...
+936bd085	u-un meteorito gigante...
+8b77d67b	¡Déjalo, Vegeta! No sirve de nada. ¿Por qué no te mueres de una vez?
+1b403df6	¡¡Fue Freezer!! Los mató a todos. A tu padre... y al mío.
+d9ebb93d	Freezer... temía que... los Saiyans se hicieran fuertes...
+d3e56576	y que un día naciera un Super Saiyan...
+178cc7e7	¡Sí, claro!
+67291a26	Tienes que hacerlo, Kakarot... Derrota a Freezer... Por todos los Saiyans...
+6580c9bf	Vegeta...
+9a7fe96e	Ya le ha costado, ¿eh? Bueno, ¿seguimos con el espectáculo de terror?
+a50bdc0b	Seguro que nunca habías pedido ayuda en tu vida. Sé lo difícil que ha tenido que ser pedírmela a mí.
+50e68df0	Lo entiendo.
+7eef9047	Vivir como su esclavo debió de ser peor que la muerte.
+5cb2dbe4	Fuimos enemigos, pero te respeto a ti y a tu enorme orgullo.
+0854a807	Vegeta, préstame un poco de tu orgullo Saiyan...
+c90ae86d	¡Soy un Saiyan de la Tierra!
+74458a91	Por todos los Saiyans que mataste, y por todos los namekianos de aquí...
+d26aa26f	¡voy a derrotarte!
+a18ef888	Qué sarta de tonterías.
+6f8c0d2b	Me sorprende un poco. Que haya alguien capaz de superar al Capitán Ginyu...
+62d4196c	Pero sigues sin ser rival para mí.
+f9800346	Eres muy bueno. Aparte de mi padre, eres el primero que me hace sacudirme el polvo.
+010b8c2c	Puede que sea la primera vez que me emociono tanto.
+3db8bbf9	¿Cómo te preparo?
+0be5ca44	¿Qué clase de tipo es este...?
+f74c54df	Freezer solo está jugando...
+fc7310b5	Podría destruir todo el planeta si le apeteciera.
+173f15fe	¿Y mi papá?
+affc90ae	No te preocupes. Ese idiota tampoco se lo ha tomado en serio todavía.
+d872c4ad	¡Qué insistente! Hasta yo empiezo a hartarme.
+cdda0ffa	Y yo.
+3884bd3f	Creo que dejaré ya el calentamiento e iré en serio.
+fde0a68d	Yo también.
+6cb384c3	Eres fuerte. Diría que asombrosamente fuerte.
+ab454cfa	Vaya, gracias.
+6761731c	Antes de acabar, una pregunta. ¿Te gustaría trabajar para mí?
+119bf918	Estás de broma. ¿De verdad esperas que acepte?
+9bbb0d5a	Sabía que dirías eso. Los Saiyans sois tan tercos que parecéis tontos.
+7eea9653	Pues solo te queda un camino: la muerte.
+75a159f4	Ya veremos. No será tan fácil.
+39d74470	¡Cuánta confianza! Pero sé lo que estás haciendo.
+84e521a4	Dices que vas en serio, pero te guardas buena parte de tu poder.
+fa38a435	Me has pillado, ¿eh?
+c19c9b1e	Teniendo eso en cuenta, calculo
+a03f0ba0	que con solo un 50 por ciento de mi poder máximo
+1527a3f9	¡puedo convertirte en polvo espacial!
+54833790	Venga ya. Sé que exageras. Je, je, solo quieres asustarme.
+267dd7be	Ha sido divertido. Hacía mucho que no me ejercitaba así.
+5fb78a9d	Hasta a esta distancia, parece que el peso de su poder va a aplastarnos...
+10eebd81	Papá puede ganar, ¿verdad?
+3854ab43	No hay forma de saberlo.
+b5256901	Su poder es mucho mayor de lo que podemos entender.
+1d529ff1	¡Sí!
+5ba48c6c	Parece que por fin te falta el aliento. Es asombroso que aún no estés muerto.
+017c0343	E-esto va mal. Hay demasiada diferencia en su poder oculto.
+f0c6522c	Ya te lo dije...
+79ec2d44	Si hace falta, puedo destruir todo este planeta.
+09d19130	Fui yo quien destruyó el Planeta Vegeta.
+03f0d20c	Tranquilo. No te mataría al instante con algo así.
+9315e936	Será mucho más agradable destrozarte poco a poco.
+7eaff76e	De verdad que no puedo hacer nada más...
+29f6710f	Ya es tarde para lamentarse. ¡Al fin y al cabo, empezaste tú!
+5320a057	¡Miserable Saiyan!
+d3c6c92d	Esa ha dolido...
+4f0336f6	¡¡Ha dolido!!
+1a25fd90	¿Y toda la energía que tenías hace un momento? ¿Ya no te queda poder?
+ff11029e	Confías demasiado en tu fuerza. Por eso te descuidas tanto.
+3604a853	Parece que se acabó. ¿Pronto querrás morir?
+74b5248a	Y-ya no puedo más... No puedo ganar...
+3d366066	¡Y-ya no lo aguanto más!
+8151f533	¡Espera!
+31f4fc49	¡Goku está haciendo algo!
+9f68358f	Pero ¿qué? ¿Qué más puede hacer? ¡Ha gastado toda su energía!
+d4760b3a	¡Una Genkidama!
+9066035e	La Genkidama es lo último que quería usar.
+d5755b9a	Si reúno todo el poder que necesito, quizá acabe destruyendo este planeta...
+ca373e21	Pero si no acabo aquí con Freezer, podría destrozar el universo entero.
+a55e24bb	No sé si funcionará, pero ahora no puedo hacer otra cosa.
+0cad17d3	¡Namek y todos los mundos cercanos, dadme un poco de vuestra energía!
+097957fe	¿Qué pasa? Tramas algo, ¿verdad?
+63540062	Necesito más tiempo para reunir energía. ¡Si ataca antes de que acabe, estoy perdido!
+57deb1a2	¡Gohan! ¡Krilin! ¡Dadme la energía que os quede!
+9ef55297	¡Dádmela ya!
+70c17fba	¿¡Q-qué es eso!? ¡No puede ser una masa de energía...!
+64deb1b7	¡¡Genial!! Parece que por fin lo ha descubierto.
+bae2d9c1	¿La estaba formando en el cielo? Pero ¿cómo ha reunido tanto poder?
+f5962976	¿Pensabas sorprenderme con eso? ¡Das pena!
+817cba59	¡¡Maldición!!
+953ebf20	¡Y ahora muere!
+d6b3e23e	¡Date prisa y termina esa «Genkidama»!
+db0f9549	¡Te debo una!
+88202174	¡Rápido, Goku! ¡Con el poder que tengo solo he podido pillarlo por sorpresa!
+f85833c2	¿¡Aún rondas por aquí, miserable namekiano!?
+361cefbc	¿¡Por qué tardas tanto!? ¿¡No has acabado la Genkidama!?
+e5e62939	¡Solo estamos enfadando a Freezer!
+974313df	¡Lánzala! ¡Lánzala ya!
+06863af6	No... Un poco más... Un poco más...
+f32023a2	¡¡Malditos insectos, siempre rondando por aquí!!
+cb362ead	Jum, jum, jum... Se os da muy bien molestarme.
+9df8982b	¡Hasta aquí hemos llegado! ¡Os destrozaré junto con el planeta!
+4d2d44b3	¡Vale, ya está!
+c9398316	¡¡Hazlo!!
+7f19bbe8	¡¡Al suelo!!
+8929d896	¿¡P-pero qué!?
+43700d24	¡Yo...! ¡¡Aaaaah!!
+4cb214ed	¡Que no lo descubra todavía, por favor! ¡Solo un poco más!
+650d73cd	Ya basta. ¿Hasta cuándo piensas seguir así?
+e32deaa4	Buena pregunta. Dame un segundo. Je, je...
+40a6dda9	¡Maldito...!
+9c8f8508	¡L-lo ha descubierto!
+1dc161ad	¡No! ¡Todavía no!
+7ad200aa	Bueno, ¿qué pasa? Ibas a atacarme de algún modo, ¿no?
+3a7f69c0	¡Gohan! ¡Krilin! ¡Dadme la energía que os quede!
+91bd82fe	Je, je, je... Eh, no tengas tanta prisa...
+c661b79b	¡No juegues conmigo!
+727f8b99	¡Ah...!
+4f756d73	¡No pienses en nada más! ¡Concéntrate!
+d02aea49	(jadeos)
+ad865ec9	No sé qué pensáis los Saiyans. Nunca lo he sabido.
+1aeb552a	Sois de lo más desagradable.
+691f6155	No pienso seguir con esta batalla tan aburrida.
+b2df5d42	Acabaré contigo y con el planeta de una vez.
+b4825cf5	Morirá otro Saiyan miserable, y los Saiyans dejarán de existir.
+e466e28d	Al final, el Super Saiyan no era más que un cuento para niños.
+5f641593	¡Eso no es el sol!
+7be78d1a	¿¡Qué es!?
+53def37b	La ha encontrado.
+046c7d8c	¿¡Q-qué es eso!? ¡No puede ser una masa de energía...!
+8f3537e3	Vale, ya basta. Guardaos un poco de energía.
+9992d157	Parece que por fin lo ha descubierto.
+78d42b14	¡Quedaos aquí! ¡Pase lo que pase, no os acerquéis!
+412b5d8f	¿La estaba formando en el cielo? Pero ¿cómo ha reunido tanto poder?
+4e2a78c2	¡No sirve! ¡Aunque lance ahora la Genkidama, podrá esquivarla!
+9fb96ac0	¡Además, aún no es bastante fuerte para vencer a Freezer! ¡Maldición!
+c485cdc4	¿Pensabas sorprenderme con eso? ¡Das pena!
+89fa5481	¡Pero ni esa medida desesperada sirve ya de nada!
+7fc8946f	¡Maldición...!
+99123cbf	¡Piccolo!
+d43e54d4	¡Date prisa y termina esa «Genkidama»!
+e20d1520	¡Rápido, Goku! ¡Con el poder que tengo solo he podido pillarlo por sorpresa!
+52dfc22a	¿¡Aún rondas por aquí, miserable namekiano...!?
+0f5dac1a	¿¡Por qué tardas tanto, Goku!? ¿¡Aún no has acabado la Genkidama!?
+52e13c27	¡Malditos insectos, siempre rondando por aquí...!
+0006cdc7	Se han esforzado con la poca energía que les quedaba...
+786e3de0	Así que aún quedan insectos por ahí, ¿eh?
+3e8edc5e	Jum, jum, jum... Se os da muy bien molestarme.
+12373869	¡Hasta aquí hemos llegado! ¡Os destrozaré junto con el planeta!
+d37539fe	¡Hazlo...!
+7b953769	¿P-pero qué...?
+2d5f7f8a	¡Al suelo...!
+fae61b94	La pararé y... L-la pararé... ¡y...!
+0b666d80	¡Yo...! ¡¡Aaaah...!!
+5d0418eb	¿De verdad creíais que os dejaría ir? ¡Os aplastaré como a los insectos que sois!
+604877cd	No... ¿Cómo has podido...? Lo pagarás...
+d0f593da	¡Gohan, llévate a Piccolo y volved a la Tierra!
+5e14aefa	Vete a casa ya. ¡Si te quedas solo estorbarás!
+668fbff8	V-vale...
+d5e1cd6e	¡Ja, ja, ja, ja! No os dejaré escapar así.
+20b928ee	¡Ya basta, monstruo!
+a9576653	Has matado a tantos inocentes...
+2945b171	Y ahora a Krilin...
+886ba9cb	¿C-cómo tienes tanto poder?
+bc9e233b	¡Papá, ya lo entiendo! Lo que dijo Vegeta es verdad, ¿no?
+ac12c18e	Papá, te has convertido...
+302cc643	¡en un Super Saiyan!
+8849452b	¡Esta vez me las pagarás, Freezeeeer!
+978c5c6f	Bah... ¿¡Te burlas de mí!?
+0b72c2ad	¡¡Te arrepentirás!!
+37727380	Puedes destruir planetas enteros, pero no a un solo hombre, ¿eh?
+34f97bcc	¿¡Q-quién eres!?
+94a378d5	¿¡No lo sabes!?
+6e6cf41d	Soy el Saiyan que vino de la Tierra para derrotarte.
+1ddbdd30	¡Soy la luz en la oscuridad! ¡La esperanza del universo! Soy un Super Saiyan.
+bcc30f6a	...¡Soy un Super Saiyan!
+e2e4178c	¡¡Maldición!! ¡¡Maldita sea!!
+be72ff3b	¡Soy el poderoso Freezer!
+e1291d40	¡Quién iba a decir que estarías a mi altura!
+69bcc3d4	¿¡Cómo puede ser!? ¡¡Soy el más fuerte del universo!!
+091aa30c	¿¡Qué ha sido eso!? ¿Es todo lo que tienes?
+c998cf3c	Mal asunto... Este va a alargar la pelea...
+f9370886	¡Je, je! ¿Qué pasa? ¿Ya estás acabado?
+6e16df77	Se acabó, Freezer.
+c1f88be4	¡Si eso quieres, te enseñaré el 100 % de mi poder! ¡No puedes vencerme! ¡Prepárate!
+9eb43c33	Su poder se dispara... ¿Así que por fin es todo su poder?
+082222f8	Uy, quizá me he pasado un poco... Je, je, je.
+fe58e8dd	Siento la espera. Este es todo el poder que querías ver.
+6912cc28	No hay tiempo. ¡Acabemos rápido!
+43b404f4	No sabes cuándo toca morir.
+e4a60857	¡Bien! ¡Esta vez te haré pedazos, como a aquel terrícola!
+5c79316f	¿Aquel terrícola...? ¿Hablas de Krilin?
+6abe9fa2	¿¡Hablas de Krilin!?
+a5f31b0c	¡Estás acabado, Freezer!
+c44f04ed	¿¡Qué te parece eso!?
+c80765b6	¡Mira bien! ¡Este soy yo con todo mi poder!
+d40076bf	¡Soy el poderoso Freezer! ¡No puedo perder!
+e41f6def	Lo dejo.
+ad311a70	¿¡Q-qué!? ¿¡Cómo que lo dejas!?
+cc31af8d	Usar el 100 % te ha desgastado, y tu energía cae muy deprisa.
+c4a9f757	Empiezo a pensar que ya no tiene sentido pelear contigo.
+c1c9459c	Me doy por satisfecho. Ya sabes que has perdido.
+59c8ca4f	Creías que nadie podía superarte, y apareció alguien que lo hizo.
+32a5f539	Y lo peor es que era un simple mono.
+025ac166	No tendría sentido vencerte ahora que tienes tanto miedo.
+247fc591	Carga con esa vergüenza el resto de tu triste y solitaria vida.
+e8dbfa9b	N-no juegues conmigo...
+dc68cc7a	¡¡No voy a perder!!
+58a41e42	No tienes remedio. Y eso que te di una última oportunidad.
+1889a73b	De algún modo volveré a la Tierra.
+3ef1efd7	Te dejo aquí para que compartas el destino del planeta que destruiste.
+645dc98a	Jum, jum, jum...
+b8312ea7	A Namek le quedan unos instantes para explotar. ¿Adónde crees que vas?
+9862f691	¡No puedes sobrevivir en el vacío del espacio! Solo te espera la muerte.
+2d43b627	¿No es irónico? ¡Tú, que ganaste, morirás, y yo me salvaré!
+88668d80	¡¡Yo sobreviviré!!
+e3bad11a	¡S-soy el más grande del universo!
+ee336f61	Y por eso... ¡¡Por eso tienes que morir por mi mano!!
+29862063	¡¡Tengo que matarte yo!!
+bd75b223	¡Necio!
+cc3de2b4	¡M-maldición...!
+2a5925c9	¡¡Qué te pasa!!
+b663df53	Y por eso... ¡¡Por eso tienes que morir por mi mano!!
+85f4d81b	¡Tengo que matarte yo...!
+5c99cd3b	¡¡Estúpido!! ¡Necio!
+de12b950	No es propio de ti acabar con un lamento así.
+5f4cccc4	¡M-maldita sea...!
+f332f2e9	¡Soy el poderoso Freezer! ¡No puedo perder!
+14e44302	Pues ¿por qué no nos enseñas esa fuerza ahora mismo?
+9ee34b8e	¡Yaaah!
+bc51c00a	No lo veo nada claro...
+33f4c0ab	E-es mucho más poder del que preveían nuestros datos.
+0c0c6890	No es posible... Esto va mal.
+8ae5d5e8	El Androide 19 se quedará sin energía antes de poder quitarle nada.
+0352a018	¡¡Daaa!!
+208a8295	¡Muy bien!
+9a7e3330	¡Ja, ja!
+68c80ec3	¡Eso es, seguro! ¡Son sus manos!
+d9f03dd4	¡Goku! ¡No lances ataques de energía! ¡Esos la absorben!
+52b8e4c9	¡Y con las manos! ¡Que no te agarren! ¿¡Vale!?
+999237a0	¿A-absorben energía?
+067b19f4	No me lo puedo creer...
+1687833f	E-eh, a Goku le pasa algo. ¿Tanta energía le ha quitado?
+8eefc045	No, ese androide aún no le ha puesto ni un dedo encima.
+e5b35f71	¡Gh!
+2e22a015	Jum, jum...
+58dee901	¡Maldito...!
+8f7bc7d0	¡No lances eso, Goku!
+25150a1f	¡M-maldita sea...!
+3c816f65	Eh, parece que lo está pasando muy mal. ¿Tanta energía le han quitado?
+18db714c	¡E-eso es, seguro! ¡Papá está enfermo! ¡Es el corazón!
+9b5d9040	¿¡El corazón!? ¿¡El virus del que nos avisó aquel chico del futuro!?
+b57fbd17	¡No, imposible! Tomó la medicina de Trunks, ¿no? ¡Debería estar bien!
+10e3adf5	Goku solo está cansado, eso es todo.
+ecdc2fe1	M-me duele... ¿Qué le pasa a mi cuerpo...?
+1d45ce5d	¡E-eh! ¡Ya no es Super Saiyan!
+b867f4a0	Mala cosa... Estoy agotado...
+f6a15c8a	¡Si alguien vence a Kakarot, seré yo! ¡No permitiré que me quites ese gusto!
+29eced97	Hay algo que me gustaría saber. ¿Los androides sienten miedo?
+17bd9fd1	¿¡Él también!?
+140300c8	¡I-imposible! ¿¡Cómo puede ser un Super Saiyan!?
+cad359fe	¡Creía que hacía falta un corazón tranquilo!
+c82c2cca	Cierto. Y está tranquilo. Tranquilo y puro: pura maldad, nada más.
+fe101043	Lo único que quería era ser más fuerte...
+3caeaac2	Entrené sin piedad día tras día, hasta que vi mi límite.
+96b1a3e3	Entonces llegó la furia. Y desperté convertido en Super Saiyan.
+c8350d5f	Temblé de alegría.
+4b062a18	Por fin había superado a Kakarot y volvía a ser el Príncipe de los Saiyans.
+ef8ba377	Ya basta de tonterías.
+274b6358	Te hayas convertido en lo que sea, sigues sin ser rival para nosotros.
+24f21dc7	Ya imaginaba que serías así de fuerte.
+05779ef1	¿No os lo he dicho? Como Super Saiyan soy aún más feroz.
+1b083818	No perdono tanto como de costumbre. No sientes dolor, ¿verdad? ¡¡Qué suerte!!
+4b417dc7	Calcula eso, montón de chatarra.
+9e8148c6	¡Es hora de mandarte al vertedero, que es tu sitio!
+91e65cf1	¡Guau!
+13c59789	¡Ji, ji, ji, ji! Te pillé. No te soltaré hasta quitarte toda la energía.
+7d8a35d5	¡Es inútil que me des patadas! ¡No pienso soltarte!
+e2c2d714	Conque no, ¿eh?
+5ba7e58a	¡Ni se te ocurra soltarme!
+e6617347	Ya veo. Absorbéis la energía con las manos. ¡Toma! ¡Añade esto a tu colección!
+dea2bd6a	Je, je, je... ¡N-no te suelto!
+02492cb9	¡Ja!
+c2c180d8	Ya entiendo. La absorbéis por las palmas.
+deeae8c6	¡Ya has absorbido bastante! No volverás a hacerlo.
+fe9854f4	¡Iih!
+6a0c9c51	Así que sientes miedo aunque seas una marioneta.
+39dcff0a	¡¡Aaah!!
+5731fe88	¡No tengas prisa! ¡Me ocuparé de ti cuando acabe con él!
+9ac45873	¡Toma esto! ¡El Big Bang Attack de Super Vegeta!
+81a826e1	¡Je!
+499fa7f3	Misión cumplida, he eliminado a Vegeta.
+61166b54	Es hora de ir en serio...
+a7ef4b9b	Este empieza a presionar poco a poco...
+2abfbfc4	Has entrenado, ¿eh?
+d96c5af2	¡No te desconcentres! ¡No le quites el ojo de encima!
+8745fc2f	¡Confía en ti! ¡Tú puedes!
+0a1ab4cd	¿¡Qué haces!?
+5418db0d	Me habías sobrevalorado...
+42934fc3	¡Ja, ja! ¡Lo he hecho! ¡Lo he hecho!
+91b6274b	¡Eso es! ¡Muy bien! ¡Veo un rayo de esperanza!
+ad734fbc	¿¡Q-qué!? ¿¡Qué haces!?
+d133b994	Voy a por ti con todo... ¡Nada de bromas!
+916ce3e7	Ah, ¿qué ha sido eso? Me decepcionas.
+16047d32	Bah. ¡Hasta ahora lo has hecho bien!
+091f94b2	Tus movimientos se repiten... ¡Así no puedes ganar!
+ce94d1fe	Qué lástima da... ¡Seguro que ganas!
+a86c1c74	¡Patético! ¡Leo tus movimientos como un libro abierto!
+dc43631d	¡Necio! ¡No uses los ojos! ¡Siente la energía de tu enemigo!
+e026796c	¡Es inútil! ¡Retírate ya!
+ac6bac76	¡Deja de perder el tiempo! ¡Me pones de los nervios!
+258b1f00	¡Ja, ja, ja! ¡Parece que se acerca el final!
+a01b4bce	¡Apartaos, gusanos! ¡Yo me encargo!
+33619e3f	Lo que pensaba... ¡Qué decepción!
+9a1ceca9	¡Así es como debe ser!
+f946221a	Es inútil... No sabes sentir el poder de tu enemigo...
+7e046f95	Mmm... Parece que podrás con él...
+cb6abd3f	¡Pasa algo! ¡Cuidado!
+6bbf7c93	Bah. Podrías ser bastante útil...
+e302d9ab	¡Imposible! ¡Retírate!
+037e744b	¡Deja de hacer el tonto! ¡Me pones de los nervios!
+70e9f3b0	¡Ja, ja, ja! ¡Pronto habrá acabado!
+1041a21f	¡No puedes vencerme!
+39a8172a	Es inútil... ¡Ahora me quedaré con tu energía!
+7f9ef269	¡Con ese poder puedo vencer...!
+8548b04d	¿¡Qué!? ¡No tengo datos de ese poder!
+249a5e08	¡La batalla va según lo previsto!
+22752434	Je, je, je. Es inútil resistirse...
+bdc80dac	Ya te lo he dicho... Es inútil.
+c3a5335e	Oh... Tienes bastante fuerza, ¿eh...?
+8ee128a3	I-imposible... ¿¡Una fuerza de la que no tengo datos!?
+cea279ee	Je, je, je. Ya te dije que era inútil, ¿no?
+4bbd1536	¡Mmm, cuidado! ¡Usa una técnica de la que no tengo datos!
+0e61df5e	¡Necio! ¡Date prisa y acaba ya!
+311f83dc	¡Imbécil! ¡¡Decídete de una vez!!
+f82f1a90	Bah... Parece que tu lógica tiene un problema...
+74efe052	¡Ja! ¿No te dije que era inútil resistirse?
+c01c1b1e	Aplastaré a quien se cruce en mi camino.
+ecb9d2a6	¡No permitiré que esto pase!
+782e625a	No te esfuerces, 16. Te quedan segundos para apagarte, ¿no?
+5700522c	Además, Vegeta parece dispuesto a colaborar. Pronto tendré mi forma perfecta.
+01e64cd7	¡Si te cruzas en mi camino, te haré chatarra!
+15ef752e	¡¡No conseguirás tu forma perfecta!!
+9e070010	Vaya, están aquí los androides, ¿eh?
+749bac6f	Es una oportunidad extraordinaria para mí.
+0d18fdf3	¡No te metas, Trunks!
+e9136189	¡¡Aaah!!
+a18dc767	Gracias, Vegeta. ¡¡Perdona la interrupción!! ¡Je, je, je, je!
+98a34010	¡N... No! ¡¡Vegeta!!
+f1a2460e	¿A qué esperas, Cell? ¡Date prisa y sé perfecto!
+ddca8d3e	Vaya, vaya, qué impaciente eres...
+7df2c869	Quién diría que una máquina averiada como tú tendría tanto poder. ¡Ríndete ya!
+7158eff4	¡Es el fin, Cell!
+ebd7549d	¡Papá, es un error! ¡No podemos dejar que alcance su forma perfecta!
+e6a33781	¿Qué harás si se hace más fuerte que nosotros?
+a52e6429	¡Bah! ¡Das pena! ¿No quieres ver toda su fuerza?
+57f1b8db	¡No, no quiero verla! ¡Ya he visto bastante lo que pueden hacer estos androides!
+75719e56	¡Tengo que impedir que sea perfecto! ¡Aunque tenga que pelear contigo!
+944410c9	¿Conmigo? ¡Ja, ja, ja, ja! ¡Imposible! No te creo capaz de atacar a tu padre.
+b62f929f	¡Adelante, si puedes!
+1ab64e84	Serás mi padre, ¡pero no me contendré! ¡Detendré a Cell, aunque tenga que matarte!
+7bae6104	¡Mocoso! ¿¡Desde cuándo eres tan descarado!?
+ac82473d	¡¡Quizá tenga que castigarte con el puño!!
+6fcf0320	¡Nunca dejaré que seas perfecto!
+0665b67f	¡Maldito crío! ¡Lo ha hecho de verdad!
+2c70748c	¡Maldito mocoso!
+5cdbea20	Bueno, creo que me sentaré a esperar a que sea perfecto.
+70fe1be5	Jum, jum, jum. Cuánto tiempo, ¿verdad, 18?
+982c60e2	Ah, maldición...
+c44bb5f9	¡No vas a huir a ninguna parte, 18!
+4ca512a8	¡M-maldición!
+b0761619	Y ahora, a probar este plato de primera...
+3056bc31	¡Aaah! ¡Monstruo!
+ee086802	¡Vaya, vaya! Cuánta energía tienes, ¿eh?
+c4004d38	Quizá antes deba ablandarte un poco.
+21bfb46a	¡A-aléjate! ¡No te acerques a mí!
+fbb55244	Chis, chis... ¡No, no, no, no! No tengas tanto miedo, hermanita, je, je, je.
+26eefc92	¡Aaah!
+a933bc7d	¡Ja, ja, ja, ja, ja!
+128226cb	¡Haaa!
+f354f61c	¡Se acabó!
+11521611	¡Ugh, 18!
+dc830ba4	¡Ya no hay esperanza!
+92f0413c	Y ahora, a saborearte despacio, ¡18...!
+dbd852a1	(grito)
+15c94470	¡Ugh! ¡Aah!
+12d266b4	¡Cell está cambiando! ¡Por fin veremos cómo es su forma perfecta!
+8cbd8fc6	¡No seré parte de ti!
+6c11076d	Je, je, je. ¡Te absorberé!
+6e35464f	Es hora de absorberte... ¡Guajajaja!
+dcbfa978	Gah... ¡No está nada mal!
+4d663617	¡Uh! ¡Es imposible!
+c20569d1	No... ¿Cómo puede ser...?
+b1a1196a	¡Cuidado! ¡Trama algo!
+b5ace784	¡Cuento contigo! ¡Haz algo!
+a18218f0	¡Uf, inútil! ¡No podemos contar con él!
+3a65084a	¡Uf, eres un inútil! ¡Piérdete!
+4c677143	Pronto... ¡Pronto te absorberé...!
+37c21f32	¡Voy a acabar con esto!
+feed4af8	¡Ja, ja! ¿¡Has visto eso!? ¡Soy Super Vegeta!
+7eb51193	¿¡Qué!? ¡Imposible!
+fdcbc24c	¡Ponte en tu sitio, idiota!
+5402fa1f	Bah. Parece que me toca a mí...
+bf7514ea	¡Detrás de ti! ¿¡No sientes su energía!?
+bdfc42cb	¡Venga, muérete! ¡Al menos servirías de algo!
+eabca738	¡Vamos! ¿¡No tienes espíritu de guerrero!?
+28807009	Eres un inútil... Deja de perder el tiempo. ¡Muérete ya!
+2b9d2667	¡Oooh! ¿Ya no quieres jugar más...?
+efd61fae	Me ha llegado la hora de pelear... Te mataré...
+a84a6b6e	Misión cumplida...
+d8cbec53	Según mis cálculos, las fuerzas están igualadas...
+d2272bd0	Mis datos no son correctos... ¿Qué significa esto?
+0861b68d	Datos confirmados... Tienes un 90 por ciento de posibilidades de ganar...
+b32112f6	Mis datos me dicen... En guardia.
+15bd201b	Puede predecir tus movimientos... Insatisfactorio...
+cc851d75	¿Victoria? Poco probable...
+14f1ac3a	Ese ataque no es eficaz...
+ccc781f2	¡Según mis datos, no tienes ninguna posibilidad de ganar!
+500317ff	¡Allá vamos! ¡Venga, enséñame lo que sabes hacer!
+e8552016	Así que eso era todo...
+2bfd707c	¡Qué pelea tan dura...!
+e309c1e2	¿¡Estás bien!? ¡Haz algo!
+a1cba798	¡Sí, así se hace!
+dc5bea48	¡Intenta no desconcentrarte!
+5270fc9a	¡¡No puedes perder esta pelea!!
+6e7cd541	¡A por ello! ¡Sigue intentándolo, por favor!
+dedc1957	¡Ni hablar! ¡Qué flojo!
+b166d4ad	¡Casi no tengo que hacer nada!
+f4fec315	No puedo dejarte vivir. ¡Acabemos aquí con esto!
+761858ea	Je. Quizá ni hacía falta transformarme para esto...
+0cf9a29f	¿Es todo lo que tienes? Pues lo vas a lamentar.
+28557762	Esto no va bien...
+f8568b59	¡El enemigo está débil! ¡Es tu oportunidad!
+4da6af45	Parece que trama algo...
+11d6b459	¡Vamos! ¡Sigue así, por favor!
+b5f845f2	¡Haz todo lo que puedas!
+f9a8d508	¿¡No sabes hacerlo mejor!?
+21f10f9b	¡Ríndete, cobarde!
+901daba7	Je, je... ¿¡Quieres enfrentarte a mí!?
+478ec760	Qué chapuza... ¡Menuda decepción!
+5281e3c3	¡Ugh! ¡No me toques con esas manos sucias!
+0213f5be	¡Ah! ¿¡Cómo puede ser!?
+de6f18a1	¡Ja, ja! ¡Cuidado! ¡Si no huyes, morirás!
+be9adc6b	¡Cuidado! ¡Este trama algo!
+2d63f160	¡Esfuérzate más! ¿¡No quieres el premio!?
+e9603c78	Ugh, qué irritante... ¿¡Qué haces!?
+abde9e46	Qué idiota... ¡Piérdete ya!
+dae0c1c7	Je, je, je. ¡Lo siento, pero estás acabado!
+0d6c3cda	Déjame probar mi forma perfecta...
+300fd212	¡Mi poder ha crecido más de lo que soñaba! ¡Muajaja!
+2fb51780	Uf, parece que sabes defenderte... ¡De momento!
+7a506ef7	¡Uf, imposible! ¡Es increíble!
+2cb5c65e	Fuuuu... ¿¡A qué huele!? ¡Ah, al otro mundo!
+030684bd	Lo que pensaba, ni en tu forma perfecta eres nada especial.
+0fabe3fd	Bueno. ¿Me ayudas a calentar?
+680927c6	Bien. Acabaré contigo mientras calientas.
+986f553d	Como quieras...
+073a55fb	Monstruo, no estás dando lo mejor de ti, ¿verdad?
+62e4395f	Ya dije que solo era un calentamiento, ¿no?
+a7c17ab5	¡Pelea en serio! Con la paliza que te di, ¿no deberías estar enfadado?
+e821d9ce	Bueno, quizá un poquito.
+22fcabcd	Jum, jum, jum... «Super Vegeta», ¿eh?
+fd1b32df	¿Qué pasa? ¿Y todo ese entusiasmo, Vegeta? ¡¡Sonríe!!
+50eccce2	Vaya, vaya, ¿tengo que repetir lo aburrida que es esta pelea?
+732d6a89	¡¡Cell!!
+bd3b1513	Ahora que eres perfecto, ¿aún tienes valor para enfrentarte a mí de cara?
+f92d5eb6	¡Ja, ja! ¡No puedes! Eres un perfecto cobarde.
+397b00eb	¡Ja, ja, ja! ¡Ha funcionado!
+bee044ec	¡G-gngh...!
+b890a56e	¡Toma esa!
+085e3f2b	¡Ung... Ghh...!
+06fdddb2	¡N-no...!
+8e5282d5	Jum, jum, jum... Ja, ja, ja... ¡Ja, ja, ja!
+7bf63be5	¡N-no puede ser...! ¡No puede pasarme esto! ¡No en mi forma perfecta!
+b3fad525	¡M-maldición!
+4178c21e	¡Ja, ja, ja, ja!
+dc283e6c	¡Te pillé!
+1ddb9c2f	¿Eh?
+a2efd3c9	Idiota, ¿has olvidado que heredé la regeneración de Piccolo?
+52cc3c46	¿¡Hm!?
+503157f2	¿Decepcionado?
+198a65f1	¡I-imposible...!
+0ce31f70	Bueno, creo que ya es hora de matarte.
+272f549c	Jum, jum, jum, ¿no eras tan duro? Pareces a punto de caer.
+6a0494c9	Vamos, Vegeta. Quiero disfrutar de esto.
+5fe11107	Estás acabado, Vegeta.
+3e5dbc9c	Ja, ja, ¿de verdad? Si solo estaba calentando.
+6ab382ae	¿¡Qué es eso!?
+4a09052a	¿¡Trunks!?
+c65b0d1f	¡Es fuerte! Así que escondía su verdadera fuerza.
+e858f0b5	¡Estás muerto, Cell!
+dbf7cbd1	¿De verdad lo crees, Trunks?
+9e1ac81f	Estoy deseando ver lo fuerte que es esta forma perfecta.
+5e62b0f9	Lo que vas a ver ahora es mi verdadero poder.
+d8d3e030	Desde luego tienes una fuerza increíble. Quizá hasta me hayas superado.
+19240dff	Pero no puedes vencerme así como así. De eso nada.
+04344cdd	Cree lo que quieras. De todas formas estás acabado.
+9b537cd5	¡I-imposible! ¡Es imposible! ¿Por qué no consigo darle?
+702e87a0	Patético. Te queda mucho por aprender.
+70bd27fc	Has ganado fuerza, pero has perdido velocidad. No puedes ni tocarme.
+86686a76	Necio...
+c20e3ce2	¿A-así que era eso? Papá también podía transformarse así, pero no lo hizo.
+9865fb6c	Sabía que pasaría esto.
+cfa26306	Cell tiene razón. He sido un necio...
+011c3f07	Ya no tengo ninguna posibilidad de ganar. Mátame.
+a4ede3c4	Eso haré.
+da8deb7a	¡Padre, te he superado!
+c360defa	Vegeta y tú me habéis decepcionado. Esperaba divertirme.
+eefc3d47	Tengo una pregunta...
+4155f27e	¿Qué hace Goku? ¿Por qué no ha venido?
+a70d8b9b	¡Goku está entrenando para vencerte! ¡Mañana vendrá a pelear!
+ab7f4056	¡Conozco a Goku, y él lo conseguirá! ¡Estoy convencido!
+6b92b694	Ajá, buena respuesta.
+823b1d8d	En ese caso, organizaré un torneo de artes marciales.
+fa1eec50	¿Un torneo de artes marciales?
+5389c4b8	¡Será dentro de diez días, y gratis! Haceos todo lo fuertes que podáis y venid a divertirme.
+be751a3c	¡E-espera, Cell! ¿Para qué quieres ese torneo? ¿Qué buscas?
+d7c34608	¡N-no entiendo nada! ¿Quieres dominar la Tierra? ¿El universo?
+d32d75fb	La verdad es que no tengo ningún plan. No me interesan cosas tan bajas como conquistar.
+70630227	Si tuviera que decir algo, mi meta es divertirme.
+1352eed2	Ah, y ver el miedo en las caras de esos pobres humanos.
+a8b025ad	¿¡Qué!?
+cee8f299	¡Sí! ¡Eso es! ¡¡Esa es la cara!!
+606fc728	¡Esta es mi supertransformación!
+db161741	¿¡Ya has comprendido mi verdadero poder!?
+6c6e2b74	¡Qué batalla tan feroz!
+538013af	¡Si peleas así perderás!
+40916f5b	¡Eso es! ¡¡Sigue así!!
+24d95b44	¡Trama algo!
+22c95403	¡Es el momento!
+d6a59318	¡Si esto sigue así, perderás! ¡Aguanta!
+fd1339d8	¡Eh! ¿¡Qué haces!?
+e0013fe8	¡Ese idiota ni siquiera es rival para ti!
+c245ddcb	¡No te descuides! ¡Trama algo!
+fea1614f	¡¡Vamos!! ¡Aguanta!
+0b2b5edb	¡Deja de hacer el tonto! ¡No hay tiempo para eso!
+262144d2	¡Uf! Parece que te juzgué mal...
+024ddf91	Necio patético... ¡No me decepciones!
+689ce828	¡A ver qué sabes hacer, Kakarot!
+7973f2fb	Así que empiezas tú, ¿eh? Esperaba dejar lo más divertido para el final...
+643953ed	¿Cómo puede estar Goku tan tranquilo en un momento así? Pronto lo sabremos...
+24caab7d	Ven.
+ded0800f	Bueno, ya basta de calentar.
+9510d688	Goku es muy hábil... Parece estar un par de peldaños por encima de los demás...
+aad0ae8b	Este tipo es increíblemente fuerte. ¡Al menor descuido acabará conmigo en un instante!
+9ae9711a	Muy bien, Goku. Si no estamos más o menos igualados, la pelea no tiene gracia.
+db785c39	Sí. Yo también lo creo.
+cd459b83	Transmisión Instantánea. Puedo hacerla.
+8ebf28d9	¿Transmisión qué?
+50b82140	Ah, ya veo. Es una técnica problemática.
+765e0cbc	Confío bastante en mi velocidad, pero no sé hacer la Transmisión Instantánea.
+270b1306	Eres muy bueno, de verdad. No creía que fueras a divertirme tanto.
+e168ba9d	No me gustaría que esta pelea acabara porque alguien se saliera del ring.
+35dae784	Así que quitemos esa molesta norma. ¿Qué te parece?
+5a8be2f2	¿Qué piensas hacer?
+2083b40b	¡Todos! ¡¡Alejaos del ring!!
+3d91c546	Ahora el mundo entero es nuestro ring. Solo se pierde rindiéndose... o mejor aún, muriendo.
+1dd7cd51	Ya entiendo. Quieres pelear con todo.
+1049ca5f	¿Qué pasa aquí? Con lo mal que está, aún le queda mucha energía.
+e94d412e	Ahora que lo pienso, puedes regenerarte, ¿no?
+9e620b11	Vaya, ya decía yo que había ganado demasiado fácil.
+82c6d1d8	Pero aun así, eso te habrá costado bastante...
+0826a3b8	Je, a los dos. Tú también respiras con dificultad.
+9afd02d3	Te lo advierto. No caeré dos veces en el mismo truco.
+f732b713	No gastes fuerzas en ataques inútiles, que la pelea se vuelve aburrida.
+26d8f012	Tu ataque era tan fuerte que tuve que levantar una barrera.
+196597d2	¡¡Rayos!! Me ha hecho más daño del que esperaba.
+9602ad78	Estás sin fuerzas, Goku. ¿Por qué no te tomas una semilla senzu?
+b3e9f001	Tendríamos una batalla aún más espectacular.
+a96d5514	Jum, jum, jum, ¿qué pasa? ¿Tu orgullo no te deja tomar una senzu?
+93e62cae	Ahora mismo he perdido bastante fuerza.
+19f65d04	Si recuperas todo tu poder, quizá tengas más posibilidades de ganar.
+d11dba78	¡¡Vamos!! ¡Quiero disfrutar de esta pelea!
+7742fd3a	¿Eh? Creo que te he sobrevalorado.
+89ae1439	¡Me rindo!
+ddf49ba6	Me rindo. Ya he visto lo fuerte que eres. No puedo ganar.
+fdc984d9	Goku, ¿sabes lo que significan esas palabras?
+eff6ff5a	¡Si no queda nadie en los Juegos de Cell, morirán todos los humanos de la Tierra!
+0a26addd	Bueno, no es que no quede nadie para pelear, ¿no?
+22487228	¡Te toca, Gohan!
+714ef100	Sé que puedes hacerlo, ¿verdad, Gohan?
+9560eae5	¿Y-yo? ¿Contra Cell?
+2300995d	¿¡Qué!? ¡Es ridículo! ¿¡Cómo va a poder ese niño...!?
+8689da95	¡Bah!
+984a54a4	Dale su merecido, Gohan. Devuelve la paz al mundo. Luego podrás ir a la escuela, como querías.
+d241eb47	V-vale. ¡Lo intentaré!
+efe00aa7	Krilin, tú tienes las senzu, ¿no? ¿Me das una?
+fd18b61b	¡Gracias!
+cf81211c	¡Cell!
+c122640d	Es una semilla senzu. Cómetela.
+03b93212	¡Idiota! ¿¡Qué pretendes!?
+71337d52	Acepto la senzu encantado. Muy pronto te arrepentirás.
+adbcb09d	Mmm, pues no están nada mal.
+8cb35e8f	¿¡E-ese es Gohan!? ¡¡No me lo creo!!
+9fc5a03d	¿¡Cómo tiene tanto poder ese niño!? ¡No es posible!
+14a24726	Parece que Goku no iba del todo de farol.
+13e10b69	Pero lo de que puedes vencerme parece una exageración.
+bf1d3e4b	¡Te mataré, Goku! ¡Y tu propio hijo también morirá por tu error!
+a5c2c5bf	Mocoso. ¡Desde luego le pones ganas!
+2ab5b3dd	Tienes suerte. ¡Estarás muerto antes de darte cuenta!
+5874d339	¡Muy bien, pequeño! ¡¡Quizá suba un poco el nivel!!
+675d4ea0	¡Q-qué horror!
+c45cf55b	¡G-Gohan!
+943296ba	Mmm... Quizá me he pasado un poco. Me ha podido el entusiasmo.
+4aef0a34	Bueno, Goku, tu patético hijo ya no está.
+734f6c28	¡Idiota! ¡Mira bien detrás de ti!
+29829b50	¿Qué?
+f3ccc7bf	Vaya, qué sorpresa. ¡Eres más duro de lo que pareces!
+ff396c5f	D-dejémoslo ya. Esta pelea no tiene sentido.
+5b48bf39	D-de verdad que no quiero pelear contigo. No quiero matarte. Ni a alguien tan malvado como tú...
+4decaf16	No me gusta pelear como a mi papá.
+9c3c34cd	¡¡Por favor!! ¡No podrías matarme ni en cien años!
+7bfca262	Empiezo a entender por qué dijo papá que solo yo puedo vencerte, Cell.
+8476c9f7	Desde pequeño, cuando me enfurecía perdía la cabeza
+18ec14f8	y me ponía a pelear con un poder asombroso.
+99cd1b95	Seguro que papá cuenta con eso.
+bf1fdc2e	Oh... La has fastidiado.
+909ddeca	¿¡Eh!?
+dd7ea30f	¿De verdad creías que me asustarías con ese cuento? ¡Eres más tonto de lo que pareces!
+9583781d	¡Ahora sí que te haré enfadar, cueste lo que cueste, chiquitín!
+e0c02975	¡¡Eso es!! ¡Enfádate y enséñame tu verdadero poder!
+b6427679	¡Ah, Cell se ha caído de culo!
+e134bd06	¡Pase lo que pase, haré que te enfades!
+70a61fb7	Sí... ¡Muy bien, Cell! ¡Haz que Gohan se enfade de verdad!
+4a55c904	Entonces por fin sabrás lo que es el miedo...
+24540251	¡Ugh! ¡Esa es la técnica de Freezer!
+56eed510	¿Qué pasa? ¿Te duele?
+da7cfc35	¡Vamos! ¡Enfádate! No querrás acabar así, ¿no?
+92fc4dac	¿De verdad te gusta ser el saco de boxeo de Cell?
+aa284bfe	¡Vamos, blandengue! ¡Enfádate! ¡Encuentra tu verdadero poder!
+8cca5a43	¡Qué terco eres! Parece que con tu dolor no basta para que estalle tu ira...
+875e76f1	¿Y si pasamos a tus amigos?
+a2435b30	¡¡N-no, no lo hagas!!
+f6049e99	¡Ja, ja, ja, ja! ¡Parece que sin mí no podéis hacer nada, debiluchos!
+53b6937b	¿Qué es esto? ¡Nuestro luchador misterioso se retira para dejar paso a Mr. Satan!
+4260d5d4	¡Muy bien! ¡Vamos! ¡Yaaaah!
+30b81b77	Será idiota...
+72d68c19	¡Es increíble! ¡Ese es nuestro campeón, Mr. Satan!
+caab009e	¡¡Cállate!!
+51276185	¡Vamos, Goku! ¿No será este el rival del que hablabas?
+5a501e44	¡Urgh! ¿Quizá he bajado demasiado la guardia?
+b62831f6	¡He ganado! ¡Menos mal que dejé una cámara grabando!
+f21e7dde	¡Lo ha conseguido! ¡Mr. Satan ha vencido a Cell! ¡La Tierra está salvada!
+35d4c02f	¡Muy bien! ¡Hora de probar el resultado de mi entrenamiento!
+10d3ef4e	¡Je, je! Soy más fuerte de lo que imaginaba...
+f0687cb0	Ya veo... ¡Esto se pone interesante!
+dd9b5f53	Parece que será más difícil de lo que creía.
+33bc3e7e	A ese aún le queda mucho, ¿eh...?
+f2eea86f	Prepárate. Tengo un mal presentimiento.
+c3bddfd1	¡Tranquilo! ¡Tú puedes!
+fb0b8636	¡Eh! ¿De verdad te lo estás tomando en serio?
+237c1f37	Je, je... ¿Quizá debería ser más blando contigo?
+f87e132c	Bah... ¿Se acabó?
+aecf5c69	¡Eh! Puede que este sea peligroso...
+5b36fbce	Je, puede que ese esconda su verdadera fuerza...
+61a8df8e	Entiendo... Lo intentaré.
+0f810122	¿Qué, eso es todo?
+96005359	Es aún más fuerte de lo que creía...
+cf72a9d7	¿Lo vamos a hacer en serio? ¿No nos retiramos?
+c5c19260	¡Vaya! ¿Cómo se ha hecho tan fuerte?
+350cb95d	¡Cuidado! ¡No bajes la guardia!
+7777a618	¡Haz todo lo que puedas! ¡Tú puedes!
+f1aa7b4e	¿Te estás tomando en serio esta pelea?
+a310b9df	¡Tengo que hacerlo!
+75e1f01c	Uf... Se acabó.
+4940824b	Urk... Qué fuerte es este tipo...
+917b308f	Tú puedes... ¡Tú puedes con esto!
+8f9d4260	¡Trama algo! ¡Cuidado!
+9336f59c	¡Sigue así! ¡No te rindas!
+a246cc7f	Has escondido bien tu verdadera fuerza...
+5bc662c3	¿Lo dejamos ya? Tu rival está casi acabado.
+cba4087a	¡Trama algo! ¡No bajes la guardia!
+e8822334	¡Ahora! ¡Si vas a atacar, hazlo!
+2e1fe819	¡Idiota! ¿¡Qué haces!?
+9e84ff68	E-es un sueño... Eso es, ¡un sueño!
+de8f8d14	¡Guajajaja! ¡¡El número uno!!
+036dd922	¡N-no puede ser! ¿¡A que soy g-genial!?
+8833d23c	¡Ay, ay! ¿¡Qué te pasa!? ¡¡Tú puedes!!
+27441b09	¡Muy bien! ¡Vamos! ¡No te rindas!
+9e406401	¿¡Qué haces!? ¡Prepárate!
+88b793a2	¡Solo un poco más! ¡Eso es! ¡A por él! ¡Pelea!
+a9a7711a	Oooh... ¡Qué lástima! ¡Lloro de la vergüenza!
+0de2a28a	Oh, no... Así no... ¡Inútil!
+a3f6c0fa	¡Pedazo de ton... urgh! ¡Pedazo de idiota!
+9bf3638e	¡Una batalla feroz se libra ante mis ojos!
+2558a17f	¡Nos aplasta un poder enorme!
+61dddda5	¡Ohhh! Esto pinta bien.
+d17b6a5a	¿Estará bien...?
+d906febc	No sé quién eres, ¡pero buena suerte!
+9177b1db	¡Esto es peligrosísimo!
+d4e6dc08	Pero sin Mr. Satan, ¿no será una causa perdida?
+c17fa4ec	Comparado con Mr. Satan, este no parece gran cosa.
+0d4abd35	Ay, mal asunto... ¡No quiero romper mi racha de victorias!
+ba74f509	¡¡Muy bien!! ¡Hazlo! ¡A por ellos!
+e5946a36	¡Eh! ¡Estate atento!
+6f0fb53f	M-maldición... ¡Ponte a ello! ¡¡Sigue así!!
+68c496ec	¡Levántate! ¡Échale valor! ¡Planta cara a tu rival!
+ab092ece	Grr... ¡¡Me estás volviendo loco!!
+322c3da4	¡Eh! ¡¡Si no vas a pelear en serio, sal de ahí!!
+06f32f16	¡Esto no te lo consiento más!
+b2640717	Por fin tu verdadera forma. Ahora empieza lo interesante.
+25deeca1	Je, je, je... Lo sabía...
+cfb1758e	¿Ese es Gohan...? No puede ser...
+7069f38b	Te está bien empleado, Cell. La has fastidiado.
+996536c0	Deberíamos alejarnos un poco más.
+935ab3b0	¿Ese es Gohan?
+1802f8f2	¡I-increíble! ¿Qué le ha pasado? ¿Era de esto de lo que hablaba Goku?
+01719f27	¡Krilin, rápido!
+5c4ac7fd	No te emociones, niño...
+92a41407	¿¡Con ese cerebro diminuto crees que puedes vencerme!?
+74e9838a	No lo creo. Lo sé.
+87e2de43	Bah... Impresionante. Ahora me toca a mí.
+1efe6f88	¡Contempla el asombroso poder de la perfección!
+12b9c607	¡Haaaaa...!
+cd899bd7	¡Aah!
+0e100652	Así que por fin Cell va a pelear con todo su poder, ¿eh?
+1a65b480	E-es como si temblara toda la Tierra. Qué poder tan asombroso.
+55523515	¿Qué te parece? Este soy yo en serio.
+4c9508c4	¿Y...?
+25bc1e84	¡Es... imposible...! Con solo dos golpes... ¿Por qué me ha hecho tanto daño...?
+654d9826	¡L-la cámara se habrá roto, p-pero está pasando algo asombroso!
+6097769f	¡Ese muchacho está machacando a Cell!
+94f8f4c8	¡M-maldito...!
+0b542b59	¡No me lo creo! ¿Cómo se ha hecho tan fuerte?
+e4f5231c	L-lo has conseguido... Me has vencido...
+a889a8c0	Pero esta pelea es otra cosa.
+4720e9d5	¡¡A ver qué tal un «Ka... me... ha... me... ha»!!
+503c17ea	¡Si lo esquivas, la Tierra será destruida! ¡¡Trágatelo entero, mocoso!!
+c3f0dc81	¡N-no lo hagas!
+966f4d53	¡Tiene que ser una broma!
+03ab88c2	Se acabó...
+54414443	¿C-cómo puede tener tanto poder...?
+4de47139	¡El pequeñajo ha rechazado el enorme Kamehameha de Cell con otro aún mayor...!
+6064812d	Gohan, ¿¡qué haces!? ¡Acaba con él! ¡Acaba con él ahora mismo!
+cb580bbd	¿Acabar con él ya?
+4752f138	No. Tengo que hacerlo sufrir más.
+0d21ca62	¿Qué está diciendo?
+163e1100	Gohan...
+6b313097	¡Gohan! ¡Solo tú puedes acabar con Cell! ¡Hazlo ya! ¡No lo provoques más!
+55cba64b	¡Quién sabe lo que puede hacer!
+5a92770e	M-maldición... Maldición...
+2416380a	Aaaaaargh...
+74e3faf1	¡Nooooo...!
+b1cfcd88	¡Haa!
+178f5209	Es imposible... ¡Es imposible que alguien como tú venza a Cell!
+26dc0e5a	Al transformarse ganó fuerza, pero perdió velocidad.
+1da8a4f8	¡Cell no se da cuenta de su error! ¡Está fuera de sí!
+a5bef4de	¡E-es la Androide 18! ¡Ha vomitado a la Androide 18!
+9b390efa	¡H-ha vuelto a cambiar! ¡Ya no tiene su forma perfecta!
+f02f9d84	Esto se vuelve aburrido. Estás acabado.
+c5dc722c	¡Esto no quedará así!
+2b510310	Nnnggg... ¡Nnnnngh...!
+e4b4903f	¿Q-qué estará pasando? ¡Cell está cambiando de forma!
+64af6643	¡Parece que se hincha como un globo!
+4fd1efcb	¿Qué es esto? ¿Qué trama?
+95ef0b5c	¡E-esto va mal!
+164139f2	¡Je! Jum, jum, jum, jum... ¡Ahora sí que estáis acabados!
+e30d6a8b	Dentro de un minuto me haré estallar. ¡Yo moriré, pero vosotros moriréis conmigo!
+9b359d66	¡Ah, perdón! ¿He dicho que también toda la Tierra?
+b3d4ce3d	¿Qué? ¿¡Se va a hacer estallar!?
+2cf38d2c	Je, je, je... ¡Ya no sirve de nada llorar! ¡Ni yo puedo pararlo!
+450886a6	Es culpa mía... Me emocioné, y...
+5157d5e6	¡Ja, ja, ja, ja, ja!
+97685e4d	¿Q-qué pasa, Goku?
+1054319a	No queda otra. Solo se me ocurre una forma de salvar la Tierra...
+3c5e2a9d	Adiós, amigos.
+bc227d22	¡Goku! No me digas que vas a...
+b074619e	Cuatro segundos. Parece que esto acaba en empate. Me conformo con ver vuestras caras de miedo.
+857ff63e	¡¡G-Goku!!
+b127b028	Hoy has estado genial, Gohan.
+c9366057	P-papá...
+f6c5fbe6	Dile a mamá que lo siento.
+695228ac	¡Lo siento, Kaio! ¡No se me ocurrió otro sitio!
+317dd855	¡Nooooo!
+6935be46	Goku... ya no está...
+e64d6c43	¡¡Goku!!
+8141169c	¡¡Papá!!
+17bd7b5f	Ni enfadado puedes vencer a mi forma perfecta.
+74619d1c	¡No te saldrás con la tuya!
+b117ec76	¡Así que hasta ahí llegaba tu poder!
+bcc7408b	¡No pienso perder!
+fb9d50d6	Esto no va... ¡Si sigues así, estás acabado!
+957a8fb9	Tú puedes... ¡Lo estás haciendo bien!
+9df52be0	¡No bajes la guardia! ¡¡Es lo que están esperando!!
+cdb16db0	¡No te rindas! ¡Sigue así!
+e7fc11c2	¡Se ven venir tus movimientos! ¡Varía un poco más!
+2a0df775	Bueno, parece que tendré que ocuparme yo...
+d5b73d93	¿Qué? ¿Eso es todo? Qué decepción.
+ad8ad073	¡No les des ocasión de aprovecharse!
+484f3fcd	¡Vamos! ¡Con eso no basta!
+426874d2	¿Lo notas? ¿Cómo de fuerte es ese tipo?
+708d485e	¡No lo hagas enfadar! No sabemos de qué es capaz.
+9b6247d7	¡Muy bien! ¡Sigue así!
+356ac623	¿¡Qué haces!? ¡Así no!
+88b27cd5	¡Eh! ¿Seguro que estás bien?
+6752bb12	Parece que al final no eres para tanto.
+88330eea	¡Necio! ¡Esfuérzate un poco!
+80a4786f	Ahora podré acabar contigo, como debí hacer desde el principio.
+45a29203	¡Me pagarás lo que le hiciste a mi papá!
+be8890f3	Eso ya lo veremos. Dudo que esta vez tengas tanta suerte.
+5e118cb2	Vaya, vaya... Qué cosecha tan inesperada.
+542e58cf	No hay tiempo para jugar. Tengo que acabar pronto.
+9c42c658	Cell es aún más fuerte de lo que creíamos...
+3e415baa	¿¡Quedan más semillas senzu!?
+2b6d24ff	¡Las hemos gastado todas...!
+08083494	¡Preparaos para el fin! ¡Voy a destruir todo este patético planeta!
+c2d8267f	P-papá, lo siento.
+164651a5	Sé que contabas conmigo para proteger la Tierra... Pero n-no creo que pueda...
+a3de1599	¡N-no...! ¡No podemos hacer nada! ¡¡Nada!!
+6007a548	¡Juajajaja! ¿¡Y bien!?
+bcd243d0	¡Ya tengo energía para volar no solo la Tierra, sino todo el sistema solar!
+27eeb192	¡E-el extraño brillo de Cell es cada vez más fuerte, y el suelo tiembla!
+257e85a7	¿¡Q-qué está pasando exactamente!?
+84e1b438	¡Son solo luces y trucos!
+d5ece3c3	¿Qué vas a hacer, Gohan? ¡Vamos! ¡Sé que aún te quedan fuerzas!
+f280fa8d	Haz lo que quieras. Ya no tiene sentido pelear. No puedo detenerte...
+2b61bb48	T-te he fallado, papá. No he sido lo bastante fuerte para vencerlo...
+44158416	Jum, jum, jum... Qué final tan decepcionante. Acabemos de una vez.
+0d36ec7a	¡Eh! ¡No te rindas, Gohan!
+9b57822a	¿P-papá? ¿¡Dónde estás!?
+fc60006d	En el Otro Mundo. Te hablo con ayuda de Kaio.
+4b7f3295	¡Vamos! ¡Lánzale el mejor Kamehameha que tengas!
+5c561133	Puedes ganar. Sé que puedes.
+37ad3810	¿Tienes tanto miedo que hablas solo?
+c60ed84f	¡Tranquilo, puedes ganar! ¡Confía en tu poder!
+41cc8b69	¡Vamos! ¡Podemos hacerlo juntos!
+cec26fc7	Vale, papá. Haré todo lo que pueda.
+b63f1314	¡Da lo mejor de ti! ¡Si te rindes ahora habremos muerto en vano!
+a19f360c	Lo siento mucho, papá. Me emocioné tanto que moriste por mi culpa.
+ad74789b	¡No te preocupes por eso! ¡Me lo paso bien aquí con Kaio!
+efc7ee06	¡Pásatelo bien tú también en la Tierra! ¿Vale?
+c3a1ca0e	¡E-es inútil! ¡No puede ganar! ¡La energía de Gohan es muy débil!
+41b6bf69	¡Toma esto!
+2a15f40a	¡¡Aaaaagh!!
+b930dcf8	¡C-cuidado!
+bd771f49	¡Atrás!
+1fc2085a	¡Es inútil! ¡Nos supera por completo!
+c84bd45b	Jum, jum, jum, voy a poner fin a todo esto.
+4616703e	¡Aguanta! ¡Aguanta, Gohan!
+623b9e9e	¡No estás usando todo tu poder! ¡Tienes que soltarlo todo! ¡Estalla!
+7d1d84c7	¡E-estoy al máximo! ¡No puedo más...!
+3bc9e3d5	¡Gohan, en el fondo te preocupa dañar la Tierra!
+97041a00	¡Tranquilo! ¡Las Esferas del Dragón pueden arreglarlo todo!
+14dcc11c	¡Adiós!
+4b188702	¡¡Ahora!!
+0657b559	¡¡Aaaaaaah!!
+81f53e97	No... ¡¡No puede ser!!
+514ebf4f	¡Por fin lo has conseguido, Gohan!
+437aba63	¡Juajajaja! ¡Nadie puede hacer frente a mi perfección!
+f7a178f3	¡Ja! Se acabó el recreo. ¡¡Pronto Cell te matará!!
+c58c2876	Como esperaba, no hay rival a mi altura... ¡Guajajaja!
+02c91274	¡Eso es! ¡Así se hace! ¡Qué divertido!
+6abf9665	¿¡Qué ha sido eso!? ¿¡Dices que soy inferior a ti!?
+9f7b0327	¿Y el brío que tenías antes? Haz que me divierta más.
+8ef4abd1	¡Ja, ja, ja, ja! ¡Idiota! ¡Perdedor!
+bd570986	E-esto no es ninguna broma... ¡Es un monstruo!
+961d76aa	¡Ah! ¿¡Qué haces!? ¡¡Peleas como un tonto!!
+8d241862	Quieres matarme, ir al pasado con mi máquina del tiempo y absorber a los androides 17 y 18, ¿no?
+23a172a4	Todo para conseguir tu forma perfecta.
+2e08da8f	¿¡Qué!? ¿C-cómo puedes saber eso?
+ad24368e	Ese plan va a fracasar. Y entonces se acabará todo.
+f862cdad	¿Que mi plan fracasará? ¿Por culpa de alguien como tú?
+756dc3a8	Cell, es verdad que contra tu forma perfecta no tendría ninguna posibilidad.
+4b6de9db	¡Pero tal como estás ahora, tengo fuerza de sobra para vencerte!
+239dc5bc	Así que has estado en el pasado, ¿no? Por eso sabes tanto.
+c1a35fde	Aun así, no veo cómo podrías vencerme ahora.
+77dd136f	¡Trunks, tengo todos los datos que necesito sobre ti!
+2a9f4db5	Con tu poder no podrías vencer ni a los androides 17 y 18, y menos a mí.
+f263450f	Entonces, ¿por qué ya no están 17 y 18?
+0de70f2f	¿¡Dices que desaparecieron por ti!? ¡Seguro que sí!
+b2b9add1	...Has mejorado, eso lo reconozco.
+0d1cabed	No pienso dejarte escapar al pasado, Cell.
+22ad3526	¡Ya me he cansado de tu palabrería!
+7370fac0	¡M-maldito...! ¡Entonces no me dejas más remedio que eliminarte! Ka... me... ha... me...
+e3fcfecc	¡Esta vez no volverás, Cell!
+e98ad299	Uf. Por fin se acabó. ¡Gracias, Goku! ¡Gracias a todos!
+ba82986a	Y ahora, a volver al pasado y conseguir mi forma perfecta.
+690be8d1	Esto acaba aquí. ¡Voy a zanjarlo!
+f71c4e72	Bah. Ni siquiera ha valido la pena...
+ad43b9d6	¡Esta pelea no puedes perderla!
+fb0f5989	¡Aún puedes pelear!
+8db3df61	¡Ja! ¡Ya veo lo que pasa!
+f5029833	Mmm... ¡Te absorberé!
+cb10bb6b	Oh, voy a disfrutar con esto... Mmm...
+ea5a28ca	Oh... Eres más fuerte de lo que imaginaba...
+751badb9	¿Q-quién es este tipo?
+84f492f9	Buajaja... ¡Te absorberé con toda la calma!
+ac3042c0	Bah. ¡Tus trucos no sirven!
+17c6c312	Imbécil... ¡Parece que no vales nada!
+280c373e	¡Los idiotas como tú me dan asco!
+1118839c	Mmm... ¡No vale la pena absorber basura como tú!
+b87ff4be	¡Espera un poco! Te absorberé enseguida.
+110a43d9	¡Qué pelea tan descomunal!
+a30dbd62	¡Esto no pinta bien!
+00ee47a9	¡Vas ganando! ¡Sigue así!
+47c687cd	¡Cuidado! ¡Es peligroso!
+34068cb1	¡Sigue así! ¡Tú puedes!
+6de821d2	¡Levántate! ¡Si pierdes, se acabó todo para nosotros!
+7bf1b7f9	¿¡Qué haces!? ¡Aah!
+1b4812c7	Qué idiota...
+03bade6a	No quiero darle energía a Majin Buu. Acabaré rápido, con todo mi poder.
+06e87f83	Lo estoy deseando. Veamos los frutos de tu entrenamiento en el Otro Mundo.
+3944e61e	¡N-no me lo creo! Y yo que creía haber entrenado a fondo en el Otro Mundo.
+44d16377	Me di cuenta al verte pelear con el monstruo que nos envió Babidi...
+77d4daca	¡Así que era eso! ¡Babidi!
+722f6b05	Si también me controlaba a mí, quizá se acortara la distancia entre nosotros.
+cdfdba60	Puede que no fuera la mejor forma. Pero funcionó.
+489088c0	Tú y tu orgullo... ¿Dejaste que ese tipo te controlara solo para ser más fuerte?
+eae5156e	Y-yo...
+61579d75	¡...quería volver a ser el de antes!
+9ec79af7	¡El Saiyan brutal y despiadado que fui, para poder pelear contigo con todo!
+830ca6fd	Odiaba que, sin darme cuenta, me hubierais cambiado y me hubiera ablandado tanto.
+30f83ace	¡Por eso necesitaba que Babidi me controlara y volver a ser malvado!
+63d0e5b8	¡Dejé que Babidi despertara el mal de mi corazón...! Y sienta muy bien...
+39c83545	...¿De verdad, Vegeta?
+8493c0fd	¡Allá vamos! ¡Te mataré, Kakarot!
+84bd1819	Te destruiré... ¡Lo destruiré todo en este mundo!
+442d9c15	No me basta... ¡No con esto!
+f6ab42f8	Bien... ¡Esto sí es una pelea! ¡Adelante!
+f9cec4c5	¡Tú! ¿Eso es todo? ¡Qué aburrimiento!
+628e837d	¡Eh, me estás hartando! ¿Has acabado?
+90089653	Bah. ¿Esa es toda tu fuerza? ¡Menuda broma!
+4b4512c5	Impresionante. ¡Más aún que cuando Gohan peleó con Cell!
+6bba1f98	Ya deberías saber que conmigo no se baja la guardia...
+1d7d8841	Me ocuparé de Majin Buu, y luego de ti...
+b0fbf955	...Si es que sigo vivo...
+0779c626	¡¡Está a pleno poder!!
+fdeef565	¡¡Majin Buu está a pleno poder!!
+80566193	¡Por fin ha revivido Majin Buu!
+b423bbbf	¡Espera, Vegeta! ¡Espera! ¡Ha aparecido un poder enorme!
+79d452c4	¡Por fin ha aparecido Majin Buu! ¡Tiene que ser él!
+eeb065d9	¿Y qué? ¡Eso no tiene nada que ver con nuestra pelea!
+f816bc64	¡Van a morir todos! ¡Todos!
+9386ed44	C-cállate... ¡Cállate! ¡Cállate!
+0736e6f2	¡Le di mi alma a Babidi para borrar mi debilidad!
+d5c65b6c	¡No me importa lo que le pase a nadie!
+67a7091a	Mientes. No le has entregado del todo tu alma.
+d5d38ac0	¡Allá voy, Kakarot!
+799dc062	Uah... Esto no va muy bien...
+df575b9e	Vegeta, lo siento. No había otra forma.
+0697a2e6	¡Es hora de enseñarte el poder del Rey del Mundo Demoníaco!
+a04a127f	¡Yo me ocuparé de Majin Buu!
+6b569246	Je, esto se pone interesante.
+ba8df81f	¿Qué ha sido eso? ¿Es todo lo que tienes?
+26f849e4	¡N-no puede ser! ¿¡Cómo es tan fuerte...!?
+c82c331a	¿¡Q-qué haces!? ¡Inútil...!
+48b8415a	¡Je, je, je! ¡Eso es! ¡A por ellos!
+1fbd0335	¿Eh? ¡E-eh! ¡Ese trama algo!
+8aceb285	¡Argh! ¡Me vuelves loco! ¡Tarado!
+3ea5fda8	¡Je, je, je! ¡Se acabó! ¡Vais a morir todos!
+4aa5d7c0	Oh... ¡No está tan mal... en cierto modo!
+dc61394b	¡I-imposible! Que hayas durado tanto...
+ba783131	¡Guajajaja! ¿¡No creerás que con esto basta!?
+a8a30262	¡Guajajaja! No tenéis ninguna posibilidad. ¡Preparaos para morir!
+b9094017	¡Qué poder tan increíble!
+a5f23409	¡Cuidado! ¡Pasa algo!
+de76d011	¿Qué te parece? ¡Je, je!
+dcdac52c	¡Je, je, je, je! ¡Acaba con él! ¡Acaba con él!
+6fe5621c	¡Z-zoquete! ¡Date prisa y mátalos!
+4ab5b74e	¡No! ¡Majin Buu ha muerto! Mmm... Sin él tendré que usar mi magia...
+1dca26b9	¡Bah! ¡Así que hay otro monstruo!
+62e6beec	¡Insolente! ¡Te mataré!
+62209f1f	¡Guajajajajaja! ¡Te mataré yo mismo!
+84d5ba8e	Grr. ¡Si me quedara poder...!
+7c91718b	¡Necio! ¿Qué puedes hacer en ese estado?
+b31d728b	¡Je, je, je! ¡¡Pues déjame acabar con esto!!
+2c155231	¡Eh, parece que he ganado hasta sin Majin Buu!
+ed09edbd	¡Bah! ¡Menos mal que era tan débil!
+4d2dcbdb	No me iré solo al infierno. ¡Te llevaré conmigo!
+2f73b927	¡Hm! ¡Haces enfadar a Buu! ¡Buu te mata!
+414ea5a5	¡¡Uoooooh!!
+b4f6a532	E-eh, ese monstruo se ha hecho aún más fuerte.
+cdf1d4f4	¡Bien, a por él! ¡De todas formas no me obedece! ¡He acabado con él!
+11b138d9	¿Q-qué pasa? ¿¡Qué haces, Majin Buu!?
+646e7b2d	¡G-genial! ¡Vegeta es increíblemente fuerte!
+16fd8151	¡Así se hace, papá!
+4651fc05	Ha superado al Super Saiyan... Como Gohan contra Cell. ¡No, más todavía!
+ffc02db4	¡Ay, ay! Je, je, je.
+9e22dcc0	¿Es que eres inmortal?
+9551a2a0	¡Ja, ja, ja! ¡Genial, Majin Buu! ¡A por él! ¡A por él!
+367757ba	Maldito...
+efb3fd2f	¡¡Buu te odia!!
+9f7a2055	¡Papá!
+77782385	E-espera... ¡Esto es peligroso!
+0c104772	¡Sigue así! ¡No te rindas!
+2d0e7a1d	He ganado... ¿Quién diría que tener a alguien a quien proteger da tanta fuerza?
+76a8d251	Kakarot, creo que ya entiendo por qué siempre has sido tan fuerte.
+6f350467	Maldición...
+0e9372ae	¿Cómo puede ser? No solo eres fuerte, eres inmortal. ¡Imposible!
+e05530be	Imposible...
+77834c28	Je, je, je... Eres duro. Mira que seguir vivo...
+c9fbbacc	Si no me hubieras desafiado, habrías sido un siervo estupendo.
+3ddc759d	Ni Vegeta es rival para él. ¿Qué demonios está pasando?
+23025c2e	No... Mi papá no puede perder, ¿verdad? ¡No contra esa bola de grasa de Buu!
+6e6cc2d8	Buu te mata ahora.
+21005aa4	Adiós.
+4c0250ac	¿Q-qué puedo hacer? ¿Cómo venzo a este monstruo?
+1e3406a4	¡Eh! ¿¡Qué demonios haces!?
+15d316b8	Trunks...
+330cacf3	¿Q-qué, papá?
+eb73b078	Trunks, cuida bien de tu madre...
+7596f96d	¿Eh? ¿Q-qué quieres decir, papá?
+59002b58	¿Qué quieres decir con eso?
+23895ecf	Adiós, Trunks...
+e905f541	¡Buu te mata!
+0fb6ab9d	¿Eh?
+6c8335f2	¡Eh! ¿¡Qué va a hacer Vegeta!? ¡Lo van a matar, ¿no?!
+15a44d06	Por primera vez en su vida va a pelear por alguien que no es él,
+942b6ccc	y a dar su propia vida...
+81e14207	¡Para vencerte tengo que hacerte tantos pedazos que no puedas regenerarte!
+ffeed803	Adiós, Bulma... Trunks... Y sí, tú también... ¡Kakarot!
+3cb0f4e7	¡¡Vegeta!!
+ff537477	¡Ja, ja! ¡Te encontré!
+113b2203	Vegeta, ¡no hables y ponte esto en la oreja derecha!
+f9c849a4	¡Mírame! ¡Ahora tengo mi forma más fuerte!
+90280347	¡Soy el más fuerte!
+381d27ec	¡Cobarde!
+c3cf2892	¡V... Vegeta...!
+38d6fcd3	¡No me vencerás!
+2709df06	¿¡Qué te ha parecido!? ¡Guajajaja! ¡Témeme!
+a22293aa	¡Rápido! ¡Dámelo!
+3d72dc5a	¡Gah! ¿C-creías que iba a perder?
+e6a37448	¡Guajaja! ¿Qué pasa? ¿¡Es todo lo que tienes!?
+8a756f26	Parece que eres más fuerte.
+34046333	¿La oreja derecha, dices?
+7b869bc8	Te aviso: si nos fusionamos, ¡nunca volveremos a ser dos! ¿Entendido?
+de4f49f7	¡No me lo digas en el último segundo!
+65279360	¿¡Así, no!?
+b2f9dcf5	¡Gracias, Vegeta!
+5de8cb8a	Puedo hacerme más y más fuerte... ¡Ja, ja, ja, ja!
+df224c7e	Soy la fusión de Vegeta y Kakarot... Llámame Vegetto...
+0464d6d0	¡Muy bien! ¡Hora de ir en serio!
+32be0fba	¡Eh! Tómatelo un poco más en serio...
+cfe17f20	Parece que sabes defenderte bastante bien...
+6c9ffd5b	¡Maldición! ¡No puede ser!
+4349db8f	Eh, ¿has acabado ya? ¡Deja de hacer el tonto!
+d32f0daf	¡Te creía más fuerte!
+5654dd89	¿¡Qué haces!? ¡No hagas el tonto!
+3e110806	Bueno, qué victoria tan fácil.
+ff2525a5	¡Bien! ¡Así se hace!
+dd4cc186	Más...
+4360924f	¡¡Cha!!
+10c990a5	¡¡Soy Super Vegetto!!
+ddff8050	¿Y qué?
+83761fe0	¡Necio!
+7b63f0ff	Te sangra la nariz.
+d5896bde	Quizá estabas mejor antes, cuando no tenías nariz.
+f068b2ab	Cuanto más me hagas enfadar...
+3db971b1	...¡más sufrirás antes de morir! ¿Me has entendido?
+9bc1796e	¡Vaya! ¡Quién diría que alguien dejaría a Majin Buu tan indefenso!
+2a8619a2	¡Nunca soñé que la fusión Potara sería tan increíble!
+53fda38f	¿Qué pasa? Te has quedado muy callado, ¿no?
+40ace44b	Solo me sigues con los ojos, por eso no puedes seguirme el ritmo.
+237701e6	¡Eso es! ¡Muy bien! ¡Date prisa y véncelos!
+fb3ad58a	¡Cuidado, idiota!
+7cd7dd17	Parece que al final sí sabes defenderte.
+dd466eda	¿Sabes qué? Esto no tiene ninguna gracia. Ojalá te lo tomaras más en serio.
+2eb233e2	O quizá iba en serio desde el principio.
+322a9177	En cualquier caso, me he pasado. Lo siento.
+d0668e10	¿Q-qué haces?
+1ac0aa14	¡Esto no es un juego! ¡Hazlo ya! ¡Acaba con Majin Buu ahora mismo!
+42063193	¡M-maldición! ¿Qué has hecho?
+fde8434d	No te lo esperabas, ¿eh?
+8594298f	¡Yo estoy tan sorprendido como tú!
+2f484acd	¡Quién diría que podría ponerte tan en ridículo!
+5174154b	M-maldita sea... Si es lo que quieres...
+ab89b682	Nnnnnng...
+bd90e54f	¡Toma, te regalo esto!
+edbecffc	¿Creías que esa técnica funcionaría conmigo? ¡Es un juego de niños!
+a42e9d8b	Ya estás bastante desesperado, ¿eh?
+802fd4c3	¡Vamos! ¡Acaba con él ya! ¿Aún te diviertes haciendo enfadar a Buu?
+3d879129	¡Maldición, es demasiado fuerte! ¡Ese idiota! ¡Si se confía demasiado, esto acabará mal!
+df5bcac2	Creía que eras más fuerte. ¿Te lo puedes tomar un poco más en serio?
+5d811b04	¡¡Uoooh!!
+d63a1bbb	¡Eso ha sido sucio! ¡Uniros los dos en uno!
+5b8cd4a1	¡Mira quién habla!
+ff552fc9	¡Eres tú el que no paraba de unirse con los demás!
+2dbb6498	¡Sigue peleando! ¡Ya casi está!
+79e687f6	Con esos ataques... ¡no hay nada que hacer!
+d085fd74	Parece que no lo entiendes del todo, así que te lo explicaré.
+f8aaaf63	¡Tus esfuerzos son inútiles! No puedes ganarme, por mucho que lo intentes.
+02b8f61f	Has probado de todo, pero nada funciona.
+07fe5e6a	¡V-vale, ya lo hemos entendido! ¡Por favor! ¡Acaba ya, por favor!
+614910dd	Bueno, me estoy cansando, ¿y si acabo con esto?
+4f38347e	Ah... ¡Si sigues así te vencerán!
+ae4e3710	¡A por ellos! ¡Ataca!
+f5be6644	Oh, perdóname.
+f3b3d6db	Iba a jugar contigo un poco más, pero me emocioné.
+3a7efa8b	¡Lo he hecho! ¡Lo he hecho!
+eb29ffd5	¡Lo he hecho! ¡Ja, ja! ¡Chúpate esa, idiota!
+197e89d1	Muy bien... ¡Vamos a intentarlo!
+f66a9a73	¡Ja, ja, jaaa!
+50da514e	Déjame ver ese Super Saiyan 3 con mis propios ojos.
+0b27be85	¿Seguro? Igual no te toca pelear.
+b0152420	Ahora puedo decirlo: podría haber vencido al Buu gordo como Super Saiyan 3.
+a3215c9b	Pero quería que lo hicieran los jóvenes. Por el futuro de la Tierra.
+95d9f64b	¡Aah! ¡S-se ha dormido! ¡Será posible!
+e1229bfd	¡Jo, uuh-jo uuh-jo uuh-jo jo jo!
+ddea406b	Qué raro eres.
+e8c4a66a	¡Va a empezar la batalla por el destino de todo el universo!
+250155ba	Kakarot, eres increíble...
+28987b49	Yo no era rival para Majin Buu, ni de lejos.
+81a17fbf	Eres el único que puede pelear con él.
+93134e46	Creo que sé por qué...
+7c2c9047	Por qué un guerrero con tanto talento como yo no podía contigo.
+8b4a0588	Al principio creí que era porque tenías algo que proteger...
+5624a0d4	que la voluntad de defender algo te daba un poder misterioso...
+f1013e54	Puede que sea verdad, pero entonces ahora yo sería igual que tú.
+35c263d0	Era otra cosa... Yo peleaba para divertirme...
+64462500	¡Peleaba para matar a mis enemigos, por mi orgullo!
+7803451f	Pero tú no. Tú no peleabas para ganar, sino para no perder y poner a prueba tus límites.
+5e953180	Por eso nunca te importó matar a tu rival.
+e13d1963	Al final ni siquiera me mataste a mí.
+23c311c7	Es como si supieras que un día tendría estos sentimientos humanos.
+ad1848c0	¡Me sacaba de quicio! ¡Un Saiyan al que le encanta pelear y es tan bueno!
+47e3d873	Aguanta, Kakarot...
+19b467d0	¡De verdad eres el número uno!
+04040535	¡Idiota! ¡Esto sí que es un Kamehameha!
+58057348	No tengo tiempo para esto... ¡Acabemos!
+35f67245	No creía que pudiera ponerse tan... desagradable.
+977256d5	¡Maldición! ¡Está ganando poder!
+f5c6e4ca	¡Así que sí que puedes! ¡Me has impresionado!
+a23a78cd	¡No caigas en una trampa tan evidente!
+b08cb8dd	¡Oh, qué pena! ¿¡Es todo lo que tienes!?
+b10969f1	¡Qué batalla tan intensa!
+de9ba153	Esto no pinta bien...
+7789cf79	Mira a tu rival. Tiene cara de perdedor...
+532c6f95	¡Deja de hacer el tonto!
+60b552d0	¡Prepárate para perder!
+6db038c9	¿¡Es todo lo que tienes!? ¡Échale agallas!
+aef449a7	Ah, lo que esperaba... ¡Horrible!
+57155fb9	Quizá me he pasado un poco...
+e09da021	¡Jo uuh-jo uuh-jo uuh-jo jo jo!
+885e74ac	¡Vale! ¡Preparaos! ¡Es hora de hacer una Genkidama!
+e9ee098f	¿¡Qué!? ¿¡Una Genkidama!?
+a226cdff	Eh, tu idea era usar una Genkidama, ¿no?
+db0b90e3	¡No es posible! ¡Para vencer a Buu tendría que reunir toda la energía de todos los de la Tierra!
+5650fac7	Que la gente de la Tierra se haga responsable por una vez.
+226db6b8	No cogerás solo un poco. ¡Les quitarás toda la energía que tengan!
+e1dd7bd6	¡Muy bien, Kakarot! ¡Ponte en tu sitio!
+7f96bac6	¡Escuchad todos! ¡Dadme toda la energía que podáis! ¡Por favor!
+8356617f	¡Shaa!
+7d03e392	¡Buu te odia! ¡No te metas con Mr. Satan!
+a7e0dbba	¡Buu!
+4981bc06	Así que era eso. ¡Una Genkidama!
+09e6681b	Vaya, Vegeta, esto no es propio de ti.
+4c1e7659	¡Vamos! ¡Cógela! ¡Cógela!
+dc6aa440	¡Ah! ¿Qué?
+f82f8619	¡Ay, madre, ahí viene, ahí viene!
+4f1b6c53	¡Ya es enorme! ¡Esta es la de Gohan y los demás!
+d730092a	Pero aún no está completa. ¿¡Por qué no!?
+90be102f	¡Aún falta mucho para poder vencer a Buu!
+72f6a147	¡Ah! ¡B-Buu!
+7772de74	¡Buu no deja que nadie se meta con Mr. Satan!
+614f6603	¡Buu te convierte en caramelo!
+15bf3a82	¡Maldición! ¡Estamos tan cerca! ¡¡Tan cerca!!
+dfb42dfe	¡Jo, jo, jo, jo, jo!
+192b44cb	¡No! ¡Basta!
+dc182160	¡¡Buu!!
+6130a0c7	¡Eh! ¡Tú! ¡Sí, prepárate, amigo! ¡Va a empezar el combate estrella!
+657907bb	¿De verdad creías que el campeón del mundo, Mr. Satan,
+c2e89a6b	se quedaría mirando mientras lo destrozas todo?
+c1b789d3	¡Ya es hora de que pruebes mi puño!
+c924d043	¡Te lo advierto, más vale que pares! ¡Soy demasiado fuerte para ti!
+d973ee4b	¡¡Ja!!
+98e29438	¡Bien! ¡Si tantas ganas tienes de sufrir, ven!
+3e46aafb	¡Así se hace! ¡Debería valorarte más, Mr. Satan!
+9e1e269f	¡Último aviso! ¡Te va a doler! ¡Si vas a disculparte, es el momento!
+3a571fc7	¡Iiiiih!
+dd7eacea	¡Buen trabajo, Mr. Satan! De verdad podrías ser...
+8c95ddd1	¡...el salvador del mundo!
+fb087d74	¡He ganado! ¡He ganado! ¡Yo, Mr. Satan, he vencido a Majin Buu!
+c25d8668	Oye, esto es un sueño, ¿no...?
+54f14fd5	Sí, tiene que ser un sueño.
+24291c53	¡Kakarot! ¡Yo ganaré tiempo! ¡Tú convence a esos idiotas de la Tierra!
+9bb918d5	¿Ganar tiempo?
+6558a7e0	¡G-gah...!
+c6b9e726	¡Habitantes de la Tierra! ¡Os lo ruego! ¡Dadme vuestra energía, por favor!
+957a1889	¡Necesito la ayuda de todos! ¡Levantad las manos al cielo! ¡Rápido!
+62761952	¡Es Goku! ¡Es Goku, Suno!
+d3266353	¡Es verdad! ¡Seguro que es él!
+8f875ea3	¡Que no os engañe su voz! ¡Seguro que es un secuaz de Buu!
+9eb27c75	¡Es inútil! ¡Solo ha crecido un poquito!
+1538097f	¡No hagáis caso!
+4dd877cb	¡Ya basta! ¿¡Por qué no colaboráis de una vez!?
+1b0c9277	¡Os habla el campeón del mundo, Mr. Satan! ¡¡Espabilad!!
+97739f83	¿Eh? ¿¡Ese era Mr. Satan!?
+87e33c50	¡Eh, es la voz de Mr. Satan, seguro!
+93a6b5cf	¡Es Mr. Satan! ¡Es Mr. Satan!
+9892cca7	¡Espera! El que pelea con Majin Buu... ¡¡Creo que es Mr. Satan!!
+f62c8518	¡Sí!
+fc5137f9	¡Voy a vencer a Majin Buu, así que prestadme vuestra fuerza ya!
+23764d07	B-bueno, no hay otra, ¿no? Si no lo digo así no se fiarán de nosotros...
+d5cd2b24	Además, lo primero es vencer a Buu.
+34a3617b	¡Satan! ¡Satan! ¡Satan! ¡Satan!
+fd014dc5	¡E-eso es!
+cd887f61	¡Aguanta! ¡Aguanta, Vegeta!
+2651ad61	¿¡Aún no has acabado!?
+5dd3c9ef	¡E-es inútil...!
+d4a7b8b3	Gah...
+c669c6f8	¡Maldición! ¡No paran de venir!
+9d0f0778	¿He ganado...?
+444dd2ef	¡Listo!
+5e935254	¡Atrás, Vegeta! ¡¡Allá va!!
+2850d042	¡Goku! ¡He pedido a las Esferas del Dragón que te devuelvan la energía!
+abc43e98	¿D-de verdad? ¡Gracias, Dende!
+b3d1d353	Siento que tenga que acabar así, Buu. Eres el rival más fuerte que he tenido...
+4acbed10	Espero que un día vuelvas siendo bueno...
+8f433c76	¡Pelearemos uno contra uno! Seguiré entrenando y te estaré esperando.
+6f5c79d3	¡¡Gyah!!
+e5f6455e	¡¡Ya!!
+df17ada8	M-maldición... Solo un poco más.
+5c0eceb2	N-no puedo...
+06d5374c	¡Hasta luego!
+3f9d7383	Uf. Se acabó.
+759ef889	Ya te ha costado...
+cf76c05f	Uf, qué cara de felicidad...
+1e296030	De verdad que me pones enfermo.
+8789dc28	Bah.
+c79fa409	¡Gyah...!
+29e80bcb	Vaya... Qué cara de felicidad...
+24c45931	¡No llegarás hasta el gran Freezer!
+f07e5649	¡Yo... yo cambiaré mi futuro!
+ff4d2a24	Es la última vez que veremos este planeta.
+e981313a	Sí.
+b9b9aabd	¡Ya están aquí los Saiyans!
+c98d1731	¡Je! ¡Voy a ir en serio!
+043a7901	¡Necio! ¿¡Esperas que muera!?
+45f758a8	¡Idiota! ¡Me las pagarás!
+49ca61da	Bah... Este sitio es peligroso...
+4ce5f8f2	¡Juajajaja! ¡Sí! ¡Jo, jo, jo!
+da58491d	¡No intentes huir!
+379b401d	¡Son demasiado fuertes!
+9783490a	¡Todos los Saiyans han sido exterminados!
+0d678e6f	¡No podéis tocar al gran Freezer!
+78f23fbf	¡Son fuertes! ¡Cuidado!
+7e4d275d	¡¡Raaah!!
+d387faf8	¿Esto va en serio...? ¿Mala cosa...? ¡Eh!
+4b3bc16c	Je, je, je... ¡Acabaremos contigo!
+7336e2e4	Menuda panda de nenazas... ¡De verdad!
+f2d95612	¡Uh... aaaaaah!
+9d9c7d65	¿Qué puede hacer un solo Saiyan?
+5339f78f	¿Has visto eso, Toma? ¿Has visto cómo peleo...?
+1320fdea	Muy bien... ¡Tengo que hacerlo!
+e06ed35f	¡Ah! ¡I-imposible! ¿¡Cómo puede ser!?
+4fd5295e	Pu... puede que esta... sea tu oportunidad...
+4707318d	¡Buajajaja! ¡Tu muerte estaba decidida antes de pelear!
+c3fdf6a9	¡Eh! ¡Atacad ahora mismo!
+f641a494	Mmm... ¡Ese trama algo!
+9749b468	Oh... ¡No me asustes así!
+f283bc70	¡Aah! ¡Los Saiyans dan miedo!
+3ae4e747	Informad al gran Freezer. ¡Hemos aplastado a los Saiyans!
+1b837748	Estás acabado... ¡Voy a zanjar esto!
+7b97c3ce	¡Me voy a librar de ti! ¡Je, je, je, je!
+69fd874c	¡N-no! No puede ser...
+dd0d8cbd	¡I-imposible!
+e6d362bd	¡Sí! ¡Así se hace!
+75871263	¡Yajaja! ¡¡La muerte está más cerca a cada minuto!!
+3e363947	Q-qué pelea... Nunca había visto una tan tremenda...
+6f7ee967	¿Q-qué es esto...? No es un sueño, ¿verdad...?
+b756b0ec	Este tipo es peligroso... Quizá deberías escabullirte en la confusión...
+e30f8dff	¡¡Aaaaaah!!
+7193c99c	¡¡Freeeezeeeer!!
+3a43ff08	¡Sal y enfréntate a mí, cobarde!
+a4c053f8	Je, je, je, je... Es hora de zanjar esto...
+9780f3a1	El destino del Planeta Vegeta...
+70508b1d	Y el mío...
+68dcfa00	La vida de Kakarot...
+730072df	¡Y también la tuya!
+ec9ee5cc	¡Esto se acaba ahora!
+44002613	¿¡Q-qué!?
+ff06f843	¡G-gran Freezeeeer!
+cf630225	¡¡Nunca, nunca te perdonaré!!
+6f1911d3	¡Está pasando algo!
+554dbac6	¡Ja, ja, ja! ¡Era de esperar!
+8a1116e3	Je... ¡No te creía tan fuerte como para desafiarme!
+c10a6ab9	Ja, ja... ¡Es hora de tomárselo en serio!
+c19cc35e	Eh... ¿¡O-otra vez!? Será una broma, ¿no?
+113704e5	¡¡Kakarot!!
+9bd5262d	Y-yo... por fin... he vencido... a Freezer...
+1b2d3785	Je, je, je... Jo, jo, jo... ¡Maravilloso!
+aca7978f	¡Zarbon! ¡Dodoria! ¡Mirad esto!
+d14614a5	¡Qué fuegos artificiales tan bonitos! ¡Ja, ja, ja...!
+e28d43f4	Escúchame... ¡hijo mío!
+483e49d2	¡Tú debes vengar a los Saiyans y al Planeta Vegeta!
+7b31a024	¡Pues venga, vamos!
+e9954b3f	Da igual cuánto te resistas. ¡Este mundo será mío!
+e91334dd	Piccolo, Dios y tú sois uno solo. Si él muere, tú también.
+0d8d19db	¿Qué pasará antes? ¿Caerá él, o te destruiré yo?
+83996833	Parece que nadie vendrá a rescatarte.
+fcdde623	Je. Por desgracia para ti, no soy un cobarde como tú. ¡No temo a la muerte!
+464d93cf	¡Haré que te arrepientas de ser inmortal!
+8d56c0ee	Aún no lo entiendes, ¿verdad? La Estrella Makyo está aquí.
+5d9316ea	¡Después de 5000 años, por fin ha llegado a la Tierra!
+253803a9	Y cuanto más se acerque, más poderoso seré.
+676b8088	¿Qué pasa? ¿Eso es todo?
+ee37a076	No me hagas reír. Tú no eres ningún rey demonio.
+80146611	Es hora de que veas... ¡mi verdadero poder!
+4137f0aa	Piccolo y Dios han muerto. Ahora este mundo es mío.
+f627513d	Je, je, je, je... ¡Ja, ja, ja, ja, ja!
+4e471727	¿Q-qué? ¡Garlic Jr. se ha hecho más fuerte de repente!
+c76fa0c5	¡Gohan! ¡Krilin!
+6f1a6c1d	¡Preocúpate antes por ti!
+e0850c33	¡Parece que soy demasiado poderoso para ti!
+ab9637cb	¡Buajajajaja! ¡Ja, ja, ja, ja!
+01fa2149	Quería vencerlo yo mismo... No quería que Dios muriera aún.
+042349ee	Sin las Esferas del Dragón no puedo traer de vuelta a mi padre.
+c37da4ca	Pero no importa. Encontraré otra forma.
+39129e54	¡Qué gracia! Tu poder es patético.
+6d75d92d	Al crecer tienes más fuerza, pero eres más lento.
+71601fa9	¡Ya has perdido!
+dff2c986	¿Qué pasa? ¿Ya estás cansado?
+0808cb08	Necios. No podéis dañar este cuerpo.
+e016a590	Parece que lo has olvidado. Tengo la vida eterna.
+8e30575f	¡Fin del trayecto, Piccolo!
+38bd25a3	Antes estabas tan animado. ¿Qué ha pasado?
+26c12528	¿E-estás bien? Piccolo...
+fefd3b05	Tch. Algo le habrá pasado a ese idiota de Dios.
+33f3e16b	Piccolo y Dios son dos mitades del mismo ser.
+f79bba0e	Si a Dios le duele algo, a Piccolo también.
+8757cbf9	Bueno, ¿quién crees que morirá antes? ¿Dios o tú?
+aa139acb	¡Tu rival soy yo!
+70294128	Uggggh... Muere...
+cfab0318	¡Sí! ¡Lo has conseguido, Gohan!
+197cff4b	¡Gohan! ¡No bajes la guardia!
+d7b54f2c	¡Vale!
+821e94c8	Ay, madre...
+4baed372	¡Ahora me toca a mí!
+1ae790f4	Mocoso...
+cdc0027b	¿¡Qué, ya te rindes!?
+e968da8c	¡Estaba tan cerca! ¡Y ahora Piccolo está en el otro mundo!
+1040fcbb	Tranquilo, pronto estarás con él. ¡En el infierno!
+37487e2d	Je, je, je... Je, je, je, je...
+856ec419	No ha estado mal. ¡Por un momento vi el otro mundo!
+a5ababb5	N... no me lo creo. ¿Por qué no está muerto...?
+9cd26bf4	¿Lo has olvidado? Garlic Jr... ¡es inmortal!
+11407728	Es... una pesadilla...
+1abb2893	Eh... Mmm... Eh...
+9083d09c	Je, je, je. El hijo de Goku, ¿eh? Eres tan incorregible como él.
+6717947f	Piccolo, me queda algo de poder. No puedo protegerte, pero...
+4133c55e	Je... Es algo deprimente que tengas que protegerme tú.
+f56f5868	A-allá voy.
+cd5a0a92	Ojalá os consiga al menos un poco de tiempo a Dios y a ti.
+e95fcd62	¡Yo también puedo ayudar!
+8f990be4	¿¡Aún te resistes!?
+e193d32b	¡Tú! ¿¡Qué eres!?
+fa6c72aa	¡No! ¡Imperdonable!
+ef4ded82	Maldito sea.
+9df9452a	¡Prepárate para morir!
+47ec63cc	¡Te haré sufrir!
+baab622a	¡Hagas lo que hagas, no funciona!
+2be67a9a	¿Eh? ¿He... ganado...?
+3ee494bb	Fue un error hacer que me lo tomara en serio.
+6d826ef7	¡Cuando te venza, seré el amo supremo!
+28255279	¡Mientras siga ahí la Estrella Makyo, mi poder es ilimitado!
+54fc3196	¡El miedo y la desesperación se extenderán con la luz de la Estrella Makyo!
+afd1fe3e	¡Gohan! ¡Lánzale todo lo que tengas...!
+84bdec02	¡Dispara! ¡Que no quede nada!
+32ed6e8a	¡Solo tú puedes acabar con él! ¡¡Gohan!!
+a8f13474	¿Se puede saber qué tramas?
+f91cb8c9	Bien. ¡Si tanta prisa tienes por morir, te echaré una mano!
+40ce8762	¡Ahora, Gohan! ¡¡Dispara!!
+1d37cd57	¡Gohan, hazlo!
+8ef4c7aa	¡Por favor! ¡Gohan!
+4c75a9a3	¡Toma esto! ¡Y esto!
+8b37e8eb	¡Malditos insectos!
+c99ab2e3	¿¡Qué!?
+ef910703	¡Adiós!
+ffd2c90d	¡¡Aaah!!
+80f8c60a	Hemos destruido la Estrella Makyo. Ya no podrán volver.
+886e1cc9	Hasta nunca, monstruo.
+67a41ae2	¡Señor Piccolo! ¡Hemos ganado, y sin mi papá!
+8dda3177	Bueno, contra alguien tan débil como Garlic Jr. no hacía falta ni Goku.
+079ae9eb	P-pero...
+fc9c5c77	Si vuelve, podrás con él tú solo.
+adc18cb5	Yo... quiero entrenar más.
+843838cb	¡Bien hecho, Gohan!
+c92f23a1	¿¡El hijo idiota de Goku creía que podría conmigo!?
+9020b5a7	¿Crees que puedes jugar conmigo? ¡Lo pagarás! ¡Lo pagarás!
+5311633d	¡Je, je, je! Parece que ahora me toca a mí. ¡Je, je, je, je!
+acc256dc	¡Goku! ¡Cuando tenga tu cuerpo no necesitaré este caparazón tan feo!
+26ae43b3	¡Siento un poder increíble!
+7f03a8d3	¡Señor Piccolo!
+30290332	¡No sirve!
+b94d5069	¡Toma esto!
+7ddc6d98	¡Este es el fin!
+0e64bb3a	¡Ja, ja, ja! ¡La Tierra saltará en pedazos!
+a644610c	¡Dalo todo!
+d4f2f463	Bah. Da escalofríos.
+2003471b	Ahora el poder definitivo es mío.
+b4cdc9fa	¡Todo esto es culpa tuya!
+7a10a242	¿¡Qué... es este poder!?
+adb5009e	¡Basta, Gohan!
+3fb5aec9	¡Gohan!
+44eafce7	¡Gohan! ¡Lo has conseguido!
+79a2f4a6	Has mejorado mucho.
+03a8b95e	¡Gracias! ¡Seguiré entrenando!
+a3be46b6	¡Urgh! ¡Tengo que seguir!
+0a99a6f2	¡Sin el Kaioken no puedo hacer nada!
+8a6295d0	¡¡Yaaaah!!
+370010f8	¡¡Raaaaaah!!
+02de007b	¡Lo has conseguido, Goku!
+93eec046	¡No, aún no ha acabado! ¡Sigue vivo!
+867910df	¿¡Después de todo eso!?
+dd110c73	¡Grrr! Ahora sí que la has hecho buena... Goku...
+5f67e570	¡¡Muere!!
+9473c6e5	No me queda más remedio que usar toda mi energía y destruir la Tierra.
+ac12a1ff	¡No hay otra! ¡Tengo que usar lo que queda de la Genkidama!
+97bc1394	Papá...
+0069d20d	¡Tierra! ¡Mar! ¡Cielo! ¡Seres vivos de todo el mundo!
+885f2568	¡Dadme un poco de vuestro poder, por favor!
+925b8f34	¡No solo por mí! ¡Por todos! ¡Por favor! ¡Por todos nosotros!
+6dc7463c	¿Hm? ¿Q... Qué...? La Tierra está... ¿Qué está pasando...?
+d758ab57	¡Está llegando la energía! ¡Solo un poco más!
+619ca92d	¡Ya está! ¡Toda la energía de la Tierra!
+57798625	¿¡Q-qué haces!?
+84303895	¡¡Papá!!
+7e0a750a	¡Goku!
+c80f8850	¡Mala cosa! ¡Sigue ganando poder!
+910ec359	¡Gracias, habitantes de la Tierra!
+0ef45705	¿¡Q... Qué!? ¿¡Qué ha pasado!?
+fb995923	¡¡Graaaaah!!
+0a8e9e50	G... Goku...
+158f59e4	¡Piccolo! ¡Lo hemos conseguido!
+31d4b1cc	¡Kakarot! ¡Si te arrodillas ante mí, dejaré que tu hijo y tú os unáis a mí!
+9de977c4	¡Te he dicho que me llamo Goku!
+b332e413	¡He comido muchas veces el fruto del Árbol del Poder! ¡No puedes vencerme!
+175ec126	¡Al lado de mi poder no eres más que un insecto!
+9cb4a6a0	¡No lo sabré si no lo intento!
+287f1faf	¡Me... me alegro de haberme dado aquel golpe en la cabeza de bebé!
+b892019f	¡Gracias a eso no acabé como tú!
+bcf75a90	¡Ahora sí que no puedo dejarte escapar!
+48964b3c	Poder... ¡30 000!
+b9216204	¿¡Qué le pasa!? ¡Su poder no para de subir!
+157955cb	¡Le ha hecho algo de efecto!
+e86af399	¡Gano yo!
+58310f9a	Bah. ¡Con tan poco poder no eres rival para mí!
+f7319e55	¡Cuando este planeta sea un desierto, tu tumba estará en el centro!
+c76ffd15	¡Es lo menos que puedo hacer por otro Saiyan!
+50bb8be8	(jadeos)
+b50b1d6a	¡Qué débil eres! ¡Yo quería divertirme!
+4f6994b8	¡Ahora, de rodillas! ¡Suplica por tu vida y te dejaré vivir!
+69993924	¡Se... se lo prometí a Gohan! ¡No puedo perder!
+0260d98b	¿¡Y bien!? ¡Kakarot!
+a68ffad4	Yo... yo soy... ¡Goku!
+ff041d73	¡Kakarot! ¡Tú...!
+dc496f30	¡Te destruiré!
+c54d318c	¡Tch! Sigues siendo un guerrero de clase baja. ¡Un necio inútil!
+d70b4a2e	¡Pero yo soy distinto! ¡Con el fruto del Árbol del Poder, el universo será mío!
+5329447e	Goku... ¡La Genkidama!
+54ee17aa	Parece que no me queda otra.
+ee61dd8a	¡Tierra! ¡Mar! ¡Cielo! ¡Todo lo que respira!
+263b4d9d	¡Dadme un poco de vuestro poder! ¡Es por el bien de todos!
+afe9f603	Es... cálida... ¿¡Es...!?
+cdf5e099	¡G... Goku!
+dab66d2d	¡Goku está recibiendo energía del Árbol del Poder!
+d7e84be8	¡Es... cálida...!
+e87bb223	¡Turles!
+9db7b789	¿¡Qué!? ¡Kakarot!
+8b87ff1c	¡No te saldrás con la tuya! ¡Turles! ¡Toma esto!
+9f6ab270	¡¡Yaaaaah!!
+5dbc910e	¡Kakarot! ¡Eres la vergüenza de los Saiyans!
+eb5cc8fb	¡No soy Kakarot! ¡Me llamo Goku!
+798a6139	Je, je. Parece que he ganado. Gracias a todos.
+30e0ad0a	¡Nunca un Saiyan me había dado tanto asco!
+aae1d685	¡Slug! ¡Te doy una oportunidad de dejar en paz este planeta!
+ebaa6fd2	¿¡Eres... un Saiyan!?
+9e816123	¡Soy de la Tierra!
+4c25efa0	Bah... ¡Será una buena ocasión para probar mi poder recuperado!
+e1e7ffc3	¡Agh! ¿¡E-esa energía!? ¡No tiene nada que ver con el de antes!
+e51978dc	¡Ja, ja, ja, ja! ¿¡Es todo lo que tienes!?
+e8f5debf	¡Y yo que esperaba que un Saiyan fuera un buen reto!
+b5b7cf2a	Urg... ¡Qué fuerte es!
+731e845a	No... no puedo... Entrené tanto para nada...
+09f7077a	¡Bah! ¿¡Cuántos segundos te quedan!?
+ff0671ad	¡Je! ¡Todavía no!
+dde8d461	¿¡Qué clase de poder es este!?
+d54fcdc5	Ay... Esto va mal.
+b3259303	¡Esto va bien! ¡A por ellos!
+0fd3f09f	¡Cuidado!
+714dcaa3	¡Tú puedes!
+70065301	¡Necio! ¡Vas a perder!
+9af0b78d	¡Este tipo es un auténtico idiota!
+06d738f8	¡Es hora de rehacer la Tierra! ¡Será mi nave!
+dd9e238a	¡No perderé! ¡No perderé...!
+72fe3eff	E... escuchad todos... Dadme... un poco de... vuestro poder...
+d7120839	¡E-es inútil! Goku... A la Tierra ya no le queda poder para darte...
+2b43cb19	¡Ahora! Acabemos con esto.
+72ae5981	¡¡Muereeee!!
+b6db0789	¿¡Q... Qué!? ¿¡Qué fuerza es esta!?
+99cac5b5	¡No me lo creo! ¡Su poder aumenta!
+a64ebe57	¿¡Q-qué!? ¿¡Cómo le queda tanto poder a Goku!?
+fab075fa	¡Vaya! No me digas... ¿¡Es este el poder de un Super Saiyan!?
+c2dacd4d	¿¡Q... Qué!? ¡Esa fuerza! ¿¡Qué es!?
+c72b57c5	¡Ja, ja! ¡Tú puedes! ¡Sigue así!
+337a4064	¡Bah! Has recobrado el aliento, ¿eh? ¡Pues quizá sea hora de enseñarte mi verdadero poder!
+514b99ca	¡Je, je, je, je, je!
+271f26f1	¿¡T... Tú!?
+aa7b0283	¡Lo tengo! ¡Goku!
+9af4c65f	Como Dios, Slug es del destruido planeta Namek.
+2ae6f221	¡Escapó de Namek cuando era un bebé!
+7df5391d	¡Pero no es un namekiano corriente!
+4805c6ef	¡Slug es maldad pura! ¡Es un Super Namekiano!
+7b2958db	¿¡Un Super Namekiano!?
+a74b430c	¿¡Qué pasa!? ¡Te da miedo mi verdadera forma!
+fb965af0	¡Ugh! ¡Todavía no!
+903a9e0b	¿¡Qué tal eso!? ¡Ja, ja, ja, ja!
+11eaa9c8	¡Je, je, je! Se acabó...
+46cc7fcb	¡¡Papáaa!!
+d1107870	¡Ja, ja, ja! Has peleado bien, ¡pero se acabó!
+9616fc6e	¿¡Quéeeee!?
+910d4412	¡Conozco todos tus puntos débiles!
+c803a4bf	¿Se puede saber qué haces? ¡Eso no funciona conmigo!
+71ea775c	¡Te toca a ti! ¡Goku!
+f7710ead	¡¡Slug!!
+01e0791e	¿¡Q... Qué!? ¿¡Qué energía es esta!?
+019663d9	¡Lo he conseguido!
+4f2f0626	¡Bien hecho, Goku! Has vencido al Super Namekiano...
+085fee59	Goku... ¡Quizá sea de verdad un Super Saiyan!
+43c69eec	Bah. Saiyan, me has exigido mucho, ¡pero sigues sin ser rival para mí!
+3281c4c4	¡¡Buajajajajaja!!
+abe5ed4f	¡M-malditooo! ¡Hasta Piccolo se sacrificó por mí...!
+a251f2b4	Bah. Un Saiyan nacido y criado para la batalla no necesita esos sentimientos.
+11959494	¡Yo... soy un Saiyan criado en la Tierra!
+f43c2334	Mmm... ¿Ah, sí? Así que tú eres aquel niño, ¿eh?
+97a85ed4	¡¡Malditooo!!
+aaf36560	¡Ven, enséñame el poder de un Super Saiyan!
+c10feefe	¡Me las pagarás por esto!
+77a8b75a	¡Yo no soy tan débil como mi hermano pequeño!
+e26556db	Eres impresionante, lo reconozco. Venciste a mi hermano. Sin embargo...
+4c23d5f7	¡vas a conocer el infierno! No tendré piedad...
+67ab2aa5	Te haré pedazos...
+0517e9f9	Mmm. Ya veo por qué le diste tantos problemas a mi hermano. ¡Por suerte aún me queda otra transformación!
+bbeaa905	¡Siéntete honrado!
+35e859fc	¡Serás el primero en ver mi forma definitiva!
+a4ec69f1	¡Bah! Patético. Al final lo del «Super Saiyan» era solo una leyenda...
+1f36aa98	¡Asombroso...! ¡Es más poderoso que Freezer!
+7bc18444	Bueno... ¡Empecemos!
+e13716db	¡Bah! ¡Lo que cabía esperar de un Saiyan!
+4b777b04	¿¡Esto es todo lo que sabe hacer un Super Saiyan!?
+efe1093a	Je... ¡Ja, ja, ja! ¡Voy a disfrutar con esto!
+63acac7b	Este planeta y tú no seréis más que polvo espacial...
+c2c14b75	¡Ja, ja, ja! Te has descuidado... Ya te lo dije, no soy como Freezer.
+13d5dbbd	¡Nadie puede resistir mi fuerza! ¡Soy el más fuerte del universo!
+49a98ae3	Krilin... Gohan... ¡Piccolo!
+cef93bdb	Chicos... Lo siento... No hacía falta que...
+cc9b3a6a	¿¡Hm!? ¿¡Q-qué!?
+bcbba269	¿¡Qué está pasando...!?
+860b34f3	¡Deja de hacer daño a este planeta! ¿¡Cuántos planetas vas a destruir!?
+acb0871d	¿¡Está... cambiando...!?
+08fe1fbf	Grr... ¡¡Basta!!
+42108fb6	¿¡Imposible...!?
+a70073b4	Nada hará que te perdone... ¡Eres escoria!
+43e370da	Gr... gh... Je, je, je. Ya veo... Mi hermano fue un necio...
+823d2d80	¡Acabaré con todo este planeta!
+42094826	¡Ja, ja, ja! ¡Necio! ¡Has peleado bien, pero no eres rival para mí!
+b62998bb	¡Grgggh! ¡No dejaré que dañes este planeta!
+d1477497	¡Este planeta está acabado! ¡Y por fin desaparecerán todos los Saiyans! ¡Ja, ja, ja!
+e91fc842	Así que Freezer no fue el único... ¡que lo subestimó...!
+c2f26ed8	Chicos, lo he conseguido...
+92658ab8	¿¡El sol!? ¡Gagh!
+fe47445f	Mmm... Has mejorado un poco...
+0f597375	¡Eso es...!
+2fe1e11e	¡Estúpido mono! ¡Voy a destruirte!
+2c5630db	¿Qué pasa...? ¡Tendrás que hacerlo mejor para vencerme!
+4fc2c344	No creía que tú también supieras usar la Transmisión Instantánea...
+0e7860c8	Mírate, dándote aires, y ni siquiera eres tan bueno...
+f6315445	Je, je. ¡Me estoy emocionando!
+501ab746	¡Prueba el sabor del terror eterno!
+2213381c	Je, je, je. Por desgracia, este es el fin...
+096fabe4	¡Yo puedo regenerarme! ¿Y tú?
+2b37f13d	¡Débil! ¡Qué débil!
+4589956c	Parece que tendré que darlo todo...
+75f3dbbb	¡Jamás podrías vencerme!
+4b1a2996	¡Bien! Por fin te muestras como eres, Super Saiyan... ¡Empezaba a aburrirme!
+2e353c81	¡Acabemos con esto! ¡Demostremos de una vez quién es el más fuerte del universo!
+7a33d0a2	¿¡Cómo iba a saber que estaba roto!?
+4709c0f4	Mi única debilidad es que necesito el ordenador de Big Gete Star para regenerarme.
+53196b87	Mientras tú te acercas a la muerte, yo sigo viviendo.
+de542073	¡Soy eterno! ¡Nunca me vencerás!
+e03b1d35	¿¡Ni aunque te haga pedazos!?
+1e43b685	¡Pues inténtalo!
+16ed187d	¡Uf! ¡Así no acabaremos nunca!
+27c9899a	¿Qué pasa? ¡Hace un momento estabas tan seguro!
+d38338e9	Se acabó... ¡Super Saiyan!
+1d453df6	Lo... siento... ¡Vegeta...!
+8c44ed66	¿¡Qué!? ¿¡Dos Super Saiyans!?
+2579d186	¡No te equivoques, Kakarot! No he venido a salvarte...
+9ed496bc	¡Es que no quiero que lo haga él!
+729a28d0	¡Bah! ¡Un mono o dos monos, da igual! ¡Acabaré con los dos!
+0efbe928	¡Ja! ¡Espero que estés listo para morir!
+e488c2f0	¡Es un monstruo! Yo pierdo poder y él sigue como si nada...
+b52d55c6	¿Puedes moverte, Vegeta...?
+f7b887be	¡No me trates como a un crío!
+bb70b906	A este paso nos matarán. Tenemos que darlo todo a la vez...
+0c3932e7	¡¡Y deja de darme órdenes!!
+559f8e4d	¿¡Qué haces!? ¡No bajes la guardia!
+7839903f	Cuidado... ¡Solo espera un descuido!
+2fc1b4c9	Ah... Acorralado... ¡Qué vergüenza!
+8ad9f682	No me siento las piernas...
+2af2e824	Je, je, je, je...
+437e919f	Por fin lo hemos vencido, pero...
+45c3952e	¿¡Q-qué está pasando...!?
+0dc060c2	¡Aunque destruyáis este cuerpo, Big Gete Star hará otro!
+44952d3f	¡Si es que aún os quedan fuerzas para pelear! ¡Ja, ja, ja, ja!
+aa70f4ba	Ja, ja... ¡Parece que hay que lanzarse!
+dd409ce2	Aah... ¡Me estoy mareando!
+7a996d4b	Ya casi he gastado todo mi poder...
+d298fd60	Uf... uf... ¡Vale, ya basta!
+f99b521d	No suelo estar de acuerdo contigo... Pero de verdad que me tiene harto...
+ae6245f1	Je, je. Creo que he ganado.
+38b60b98	Goku, esta vez peleas conmigo. Todos mis circuitos están dedicados a esto.
+307454e5	Inténtalo si quieres. ¡Pero estás haciendo daño a gente inocente!
+9764f944	¿Qué pasa, Goku? Era solo una prueba. ¿O es que no tienes más?
+ca4d855e	¡Te olvidas de una cosa! ¡Nos estás subestimando!
+809fd24e	¡Sí! ¡Goku!
+3528fdf8	¡Aún no se ha acabado!
+20b555b6	¡Exacto!
+7ee30e1f	Objetivo confirmado... Aniquilando...
+6900184a	Quien se interponga morirá.
+ec476982	¿¡Qué!? Mis datos no son correctos...
+2497ecb5	¡Solo era una prueba!
+03b1bea2	¡Cuidado! ¡No le des ninguna oportunidad!
+a10cca19	Misión cumplida... Qué rápido...
+8479d35e	¡¡Haaaa!!
+a97cfc6f	¡Kakarot, Piccolo! ¡No os metáis!
+8723968f	¡Voy a acabar con él!
+3b2f9606	¡Padre!
+ee3b0809	¡Yo venceré a Kakarot!
+9abd9771	¡Je, je! ¡Soy sin duda el cyborg definitivo!
+f0e8eaed	Guajajajajaja
+bb13dd51	¡Uooooooh!
+8d712667	¿Qué pasa? ¿Tienes miedo?
+3131ac26	¡Sí! Muy bien... ¡Está a punto de caer!
+0d83b9be	¡Cuidado! ¡Aléjate!
+407c1c87	Misión cumplida... ¿Quién es el siguiente...?
+e723ee27	¡Bah! Al final no sois más que un montón de abrelatas inútiles.
+0b86b4e2	¡Vamos, androide! ¡Soy Trunks, y vengo de 20 años en el futuro!
+ad8cd5c6	¡Y en el futuro tú no existes! ¡Goku te vencerá aquí y ahora!
+7c500fac	¡Ja! No está mal... ¡Pero...!
+3c97070f	Maldición... Imposible... No puede ser...
+90016796	Je, je, je... ¡Parece que has sobrevalorado tu fuerza!
+7fe95f04	¡Eso es! ¡Muy bien! ¡Sigue atacando así!
+263391bb	¡Papá! ¡Lo has conseguido!
+432dea6e	...Dadme vuestro... poder...
+9cfa31a4	Por favor... Dadme... vuestro poder...
+47301511	Go... ku...
+5c3996b4	¡Papá!
+8f3fb860	¡Aah...!
+5f3e05bf	Seres de la Tierra. ¡Dadme vuestro poder!
+7acd2b63	Si quieres a Kakarot... ¡tendrás que pasar por encima de mí!
+193b7444	Escuchad todos, necesito un poco de vuestro poder...
+8e32c70f	¡¡Gokuuu!! ¡Enséñale el poder de un Super Saiyan!
+c6aed157	Un corazón malvado no puede crear una Genkidama.
+fd55e581	¡¡Haaaaaaaa!!
+1893dd56	¡Levántate! ¡No te rindas!
+de45d4b0	¿¡No será eso todo lo que tienes!?
+39442651	¡No saldrás vivo de aquí!
+8cd54374	¡¡Gokuuuuuu!!
+d1956594	¡Hemos ganado!
+d92bd02c	¡Kakarot! ¡La matanza empezará contigo!
+d2e8e2f7	¡Muy bien! ¡¡Que empiece la pelea!!
+938a56ab	El legendario... Super Saiyan...
+32985e91	Vamos a morir... Vamos a morir todos... Es el Super Saiyan... Legendario...
+ba3b5bd5	¡¡Juajajaja!!
+46acdd8a	¡Ja, ja, ja, ja! ¡Enseñadme vuestras ganas de pelear o destruiré todo el planeta!
+1621ed10	¡Maldito! ¡Raaah!
+47e15ece	Parece que quieres pelear... ¡Pero no puedes vencerme!
+bb1c2d88	Je. ¡Broly! ¡Eres increíble!
+fd58f83f	¡Y ahora, segundo asalto!
+e2ff2796	Es... ¡un monstruo!
+eaa7fc66	¡Si lo dejamos vivir, acabará con todo el universo!
+40fef7ff	¡Tenemos que ganar!
+cfed7222	¡Aquí estamos!
+bd8c1633	No te rindes nunca, ¿eh?
+8453ccea	¡El poder sube, se desborda!
+dff11702	¡H-huid! ¡Escapad mientras podáis!
+3aeb70ec	¡Como Saiyan, estoy impresionado!
+f3f2e47e	Tenemos que huir... No podemos ganar.
+c4085fee	No se rinde nunca...
+12c97a94	Je, je... Me creía bastante duro, ¡pero él está a otro nivel!
+a08d2953	¡Venga! ¡No seas tan duro conmigo!
+ec52c768	¿Que no sea duro?
+d6298e8d	¡Alto! ¡No puedes vencerlo! ¡Es el Super Saiyan Legendario!
+a07a3258	¿Otro insecto que viene a morir...?
+5f5d6aac	¡Bah! A ver qué sabes hacer...
+67b43438	Piccolo... ¡¡Piccolo!!
+d4109eaf	Nunca había sentido algo así... ¡¡Ese poder!! ¡¡Es aterrador!!
+e2cb585f	Tenemos delante un monstruo como nunca hemos visto.
+74c1005a	¿Yo, un monstruo? No. ¡Yo soy un demonio! ¡Ja, ja, ja, ja!
+869b535c	Je, je, je. Deberíais rendiros y morir. Así dolerá menos...
+87ebf3cc	¡No! No lo entendéis...
+67113827	¿¡Adónde íbamos a huir!? ¡Destruirá todo el universo!
+03c1a6ee	¡No podemos hacer nada! Es el Super Saiyan Legendario...
+cbcd07bc	¿¡Qué dices!? ¡Si tienes tiempo de lamentarte, tienes tiempo de pelear!
+4bb90e1a	¿Por qué? ¿Por qué lo intentan...? Si saben que no pueden ganar...
+c292d641	¡Los van a matar!
+35d24f6d	¡A por él! ¡Aún tienes una oportunidad!
+2fce88ff	¡Ah! ¡Qué asco!
+1e8bb5c1	Gohan, ¿estás bien? Ya me he ocupado de él.
+b1b38bee	¿Eso es todo...?
+06b805fa	Sé que estos necios libran una batalla perdida.
+b459a38c	¡Pero no puedo quedarme aquí sin hacer nada!
+09a5061e	¡Ahora pelearás conmigo! ¡Con el Príncipe de los Saiyans!
+7e6f467c	¡Bah! Entonces disfrutaré viéndote morir.
+baacd55c	¡Si tú eres el Super Saiyan Legendario, yo soy el Ultra Saiyan Legendario!
+4b408e8b	Bueno, al final la basura siempre es basura...
+40c04196	¡¡Raaaaah!!
+988b3026	Broly era un Saiyan temible...
+ca75c69a	Necio.
+694212db	Vaya, la basura sigue viva.
+73ef2f55	¡No podemos dejar que siga así! ¡No voy a perder!
+571f697d	¡Pues ven! ¡Este lugar será tu tumba!
+736f0e6c	¡Goku...! ¡Maldición! ¡Tengo que darle mi poder!
+9e12449e	Piccolo.
+be4b6a63	¡Dame tu poder! ¡Lo necesito para vencerlo!
+c799051f	G-Goku...
+a2e4c567	¿¡Por qué iba yo a ayudar a Kakarot!?
+5f06a3ec	¡No puedo permitirme perder! ¡Necesito más poder!
+9e4e4613	Hacía falta esto. Si no, la pelea sería aburrida.
+be8903f1	Olvídalo... Kakarot... No podemos vencerlo...
+cadae73d	¿¡Por qué no estás muerto todavía!?
+ebe86150	Ríndete, Kakarot.
+eeb27cd0	Dadme vuestro poder... Tengo que vencerlo...
+3e6cf124	V-Vegeta...
+9e132686	P-por favor...
+3c82357b	¡M-maldición!
+3af1ae6e	¿¡Cómo puede superarme tanto!?
+f93c3e2e	Necesito vuestro poder. ¡Necesito poder para vencerlo!
+98b0e007	¡Dadme vuestro poder!
+ed8e3e32	Grr. ¡Soy el Príncipe de los Saiyans! ¡El Príncipe! ¿¡Por qué iba a ayudarte!?
+af44809d	¿¡Por qué iba a ayudarte!?
+0c0de33b	Je, je, je. Has peleado bien, pero es hora de acabar.
+850e7412	¡Escuchad todos! ¡Dadme vuestro poder! ¡Es la única forma de detenerlo!
+9ddfe4cf	¡Yo soy el Príncipe de los Saiyans!
+106267ac	¿¡Q-qué es!?
+a4ed6c87	¡No te perdonaré!
+40d5f50b	Goku...
+3edf539b	Papá, vamos...
+3e1cb329	¡No te perdonaré!
+c001a051	¡¡No te saldrás con la tuya!!
+3f9df45e	¡¡Gaaah!! ¡I-imposible!
+e2aab1de	Je, je... Parece que hemos ganado...
+b96aefcc	Gracias, Goku.
+328f1756	¡Ja, ja, ja, ja! ¡No me vencerás con energía prestada de unos insectos!
+65e31233	¡Menuda batalla, Goku...!
+545d557a	¡Eh, abuelo!
+eee7e531	¡Ese Broly no es más que un brócoli! ¡Puedo con él!
+c47a0bc1	Maestro Roshi. ¡Sigue borracho!
+b0d2dbf4	¡Eh! ¡Un momento! ¡Me he dejado la comida en la nave!
+e12290d4	¡No es momento para eso, Maestro Roshi!
+14ed3120	¡Vaya! Impresionante, ¿eh?
+95e96e0e	Hggg... ¡Quién es este tipo!
+debbc47b	Je, je, je... Veo venir sus movimientos desde lejos...
+eef443aa	¡Guajajaja! ¡No tienes ninguna posibilidad!
+7b010925	¡Muy bien, tú puedes! ¡Así se hace!
+f9c19f67	¡No perderé contra ningún jovenzuelo!
+a810fe46	¿Eh? ¿¡Ha ganado!? No puede ser...
+1ab8a13c	¡Quita de en medio!
+6aa829da	Je, je, je. Seré bueno contigo. ¡Te lo prometo!
+55abf981	¡Guau! ¡Qué guapa!
+805c9216	¡P-pero no me contendré porque seas mujer!
+88ca730f	¡Hoy he vencido hasta a Piccolo!
+23bc0df9	¡Hay que ser tonto para enfrentarse a mí!
+4f9502a5	Nadie iguala el poder del gran Bojack.
+11b71dfe	Y la Tierra es un mundo tan hermoso...
+4d3d0b2e	¡El lugar perfecto para que domine la galaxia!
+a9dd8d21	¡Eres demasiado débil!
+e99b1ec6	No estás nada mal.
+d247613a	¡No te metas con Bojack!
+d66a0c9d	¿Ya se ha acabado?
+6e266761	¡Aún puedes hacerlo!
+48aa47bb	¿Qué? ¿Eso es todo?
+57afb027	Bah. Eres débil.
+9f513acd	¡No bajes la guardia!
+7f5a02af	¡Bien! ¡Bien!
+8d877713	¿Qué pasa? ¡Aún deberías poder pelear!
+4a1f2e7b	Gran... Bo... jack...
+6c566293	Oye, niño. La Tierra es un gran planeta, ¿eh?
+71f12f78	Increíble...
+6f112762	¿¡Q-quién eres!?
+6148a745	¿De verdad crees que puedes apartar la vista?
+b54ca584	¡Mmm, no está mal, chico!
+221d8151	¡Si eres tan débil nunca me vencerás!
+c6c8bf62	¡Urk!
+79f88577	¡¡Bojack!!
+ba5f05da	Bojack es el más fuerte del universo...
+225d02a0	Bah, qué rival tan malo.
+78173ff1	¡La diversión acaba de empezar!
+e131df21	¿Eh, ya te rindes?
+6b5438e1	¡No está mal para un payaso!
+6303035a	¡Papá! Yo también he salvado la Tierra...
+a9415f50	¡Has peleado bien, chico!
+b43eb0aa	Pero ahora... Es hora de que te reúnas con tu padre.
+bb8498ff	Vamos en serio... ¡Nada de bromas!
+eebf9638	Parece que tiene cierta habilidad.
+b4187e11	¡Guah!
+950fe523	¡Rayos!
+5db0f1bf	¡Guajajaja! ¡A ti también te destruiré!
+d6e9eed2	¡Eres más fuerte de lo que esperaba! ¡Ahora empieza la pelea!
+635a3c2b	No sé qué es eso de los guerreros galácticos, pero no era para tanto.
+7d52d636	¡Me las pagarás por eso!
+3294340e	¡¡Aaaah!!
+c2380ee0	¿¡Q-qué!? ¿¡Qué poder es este!?
+39023838	¡No perderé pase lo que pase! ¡Me da igual lo fuerte que seas!
+7d9d3036	¡Voy a destruirlo!
+ee8a8480	Sin Goku, mi papá ya no quiere pelear... Gohan y yo estamos en apuros...
+2b7c9498	¡Trunks! ¡No te metas en esto!
+3db16c8f	¡Papá, así como estás no puedes hacer nada!
+70908a92	¡Te he dicho que no te metas!
+9410c62e	Un Super Saiyan es mucho más fuerte que cualquier «guerrero galáctico».
+d75b4e4c	P... papá...
+4a3608f9	¡Me las pagarás!
+a75a9bf1	Parece que sin mi papá no podemos hacerlo...
+c9a0fb9e	¿Qué pasa, chico, es todo lo que tienes?
+aa5b9b25	¡Gohan! ¡Enfádate! ¡Enséñanos tu verdadero poder!
+618f525b	¡No puedo! ¡No puedo hacerlo!
+600156ee	¡Gohan, por favor! ¡Tienes que ganar!
+72500402	¡Gohan! ¡Solo tú puedes hacerlo!
+35de8e2a	Je, je, je, je, je
+25ed952a	¡No te saldrás con la tuya!
+4be6bd3d	¡Gohan! ¡Enséñanos tu verdadero poder!
+196c3150	¡No puedes contenerte! ¡Proteger la Tierra depende de ti!
+ed54378c	Ja, ja, ja, ja. ¡Este planeta es mío!
+d8f7c8fb	¡Gohan, lo has hecho muy bien!
+921305ef	¡Papá...!
+25a93891	¡Mi padre me ha salvado!
+def30805	¡Y ha dicho que no te saldrás con la tuya!
+9bf8482b	¿¡Qué ha sido eso!?
+f5a0227e	¡Me ha dicho que ahora me toca a mí proteger la Tierra!
+2fd2f50a	¡¡Maldita sea!!
+ef59a9ca	Grrrrr...
+37abd996	¿¡Qué!? ¡Su poder aumenta!
+a535e330	¡M... maldición! ¿¡Cómo puede vencerme alguien como él...!?
+7de1ddd4	¡T... te lo dije, no me subestimes!
+a7d8c925	¡Kakarot!
+f196758e	¡Nunca había comido nada igual!
+e7ea3886	¿Eh? Esa energía...
+ada890c3	Parece que en velocidad te llevo un paso de ventaja.
+abf38221	¡No puedo perder!
+6a521440	¡Guau! ¡Esto es peligroso!
+5f433e94	¡N-no puede ser! Q-qué fuerte...
+1b2f20e7	¡Ja, ja! ¡Chincha rabiña!
+ae4532c7	¡Muy bien! ¡Depende de mí!
+5e6fda07	La defensa de ese tío es malísima.
+50bb9d6b	Je, je... ¡Parece que va a ser una victoria fácil!
+d9515134	¡Ja, ja! ¡Genial! ¡Demasiado fácil!
+a9af90ae	Oh, no... Puede que no haya nada que hacer...
+5040cb68	¡Kakarot! ¡Sal de ahí!
+0f957057	¡Tú no eres Kakarot!
+73832f76	Kaka... rot...
+c761bdbb	¡Puaj! ¡Odio las verduras!
+96d7803b	¡Goten, intentaré hacerlo salir!
+a4bdd3f6	¡Eh! ¡Tú! ¡Sí que tienes que ser duro para pelear con niños pequeños!
+2184f75b	¡Si tanto te molesta, sé más blando conmigo!
+850eecbc	¡Ni hablar!
+d202532e	¡Aaah! ¡Goten! ¡Rápido!
+615f163b	No eres más que un monstruo.
+92b4bdf7	Tengo que ir al baño...
+3737407d	¡Ay, madre! ¡En menudo lío estoy!
+a08a9ad3	¡Muy bien! ¡Voy a acabar con esto, perdedor!
+b8a2bc7a	¡Así que sí que sabes pelear!
+f902f9f5	Q-quién diría que sería tan fuerte... ¿¡No puede ser!?
+b93dd28d	¡Ja, ja! ¡Pedazo de idiota!
+d2389ca0	¡Eh, eh! ¡Allá voy!
+8c96b4a7	¡Uy, vas a perder seguro!
+13a19422	¿No será que eres malísimo?
+9b9e005f	¡Ja, ja! ¡Genial! ¡Puedes ganarle!
+69e89360	¡Ay, ay! ¡C-cuidado!
+3b325a6d	Aah... Eres un poco torpe, ¿no?
+572821d7	¿Eh? El otro parece un poco raro.
+879e6241	¡¡No te rindas!!
+8d3ca26a	¡Que vas a perder, eh!
+50958658	Aguanta solo un poquito más, ¿vale?
+326ce961	¡Ja, ja, ja! ¡Las tonterías de los mayores siempre pierden contra los niños!
+96b4b1f0	¡Vamos! ¡Inténtalo!
+0fd47422	¡Broly! ¿¡Sigue vivo!?
+b7db7bd6	¿¡G-Gohan!?
+4ac95fd1	¿Eh? ¡Gohan!
+35707109	¡¡Gohan!!
+5db8bb3e	Me sorprende que hayáis aguantado contra Broly...
+70fda796	¿Broly?
+0486698b	Es el Super Saiyan Legendario al que papá venció hace siete años.
+011f37be	¡Iih! Entonces Goten y yo no podemos ganarle.
+12b7db7b	¡¡Kakarooot!!
+ce53d6f4	¡Es verdad! Buscas a papá... Pero ya no está.
+2834ec19	¡Así que tendrás que pelear conmigo!
+4273df3a	Vaya...
+dd3a7d6a	¡Sigue siendo un monstruo!
+17db08a1	Debería ser más fuerte que la última vez, pero...
+e93e8997	¡¡Ka... ka... rooot!!
+39b5a557	¿Gohan?
+604fd89f	Es... un monstruo...
+c250c757	¡Ja, ja, ja, ja! ¡Buajajajaja!
+3ea9c95a	Parece que solo hay una forma de vencer a Broly.
+07c3d502	Lo... he hecho...
+ba87f193	Mmm... Go... han...
+d9503c22	¡¡Malditooo!!
+eef5c072	¡Patético! ¡Acabaré pronto contigo!
+d8903583	Je, je, je, je, je...
+0cb94acc	¡Hermano!
+3a788bb2	¿¡Goten!?
+02c17b34	¡Ja, ja, ja, ja, ja!
+45ba7b2c	No tengo suficiente poder. ¡Necesito más!
+36a08785	Urk... Y aún no estás dando todo, ¿verdad...?
+8250e7b1	Ah... Esto va mal...
+544c7963	Vaya, parece que sabes defenderte...
+fea6b711	¡Maldición! ¿¡Cómo ha podido acorralarte así!?
+02333d18	¡Guau! ¡Qué batalla tan dura!
+e186bdb6	¡Mola! ¡Es genial!
+a7bc2fcc	¡No puedes rendirte todavía!
+e8ed06cf	¡A por él! ¡No te rindas!
+657d742b	¡Lo he hecho! ¡Lo he hecho! ¡He ganado!
+1a3a94c5	¿¡De verdad es todo lo que tienes!?
+6d1e64de	¿¡Papá!?
+233cdbc7	¡Pon todo lo que tengas en esto!
+ea710cae	¿¡Kakarot!?
+f1ff5811	¡Gohan! ¡Necesitas más poder!
+3d7331df	Grr... ¡Grgggh!
+052fa482	¡Goten! ¡No tengas miedo!
+1d24641c	¿¡Quieres que Broly destruya la Tierra!? ¡Yo no puedo protegerla! ¡Tienes que hacerlo tú!
+a2bd6d98	¡Ja, ja, ja, ja, ja!
+cccccd3b	¡M-maldición! ¡No podemos hacerle nada!
+447f82e4	Ojalá sea un sueño...
+bbc5b0a9	Muy bien... ¡Aún puedo seguir!
+01e4dae5	¡Hala! ¡Yo también quiero una pelea dura!
+77efda69	¡Vas a perder!
+77e6eff3	¡Gran ataque! ¡Sigue así!
+48e6799f	Grrr... ¿¡Eh!?
+86244d68	¡Papá! ¿¡Has venido!?
+1b6a9fcc	Uf... Se ha puesto raro de repente.
+6984e8c5	¡Janemba! ¡Janemba!
+59ebab48	¡¡Janemba!!
+27c083e1	Vaya... ¡Qué energía tan asombrosa! ¡Va a ser intenso!
+c4619635	¡Vale, ven aquí!
+b4430e1c	¡Heraheraherahera!
+6a61a00b	¡Por aquí! ¡Sígueme!
+82b291e2	Eres muy fuerte. ¿Qué eres?
+aaf04a8e	¡Mmmmmm!
+c635b293	¡Ja, ja! Este tipo es bastante curioso, ¿eh?
+3416d8a7	¡Ja, ja! ¡No eres muy listo, pero sabes pelear!
+6bf15cc8	¡Janemba!
+58232181	¡Janemba! ¡Janemba! ¡Janemba!
+223cc902	¡¡Yaaaaah!!
+c89f847d	Janemba...
+4dd1e1dc	¡Je, je, je, je!
+7f93392a	No sé qué pasa, ¡pero adivina mis movimientos!
+34c284f0	¡¡Kamehameha!!
+3014aafe	Vaya... ¿Qué eres... un mago?
+9109227b	¿Qué, ya se ha acabado?
+62dd8259	¡Grr! ¡Pues no hay otra!
+8d120fc1	¡Tengo que darlo todo y acabar con él de una vez! ¡¡Yaaaaah!!
+a0eecad3	¡¡Raaaaaaaaaaaah!!
+de11be4b	Janem... ba...
+0cab58b7	¿Sabes? Después de Majin Buu, ¡es solo la segunda vez que tengo que llegar tan lejos!
+a12f9f18	Jo, jo... ¡Janemba, Janemba!
+3863efa4	¡Acabemos con esto!
+b649be50	¡Janemba!
+32eec7d0	¡Buuuu!
+89c9cac9	¡¡Gghaaaaaa!!
+c9e29c48	Me ilusionaste solo para decepcionarme...
+dc425b04	¡Uf! ¡Muy bien!
+eee95ead	¡Vale, toca la segunda batalla!
+28f0997b	¡Je, je, je, je, je!
+49c58e40	¡Agh! ¡No puedo moverme nada!
+c47169f8	¡Vale! ¡Empiezo a entender cómo se mueve!
+26915a57	Uf. La verdad, ¡no estaba seguro de lograrlo!
+6e308734	¡Das pena, Kakarot! ¡No olvides que seré yo quien te venza!
+5d94c95a	V-Vegeta, cómo...
+5b5aad3e	No sé cómo, ni me importa, pero vuelvo a tener cuerpo.
+c4ca0e4f	En cuanto me di cuenta vine lo más rápido que pude...
+a944c340	Vaya... ¿Será cosa del Rey Yemma...?
+8f422963	¡Kakarot! ¡Yo lo destruiré! ¿¡Entendido!? ¡Tú quédate quieto!
+38d4a19b	¡Hacía mucho que no peleaba a pleno poder, monstruo!
+612b6b9b	¡Vegeta, para!
+77e20360	¡No tienes ni idea de lo que he sufrido aquí!
+702ee02f	Cuando pienso en lo que he aguantado...
+d70f2874	¡Maldito! ¡Maldito! ¡Qué movimientos tan raros!
+e0687dfa	Parece que no tienes de qué preocuparte...
+0021c5ef	¡Cuidado! ¡Quién sabe lo que hará ahora!
+0085c84e	¡Sí, así se hace!
+47b68ca0	¡Bah! ¡Prefiero morir a depender de ti, Kakarot!
+24762fe3	Gr... Kakarot... Basta. ¡No he venido a ayudarte...!
+400d6103	Sí, ya lo sé. Nunca había visto a nadie tan fuerte. Genial, ¿eh?
+a107b47e	¡Maldición! ¿¡Tiene que haber alguna forma de vencerlo!?
+26aa30bf	Solo hay una... ¡La Fusión!
+4d613466	¿¡La Fusión!? ¿¡Lo dices en serio!?
+2a16d6d3	¡Sí! ¡Fusiónate conmigo!
+09139593	¿¡Contigo!? ¡Idiota! ¿¡Cómo iba a hacerlo!?
+243c82aa	¡Es la única forma! ¡Si no, es demasiado fuerte!
+1547c755	¡Nunca me fusionaré contigo!
+04140260	¡Vegeta! ¡Rápido! ¡No nos va a esperar!
+c382e251	Fusión... con Kakarot... ¡¡N-no lo hago por ti!!
+22d877ea	¡Vale! ¡Nuestro poder es igual! ¡Vamos, Vegeta!
+2e0229a5	¡No soy Goku ni Vegeta! ¡Soy quien te va a vencer!
+a53474c5	Adivino todos tus movimientos.
+61beb4e9	Grr... ¿¡Sigue siendo más fuerte...!?
+9718197d	¡Voy a machacarte! ¿¡Estás listo!?
+cc3fcb59	Bueno, pues voy a ir calentando...
+981d4a9a	Parece que alguien no estaba preparado... En fin...
+008614ea	¡No te emociones tanto!
+e93c4111	Kakarot... Nunca volveré a fusionarme contigo...
+f25ce1f1	¡Je! Bueno, ¡hasta otra, Vegeta!
+ebb9d5a9	Por supuesto... ¡Perder nunca fue una opción!
+0e5239b1	¡¡Raaaaaaaaaah!!
+f7de1132	¡Nunca te perdonaré!
+96579c73	¡De eso nada!
+7403a984	¡¡Gaaah!!
+aa88ccb1	Da igual cuánto poder tengamos...
+30eaad19	Ni así, ¿eh...?
+bec92896	¡¡Graaah!!
+875bada3	¡Yo me ocupo de él!
+195ac093	¡Eso no funcionará!
+d8c7de27	¡Ese puñetazo no sirve! ¡¡Vamos!!
+4c88faa2	¿Eh, qué pasa? ¡Vamos!
+a12e8de4	¡Aah!
+e3861521	¡Muy bien! ¡Esto va bien!
+392e4c1d	¡Cuidado! ¡Se ven venir tus movimientos!
+3b939a93	¡Eso es! ¡Si sigues así ganarás esta batalla!
+e433434f	Ja... ¿Q-qué te pasa?
+ef0d045d	¡¡Graah!!
+68946cf0	¡M-maldición! ¡No puede acabar así!
+f98719ab	Parece que no me queda otra...
+a30e66ee	¡Porque si no lo hago...!
+d5e1f4fc	¡Goaaaah!
+857f49cd	¿¡Quién lo hará!?
+e3933d7b	¡¡Puño del Dragón!!
+bed48337	Vegeta... Tú también no...
+a8ded6e9	Je, je, je... Destruiré a todos y cada uno de los Saiyans...
+eed9991e	¡Goku! ¡Acaba con él!
+9196da1a	Vaya, parece que no todos los humanos se volvieron Tsufur...
+260cecf2	¡Estaba escondido dentro de Buu cuando pusiste tus estúpidos huevos!
+563c849b	¡Ja, ja! ¡Qué listo eres, Mr. Satan!
+fae3a00f	Bah, no es nada. ¡Pero no tengo miedo! ¡Soy el más fuerte del mundo!
+efd4879e	...¡Y Goku peleará en mi nombre! ¡Goku, a por él!
+5eccf1f9	¡Cuando te venza le quitaré los huevos a todos!
+05d43e8b	¡Bah! ¡Una vez puestos no se pueden quitar...!
+47b18dd8	¡Tiene que haber forma de sacarte de Vegeta! ¡Él puede expulsarte!
+0cf74325	Tiene mérito que te quedaras con el cuerpo de Vegeta...
+77b9bfcf	¡Y ahora tenemos un rival tremendo!
+9ac27b72	No vas a morir tan fácilmente, ¿eh? ¡Pues antes vas a sufrir!
+8aaf8c9a	¿¡Qué pasa, Goku!? ¿¡Es todo lo que sabe hacer un Super Saiyan!?
+a4472593	¡Esto puede ser divertido!
+9083c1d6	¡Saiyan asqueroso! ¡Te mataré con mis propias manos!
+65372288	¡Bien! ¡Prefiero morir a servirte!
+e1a6997f	¡Como quieras!
+b4e01f36	Su poder es increíble... ¡Tengo que ser Super Saiyan 3!
+e62c290a	¡Papá es Super Saiyan 3!
+de262741	¡Bah! ¿¡Ya ha acabado con él!?
+e134303e	¡Vale! ¡Devuélvelos a la normalidad si quieres vivir!
+6bdf78d7	¡Bah! ¡Buen intento! ¿De verdad es todo lo que tienes?
+7569035c	¡Ja! ¡Ya verás!
+651da60e	Grr... Es mejor que un Super Saiyan 3...
+cfd65907	¡No puedo creer que Vegeta y Baby juntos sean tan poderosos...!
+4e5a1ad4	¡Vaya, hacía mucho que no me emocionaba tanto!
+29182deb	¡Aagh!
+c08dc7b3	¡Gah! ¡Es verdad! Este cuerpo pequeño no aguanta mucho como Super Saiyan 3...
+aaf9ef8b	Es realmente bueno...
+b2d92b28	¡Entonces me toca a mí! ¡Prepárate para morir!
+4e28ead2	Je, al final sí que sabes pelear.
+209707ed	Je, ¿eso es todo?
+81a2cb3c	Je, parece que puedes hacerlo...
+2a4f2229	Esto no va bien...
+ff578f4b	¡¡Grrr!!
+db111df3	¡Ahora peleas conmigo!
+7efe0356	¿Seguro que estás a mi altura?
+23fb02f1	Bien, ya empezaba a aburrirme... ¡Pues te destruiré a ti!
+294c81e4	¡Uub! ¡El alumno de Goku! ¿¡Solo te enseñó a huir!?
+e7bcabf2	Puaj... ¡Todo lo que tiene que ver con Goku me da asco!
+782cb8f7	¡Este sí es el poder que espero de alguien entrenado por Goku!
+ed93d45b	¡Cuando acabe contigo, no quedará nadie que apoye a Goku!
+9f88dc08	Ya veo... algo sabes... ¡Pero no basta para vencerme!
+a7eb1ba0	¡Juajajaja! ¿Es lo mejor que te enseñó Goku? ¡He aplastado moscas más fuertes que tú!
+f5d7c294	¡No puedo perdonar a quien hace daño a la Tierra!
+5aa76c61	¡Destruiré todo lo malvado!
+050da8ba	¡No está nada mal! ¡Pero este soy yo!
+814cac29	Qué fuerza... ¿¡Es de verdad!?
+acda379e	¡No tienes ninguna posibilidad! ¡Ríndete!
+3149d639	Goku... He hecho lo que he podido...
+79b90847	¡Goku! ¿Sigues vivo...?
+2c452f9c	¡Volveré una y otra vez hasta vencerte!
+3adca86b	Eres insistente... Pero para vencerme hace falta más que eso.
+b293764a	¡Sí, claro! ¡Esta vez no perderé!
+17b31fd3	¿Y bien? ¿Es esto lo que querías ver?
+a94aac3f	¿Ah, sí? ¡Pues yo te veo exactamente igual!
+8f344a1d	¡Entonces ve a que te miren la vista!
+b7d6eada	Ahora ya no hay que contenerse. Es hora de zanjar esto para siempre.
+a38fd252	¡Bah! Bueno, al menos tienes la actitud de un Saiyan...
+4755ca08	¡Ja, ja, ja, ja! ¿¡De qué te va a servir esa estúpida cola!?
+fb2c4319	Vamos a comprobarlo... ¡¡Yaaaaaah!!
+b0535a14	Una cola...
+783535c3	Ugh... No creía que esto durara tanto...
+a689da4e	Parece que tu fuerza oculta sale a la luz...
+d76d67a5	¡Guajaja! Qué gracioso es este tipo...
+b29513e6	Antes de que mueras te enseñaré la diferencia entre los evolucionados Tsufur y el primitivo poder Saiyan.
+12ce881a	¡¡Haaaaaaa!!
+d86c339b	Bueno... ¡Creo que es hora de ponerse serios!
+9dd0c2f3	¡Sí! ¡Veamos lo que sabe hacer un Super Saiyan 4!
+9a12bad0	Je, je, je... Olvidas algo importante...
+5fbb3e56	No soy yo quien ha recibido los golpes todo este tiempo... es Vegeta...
+dc8a5b89	Mmm... Vegeta es tan débil que no lo aguanta.
+3b6853b0	¿¡Qué!? Je, je, je... Se te da mal ir de farol...
+476f33df	¡Da igual! ¡De todas formas, mi verdadero yo está intacto!
+5f47fe6a	No sabes nada de los Saiyans, ¿verdad?
+9c702808	¡Cuanto más peleamos, más fuertes nos hacemos!
+50de24d2	¡Bah! ¿La raza guerrera de los Saiyans...? ¡Qué palabras tan repugnantes!
+2c607236	Esta vez... ¡te mataré de verdad!
+437ec5e5	¡Ja, ja, ja, ja! ¿¡Es este el poder de tu nueva forma!?
+76218e92	Lo estaba deseando, pero el Super Saiyan 4 no vale nada...
+dd1a1191	¡Exacto! ¡Ya lo entiendes! Ha sido divertido, ¡pero ahora morirás!
+d0b7dd69	¡Abuelo! ¡Tú puedes!
+d6ba4a05	¡Eres impresionante, Goku! ¡Pero yo sigo siendo más fuerte!
+aef15173	¿Seguro? Eres muy bueno, pero yo soy un Super Saiyan.
+adfde422	¡Buajajajaja! ¡Veamos quién es más fuerte!
+1a7de8a1	No puedes matarme... ¡Yo soy la muerte!
+9c3decf1	¡Guajajaja! ¡Te está bien empleado!
+9f8a5146	¡Prepárate para sentir la ira de los Tsufur!
+1eb12097	¡Malditos Saiyans idiotas!
+60b470c3	¿¡Qué pasa!? ¡Pareces tan indefenso!
+b85435c6	¿Qué pasa, Baby? Deberías ser más fuerte...
+c47e5315	P-por supuesto...
+e100dad4	Entonces ven y acaba conmigo... Porque si no...
+b60c3fe7	¡R-recuerda esas palabras! ¡Haré que te arrepientas!
+49e87174	¡Abuelo! ¡Hazlo! ¡Hazlo ya! ¡Acaba con Baby!
+bb100a2a	Goku, me has dado muchos problemas, ¡pero se acabó! Ja, ja, ja...
+a4e864db	¡Bah! ¿Este es el poder de tu nueva forma? Me haces perder el tiempo.
+de0a8b19	¡Abuelo!
+7f522369	Vaya, parece que hay otra monita. Tranquila, luego iré a por ti.
+3f5eca73	Cómo te atreves... Cómo te atreves...
+b1571df9	¡¡Nunca te perdonaré!!
+9abbc713	¡¡Haaaaaaaaa!!
+595f394a	¿¡Q-qué es esto!? ¡Su poder sube muy deprisa...!
+b0a3da4f	Es la nieta de Goku, pero... también acabaré pronto con ella...
+09cbe44f	¡E-espera! ¡Este cuerpo no es mío! ¡Es de Vegeta!
+ec989763	¿¡Qué!? ¡Lo siento!
+b79f7408	¡Ah, no te saldrás con la tuya!
+8e6a4574	¿¡Perder... yo!?
+e8147c41	¡¡Gaaaaaaaaaah!!
+e6ccb32e	Abuelo... Te he vengado...
+55f49a98	Eh... Pan... Sigo vivo...
+7cc8e5e7	¡Vete a ver a tu abuelo al otro mundo! ¡Ja, ja, ja, ja, ja, ja!
+0985ddc4	Esta vez... ¡te mataré de verdad!
+ec153ee8	Je... Qué gracia. Con lo grande que eres te creía más duro...
+37fb578b	¡Cállate!
+64841361	¡Prueba mi poder aplastante!
+c40d8bc0	¡Qué poder tan tremendo!
+84191593	¿Te aplasto como a un bicho?
+d320e0a7	¿Mmm? ¿Qué ha sido eso?
+0073feb9	Ya no siento a Baby... Por fin se acabó...
+84652bca	¡Buajajaja! ¡Muy bien, acabaré con esto!
+b202e81d	¡Muy bien! ¡Voy a hacerlo!
+595b0458	¡Parece que te divertías mientras yo estaba en el infierno!
+f3a71c05	¿Y qué? Te enseñaré cómo es de verdad el infierno...
+2b8e1175	Esperaba mucho más... Conozco todos tus movimientos... Je, je, je...
+7ffc10c3	¿Conoces... mis movimientos...? ¡No estés tan seguro!
+9b4febaf	¿Ves? Ese no te lo esperabas, ¿eh?
+479757be	¿Qué pasa...? Todo iba bien, pero...
+13448aea	¡Vaya! ¿Crees que conoces todos mis movimientos? ¡Ya lo veremos!
+05fc5604	¡Bueno...!
+91ec461e	¿Qué pasa...? Recibe mis ataques, pero no le hacen daño...
+d0396807	¿Qué le pasa...? Mi Kamehameha no le hace ningún daño...
+f8563c74	Y su fuerza y su velocidad aumentan.
+8b9cf04d	¡Muere! ¡Goku!
+545e4fd3	¡Es hora de acabar!
+2276bb1d	¿Eso es todo? ¡No es nada!
+69e3534c	¡Tendré que ser Super Saiyan 4! ¡¡Haaaaaaah!!
+d78d04be	No queda nadie que me detenga... Puedo destruir lo que quiera...
+6bfd706d	Eres bastante fuerte... Pero no conoces al Super Saiyan 4...
+8e232b01	¡Estás acabado!
+59502e0d	Qué raro. Recibe todos mis ataques de energía...
+b499b247	Dijo que conoce todos mis movimientos... ¡Un momento!
+87fff695	¡Basta! ¡Toma esto! ¡¡Kamehameha x10!!
+05d0f0b9	Ja, ja, ja, ja... ¡¡Aaah!!
+f55d9dca	¡No, no solo el Kamehameha! ¡La energía de todos mis ataques!
+be35a0ac	¡Maldición...! ¡Ese era mi ataque más potente!
+63872d68	¡Si eso no funciona, estoy en un buen lío!
+261028d0	¡Je, je, je, je! Ha faltado poco. Impresionante.
+5785771a	¡Pero me has estropeado la ropa!
+18bc6135	Urgh... ¿¡Qué puedo hacer...!?
+e9350af5	¡¡Maldita sea!! ¡No puedo usar el Kamehameha!
+1659e0bf	¡Tengo que acercarme...!
+60f92aca	Esto no va bien... Me desvanezco... Al menos iré al otro mundo...
+45604db9	¡N-no puedo perder...!
+b47f019c	¡Despídete, Goku!
+e60763c1	¡No tengo tiempo para esto!
+9e2efa92	Tus atrocidades han hecho sufrir a muchos... ¡Es hora de pagar por ellas!
+e246cf73	¡Ji, ji! ¡Eso es!
+4adfc3e7	¡Parece que contigo tendré una buena pelea!
+417a7b66	¡Interesante! Pareces confiar en tu habilidad. Veamos.
+40227386	Su energía tiene algo muy raro...
+50aa1cef	Por cierto, ¿de dónde salió tu energía negativa?
+d912359c	De cuando Piccolo recuperó la juventud y el poder.
+53d39df4	¡Agh! ¿¡Pero qué!? ¡Tu cuerpo está ardiendo!
+9d432483	Puedo poner mi cuerpo tan caliente como el sol en un instante.
+943508d8	¿¡Qué!? ¿¡Lo dices en serio!?
+7aa8490e	¡Es hora de acabar contigo, Goku!
+61971590	Hablas mucho, pero no eres nada especial.
+4b5c6c10	¡Bah! ¡Creía que serías más divertido!
+d212b227	¡Transfórmate y pelea conmigo como es debido!
+14a21eaa	¡Vale! ¡Es hora del Super Saiyan 4!
+c8881656	¡¡Haaaaaaaaaa!!
+f1d260e7	¡Así que este es el Super Saiyan 4 del que tanto he oído!
+a3f568cc	¡Sí! ¡Y ahora ni el calor del sol puede hacerme daño!
+4439f9a6	¡Je, je, je! ¡Empecemos!
+99310f88	¡Como quieras!
+1cfdf1ed	Je, je, je... No está mal. Tú eres el más rápido.
+98d94af7	Eso parece...
+9470e1a8	¡Pero en fuerza gano yo!
+85c806d5	¡Goku! ¡Prepárate!
+b6d67755	¡Espera! ¡Déjame recuperar el aliento!
+7bf6da2e	¡No puedes escapar, Goku! ¡¡Muere!!
+efd429e6	¡¡Eres muy bueno, Nuova Shenron!!
+c1c59c59	¡Bien! Un buen rival.
+3cce0e8b	¡Ahora empieza la verdadera batalla!
+63b2b0e0	¡Ja! ¡Los débiles son débiles, por muchos que seáis!
+a1cb8995	Siento la espera, Kakarot.
+f3037ddd	Vamos allá, Vegeta.
+5815218b	¡Guau! ¡Su poder es increíble!
+05a5560c	¡Es como si todo el planeta temblara de miedo...!
+0894b941	¡Juajaja! ¿Podréis superarme...?
+157924db	Je, je. Alguien como tú... ¡Ridículo!
+75782523	Je. Al final no eres tan débil...
+bc613112	¿Qué pasa? ¿¡Ya has acabado!?
+81c90c79	¡¡A ver si puedes con esto... con un Super Saiyan 4!!
+a417ee05	Je. Duro, como esperaba.
+a472c2b7	Ajá... Este se atreve a desafiarme...
+faaf9315	¿¡No basta con el Super Saiyan 4!? ¡Maldición!
+49c698a2	¿¡Qué pasa!? ¿No iba a empezar la verdadera batalla?
+834fe27a	Je, je, je... Al final no erais nada especial...
+fea898be	Je. Parece que puedo hacerme aún más fuerte...
+2d78fd01	¡Vegeta! ¡Ocupa mi lugar!
+0c1481da	Kakarot... Ya deberías saberlo:
+321cdf6c	¿Q-qué...?
+1c5fdf72	no tenemos ninguna posibilidad de ganar.
+d766fdb3	Sí, lo sé. Pero ¿¡qué más podemos hacer!?
+8225fba7	Tenemos que usar la Fusión, Kakarot.
+ed21cb1e	¡He dicho que tenemos que usar la Fusión! ¡Rápido!
+bc848565	¡Vaya! ¡Papá y Vegeta han hecho la Fusión!
+294ebfed	¿Quéee?
+8d4381c7	¡Oye, Truuunks! ¿Qué es la Fusión?
+a3287b8c	¿La Fusión? Ya veo...
+99a1256e	¡Quiero saber qué es la Fusión! ¡Venga! ¡Dímelo!
+a73d2b23	¡No te desconcentres! ¡Estate atento!
+4a5ce757	Levántate... ¡Levántate, maldita sea! ¡Aún no se ha acabado!
+05eb4c77	¿¡Qué pasa!? ¿¡No serás tan débil!?
+ca2882aa	¡Eso es! ¡Sí! ¡A por él!
+a4ca08ed	Ay, ay... ¡Ese trama algo!
+943a0d24	¡Sigue peleando! ¡Por favor!
+9a6c015b	¿¡Qué pasa!? ¡Levántate! ¡Levántate!
+7cb2e8d9	¡Qué pasa, Kakarot! ¡La Fusión es la única opción! ¡Rápido!
+ad0756c0	Je, je, je...
+3b0c203d	¿¡Qué te hace tanta gracia!?
+a1d9e6c6	Nada, nada... Es que... estoy contento.
+28a86234	Es la primera vez que eres tú quien propone que nos fusionemos.
+34fb52d2	Cállate.
+e51691e8	Va a ser increíble, Vegeta.
+f8bf9cb4	¡Fusión!
+d5f47ae0	¿Quién anda ahí? ¿Quién eres?
+d47e1d27	No soy Goku ni Vegeta. ¡Soy quien te va a vencer!
+bfb30925	¡Guau! ¡Mi abuelo y el papá de Trunks son una sola persona!
+f23eec52	¡Lo han conseguido! ¡Ahora son fortísimos!
+99d3cf4e	¡Claro! ¡Tiene el poder de Goku y el de Vegeta!
+8a5890db	¡Muy bien! ¡Vamos! ¡A por él! ¡Sí!
+0f98b793	N-no... No es posible... ¿Cómo voy a...? ¿Cómo voy a...?
+f15ca21d	¡¡Imposible!!
+4906ffcd	¿¡Es que eres tonto!?
+4a860935	A ver si me sigues, tortuga.
+4e4082d5	¿¡Tortuga!?
+bdf35821	¡No te lo creas tanto solo por tener algo más de poder!
+5c55ac8f	Je, je, je... ¡Te pillé!
+e24f4af5	¿Q... Qué...?
+4695e8d5	Sí, ha funcionado. Qué a gusto me he quedado.
+68697588	Grrrrgh... ¡¡Basta!!
+9be65be4	¿De verdad no sabes hacer más? Te creía fuerte.
+a35310f7	¡Graaah! ¡Malditooo! ¡Te burlas de mí!
+67e8b069	¡Me basta un dedo para acabar contigo!
+5d32ff6e	¡No... no perderé!
+b38f8897	Creo que es hora de acabar, Shenron.
+278fb48a	¡Es hora de rematarte!
+a29a060d	¡Muy bien, así se hace! ¡No pares!
+79c6682c	Eh... Espera, esto puede ir mal... ¡Maldición!
+4feb6928	¡No libro batallas insignificantes!
+b47bb730	Uy... Quizá me he emocionado demasiado...
+e5778611	¡Venga, date prisa y acaba con él!
+d68213a5	Urgh...
+bcaca27a	No iba a perder de ninguna manera... ¿A que no?
+8bd0addb	¿¡Así que sigues vivo...!?
+fe0ec248	Je, je, je... ¡No moriré hasta vencerte!
+1698f0fb	¡Esta Genkidama es la última esperanza de toda la Tierra!
+a885ef7e	¡No! ¡No puede ser! ¡Estabas muerto!
+e376da30	¡Ja, ja, ja, ja...!
+db613751	¡Je! Al final no eres para tanto. ¡Ja, ja!
+71e4331f	¡Contempla el poder del dragón maligno definitivo!
+5a3b1ca3	¿Qué te parece este poder aplastante?
+dfc05646	Me sorprende que hayas aguantado tanto.
+c305e6d5	¡Imposible! No puede ser...
+1e1be912	Haz que me divierta más.
+fd0500d4	Aah... Qué vergüenza... ¡Eres lo peor!
+3da7fd6e	¡¡Aaaaah...!!
+089f419f	¡Con el mundo lleno de energía negativa, seré el amo de la Tierra!
+5a5af410	Oye, ¿Kaio? ¿Me oyes?
+b6b75b59	¡Claro que sí, Goku! Listo para acabar con la Genkidama, ¿eh?
+87be35f0	¡Parece que no basta!
+bc9e4155	¡No creo que pueda vencerlo! Ya tengo todo lo que puede dar la Tierra...
+a14bae77	¡Necesito reunir energía de todo el universo!
+57a2c7a7	¿¡De todo el universo!? ¡Es una idea genial!
+3631efcb	¡Por favor, Kaio! ¡Rápido! ¡Es la única forma!
+a6d61a30	¡Vale! ¡Yo me encargo!
+dab27d9f	¡Eeh! ¡Kaios del Este, del Sur y del Oeste! ¡Escuchad!
+458ab664	¡El caso es que necesitamos vuestra ayuda!
+7ce95299	¡Seres del universo! ¡Dadme un poco de vuestro poder!
+b7f3b378	¡Desead que suba hasta el cielo!
+8e8dc192	¡Gracias, Kaio! ¡Gracias a todos!
+81d2133c	¿¡Qué... eres...!?
+740f0bc9	¡¡Es como un... superhéroe!!
+d5e80658	¡Vale!
+0ed735ad	E-e-espera... ¡No! B-basta...
+4794af77	¡¡Yaaaaaah!!
+7b9f0032	Mi madre, mi hermano y la gente de mi aldea...
+b06ffd74	¡No voy a perder!
+f3f0d154	¡Quedan dos combates! ¡Va a empezar el sexto!
+db87a6b5	¡Nam contra Goku!
+6598843c	¡Ya casi estamos en la final! ¿¡Quién ganará los 500 000 zenis!?
+35bb7647	¡Y ahora empieza el combate número seis!
+0879b26b	¡Si ganas, pagas tú la cena!
+ded1cdd7	¡I-i-increíble! ¡Qué intercambio de golpes!
+738c2962	¡Ah, increíble!
+2fdb2310	¡Ah! ¡N-nooo!
+982ef269	Es... ¡inútil! ¡No puedo hacer nada!
+0df1f62f	¡Parece que es mi oportunidad!
+a90061fa	¡Por favor, muchacho! ¡Necesito ganar! ¡Mi aldea cuenta conmigo...!
+1d11099f	¡E-esto no pinta bien...!
+b19a6a72	¡Goku está en apuros!
+08220737	¡No puedo perder, por el bien de mi aldea!
+7f1bcb36	Lo siento... Ha sido por mi aldea...
+737cb506	Eres bueno... ¡Pero!
+43e6cb19	Uh... Aún no...
+4cf44217	¡Lo siento, pero ya está decidido!
+8c133d48	¡Cuidado! ¿¡Pasa algo raro!?
+bb2311a8	¡Aún puedes seguir peleando!
+5aa6ad7d	¡Lo siento, permíteme acabar aquí con esto!
+d1df7a14	Vaya, vaya... ¡Esto me emociona de verdad!
+651956ed	¿¡Ugh, eso es todo!?
+6eeba779	¡Vale! ¡Puedo hacerlo!
+bbe499b2	¡Namu Amida Butsu!
+671b07ef	...ugh...
+f8065196	Muchacho, me has vencido. Enhorabuena. Has peleado bien.
+9fa4bc0b	¡Vale, gracias!
+864b6b20	¡Ha ganado! ¡Goku gana el combate! ¡Nam se ha salido del ring!
+e4cd488d	¡Qué batalla tan increíble! ¡Goku pasa a la final!
+e97ef36a	Cuente, por favor.
+af369f0d	¡Eh...! ¡Sí! U-uno... Dos...
+c3db5e1a	S-se ha desmayado de verdad...
+4a1f951f	Mmm... No creo que se levante de esa...
+db8a6491	G... G... Goku...
+b853a5e0	No puedo quitar la vida, pero esto te hará dormir diez días...
+dfadd215	Cinco... Seis...
+59777883	Siete... Ocho...
+eb714169	Nueve...
+271d7816	...Di...
+20e6b614	¡Se ha levantado!
+267ccfc6	¡E-e-es asombroso...!
+bacba902	¿Cómo... es... posible...?
+bc20541f	¡Asombroso! ¡Es asombroso! ¡No me lo creo!
+d4f32d00	¡Ese Goku es increíble! ¡Nam se ha quedado de piedra!
+d02e3f63	N... no me lo creo... Nadie se levanta después de eso...
+3f1dabe2	Debió de esquivarlo en parte... ¡Sí! ¡Tiene que ser eso!
+4a03a8fa	¡El próximo golpe decidirá el combate!
+d075fa90	El ganador es... ¡Nam!
+3577c9ea	Perdóname, muchacho... Era por mi aldea.
+033b1ed5	Que la paz sea contigo.
+09604637	Sé bueno y dame las Esferas del Dragón... ¿O quieres morir?
+aefbfbd9	¡No te daré mi Esfera del Dragón! ¡Y no perderé contra ti!
+dd77d673	¡Te venceré con mis propias manos!
+99dbe78c	¡Soy el mejor asesino del mundo! ¿¡Crees que puedes vencerme así!?
+3a17526e	¡Sí! Con un malo como tú tengo que usar mis manos, ¿sabes?
+c7a0148a	¡Gah! ¡Pequeño necio! Olvidas cuál es tu sitio.
+74fc5fd6	¡Lo que sea! ¡Sigamos peleando!
+a2856c15	Goku... Eres... increíble...
+ce2915a9	¡Tú puedes, Goku!
+1ddef03c	¡M... maldito!
+f3645cf3	¡N-noo! ¡Fui un necio por contenerme con este niño...!
+dc0af71f	¡Cuidado, Goku!
+c841b811	¡¡Ayyyy!!
+f54a3ff9	¡Bien!
+8675ad69	¡Tú...!
+77cf33b6	¡Voy a vengar al padre de Upa!
+2e504a6e	¡Ja, ja, ja! ¡Por fin ha muerto!
+a0e76ccd	¡Ahora conoces el terror de un asesino profesional! ¡Demasiado tarde!
+33203dcc	¿Qué...? ¡No tienes nada que ver con el de hace 3 días!
+a3bdb7e7	¡Bla, bla, bla! ¡Peleemos ya!
+8296a2e7	No escondía nada. ¡Es que he subido hasta lo alto de la torre!
+133196bd	¿Así que entrenaste en lo alto de la torre...? Pero si solo tenías tres días...
+d4a80101	La Torre de Karin, ¡no puede ser!
+3c200b6d	No me digas que te entrenó el propio Karin...
+3c6f38e6	¡Sí! ¿Cómo lo sabes?
+fae796e0	¿Qué...? Karin, el genio de las artes marciales, en un sitio así...
+31d0d208	Creía que era solo un viejo rumor, pero parece que es verdad...
+7853e799	¡Interesante! Bueno, ¡de todas formas me vendrá bien algo de ejercicio!
+7d3d1813	Je, je, je... Es hora de que veas mi verdadero poder.
+0e864f30	¡Mocoso insolente...! ¡Ahora verás lo que sé hacer!
+afa5be93	¡Ríndete antes de que te arrepientas!
+e3cb53cd	Eres bastante bueno. Eso me ha dolido un poquito.
+efe34b23	¡E-es un monstruo...!
+16f1e723	¡He leído tus movimientos! ¡Ahora me toca a mí!
+b67a39fa	¡N-no te lo creas tanto!
+dff09640	¡Lo siento! ¡He hecho algo horrible! ¡Perdóname!
+114da8c3	¡Por favor, te lo ruego! ¡A partir de ahora seré bueno!
+56306d65	¡¡Por favor!! ¡¡Perdóname!!
+15d34275	B-bueno... si te pones así... ¿Qué... hago...?
+49a417fe	¡Buajajajaja! ¡Has picado!
+0b910d41	¡Adiós! ¡¡Muere!!
+4a5c12c2	¡¡Sííí!!
+d34b041d	¡Yujuuu!
+6176cf1f	¡Vale! ¡Upa, espera un poco!
+ccbcd9cd	¡Conseguiré todas las Esferas del Dragón y pediremos que vuelva tu papá!
+b27d7154	¡Bah! ¡Por fin ha muerto!
+b8b10ef1	¡Seguiré hasta vencerte!
+a6a12ae9	Necio. ¿No sabes con quién te enfrentas?
+29e7a0d9	T... tú... Q-qué... No deberías tener...
+0511baf2	Prepárate. Ahora me toca atacar a mí.
+4924c1a9	¿Atacar? ¿Vas a atacar al Rey Piccolo?
+27c8500c	¡No te lo creas tanto, mocoso! ¡No sabes nada de mi poder!
+0cfae9cd	Me has quitado muchas cosas importantes...
+6e0bd050	Nunca te perdonaré...
+208d619f	¡I... imperdonable...!
+535c79bc	Ahora sí que la has hecho buena. Has herido mi orgullo...
+da0e3ebb	Esta batalla no acabará hasta que uno de los dos no pueda moverse...
+c0d98b7d	Y naturalmente, ¡serás tú...!
+340236cf	¡Yujujuu!
+872d0112	¡Bleeeeh!
+3961fea5	Ugh... Urrrgh...
+94678054	Je, je, je. Parece que al final te estás debilitando.
+31423c63	N-no... Imposible... Esto no debería ser así...
+882a5e19	Ningún humano debería poder resistir el poder del Rey Piccolo...
+26414a65	Je, je, je... Bueno, tengo cola, así que no debo de ser humano...
+43679f82	Esto está a punto de acabar. Uno de los dos va a morir...
+44f174bc	¡Necios! ¡Ahora la oscuridad reinará sobre este patético mundo!
+2d9f0a1b	¡¡Muereeeee!!
+9bb916a7	¡Voy a ponerlo todo en un solo puñetazo!
+56de4992	¡Te lo devuelvo!
+17e22870	¡¡Atraviésalo!!
+e38bb1ae	¡Muy bien! ¡Voy a darlo todo!
+77afabcc	¡Ja, ja, ja, ja, ja! ¡Estás indefenso! ¡Patético!
+bcf7b8d5	¡Por fin se acabó! ¡El Rey Piccolo ha triunfado!
+e6c92b60	Pues venga. Quiero ver tu verdadero poder.
+412e9dc6	Bien hecho. Muy bien hecho.
+c340ea15	Si peleo con todo mi poder se acortará mi vida...
+ece77d4c	No quería usarlo, pero parece que es la única forma... Je, je, je...
+24c1455f	Haaaaaaaaaa...
+3c7d6515	¡...Haa! Espero que estés listo.
+35aef230	Más vale que lo estés tú. Voy a por ti.
+73898a98	¿Hasta ahí llega tu poder? Ya basta de tonterías...
+cbd3ec9b	¿He... ganado...? ¡¡He ganado!!
+996e5246	¿Q-qué ha pasado...? Soy el Rey Piccolo...
+156bdafa	Je... Je, je, je... Tengo... que felicitarte...
+67799c2f	¡Pero no creas que es la última vez que ves a los míos...!
+220459ff	¡Grr...! ¡¡Haaaah!!
+055c16ac	Hijo mío... comprenderás mi ira y serás la nueva raíz de todo mal.
+058292d4	¡Eh!
+1e92fdc5	¿¡A-aún estás vivo!?
+f3f64638	Je, je, je. El Rey Demonio ha muerto, y pronto lo hará ese mocoso...
+2003b689	Cuando no esté ese niño, el mundo será mío.
+bb9903c4	Maldición... Si no estuviera tan agotado le ganaría fácilmente...
+b65c2413	¡Aléjate de mi prometido!
+8a313c6d	¿¡Chi... Chi-Chi!?
+130fde35	¿¡Qué!? Otra mocosa.
+0d2a90ec	¡Yo me encargo de ti!
+8808a7cc	Ven a intentarlo, niña. Pero no seré blando contigo. Je, je, je.
+d4b47f44	¡Soy la hija del Rey Ox!
+cf0ea538	¡No voy a perder contra este tipo raro con pinta de lagarto!
+36b925fd	¡Chi-Chi! ¡Ten cuidado!
+5a6d49d1	¿¡Quién es!? ¡Esta niña es un monstruo!
+cc70f0b0	¡Eres débil! ¡Débil!
+a11b665b	¡Gracias! ¡Mi revista dice que un hombre tiene que pelear para proteger a la mujer que ama!
+f12639ef	¡Bah! ¡Te voy a mandar a volar!
+9cbf3a89	¡Mira eso! ¡No me subestimes porque sea una chica!
+89365d7f	¡No lo haces mal! ¡Pero no tan bien como yo...!
+c1a95182	¿¡Has visto!? ¡Ni siquiera vales la pena!
+27181e5c	Si esto sigue así, vas a perder...
+5624140a	¡Muy bieeen! ¡Eso es!
+e081f6d1	¡No bajes la guardia! ¡Fíjate bien en tu rival!
+c79657f5	¡Ajá! ¡Bien! ¡Lo haces bien!
+dfc8c26c	¡Aaah! ¿¡Qué haces!?
+b81de791	Uhhrg... ¡Así no, eh!
+7cd6f6a5	¡Gah! ¡Ha tardado demasiado!
+2b598d15	¡Tranquilo! ¡Yo puedo con ese lagarto!
+e0353167	Eres fuerte.
+15820f8e	¿Es que no te acuerdas? Voy a ser tu mujer.
+057c65c1	¡Ja, ja, ja, ja! ¡Por fin te tengo!
+98bce181	¡Eh, tú! ¡Devuélveme mis Esferas del Dragón!
+97d74f4e	Ja, ja... Ahora son mías.
+ea9fcdee	¡Necesito que mueras!
+50415c2c	¡Aah! ¿¡Q-qué!?
+c1ec4adc	¡Ja, ja! ¡Eso parece divertido!
+a4d1dff0	¡Ji, ji, ji! ¿Qué haces?
+31508640	¡Ja, ja, ja! ¡Lo he hecho!
+2b3a401a	¡Arale! ¡Hazle tus mejores llaves de lucha libre!
+766d62c8	¡Vale! ¡Yujujuuu!
+a0dacbaf	¡¡Yujuuuuu!!
+d6f1b366	¡Quieto! ¡Ja! ¡Ja! ¡Ja! ¡Ja!
+86aae54f	¡Que te pillo!
+fe2fa755	¡Ja, ja! ¡Ha salido volando!
+b58f45e0	¿Oh? ¿Ya se ha acabado?
+edc01b3f	¡Qué divertido! ¡Qué divertido!
+33abdf34	Ojó, eres fuerte, ¿eh...?
+c9e0d8a7	¡Uuh!
+100aced6	¡Oh! ¿Qué pasa?
+792cc026	¡Ojó! ¡Qué emoción!
+56325b8f	¡Ja, ja! ¡He ganado!
+db4dffea	¡Vaya! ¡Eres increíble...!
+48228e89	¡Je, je, je!
+a03ebf40	¡Los Gachan también son muy fuertes!
+85a5f2b8	¡Todos mis amigos son muy fuertes!
+6f64c9aa	Hay mucha gente más fuerte que yo... ¡Tengo que entrenar más!
+24270aae	¡Ohhh! ¡Ese radar que tienes en la mano parece muy útil!
+7f36ff65	¡¡Eh!! ¡Devuélveme mi radar!
+cbe4a9cb	Oye, eso es de ese niño, ¿no?
+25ca9701	Nada de tonterías si quieres vivir.
+42d978bb	¡Ah! ¡Es verdad! ¡Casi se me olvida algo importante!
+4df13e3f	¿Eh? ¿Quién eres?
+d7e6460b	¡Hola! ¡Soy Arale! ¡Goku, juguemos a la lucha libre!
+c6bac85d	¿¡Qué...!? ¡E-espera un momento!
+ad5af1a5	¡Yujujuuu! ¡A luchar con Goku!
+6752bc77	¿¡P-pero tú eres una chica, ¿no!?
+98473d96	¡Se nota con solo mirarte!
+1ef9461b	¡Yujuuuu!
+f7c63957	¡Para, Arale! ¡No peleo con chicas!
+2139cab2	¡Ja, ja, ja, ja!
+fbb5914f	Gurgh... Ayyy... Tendré que hacer algo, ¿no?
+204665ea	Si me contengo no puedo ganarle...
+5a3342b3	V-vaya... Es fuerte... ¡Si no peleo en serio me hará daño!
+42e91311	¡Ja, ja! ¡Qué malo eres, Goku!
+d3d5c234	¡Yujujuuu! ¡Más llaves de lucha libre!
+59b42a45	¡Goku! ¡Juguemos más!
+f317c8e2	Grrgh... Arale...
+d55db223	¡Venga! ¡Venga ya!
+2db35c9d	¡Yujuuu! ¡Toma esto!
+c1b15413	Vayaaa... Eres fuerte.
+d80706e7	¡Ja, ja! ¡Eres débil!
+1b086298	Uuuh... Tengo... sueño...
+cdaf57b3	¿Ya se ha acabado? Qué aburrido.
+d8351500	¡Juguemos más! ¡Ja, ja, ja!
+1d64aab2	¡¡B-basta!!
+807afd3f	¡Yujujuu! ¡Juguemos más a la lucha libre!
+138d71f1	Uf... Parece que se ha acabado... Qué cansado estoy...
+c27a04f8	¿P-perdón...? ¿¡Estás bien, Arale!?
+d8bf1b18	Des... truir... Destruir... Destruir... ¡¡Destruir!!
+a565492e	Huele... a quemado...
+9a269ccd	¡Destruir! ¡Destruir! ¡Destruir! ¡Destruir!
+5f089f90	¡Un momento! Es una máquina... ¿¡un robot!? ¡Esta Arale es falsa!
+a3588e82	A... mo... Dominar... el... mun... do...
+a0c9b516	Vale... entonces... si solo es un robot...
+cd0a90ff	¡puedo darlo todo!
+b6c036e8	¡Ya no me contendré! ¡Falsa tonta!
+446d5f53	Yujujuu... Misión cumplida... Misión cumplida... Yujujuu...
+1160a0b1	¡Ncha! ¡Soy Arale Norimaki!
+77ec9a90	Anda. ¿Quién eres?
+d5228cd7	¿Quién es esa?
+9e24836d	¿¡Hay otra Arale!?
+03ea5d35	Mmm... No sé cuál es cuál...
+43df61dd	La otra Arale también es muy fuerte...
+78b2a858	Esa Arale la está presionando...
+964b8d5d	Esta Arale es muy buena...
+55f8bb59	¡Oye, Goku! ¡Ahora juguemos a la lucha libre!
+e15601aa	¿¡Quéeee!? ¡E-espera un momento!
+09466449	Uaho... Qué aburrido...
+b7c0be8b	Aun así, para ser una chica eres muy fuerte, Arale...
+cb8fff3e	No tienes nada de energía, pero eres muy fuerte...
+b4dfcef7	Quizá cuando el abuelo dijo que hay que ser bueno con las chicas...
+87254aee	¿...quería decir que son tan fuertes que no hay que enfadarlas...?
+7ae7111a	...Bueno, da igual. No lo entiendo muy bien... ¡Ja, ja!
+9d33ebcc	Hoyoyo... He ganado... ¿Ya está?
+ac86ce23	¿Q-quizá me he pasado...? Perdón, abuelo... Soy horrible...
+692e76bd	Mi objetivo es Goku... ¡No interfieras...!
+0344e4e5	¡No dejaré que nadie haga daño a Goku!
+a4245e08	¡Octavio, aléjate! ¡Es demasiado fuerte para ti!
+6aa00a2b	8 por 2 son 16... Será más fuerte que yo... ¡Pero tengo que proteger a Goku!
+5bf3b5a1	Qué... Ya veo. Tú también eres un androide.
+06c139dc	¡Soy Octavio! ¡Goku es mi amigo!
+00d5eb81	...Entonces no tengo elección. Terminaré tus funciones.
+55112387	¡A por él, Octavio! ¡No te contengas!
+9ea8f0c5	¡Vaya! ¡Qué poder!
+5f1225ce	¡Mala cosa! ¡Sal de ahí, Octavio!
+0d0aeddd	¡Lo haces genial, Octavio! ¡Sigue así!
+70627271	¿¡Q-qué intenta hacer!?
+275137d0	¿N-no lo está dando todo?
+7ed09e8e	¡Lo haces genial, Octavio! ¡Ahí!
+57aa18ce	¡Vale! ¡Vamos!
+8334726a	¡¡Raaaaaaah!!
+97524953	¿¡Qué pasa, 8!? ¡Enséñame lo que sabes hacer!
+a0f4c28c	Mi objetivo es Goku... no tú.
+eaba5776	Los obstáculos serán eliminados.
+c408a647	¿Se acabó...?
+85a81c32	Limitador desactivado... ¡Exterminio rápido!
+74006775	No está mal...
+1288e3ac	Uh... Puede que esto sea algo desagradable...
+671fb3f5	Goku, te mataré...
+b2a6d9e8	¡Octavio! ¡Ahora sigo yo!
+428ef4d0	Odio pelear... ¡Pero no dejaré que nadie haga daño a mi amigo!
+8b14d7bd	¡Gracias, Octavio! ¡Yo siento lo mismo!
+05c01950	¡¡Basta!! ¡Pelea conmigo!
+9f98b301	¡Goku! ¡Ten cuidado! ¡Es un androide como yo!
+96ac826a	¡Oh! ¡Ya entiendo! ¡Debe de ser muy fuerte!
+c74427f9	Me enviaron atrás en el tiempo para eliminarte.
+d2daa9e4	No lo entiendo muy bien, pero... ¡no perderé!
+5fe1169e	...Ya veo. Siempre has sido así...
+e316bbc0	¿Sabe cosas de mí?
+d395d9c9	¡Es como si adivinara mis movimientos!
+7f38ac9a	Abandona esta resistencia inútil...
+59ce27e1	He analizado todos tus datos de combate.
+f17bcd82	Je, je. No sé si puedo ganar, ¡pero me muero de ganas de pelear!
+a2d1a896	¡Basta! ¡No quiero destruirte!
+cbf24c35	¡Goku! ¡Concéntrate!
+9aee29a7	¡N-no! ¡Goku!
+eaca19ac	E-es inútil... Goku, ¡huye!
+f818cdff	¡Lo haces genial, Goku! ¡Sigue así!
+5113c370	¡Esa es mi mejor técnica! ¿¡Qué te parece!?
+9b55b4cd	¡Ahora voy con todo! ¿Podrás conmigo?
+211d72d4	Agh... ¿¡Qué es este poder...!?
+30809e0b	Es inútil, Goku...
+02216c86	¡Tendrás que hacerlo mejor!
+b2f4df18	¡Tengo algo especial para ti!
+db5a4551	¡Me las vas a pagar!
+6d41212a	¿Qué le pasa? ¿¡Por qué no puedo leerlo!?
+a7d536f9	Es hora de acabar con esto, Goku...
+c211d089	Objetivo confirmado, activo...
+9af7aba8	Impacto en el objetivo, confirmado...
+930c45a0	Goku, te venceré.
+69deb049	¡Eh! ¡Goku!
+cece82fe	Goku... Goku... Gok...
+7a37ba1e	¡Ahora me toca a mí! ¡Atrás, Goku!
+29fd004c	Octavio... Lo siento...
+fb612b18	Creo que ya lo entiendo... No pareces mala persona.
+4a9c5b6f	Soy un androide enviado a esta época con un propósito concreto.
+e3468440	...¡Entonces tengo que proteger a mi amigo Goku!
+c85e609b	¿Qué pasa...? ¿Por qué no puedo usar mi verdadero poder...?
+395df0d2	No detecto anomalías en mis funciones...
+3ba3138e	¿Está el problema en mis circuitos de pensamiento...?
+25983636	¡Octavio, concéntrate!
+f4619d89	¡Yujuuu! ¡Lo haces genial!
+6dad268f	¿¡No puedo usar todo mi poder!?
+9de44ca2	¡Protegeré a Goku!
+3858d12c	16, no eres mala persona... Lo noto...
+448ed04f	Me siento... raro. ¿Qué es esto?
+50a32049	Muy bien. ¡Muéstrame el poder que nace de proteger a los demás!
+ab082985	¡Déjalo, por favor! ¡No tienes ninguna posibilidad!
+033dc273	...Goku... Amigo... Grr... ¿Qué... es... Goku...?
+3dd6524a	...Ya veo. ¿El Dr. Gero conocía el poder de un corazón de verdad...?
+493a20b1	Cuando Goku destruyó el Ejército Red Ribbon,
+d9e508fc	el Dr. Gero se dedicó a crear nuevos androides capaces de matarlo.
+9adeedbc	A base de probar y equivocarse descubrió algo...
+c35fc315	La avanzada ciencia del Dr. Gero, y el corazón humano de Goku...
+40538349	Al unirse los dos nació el androide definitivo...
+4ced3ec4	Pero el corazón humano no es tan sencillo como creía el Dr. Gero...
+a65ac0d4	Sus androides, hechos de la nada, tenían corazones humanos inestables...
+0f9ccc98	Quizá uno de esos fracasos... fui yo...
+2a0dca91	Pero no importa si me consideraba un fracaso o no.
+1ecdcdad	Yo... solo debo cumplir el único objetivo que me dieron... Matar a Goku.
+2eeed210	Goku es... poco corriente...
+a708d346	Soy una máquina...
+203c2c68	Incapaz de prever al rival...
+b0c640ac	No puedo... analizar a Goku...
+34eb4868	Sin anomalías... Continúo la misión.
+0ad7ff1a	Calculando recuperación...
+26adabfd	¿E-esto es lo que pasa cuando Octavio lo da todo...?
+67ae4262	¡No dejaré que hagas daño a mi amigo!
+5c106998	Daños en la cabeza... Imposible reparar... No puedo seguir en combate...
+1df08577	Misión fallida... Transmitiendo datos de combate...
+da5e0e3d	¡Lo has conseguido, Goku! ¿¡Estás bien!?
+acddf58f	S-sí. Estoy bien...
+8d60d1d8	Pero... ¿y él?
+564e8d6f	¿Eh...? P-pero... Si intentaba...
+464dbd53	Octavio, ¿no es genial que haya alguien tan fuerte?
+35832982	Tengo que entrenar más para poder ganarle yo solo la próxima vez...
+e4f0d17a	Y además, no parece tan mala persona...
+10a93d8a	Goku... ¡Eres increíble!
+89595f97	G-Goku... Si funciono, estoy programado para matarte...
+acd43efe	Es el propósito de mi existencia...
+ac1e8c38	Je, je... ¡Lo sé! ¡Pero yo te venceré!
+114dff88	Haz lo que quieras.
+b4a70f5f	Soy una máquina, no una persona. Pero en el mundo hay... misterios.
+a37f7358	...Ya veo... ¿Es esto... mi corazón...?
+2f0d70c4	...Tengo... ganas de... volver a ver... a Goku... pero...
+d8ed7dca	Cómo te atreves... Cómo te atreves... Es mi amigo...
+6df02e46	Qué ocurre... El poder de 8 sube a niveles anormales...
+e3afe606	¡Cómo te atreves a hacer daño a Goku!
+7b788bbe	No está en mis datos. ¿¡Qué es este poder tan extraño...!?
+45ad27f6	Nunca te perdonaré... nunca... Lo pagarás... ¡¡Lo pagaráaas!!
+06c1bc35	¡¡Graaah!! ¡Lo pagarás! ¡Voy a pulverizarte!
+621cff3a	¿Cómo es posible...? 8 se creó de la nada... ¿¡Cómo!?
+b3dec38d	Su ira le da mucho más poder de lo normal...
+676d4b7e	¿¡Es este el poder de un corazón humano...!?
+f9aa7903	¡Vas a pagar por lo que has hecho...!
+36939b46	Anomalía... ¿¡El poder supera los datos disponibles!?
+ceeceffb	Nivel de combate en aumento...
+7716f7c5	I-increíble... ¿¡Esto es lo que pasa cuando usa todo su poder!?
+0d3c9299	¿Así que los androides también tienen corazón...?
+b2091577	He liberado todo mi poder... Este es el fin.
+7df82b60	¡Voy a mandarte a volar!
+02260f09	Misión cumplida... Secuencia de autodestrucción activada...
+030b562d	¡Buajaja! ¡Los Saiyans dominaremos el universo!
+4a9e21cf	Maldición... ¿¡Atacan ahora que no están las tropas de Freezer!?
+5c998724	Grrr... ¡Tengo que avisar como sea al gran Freezer!
+e1fe6c30	¡A este paso matarán hasta a Freezer!
+40dbdb7f	No te preocupes. ¡¡Para ti se ha acabado!!
+2dd90b03	¡V-Vegeta! ¿¡De verdad piensas enfrentarte al gran Freezer!?
+c9b543fd	¡E-espera! ¡U-un momento!
+22da5b20	¡M-maldición! E-espera...
+01f1c93c	¿¡De verdad creías que caería en eso!? ¡Patético!
+349c7b49	¡Ah! ¡E-espera!
+0157b829	¡Déjame vivir, por favor!
+a164d621	Vegeta, vas a pagar por amenazarme.
+b00a8df4	¡Necios! ¡No pienso morir aquí!
+b89292bc	¡Adiós, idiotas!
+fda88dac	¡Alto!
+110f7fa7	Uf, da igual. Tenemos cosas más importantes que hacer.
+3fe6091d	Hay que destruir la base antes de que vuelva Ginyu...
+3c77eb7b	¡Escuchad! ¡No queda mucho tiempo!
+f0a9901e	¡Matadlos a todos y tomad el control del Planeta Freezer!
+edcc0793	¡Parece que la basura Saiyan se ha vuelto un poco engreída!
+06d9c3c8	¡D-Dodoria! ¿¡Todavía estás aquí!?
+8a417f17	¡Queríais pasaros de listos mientras no estaban las tropas de Freezer!
+e45218c6	¡Lástima que vayáis a morir en mis manos!
+94156f9c	¡Je, je, je! ¡Te torturaré con toda la calma!
+dd189f23	Solo acabo de empezar... ¡Je, je, je!
+60a62914	¡M-maldito insolente...!
+f764fbe9	¡Buajajaja! ¡Eso es! ¡¡No pares!!
+22112d97	¿¡Qué crees que haces!?
+013d1a41	¡Guajajaja! No hay escapatoria... ¡Guajejeje!
+93b665f3	¡Déjame enseñarte mi verdadera fuerza!
+af9544c6	¡Ah! ¡Adivina todo lo que haces!
+5bee2279	¡Ja, ja, ja, ja! ¡Se acerca el fin!
+8b9433d2	¡Escuchad! ¡Matad a todos los Saiyans! ¡Que no escape ni uno!
+7fbb574f	Rayos... El equipo de Bardock se ha separado...
+624c149d	¿Qué es esto? Creía haber visto a Vegeta, pero es solo una mona...
+8e91512c	¿¡Z-Zarbon!?
+b838c5df	Bueno, no importa. Si no quieres morir, dime dónde está Vegeta...
+76c33224	¡Aunque lo supiera no te lo diría!
+e6785098	Bah. Al final solo sois unos monos salvajes. Vuestra falta de refinamiento es lamentable.
+8897b5f2	Je, je, je... Antes de ocuparme de Vegeta...
+e6e1a0a0	¡es hora de castigar a una mona maleducada!
+73fcf609	Esto no pinta bien. Zarbon es la mano derecha de Freezer...
+c491fa6a	¿Hasta cuándo piensas tenerme esperando...?
+c96bffe2	¿Qué pasa, señorita mona? ¿¡Te encuentras mal!?
+909b6af4	¡Nunca subestimes a una mujer Saiyan!
+c10f0b0f	Je. Qué descuido...
+e5b48416	¡Vaya, sabes defenderte!
+9c8aac18	No... ¡sigue peleando!
+539bf711	¡Es casi jaque mate! Qué lástima.
+ff3a376f	Llevaré a una necia a su muerte...
+43041510	Oh, ha sido demasiado fácil...
+b00a7048	¡No está nada mal!
+22a35db3	Ajá, no eres más que morralla...
+8bd6717f	Je, je, je... ¡Aún no se ha acabado! ¡No hasta que llores de dolor!
+b448c5d9	¡Ya basta!
+9aa2dd09	¡B-Bardock!
+0e880661	No deberías necesitar mi ayuda.
+03fdc980	L-lo siento...
+ebadcf87	Vaya, vaya. Otro Saiyan grosero. Y justo cuando iba a divertirme...
+52f6eb27	¡Cállate! ¡Ahora peleas conmigo!
+bc008f83	¡Acaba con él! ¡Tú puedes!
+a036106b	¡Mujer vulgar! ¡Tú serás la siguiente, y lo haré despacio!
+f703df5d	¡No apartes la vista! ¡Peleas conmigo!
+507858b0	¡No te pases de listo!
+196e240b	Uoh... ¡Imposible!
+b5b21c1d	¡Ja! ¡Se acabó!
+0881dd70	¡Levántate! ¿¡Quieres morir aquí!?
+1a60833e	¡Patético! ¿¡No tienes ambición!?
+44a8fdd1	¡Si sigues así estás acabado!
+6cb41ed7	¡No está mal para ser un Saiyan!
+bb254df3	Bah. Todavía no voy en serio.
+9f99a01c	Je, je, je... Entonces es hora de que conozcas el verdadero miedo.
+7a642136	¡Cuidado, Bardock! ¡Su poder está...!
+7dd77d90	¿¡H-ha cambiado...!?
+2cf2393a	Je, je, je... ¡No escaparéis!
+54f7d881	¡No puede ser tan alto!
+003157e7	¿¡E-es un monstruo!?
+be1c8dc1	¡Bardock! ¡Yo también voy a pelear!
+e12e32c0	¡B-basta! ¡No puedes con él!
+a517c631	¡Soy una guerrera Saiyan!
+83854aad	¡Ja, ja, ja! ¡Tienes agallas!
+c96081cb	¡Seripa! ¡Sal de aquí!
+0a556b01	Llevaré a una necia a su muerte.
+b541b2c1	Bueno, ha sido fácil...
+f0a2a93c	¡No está mal...!
+496c4937	Je, je. Morralla...
+42b509ce	¡No flaquees! ¡Haz arder tu espíritu!
+681c1c26	¡Seripa! ¡Aguanta!
+2a877d17	...Bar...dock... Tienes... que ganar...
+47679508	Freezer... Tienes que... destruirlo...
+7213aed2	S-Seripa... ¡Seripaaa!
+22ea3277	Grrgh... ¡¡Basta!! ¡Monstruo repugnante!
+a6627175	Seripa... Sal de aquí...
+51d785ce	Te necesitamos para dar a luz a la próxima generación...
+f775e93f	¡Soy una guerrera! ¡Estoy lista para morir contigo!
+ada7ff91	Gah... Qué mujer tan terca...
+e18427fe	Ya hay alguien que seguirá adelante... Ese niño que enviaste a aquel planeta perdido...
+687e3b0f	Je... Sí...
+8bf55115	Kakarot... Tienes que vivir... Es lo último que te pide tu padre...
+7060ec61	Vamos, Seripa... ¡Toma nos espera en el otro mundo!
+34114af8	¡Sí! Voy contigo...
+57a0a6e4	Ja, ja, ja. Bastante femenina para ser una Saiyan.
+d5bc1514	Tranquilo. Pronto estarás con ella.
+eed24eef	¡¡Cállate, monstruo!!
+9f45ba46	¿Q-qué...? ¿De dónde sale este poder...?
+091db4e7	Los necios como tú, que tembláis ante Freezer, no tenéis futuro...
+b5c8cd23	Los Saiyans forjaremos nuestro propio destino y seguiremos adelante.
+ac8d019d	¡Hasta Freezer nos temerá!
+236dba08	C-cállate... ¡¡Cállate!!
+2d00df91	Vaya, ¿qué es esto? ¡Qué situación tan terrible!
+1493ac55	¡El g-gran Freezer! ¡Está aquí!
+a61259d4	¿¡F... Freezer!?
+776dc53d	Vaya, vaya. Mira lo que has hecho, Vegeta...
+2e1ea2c3	Y las Fuerzas Ginyu llegarán pronto...
+519fdd88	Entonces acabará este estúpido alboroto.
+cd2f280c	Pagaréis por traicionarme... ¡con vuestras vidas!
+457a4cf1	¡Vamos, un poco de valor, Vegeta!
+3e7df7d3	¡Adelante, intenta atacarme!
+abe4fef6	¡No juegues conmigo!
+687ad359	¡Soy el Príncipe de los Saiyans!
+6af3c5df	¡¡Soy Vegeta!!
+f7892c3b	¡Jo, jo, jo! ¿Estás listo para esto?
+cca17a52	Vaya, ¿qué te ocurre...?
+13213d0c	¿Hasta ahí llega tu poder?
+8ec8a90e	No... ¿Mi ataque no ha hecho nada...?
+be8cddd8	¡Sigamos con la fiesta!
+8ae8f3f8	¡Conocerás el terror de Freezer!
+16f951b5	Mmm... Qué decepción... Aunque no debería esperar mucho de los Saiyans. ¡Ja, ja, ja!
+3e7af71f	¿¡Qué haces!? ¡Yo mataré a Freezer!
+f530beaa	¡Solo quedas tú! ¡Espero que estés listo!
+72227530	Los Saiyans...
+d5b2edfa	...¡me estáis enfadando de verdad!
+e8a5249a	¡Freezer! ¡Pronto te reunirás con tu padre en el otro mundo!
+f5cc9ff2	Vaya, vaya. Parece que no conoces el miedo...
+6679b942	¡Soy el rey de los Saiyans, el Rey Vegeta!
+b288aae6	Gah... ¡Qué falsedad!
+b0bbc10c	Ah... ¿¡Qué es esto!? ¡Imposible!
+39a21539	¡Guajajaja! ¡Hora de zanjar esto!
+f6cc5acc	¡Este es el fin! ¡Aquí morirás!
+17304b44	¿Es este el poder del rey? Qué decepción...
+235f822c	Grr... Me descuidé...
+73f33e79	Je, je, je, je... Bien, bien...
+93ebc59f	Ya veo... Lo que cabía esperar de un Saiyan.
+e32b5196	Sé que estás agotado. Estás débil. ¡¡No puedes ocultarlo, Freezer!!
+0037b4c1	¿¡Eh!?
+5880cd11	¡Esto acaba hoy! ¡Muere, Freezer!
+b0d08778	¡Ja, ja! ¡Prepárate para morir, Freezer!
+66ad424b	Je, je, je... ¡No estés tan seguro!
+be00cd5e	¡Me lo juego todo en esta batalla! ¡Voy a ganar!
+1a706793	Tch... ¡Saiyan irritante!
+39f0c43e	Grrrgh... Ha faltado demasiado poco...
+41bc6d27	Pero este es el fin de la raza Saiyan...
+8ecb7ed9	Olvidas que queda otro Saiyan, Freezer.
+51352fe3	No te preocupes. Soy el último Saiyan.
+5bf52e5e	Increíble... Hasta el amargo final...
+3eb9f8a5	¡Me sacáis de quicio, insectos patéticos!
+1dc7a432	¡Malditos monos Saiyan!
+c3672ad7	¡Entonces por qué nos tienes tanto miedo a los monos, Freezer!
+e7b74bc7	¡¡C-cállate!!
+35ee0ca5	Tratas a mi raza como basura...
+c838d18f	Ja... Ja, ja... Parece que... no puedo... llegar más lejos...
+6a1afb38	Pero... nuestra raza... aún no ha acabado...
+104e980d	K... Kakarot... hijo mío...
+9ef4e28c	Hazte más fuerte... Sé el Saiyan... más fuerte de todos...
+7c038787	Adiós... Hijo... mío... Je... Je... ¡Ja, ja, ja, ja!
+4575c861	Grrrgh... Basta...
+f7aa1ad7	Seripa... Descansa en paz...
+2868c125	¡Yo venceré a Freezer!
+5ac1ac52	Vela por mí desde el otro mundo...
+5f95c168	Toma, Seripa, mis amigos Saiyan... ¡Dadme vuestra fuerza!
+5b1fb6ef	Je, je, je... ¡Ríndete, Freezer! ¡Yo soy el verdadero guerrero Saiyan!
+9b100418	Tch... Necio presuntuoso...
+c6d1ac10	¿¡Q-quiénes sois...!?
+21ae17c4	Je, je, je... ¡Alguien que está pensando en destruir el planeta!
+1a443de7	¿¡D-destruir el planeta!?
+19fa5769	¡Sí! Antes de que ese Super Saiyan vuelva a la Tierra
+72470f93	tendré montones de cadáveres para recibirlo.
+113d11e5	Estoy deseando ver su cara.
+bbf0eb3d	¡N-no perderé contra ti!
+271df8c9	¡Mira qué escoria tan inútil!
+29ea92d2	Bah. ¡Bueno, tampoco es que alguien pueda hacerme frente!
+c90d4439	Un momento... Super Saiyan... ¡Oh!
+703f3f34	¿Así que conoces a ese Goku?
+7e15408d	Je... Je, je... Sí... ¡Ja, ja, ja, ja!
+6b0aea3b	Bah. ¿El miedo te ha dañado el cerebro?
+e31fae93	Je, je, je... Lo veo...
+f0d43a97	Je, je, je. Yo solo veo tu muerte inminente.
+9a9ef5c3	¡No, veo vuestros corazones malvados!
+226bb52a	¡Quiero decir que para mí no sois nada!
+9e6dbb0f	¡Sois menos que insectos, menos que basura!
+4c3b761f	De verdad que no sabes cuál es tu sitio, ¿eh?
+c1cb332a	No eres rival para mí... ¡Soldado!
+d226c894	¡Ja, ja! ¡Déjemelo a mí, gran Freezer!
+72f8fd6c	¿Crees que puedes ir de farol con el gran Freezer? ¡Prepárate para morir!
+f7b06ce3	¡Ja, ja, ja, ja, ja! Adelante.
+54b79058	¡Ja, ja, ja! ¡Siento la espera!
+58c819a0	¿Q-qué?
+a3cd5b45	Mis ojos brillan en rojo...
+46a7f067	El sonido de mi voz te hipnotizará...
+7dc848c8	¡¡Haaaah!!
+7f07847b	¿¡Q-qué ha sido eso!?
+4f818e6d	Freezer, parece que este... terrícola usa algún poder especial...
+a99aefc2	Je, je... No te preocupes, padre. Va de farol.
+97f4d06e	¿¡Qué haces!? ¡Al que pierda lo premiaré con la muerte!
+e60bb462	¡Necio! ¿¡Qué haces holgazaneando!?
+db57bcf5	Gah... N-necio inútil... ¡Es tu ejecución!
+ec7ba856	¡N-no!
+993225ab	Je, je, je... ¡Necio!
+10854fb9	Se llama Final Triste... ¡¡Ja, jaa!!
+b7dd188f	¡Y ahora, el siguiente! ¡Vamos!
+7c38c7c8	Agh... ¿Qué ha sido eso?
+335714e5	Debe de ser bastante bueno si ha vencido a uno de nuestros soldados.
+25bb1a8a	Bueno, con lo aburrido que estoy me vendrá bien distraerme.
+36bbbf17	¡Muajaja! ¡Se acabó el recreo!
+346e82b7	¿¡Q-qué... e-es esto!?
+c2d86082	¡Ja, ja, ja, ja! ¡Ahora ya sabes cuál es tu sitio!
+e74484ac	Qué tipo tan repugnante... ¡Creo que me ocuparé yo mismo de él!
+eb46d6e6	¡Necio! ¡Los malvados no pueden nada contra mí!
+a7706f60	¡Soy el demonio de la justicia! ¡Soy Devilman!
+fa593c06	¡Insolente! ¡Te aplastaré en un instante!
+f0ad00c7	Emperador del espacio, tu fuerza era impresionante, desde luego...
+acb1dcd9	¡Pero por desgracia no puedes vencerme!
+d6a7dbb6	Basta. Me estás durmiendo.
+0ade3877	Ja, ja... Pues ya dormirás en el otro mundo...
+bc4c6896	¡Solo los necios desafían al grande y terrible Devilman!
+08b6018d	Grrgh... ¿¡Q-qué... es esto!?
+9b5429fc	¡¡Exterminaré a los monos que me dejaron así!!
+69982719	Vaya... Alguien que compite conmigo...
+2e03be33	¡Cómo te atreves a ponerme en ridículo!
+ead86d33	¡Te lo pondré fácil!
+502d644e	¡Te lo advierto! ¡Pasa algo!
+e2ff25b9	Si suplicas por tu vida, prometo matarte de un solo golpe... Je, je, je.
+949969bc	¡Ah! ¡Voy a morir!
+f8827900	Je, je, je. Lo he disfrutado.
+bc6cc813	Ja... ¡Ja, ja! ¡¡Final Tristeee!!
+f4271b23	I-imposible... Mi hijo... Freezer...
+a333bb15	Hasta a mí me sorprende mi poder... ¡Ja, ja, ja!
+56d9806a	¿D-dices... que te llamas Devilman...?
+65c0b7f4	Me gustaría saber qué arma has usado para vencer a mi querido Freezer... Je, je, je.
+b6ebc9ab	Tch, tch, tch... ¡Para esta técnica no necesito armas!
+091f9236	¿Técnica...?
+d158171d	Sí... Mi ataque final, el Devilmite Beam.
+92025bfc	Verás... ¡Aumenta la maldad del corazón hasta que explota!
+90e91cf3	¿U-un corazón malvado...? ¿¡E-entonces...!?
+a363c197	Exacto... ¡Tu hijo no tenía ninguna posibilidad!
+a56a0afa	G... Grrgh... Parece que en la Tierra nos dimos cuenta de lo mismo...
+4d276d63	Y ahora creo que te toca a ti.
+c3390699	¡E-espera...!
+487de6b7	¿Qué es esto? ¿El gran Rey Cold suplicando por su vida?
+436b2fc2	T-tengo una propuesta. Podría adoptarte como hijo.
+26c428e9	¿De verdad...?
+b393d429	Si nos unimos, la Tierra... no,
+d135d511	¡toda la galaxia podría ser nuestra!
+1613d436	...Ja, ja, ja... Lo siento, pero no va a poder ser.
+cb84525b	¡Ja, ja, ja! ¡Necio!
+225ac4aa	¡Entonces te mataré antes de que uses esa técnica idiota!
+97d0913a	¡Ja, ja, ja! ¡Se acabó el tiempo! ¡Muere!
+30affc7e	¡Rápido! ¡Vamos, Devilmite Beam!
+d9d69839	¡Soy el Rey Cold! ¡Arrodíllate ante mí!
+92a1b851	¡Guajaja! ¡Yo domino toda la galaxia!
+73c896cb	Bah. ¡Parece que al final no eres tan débil!
+3fccaf31	I-imposible... ¿¡Cómo puede ser...!?
+15958964	Je, je. ¡Es natural! ¡Mi familia no conoce la derrota!
+75749c61	¡Guajajaja! De una forma u otra, morirás.
+bc38b96d	Vamos... Empiezo a tener un poco de miedo...
+fe481935	Aun así... ¿Dominar el mundo...? Pues suena bien...
+f410a711	No todos en este mundo tienen un corazón malvado...
+33f870e2	¡Como ese monstruo de Goku! ¡Ja, ja!
+4ae517ac	¿Qué estoy haciendo? Me quedo sin tiempo...
+766f70f8	Parece que cambio de tema, pero...
+6801b73f	¡Bueno, da igual! Ja... ¡¡Buajajaja!!
+b33751a6	¡¡Final Triste!! ¡Guajajaja!
+fe9b8ded	Ja, ja, ja... En cuanto supo cuál era su sitio, salió huyendo...

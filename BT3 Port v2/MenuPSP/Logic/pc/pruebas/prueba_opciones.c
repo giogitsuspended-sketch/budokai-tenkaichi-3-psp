@@ -366,10 +366,11 @@ static u32 filas_desactivadas(void)
     assert(gOption->state == OPT_ITEM_SCREEN && cancelaciones == antes_se + 1);
     TOCA(PAD_TRIANGLE);
     ABRE_PAGINA(OPT_ITEM_CTRL);
-    BAJA_A(OPT_ITEM_VIB);
-    antes_se = cancelaciones;
-    TOCA(PAD_CROSS);
-    assert(gOption->state == OPT_ITEM_CTRL && cancelaciones == antes_se + 1);
+    assert(gOption->cursor == OPT_ITEM_KEYS);
+    TOCA(PAD_DOWN);                                     /* la vibración no sale: solo queda Default */
+    assert(gOption->cursor == OPT_ITEM_CTRL_RESET);
+    TOCA(PAD_UP);
+    assert(gOption->cursor == OPT_ITEM_KEYS);
     ABRE(OPT_ITEM_KEYS);
     antes_se = cancelaciones;
     TOCA(PAD_RIGHT);
@@ -530,13 +531,44 @@ static void con_archivo(const char *lineas)
     Ajustes_Iniciar(ruta);
 }
 
-#define FIEL 0x11E200u          /* los bits de Fidelity: 30 FPS, desenfoque leve, y todo entero */
-#define VIDEO(bits) ((bits) & 0x1FE600u)
+/* Un idioma con un solo texto, que no es de ninguna pantalla: solo para que «Text» lo ofrezca (idioma.c). */
+static void hay_espanol(void)
+{
+    static const char *const PARTES[] = { "data", "data/idiomas", "data/idiomas/es" };
+    u32 b[12] = { 0, 1, sizeof b, 0, 1, 24, 'x' };
+    char ruta[96];
+    FILE *f;
+    s32 i;
+
+    for (i = 0; i < 3; i++) {
+        snprintf(ruta, sizeof ruta, "%s/%s", carpeta, PARTES[i]);
+        mkdir(ruta, 0755);
+    }
+    memcpy(b, "TXT1", 4);
+    snprintf(ruta, sizeof ruta, "%s/data/idiomas/es/texto.bin", carpeta);
+    f = fopen(ruta, "wb");
+    assert(f != NULL && fwrite(b, 1, sizeof b, f) == sizeof b);
+    fclose(f);
+}
+
+#define FIEL 0x11C600u          /* los bits de Fidelity: 30 FPS, desenfoque, y todo entero */
+#define COMO_PS2 0x11E200u      /* y los del preset PS2, con el desenfoque leve */
+#define VIDEO(bits) ((bits) & 0x1FE600u)       /* sin el mapa, que va aparte */
+#define MAPA_BITS(bits) ((bits) & (1u << 21 | 1u << 25))
+extern s32 gPc1000;
 
 /* Los archivos de antes de haber estas opciones, y al final uno a 30 y con los vídeos a pantalla completa. */
 static void ajustes_de_antes(void)
 {
-    assert(gAjustes.pelis43 == 1 && gAjustes.preset == 0 && VIDEO(Ajustes_Bits()) == 0);        /* de fábrica */
+    assert(gAjustes.pelis43 == 1 && gAjustes.preset == 1 && VIDEO(Ajustes_Bits()) == FIEL && gAjustes.filtro == 2);        /* de fábrica */
+    assert(gAjustes.mem64 == 1 && gAjustes.mapa == MAPA_AUTO && MAPA_BITS(Ajustes_Bits()) == 1u << 25);
+    gPc1000 = 1;                                                    /* en una PSP-1000, los ligeros elija lo que elija */
+    assert(MAPA_BITS(Ajustes_Bits()) == 1u << 21);
+    gAjustes.mapa = 0;
+    assert(MAPA_BITS(Ajustes_Bits()) == 1u << 21);
+    gPc1000 = 0;
+    assert(MAPA_BITS(Ajustes_Bits()) == 0);
+    gAjustes.mapa = MAPA_AUTO;
     con_archivo("nombre=Prueba\npreset=1\nfps30=0\n");              /* Fidelity, pero a 60 */
     assert(gAjustes.preset == 2 && VIDEO(Ajustes_Bits()) == (FIEL & ~(1u << 9)));
     con_archivo("nombre=Prueba\npreset=0\nfps30=0\ndesenfoque=1\n");    /* Performance con Blur */
@@ -548,6 +580,7 @@ static void ajustes_de_antes(void)
     assert(gAjustes.preset == 2 && gAjustes.calidad == 0);
     con_archivo("nombre=Prueba\nfps30=0\ndesenfoque=0\n");
     assert(gAjustes.preset == 0 && VIDEO(Ajustes_Bits()) == 0);
+    hay_espanol();
     con_archivo("nombre=Prueba\nfps30=1\npelis43=0\n");
     assert(gAjustes.preset == 1 && VIDEO(Ajustes_Bits()) == FIEL && gAjustes.pelis43 == 0);
 }
@@ -561,11 +594,23 @@ static u32 ajustes_video(void)
     static u32 bits;
 
     GUION;
-    ABRE_PAGINA(OPT_ITEM_CTRL);
-    BAJA_A(OPT_ITEM_VIB);
+    BAJA_A(OPT_ITEM_VIB);                               /* en la primera página, entre Controller y EXIT */
+    TOCA(PAD_DOWN);
+    assert(gOption->cursor == OPT_ITEM_EXIT);
+    TOCA(PAD_UP);
+    assert(gOption->cursor == OPT_ITEM_VIB && gOption->page == 0);
     TOCA(PAD_CROSS);
     ESPERA(Ajustes_Abierta());
     CUADROS(30);
+    TECLA(PAD_DOWN);                                    /* Text: solo salta por los idiomas que están */
+    TECLA(PAD_RIGHT);
+    assert(gAjustes.idioma == 1 && (Ajustes_Bits() >> 22 & 7) == 1 && en_ajustes("idioma=1\n"));
+    TECLA(PAD_RIGHT);
+    assert(gAjustes.idioma == 0 && (Ajustes_Bits() >> 22 & 7) == 0 && en_ajustes("idioma=0\n"));
+    TECLA(PAD_LEFT);
+    assert(gAjustes.idioma == 1);
+    TECLA(PAD_LEFT);
+    assert(gAjustes.idioma == 0);
     TECLA(PAD_DOWN);                                    /* Video */
     TECLA(PAD_RIGHT);                                   /* no es un valor: no cambia nada */
     assert(gAjustes.subtitulos == 1);
@@ -574,17 +619,24 @@ static u32 ajustes_video(void)
     assert(gAjustes.preset == 0 && VIDEO(Ajustes_Bits()) == 0 && en_ajustes("preset=0\n") && en_ajustes("fps30=0\n"));
     TECLA(PAD_RIGHT);                                   /* Custom: solo quita el Auto */
     assert(gAjustes.preset == 2 && VIDEO(Ajustes_Bits()) == 1u << 14 && en_ajustes("version=2\n"));
-    TECLA(PAD_RIGHT);                                   /* Fidelity */
-    assert(gAjustes.preset == 1 && VIDEO(Ajustes_Bits()) == FIEL && en_ajustes("sombra=1\n") && en_ajustes("desenfoque=2\n"));
-    for (i = 1; i < 12; i++) {                          /* cada fila cambia algo y deja el preset en Custom; al volver a él, como estaba */
+    bits = gAjustes.menus43 | gAjustes.pelis43 << 2 | gAjustes.filtro << 4;
+    TECLA(PAD_RIGHT);                                   /* PS2: Fidelity, con su filtro y los menús y los vídeos en 4:3 */
+    assert(gAjustes.preset == 3 && VIDEO(Ajustes_Bits()) == COMO_PS2 && en_ajustes("preset=3\n"));
+    assert(gAjustes.filtro == 2 && (Ajustes_Bits() >> 4 & 3) == 2 && gAjustes.menus43 == 1 && gAjustes.pelis43 == 1);
+    TECLA(PAD_RIGHT);                                   /* Fidelity: lo de PS2 vuelve a como estaba */
+    assert(bits == (u32)(gAjustes.menus43 | gAjustes.pelis43 << 2 | gAjustes.filtro << 4));
+    assert(gAjustes.preset == 1 && VIDEO(Ajustes_Bits()) == FIEL && en_ajustes("sombra=1\n") && en_ajustes("desenfoque=1\n"));
+    for (i = 1; i < 13; i++) {                          /* cada fila cambia algo y deja el preset en Custom; al volver a él, como estaba */
         TECLA(PAD_DOWN);
         gAjustes.preset = 1;
         bits = Ajustes_Bits() ^ (u32)gAjustes.menus43 << 24 ^ (u32)gAjustes.pelis43 << 26;
         TECLA(PAD_RIGHT);
-        assert(gAjustes.preset == 2 && en_ajustes("preset=2\n"));
+        assert(gAjustes.preset == (i == 9 ? 1 : 2) && en_ajustes(i == 9 ? "mapa=0\n" : "preset=2\n"));    /* Map Quality no toca el preset */
         assert(bits != (Ajustes_Bits() ^ (u32)gAjustes.menus43 << 24 ^ (u32)gAjustes.pelis43 << 26));
         if (i == 2)
             assert(gAjustes.contorno == 0 && (Ajustes_Bits() & 1u << 19) && en_ajustes("contorno=0\n"));
+        if (i == 9)
+            assert(gAjustes.mapa == 0 && MAPA_BITS(Ajustes_Bits()) == 0);
         TECLA(PAD_LEFT);
         assert(bits == (Ajustes_Bits() ^ (u32)gAjustes.menus43 << 24 ^ (u32)gAjustes.pelis43 << 26));
     }
@@ -595,7 +647,7 @@ static u32 ajustes_video(void)
     TECLA(PAD_TRIANGLE);
     assert(Ajustes_Abierta());
     TECLA(PAD_TRIANGLE);
-    assert(!Ajustes_Abierta() && gOption->state == OPT_ITEM_CTRL);
+    assert(!Ajustes_Abierta() && gOption->state == OPT_ST_TOP && gOption->cursor == OPT_ITEM_VIB);
     FIN_GUION;
 }
 
@@ -668,14 +720,15 @@ static void ejecutar(const Escenario *e)
 
 static void limpiar(pid_t quien)
 {
-    static const char *const RESTOS[] = { "PARTIDA.BIN", "partida.bak", "partida.bak.tmp", "ajustes_psp.txt" };
+    static const char *const RESTOS[] = { "PARTIDA.BIN", "partida.bak", "partida.bak.tmp", "ajustes_psp.txt",
+                                          "data/idiomas/es/texto.bin", "data/idiomas/es", "data/idiomas", "data" };
     char ruta[96];
     size_t i;
 
     nombrar(quien);
     for (i = 0; i < sizeof RESTOS / sizeof RESTOS[0]; i++) {
         snprintf(ruta, sizeof ruta, "%s/%s", carpeta, RESTOS[i]);
-        unlink(ruta);
+        remove(ruta);
     }
     rmdir(carpeta);
 }

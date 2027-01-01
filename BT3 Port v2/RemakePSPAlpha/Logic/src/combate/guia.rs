@@ -55,6 +55,7 @@ unsafe fn abrir(n: u8) -> Option<&'static [u8]> {
             sys::sceKernelFreePartitionMemory(uid);
             return None;
         }
+        crate::letra_ge::cargar_extra(1, &self::ruta(b"assets/letra_historia_", n));
         ARCHIVO = Some((n, b));
         Some(b)
     }
@@ -88,6 +89,8 @@ pub struct Guia {
     /// The shake that goes on until the script stops it (gBtlScript.shakeTime, btl_script.c:188).
     tiembla: f32,
     pub carga: [bool; 2],
+    /// 810: el estallido, hasta que lo recoge el sonido.
+    pub estalla: [bool; 2],
     /// El fundido que pide: si aclara, los segundos y si es en blanco.
     pub velo: Option<(bool, f32, bool)>,
     /// Objetos nuevos de un miembro: lado, cuál, lo que suman y su tipo de IA.
@@ -112,7 +115,8 @@ pub struct Guia {
     boton: bool,
     /// Actualizaciones desde el resultado: a las 36, en negro, se vuelve al menú.
     pub fin: Option<u32>,
-    subtitulo: [u8; 400],
+    /// 200 letras como mucho (`Historia::linea`), hasta tres bytes cada una.
+    subtitulo: [u8; 600],
     largo: usize,
     linea: Option<usize>,
     escena: Option<usize>,
@@ -130,10 +134,10 @@ impl Guia {
         }
         crate::testigo::empezar();
         registro::linea(&[b"historia: empieza"]);
-        Some(Guia { h, camara: None, tiembla: 0.0, carga: [false; 2], velo: None, objetos: None, aura: [None; 2], fuerza: [None; 2], quieto: [0; 2], embiste: None, forma: [None; 2],
+        Some(Guia { h, camara: None, tiembla: 0.0, carga: [false; 2], estalla: [false; 2], velo: None, objetos: None, aura: [None; 2], fuerza: [None; 2], quieto: [0; 2], embiste: None, forma: [None; 2],
             transforma: [false; 2], testigo: Testigo::nuevo(), limpia: false, relevo: [None; 2],
             cambia: [false; 2], boton: false, fin: None,
-            subtitulo: [0; 400], largo: 0, linea: None, escena: None })
+            subtitulo: [0; 600], largo: 0, linea: None, escena: None })
     }
 
     /// El jugador ha pulsado SELECT (R3).
@@ -281,7 +285,7 @@ impl Guia {
             Orden::Sueltos => {}
             Orden::Aura(l, si) => self.aura[l & 1] = Some(si),
             Orden::Estallido(l) => {
-                self.carga[l & 1] = false;
+                (self.carga[l & 1], self.estalla[l & 1]) = (false, true);
                 (if l == 0 { bat } else { &mut cpu.b }).estallido_mp = true;
             }
             Orden::Carga(l, si) => self.carga[l & 1] = si,
@@ -332,7 +336,8 @@ impl Guia {
             // BtlFacade_ForceAction01, 23 y 4: uno la lanza y el otro la espera
             Orden::Pelea(q @ 25..=29, l, _) => {
                 self.forzar(l, (q - 25) as u8, bat, cpu);
-                self.quieto[1 - l] = 600;
+                // hasta que la técnica impacta o acaba (`mando`); el minuto es solo por si nunca acabara
+                self.quieto[1 - l] = 3600;
             }
             // BtlFacade_ForceActions: los dos a la vez
             Orden::Pelea(q @ 8..=12, ..) => {
@@ -377,8 +382,15 @@ impl Guia {
                 }
             }
             Orden::Ki(l, i, c) if !eq[l].hay() || eq[l].activo == i => {
+                let cpu_controla = cpu.controla;
                 let b = if l == 0 { bat } else { &mut cpu.b };
-                b.ki = cambiar(c, b.ki as i32, 20000, crate::batalla::KI_MAX as i32) as f32;
+                // encajando un golpe manda el del rival, que al volver pisa el de la batalla
+                let encaja = l == 1 && !cpu_controla;
+                let ki = if encaja { riv.ki } else { b.ki };
+                b.ki = cambiar(c, ki as i32, 20000, crate::batalla::KI_MAX as i32) as f32;
+                if encaja {
+                    riv.ki = b.ki;
+                }
             }
             Orden::Blast(l, i, c) if !eq[l].hay() || eq[l].activo == i => {
                 let b = if l == 0 { bat } else { &mut cpu.b };
@@ -460,7 +472,7 @@ impl Guia {
                 r[l] = Some(Entrada::default());
             }
             if self.quieto[l] > 0 {
-                let sigue = self.fuerza[1 - l].is_some() || otro.en_tecnica() || otro.tec_en_camino;
+                let sigue = self.fuerza[1 - l].is_some() || otro.en_tecnica() || otro.tec_en_camino || otro.tecnica_en_vuelo();
                 self.quieto[l] = if sigue { self.quieto[l] - 1 } else { 0 };
                 r[l] = Some(Entrada::default());
             }
@@ -563,6 +575,38 @@ const ANCHO: i32 = 640;
 const ESCALAS: [f32; 3] = [1.45, 1.25, 1.1];
 static mut PARTIDO: Partido = Partido { clave: 0, n: 0, l: [(0, 0); LINEAS], esc: 1.45 };
 
+/// Kana, kanji y su puntuación: se parte entre dos, sin espacios.
+fn japonesa(c: char) -> bool {
+    matches!(c, '\u{3000}'..='\u{9FFF}' | '\u{FF00}'..='\u{FF60}' | '…')
+}
+
+/// Las palabras de `t`, y si llevan un espacio delante. Las japonesas, letra a letra, salvo donde no se puede partir (idiomas_textos.py, NO_EMPIEZAN y NO_ACABAN).
+fn trozos(t: &str) -> impl Iterator<Item = (&str, bool)> {
+    let (mut i, mut antes) = (0, None::<char>);
+    core::iter::from_fn(move || {
+        let resto = &t[i..];
+        let ini = i + resto.len() - resto.trim_start_matches([' ', '\n']).len();
+        let mut fin = ini;
+        let mut previa = None;
+        for c in t[ini..].chars() {
+            let parte = |a: char| (japonesa(a) || japonesa(c)) && !"、。，．・：；？！゛゜ー～〜…」』）】〕］｝〉》ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々".contains(c)
+                && !"「『（【〔［｛〈《".contains(a);
+            if c == ' ' || c == '\n' || previa.is_some_and(parte) {
+                break;
+            }
+            fin += c.len_utf8();
+            previa = Some(c);
+        }
+        if fin == ini {
+            return None;
+        }
+        let pal = &t[ini..fin];
+        let junto = antes.is_none() || ini == i || antes.is_some_and(japonesa) && pal.starts_with(japonesa);
+        (i, antes) = (fin, previa);
+        Some((pal, !junto))
+    })
+}
+
 impl Partido {
     /// Parte `t` por palabras, sin mirar los saltos del guion. Solo al cambiar el texto.
     fn partir(&mut self, letra: &crate::letra::Letra, t: &str) {
@@ -597,9 +641,10 @@ impl Partido {
         let hueco = letra.ancho(" ", self.esc);
         let (mut ini, mut fin, mut x) = (0usize, 0usize, 0i32);
         let mut cabe = true;
-        for pal in t.split([' ', '\n']).filter(|p| !p.is_empty()) {
+        for (pal, separado) in trozos(t) {
             let a = pal.as_ptr() as usize - t.as_ptr() as usize;
             let w = letra.ancho(pal, self.esc);
+            let hueco = if separado { hueco } else { 0 };
             if x > 0 && x + hueco + w > ancho {
                 if self.n + 1 >= LINEAS {
                     cabe = false;
@@ -645,10 +690,15 @@ pub unsafe fn dibujar(l: &crate::letra::Letra, t: &crate::texpack::Paquete, boto
             // las palabras de dos líneas del guion quedan separadas por su salto: se escriben una a una
             let s = &texto[a as usize..b as usize];
             let hueco = l.ancho(" ", p.esc);
-            let largo: i32 = s.split([' ', '\n']).filter(|x| !x.is_empty()).map(|x| l.ancho(x, p.esc) + hueco).sum::<i32>() - hueco;
+            let palabras = || s.split([' ', '\n']).filter(|x| !x.is_empty()).scan(None, |antes: &mut Option<char>, x| {
+                let junto = x.chars().next().zip(*antes).is_none_or(|(b, a)| japonesa(a) && japonesa(b));
+                *antes = x.chars().next_back();
+                Some((x, if junto { 0 } else { hueco }))
+            });
+            let largo: i32 = palabras().map(|(x, h)| h + l.ancho(x, p.esc)).sum();
             let mut x = 256 - largo / 2;
-            for pal in s.split([' ', '\n']).filter(|x| !x.is_empty()) {
-                x = unsafe { l.escribir(t, Pegado::Centro, x, 436 - alto * (p.n - k) as i32, &e, pal, 0, st) } + hueco;
+            for (pal, h) in palabras() {
+                x = unsafe { l.escribir(t, Pegado::Centro, x + h, 436 - alto * (p.n - k) as i32, &e, pal, 0, st) };
             }
         }
     }

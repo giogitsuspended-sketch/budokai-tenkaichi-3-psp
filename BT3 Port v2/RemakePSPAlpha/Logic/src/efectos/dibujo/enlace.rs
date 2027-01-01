@@ -93,6 +93,7 @@ impl Modulo {
                 if !c.iter().all(|v| v.iter().all(|x| x.is_finite())) {
                     continue;
                 }
+                crate::ptcl::acerca_el_plano(&pv, &c);
                 if !c.iter().all(|v| crate::ptcl::cabe_en_el_ge(&pv, v)) {
                     for col in cols.into_iter().filter(|c| *c != 0) {
                         unsafe { crate::ptcl::dibujar_recortado(&pv, &c, &uv, [[0, 1, 2], [1, 2, 3]], col, st) };

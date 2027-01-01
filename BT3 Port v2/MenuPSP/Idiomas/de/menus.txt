@@ -1,0 +1,2513 @@
+05ff2a2a	Nun lass mich den Kampf genießen.
+f3bfb82c	Kämpfe gegen den Computer.
+7802a94d	Kämpfe gegen einen anderen Spieler!
+e73ef4cc	Sieh dem Computer beim Kämpfen zu.
+b14f8aa3	Nappa! Mach dich kampfbereit!
+f0782c15	Das ist ein ernster Kampf, eins gegen eins!
+70158b45	Das ist ein Teamkampf! Nappa! Folge mir!
+128c8eff	Stelle ein Team mit begrenzten Destruction Points auf!
+feea5cd0	He... Ob mein Bart wächst, wenn ich Super-Saiyajin werde?
+5208d5ba	Zeit zu kämpfen!
+3e92e8fd	Unterhalte mich, so gut du kannst.
+3ced349d	Los, Nappa, packen wir's!
+b2a96772	Memory Stick
+e6446e61	Bei einem neuen Spiel gehen die Einstellungen verloren. OK?
+3590870e	Beim Laden gehen die Einstellungen verloren. OK?
+b65941a6	Memory Stick wird geprüft... Nicht entfernen und Konsole nicht ausschalten.
+1642d162	Kein Memory Stick. Zum Speichern werden mindestens 61 KB benötigt. Trotzdem fortfahren?
+fbfd2037	Zu wenig Platz. Zum Speichern werden mindestens 61 KB benötigt. Trotzdem fortfahren?
+5cb44c13	Neues Spiel ohne Speichern beginnen?
+27bed323	Speicherdatei auf dem Memory Stick anlegen?
+b5c7be91	Speicherdatei wird angelegt. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+2c16fddf	Speicherdatei erstellt.
+1942021a	Erstellen fehlgeschlagen.
+90bc2613	Spiel speichern?
+ed518121	Es gibt schon einen Spielstand. Überschreiben?
+023adbc7	Der Memory Stick wurde gewechselt. Spiel speichern?
+236accb7	Speichern. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+d1c9e050	Gespeichert.
+595d120e	Speichern fehlgeschlagen. Memory Stick prüfen und erneut versuchen.
+9ccabdba	Ohne Speichern beenden?
+98e8c487	Laden. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+60170b85	Geladen.
+4b17ea5b	Laden fehlgeschlagen. Memory Stick prüfen und erneut versuchen.
+212e21ba	Laden abbrechen?
+921137ce	Memory Stick ist nicht formatiert. Formatieren?
+baee8957	Formatieren. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+75546a4e	Formatiert.
+c596a497	Formatieren fehlgeschlagen! Memory Stick prüfen und erneut versuchen.
+1a912b5b	Kein Memory Stick eingelegt.
+f405fada	Keine Spieldaten auf dem Memory Stick.
+faa3dec3	Laden fehlgeschlagen. Memory-Stick-Fehler! Daten evtl. beschädigt.
+f33f8458	Zu wenig Platz auf dem Memory Stick. Zum Speichern werden mindestens 61 KB benötigt.
+6c576c6e	Einstellungen geändert. Speichern?
+a090285f	Kein Memory Stick. Für das Replay werden mindestens 160 KB benötigt. Trotzdem fortfahren?
+40199031	Zu wenig Platz. Zum Speichern werden mindestens 160 KB benötigt. Trotzdem fortfahren?
+73f12b61	Replay auf dem Memory Stick anlegen?
+030eb40b	Replay wird angelegt. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+662906c8	Replay erstellt.
+c02561ea	Replay kann nicht erstellt werden.
+0d980a9e	Replay speichern?
+f05288bb	Es gibt schon ein Replay. Überschreiben?
+7661f23a	Der Memory Stick wurde gewechselt. Replay speichern?
+3279ffbc	Replay wird gespeichert. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+4b2375b1	Replay gespeichert!
+f91c6231	Speichern fehlgeschlagen. Memory Stick prüfen und erneut versuchen.
+8a65d095	Dieses Replay abspielen?
+fb208011	Replay laden?
+e9dc28e0	Replay wird geladen. Memory Stick nicht entfernen, Konsole nicht ausschalten.
+d1c3c93c	Replay geladen!
+4c62469e	Laden fehlgeschlagen. Memory Stick prüfen und erneut versuchen.
+51e08092	Keine Replays vorhanden.
+a48ca0df	Replay ist beschädigt.
+bb175543	Zu wenig Platz auf dem Memory Stick. Für das Replay werden mindestens 160 KB benötigt.
+3d10eaca	Ohne Speichern des Replays beenden?
+b5a22664	Replay hier speichern?||Hinweis: Das vorherige Replay wird überschrieben.
+2397bd1e	Replay speichern?
+627c2e8c	Replay überschreiben?
+9aaf1be6	Kein Replay möglich, wenn die Zeit auf ∞ steht.
+1cffcc8a	Auf Standard zurücksetzen. OK?
+05345355	Zeit für Duelle einstellen.
+68e9e3a0	Stufe des Computers einstellen.
+d0f2e8fe	Schiedsrichter einstellen.
+872755b0	Bei OFF verwandelt sich der Computer im Kampf nicht.
+427b02ca	Bei OFF ist die Umgebung nicht zerstörbar.
+aa0ad388	Setzt alles auf Standard zurück.
+47144fb5	Goku (früh)
+888db836	Goku (Mitte)
+14aad12f	Goku (spät)
+684c9c97	Goku (GT)
+a35cfc8f	Goku (Kind)
+08682a02	Riesenaffe
+52ba5e72	Gohan (Kind)
+c07e49e2	Gohan (Teen) ®
+50004648	Gohan ®
+4a4a6237	Great Saiyaman ®
+1b44b02f	Ultimativer Gohan
+0243536e	Piccolo (früh)
+739a9a98	Piccolo (spät)
+38d62635	Nail
+aed7db6a	Krillin ®
+e0ba0b29	Yamchu ㌧
+9e63d320	Tenshinhan ㌧
+ac26a866	Chao-Zu
+71539abb	Vegeta (Scouter)
+82dbc698	Riesenaffe Vegeta
+ad2d3213	Vegeta
+a19f64b6	Super-Vegeta
+e56dcbe6	Vegeta (2. Form)
+af6a80eb	Vegeta (spät)
+01bf8f62	Trunks (Schwert)
+cfbc4d2a	Trunks
+a82aa989	Super-Trunks
+4d46e690	Trunks (Kind) ®
+89952f13	Goten ㌧
+424d70cd	Gotenks ㌧
+4d011b8f	Vegetto ®
+403c3b40	Super-Vegetto
+e8fbff85	Super-Gogeta
+a2040f0c	Gogeta
+50f0ba72	Mr. Satan ㌧
+a1523788	Videl ㌧
+ce4b3203	Great Saiyaman 2
+f134c926	Kaioshin ㌧
+6cd36229	Kibitoshin ㌧
+36e10de8	Yajirobi
+7a07dc59	Paikuhan
+d781487c	Tapion
+b45aef8c	Pan
+c12277c7	Uub
+01762d15	Majuub
+0b69c760	Meister Roshi
+93cba6d3	Großvater Gohan
+911b3cc7	Nam
+ad997be7	C8
+e4a3fcfc	König Vegeta
+e2ef7fe1	Riesenaffe Kg. Vegeta
+658861bd	Bardock
+84674280	Riesenaffe Bardock
+6151053e	Seripa
+c02bcc1b	Riesenaffe Seripa
+3751fff0	Raditz ㌧
+c6b70782	Riesenaffe Raditz
+2268beb2	Saibaiman ㌧
+8db9b5da	Nappa ㌧
+93384c96	Riesenaffe Nappa
+75e31249	Zarbon
+95a82d97	Dodoria
+53e25084	Kiwi
+51ec704b	Captain Ginyu
+ddc00d3c	Recoome ㌧
+0afaf501	Burter
+0f96426f	Jeice
+632ffeca	Guldo
+39dcf818	Freezer ®
+cb181bf2	Mecha-Freezer
+bd6e3264	König Cold
+07f8f3b0	Appule
+4f494028	Freezer-Soldat
+78e6d1a7	C16 ㌧
+36d4020c	C17 ㌧
+bcbb0299	C18 ㌧
+a287685f	C19
+63b1b08b	Dr. Gero ㌧
+3c488793	Cell ®
+1fff665d	Cell Jr. ®
+4769862a	Babidi
+208fc73e	Dämonenkönig Dabra
+049610a6	Majin Buu ®
+e8b37a7b	Majin Buu (Böse)
+749d10f2	Super-Buu ®
+6e8d98b9	Kid Buu ®
+b3e7bd71	Garlic Jr.
+5eed4bd4	Super-Garlic Jr.
+957f8dc9	Dr. Wheelo
+6a8a2710	Turles
+541f354f	Riesenaffe Turles
+de021cfe	Slug
+20edb1ca	Salza
+49b0f1eb	Cooler
+8b44e535	Meta-Cooler
+b6bc1c54	C13
+f7804fed	Broly
+507c24c5	Zangya
+e7589385	Bojack
+69a84d39	Janemba
+4fe3957a	Super-Janemba
+2367e600	Hirudegarn
+a0af8b99	Baby-Vegeta
+a0f17543	Super-Baby 1
+a1f176d6	Super-Baby 2
+6f3feb62	Riesenaffe Baby
+ff7bb5c0	Super-C17
+95c02e7f	Nuova Shenron
+b66eb962	Syn Shenron
+2d487063	Omega Shenron
+371f98cf	Tao Pai Pai
+bdd57c8d	Cyborg-Tao
+2416b1c1	General Blue
+d2d324ab	Devilman
+7dd8256c	Pilaws Maschine
+4c8d7fd1	Tambourine
+2ddb81f4	Oberteufel Piccolo
+38034896	Arale
+398773e6	Chi-Chi
+697ad01c	Spopovich
+3c90153f	Zukunfts-Gohan
+4115d182	Zufall
+70a5bd07	Passwort-Figur
+d072262a	Nicht wählbar
+42836041	Shin
+d8ec6304	Galaxiskrieger
+35d03d6e	Majunior
+1802b41d	Super-Saiyajin
+c77b476f	Super-Saiyajin 2
+c67b45dc	Super-Saiyajin 3
+c57b4449	Super-Saiyajin 4
+2d34ebd0	Majin
+97cfd4cc	Maximale Kraft
+746e9cc7	Verwandelt
+7fdaa17b	1. Form
+8149c0af	2. Form
+91e54552	3. Form
+e01e8817	Endform
+4c02d91d	Volle Kraft
+f70546bc	Perfekte Form
+e1adfe4e	Perfekt
+bea0d86c	Mit Gotenks
+d8977e36	Mit Gohan
+9ec277ee	Riese
+4353b0dd	Fusion
+f950607a	Legendärer Super-S.
+0f4ccb76	Dragon Ball Z Budokai Tenkaichi 3!
+8881f34b	Das wird lustig!
+57e45be2	Willst du meine Techniken sehen?
+b3a10d7c	Unterschätzt die Erde nicht!
+ca4aae41	Hmpf! Ich gewinne!
+922b12a3	Angriiiff!
+fc3188d2	Ich fordere dich heraus, Goten!
+62fd23b0	Wähle den gewünschten Modus.
+79dfab37	Gohan, wohin gehen wir heute?
+49555fc4	Trunks, beeil dich, lass uns spielen!
+6c3c45cd	He! Was spielen wir heute?
+899fe27a	Erlebe hier epische Kämpfe!
+72c96307	Hier erlebst du die meisten von Gohans Abenteuern.
+ccdb339a	Noch coolere Kämpfe als sonst.
+4b89940e	Hier gibt's allerlei Kämpfe. Goten! Schnell, los!
+5aaba2e1	Hier gibt es jede Menge Kämpfe. Viel Spaß, ja?
+bb8e0c22	Hier gibt es viele tolle Kämpfe. Ob ich das schaffe?
+f03afe53	So viele spannende Kämpfe! Gohan, darf ich auch?
+e8a3b241	Wow! So viele Kämpfe. Ob das mehr Spaß macht als der Freizeitpark?
+d63e6dd4	Nimm an Kampfsportturnieren in aller Welt teil.
+1800d0c8	Papa gewinnt bestimmt, aber... ob ich auch mitmachen kann?
+c9a0f4f4	Hier gibt es viele Turniere! Aber siegen werde ich.
+ed34fda2	Ist der Weltmeister Mr. Satan wirklich so stark?
+53d23573	Tritt gegen Freunde oder den Computer an.
+ad574a38	Wähle deine Lieblingsfigur und kämpfe. Gohan verliert nicht.
+b9fa7309	Gohan, Gohan. Schnell. Lass uns loslegen.
+5e6b3a33	Es gibt sogar Teamkämpfe. Goten! Wir zwei nutzen die Fusion.
+1d711484	Kämpfe gegen ferne Freunde und alle möglichen Leute.
+9e7ea594	Tritt gegen Leute an, die weit weg sind!
+79e2223d	Meine und Trunks' Familie können gegeneinander antreten.
+ea344549	Tritt gegen Spieler aus aller Welt an. Toll.
+3ae92fd1	Kaufe Z-Items und stärke deine Figur.
+53451eca	Hier kannst du deine Figur anpassen.
+174eda25	Hehe. Mit vielen Z-Items wirst du viel stärker!
+d135735a	Erschaffe deinen eigenen ultimativen Kämpfer!
+da32ed54	Lerne Bewegung und Kampf und übe hier.
+9bbc4d37	Gohan! Du wolltest mir doch das Fliegen beibringen!
+67b6a8a8	Gohan, Gohan, schnell! Lass uns trainieren!
+c2349fd9	Lerne die Steuerung und übe deine Techniken.
+47b8beea	Sieh dir Replays an und rufe Kämpfer herbei, die Freunde trainiert haben.
+be37562b	Man kann starke Kämpfer rufen, aber ist einer stärker als Papa?
+91cb57d6	Hier kann man starke Leute rufen. Wow, klingt lustig.
+150637d3	Mit einem Passwort rufst du einen starken Kämpfer.
+60ad67ef	Ein Nachschlagewerk über uns. Ich muss viel lernen, um ein großer Gelehrter zu werden!
+5c3f99cc	Hier steht viel über alle. Das sind also Gohans Freunde, ja?
+c0fe68f8	Mama stellt alle vor.
+107d8a7d	Hier gibt's Infos über alle. Wow, so viele Leute.
+3b27bbb6	Hier änderst du Einstellungen, speicherst und lädst.
+968a9bb9	Du kannst das Spiel einstellen. Ganz wie du magst, ja?
+37611618	Ändere die Einstellungen für noch mehr Spaß!
+53f40a1e	Einstellungen ändern, speichern und laden.
+dfead480	Mit den Dragonballs kannst du Shenron rufen.
+768d4210	Du kannst den ewigen Drachen rufen. Ich will ihn unbedingt sehen.
+4906f77c	Hier kannst du Shenron rufen.
+ae22e66a	Ich rufe Shenron und lasse mir einen Wunsch erfüllen.
+3ec3fb27	Ich möchte die Dragonballs sammeln, Shenron rufen und mir was wünschen.
+edab436a	Super! Die Dragonballs sind komplett! Es müsste ein neues Item geben!
+265b6982	Die Dragonballs zu sammeln war leicht, was, Trunks?
+89cde26d	Ich will die Dragonballs sammeln. Und mir bald was wünschen.
+8de01825	Bwah ha ha ha!!
+c465f42e	Hör zu, du Flasche!! Hier kannst du versuchen, Tenkaichi-Kämpfer zu werden!!
+a0415bec	Du kannst in vielen Turnieren kämpfen!!
+6a8dfecf	Wähle den Modus.
+ac689df0	In der Welttournee werden neue Turniere angekündigt!!
+163a62bb	Ein Turnier für einen Spieler, das zu bestimmten Zeiten öffnet.
+40a49703	Welche Turniere offen sind, hängt von Zeit und Tag ab!!
+49c581b3	Ob gerader oder ungerader Tag, Morgen oder Abend...
+732587b5	...solche Dinge entscheiden über die Bedingungen.
+82e4b99a	Neue Turniere werden angekündigt. Mach da lieber mit.
+aea67471	Als Sieger oder Zweiter gibt's tolle Preise!!
+0f40e9d8	Und noch etwas...
+6ab865b8	Du kannst dasselbe Turnier am selben Tag beliebig oft bestreiten.
+bc691d7c	Na dann... Hol dir die Z-Items!
+c7741fc4	Dieses Turnier ist für einen Spieler und öffnet zu bestimmten Zeiten!!
+212c32e7	In diesem Turnier kannst du mit Freunden spielen!!
+44d251bc	He... Es sind keine Turniere offen...
+8da7759a	Es sind Turniere offen. Wähle eines aus.
+a4122fc5	Dieses Turnier ehrt alle, die Tenkaichi-Kämpfer geworden sind!!
+8f4f4d4a	Verlässt du den Ring, verlierst du. Pass auf.
+5fa228db	Ich sponsere dieses fantastische Turnier um hohe Einsätze!!
+842a4a3c	Verschiedene Kampfarenen stehen bereit!!
+48361728	Das legendäre Turnier von Cell. Hier wurde ich zum Helden!!
+32e27bc9	Ein hartes Überlebensturnier, bei dem man sich ernsthaft verletzen kann.
+464e2920	Goku hat davon erzählt... im Jenseits soll es ein Turnier geben.
+7226232d	Diese Typen sind Meister des Jenseits, lauter Veteranen. Hoffentlich bist du gut!
+bf0fcb1c	Dieser Trottel Yamchu soll ein langweiliges Turnier sponsern.
+5dc3698e	Die Figur wird wohl zufällig gewählt. Wie blöd.
+942a8441	Dieses Turnier ist noch nicht offen.
+7226cd61	Wähle den Schwierigkeitsgrad. Der Computer passt sich an. Ist doch klar!
+6f0bd524	Der Schwierigkeitsgrad ist nicht änderbar.
+75d44b8a	Wie viele machen mit?
+eee4b3dd	Mindestens eine Person ist nötig.
+89078d88	Gut, ich begleite dich zur Arena!!
+c6f24eb0	Wer teilnehmen möchte, bitte hier entlang!
+f329ae52	Die Anmeldung endet in Kürze!
+bf5030bf	Nun beginnt das Große Kampfsportturnier!
+344a8eeb	Dieser Kampf entscheidet über den Weltmeister!
+f3ba5948	Dieser Kampf geht über 2 Runden!
+06c4a576	Ein Herausforderer ist noch übrig! Welcher dieser tapferen Krieger siegt?!
+f508c3f1	Ein unerwarteter Herausforderer ist aufgetaucht. Das könnte Ärger geben!
+e2a61c26	Nun ein Kampf über 3 Runden!
+14758288	Die Luft knistert, wenn diese Champions aufeinandertreffen!
+858aa1c8	Das Publikum ist hingerissen von so viel Können und Tempo!
+5d70ffe7	Das Halbfinale!
+e0dd8024	Zwei starke Kämpfer! Wer wird gewinnen!
+8cfb0afc	Wer behält im letzten Kampf die Oberhand?!
+9d48bc10	Meine Damen und Herren! Der letzte Kampf!
+fd8f908d	Wer holt den Weltmeistertitel?!
+de8fdbbf	Wer ist der wahre Champion?!
+5a79c439	Also gut...
+8cfff0d9	Die 1. Runde beginnt!
+bf57e60d	Okay...
+4031638a	Die zweite Runde beginnt!
+cc9b8ce1	Weiter geht's...
+ff7a1f97	Die dritte Runde beginnt!
+da223216	Und nun...
+ac07107f	Das Halbfinale beginnt!
+ae57d11e	Danke fürs Warten...
+3ef40350	Und jetzt...
+6ecf2f86	Der letzte Kampf beginnt!
+cf092e6d	Wer wird es? Wer geht als Sieger hervor!?
+b93bfeba	Seid ihr bereit?
+3c4aa1ff	Bitte tretet vor!
+732319f8	Eine interessante Paarung!
+6557a22d	Diesen Kampf darf man nicht verpassen!
+9f1d1ba4	Beide wirken voller Energie...!
+1a12650f	Beide haben sichtlich Kampfgeist!
+8d237491	Schon fliegen die Funken!
+4433144f	Das ist ein Kräftemessen!
+dab27fc6	Keiner kann seine Nervosität verbergen!
+dd8a0d1b	Ein atemberaubender Kampf!
+2625757a	Dieser Kampf wird legendär!
+e0183d76	Ein bemerkenswerter Kampf beginnt!
+cbf44798	Das könnte hart werden!
+53126179	Sogar ich bin aufgeregt!
+a577628f	Glückwunsch!
+3e9e28b8	Willst du wirklich an den Cell-Spielen teilnehmen?
+18b1905c	Die machen keinen Spaß!
+cb4c8eaf	Es gibt allerlei seltsame Gestalten zu sehen!
+80527bc8	Zeit, die Cell-Spiele zu beginnen.
+ee8be5fd	Das passiert, wenn man sich zusammentut. Schau und merk es dir!
+371e08b6	Mal sehen, wie stark du bist. Halt dich nicht zurück, ich hasse Enttäuschungen!
+c50d5a63	Hmpf, nun die zweite Runde.
+9df96ef8	Die kleinen Fische sind weg.
+3a87ba54	Gibt es sonst niemanden, der stark ist?!
+99e6ae90	Nun die dritte Runde.
+8f9f6818	Hoffentlich wird dieser Kampf nicht so öde wie der letzte. Hehehe!
+720adac1	Ehrlich gesagt hätte ich nicht gedacht, dass mir das gefällt.
+395a4766	Nun das Halbfinale.
+e88fa85e	Verstehe... Das ist wahrlich große Kraft.
+dff0eea8	Ha hahaha! Nun werde wütend und zeig deine wahre Kraft.
+660387d2	Wow, das Finale.
+3ad4a88a	Dass es so jemanden auf der Welt gibt, hätte ich nicht gedacht.
+53168fbc	Warum? Warum so viel Kraft...
+9694b959	Die erste Runde beginnt.
+33314f13	Die zweite Runde beginnt.
+a98a676e	Als Nächstes...
+f47a0e46	Die dritte Runde beginnt.
+1c98e73d	Das Halbfinale beginnt.
+e6278efa	Danke fürs Warten.
+dfe6c038	Endlich sind wir angekommen...
+70708426	Der letzte Kampf beginnt.
+729a20cc	Nun, wer wird der Sieger sein?
+eb8cb303	Gut, ab in den Ring.
+48992511	Ho, eine interessante Paarung.
+75e82cdb	Das wird wohl ein guter Kampf.
+9c916038	Oho, ihr beide habt eine wilde Energie...
+7c0a932f	Ihr habt beide viel Kampfgeist, was?
+3e99cdd7	Ho, schon fliegen die Funken!
+0a84f325	Das wird ein Kampf um die Vorherrschaft.
+59fc05b2	Ihr beide seid etwas zu angespannt. Hm hm hm...
+100da410	Das dürfte ein interessanter Kampf werden.
+6668a569	Diese Paarung wird legendär.
+ef992f7b	Ein beachtenswerter Kampf...
+48783ddb	Zeigt mir eure wahre Kraft!
+3e0611ea	Es ist so weit!
+4cd7d10f	Glückwunsch. Hm hm hm...
+1e916191	Teilnehmer, tretet vor!
+23f0c01b	Gut, die Anmeldung ist nun geschlossen!
+9a0bebad	Das Weltturnier beginnt eeeendlich!
+172877c9	Ha, ha! Mein Weltturnier geht gleich los!
+2dfe6208	Sofort!
+8119cc90	Startet die erste Runde.
+e511244d	Tja...
+f20e9e40	Startet die zweite Runde.
+9a1a2a3c	Ganz ruhig.
+c5280171	Startet die dritte Runde.
+702d1fce	Sollen wir uns beeilen?
+fcca91fe	Startet das Halbfinale.
+c17e9b05	Willkommen zurück!
+3f4acf29	Los geht's!
+8f7985e1	Startet das Finale.
+710da84a	Nun, wer wird Champion!?
+b92c0a7f	Seht euch die Kämpfer auf dem Monitor an.
+aff397e6	Oooh! Es steigt rasant!
+6429e1b1	Wer kommt weiter?
+5c965ba6	Auf einen guten Kampf!
+80489f3a	Das war ein schöner Kampf.
+326785f5	Der Champion erscheint.
+40cabe1c	Gespannt warten wir, wo der nächste große Kampf stattfindet!
+4b42ad02	Überlebst du diesen heftigen Kampf?!
+74d79f62	Jetzt kommt ein Kampf über 2 Runden!
+29cfc521	Los, fangen wir an! Ich hab zu tun!
+111497cb	Nur her! Hiyaaa!
+c13dff1f	3. Runde!
+60447169	Du hast die anderen noch nicht besiegt. Zu wenig Training... Ha ha
+2cb47f14	Autogramme gibt's später, ein kleiner Bonus für die Fans.
+bb8ee0a1	Oh, das Halbfinale!?
+805fbccb	Oh Mist. Ich muss mir schnell was einfallen lassen...
+9f8619b3	W-wenn ich nichts tue...
+e538eda6	D-das Finale.
+d3124795	Au au au, mein Bauch tut weh! Dabei wollte ich so gern kämpfen!! Oh.
+6e202c0f	Mann, ihr wisst doch, ich... he... Bwa hahaahaha!
+1d07d570	Gl-glückwunsch... Ha ha ha.
+30c08ed0	Wer teilnehmen will, trete vor!
+5c6e5e1f	Die Anmeldung schließt bald!!
+65bbe322	Endlich beginnt das Jenseitsturnier!
+15e03e83	Hier wird der beste Kämpfer des Jenseits ermittelt!
+3657ad62	Und jetzt Runde zwei!
+97e8f285	Noch sind viele fähige Gegner dabei! Wer kommt weiter!?
+9a5c2ff2	Ein unerwarteter Kämpfer ist weitergekommen. Das gibt Ärger!
+a3bf92f0	Und nun beginnt Runde drei!
+ef31b774	Die Kämpfe werden immer wilder! Ich spüre die Energie des Publikums steigen!
+9d29892e	Was für Techniken! Die Spannung ist greifbar!
+f5b4f8c6	Zeit fürs Halbfinale!
+36658b20	Ein irrer Kampf unter Veteranen. Wer kommt ins Finale?
+b32ea318	Welcher dieser fantastischen Kämpfer kommt ins Finale?!!
+ff781637	Meine Damen und Herren! Gleich beginnt das Finale!
+58755529	Wer wird Champion des Jenseits!?
+74009d55	Wer wird der wahre Champion?!!
+25518eea	Und nun
+cf9ca9de	beginnt die erste Runde!
+8bce24a1	beginnt die zweite Runde!
+ad365759	Als Nächstes...
+8573ff31	Die dritte Runde beginnt!
+0e374311	Und nun macht euch bereit
+5ae8dbf7	fürs Halbfinale!
+9479d2ef	Da ist er!
+fcd75394	Der letzte Kampf!
+147752b9	Wer wird siegen!?
+3471ce01	Seid ihr bereit?!
+58c13cfd	Los!
+4f6d0271	Seht euch diese Paarung an!
+e58a0366	Der meisterwartete Kampf des Turniers!
+f36c32a2	Die Energie beider Kämpfer steigt!
+1f4a3a35	Seht euch diesen Kampfgeist an!
+510f17fc	Die Funken fliegen!
+3ca0d285	Jetzt geht's bis zum Schluss!
+3707220a	Die Spannung ist zum Schneiden!
+79fa1be9	Ein atemberaubender Kampf!
+bbadccc3	Dieser Kampf geht in die Geschichte ein!
+d85cd107	Der ersehnte Kampf beginnt gleich!
+e02dafb4	Oh, oh! Ärger!
+037c4f49	Haltet mich fest! Ich bin zu aufgeregt!
+a335ab15	Glüüückwunsch!
+e61023f4	Hehe. Glaubst du, so kannst du bei den Yamchu-Spielen antreten?
+d515e68e	Wow, der Kämpfer sieht stark aus...
+d8aaea11	Heh, Schluss mit lustig, Alter!
+54fa562d	Die Yamchu-Spiele beginnen eeendlich!
+524d15f2	Diese Kämpfe entscheiden, wer Yamchu herausfordert!
+f1baa676	Und nun die zweite Runde!
+3007214a	W-was, so ein starker Kämpfer... Ob Yamchu das schafft?
+5ffacf8b	Heh, hehe... Er schlägt sich wohl ganz gut.
+257d8ac1	Nun beginnt die dritte Runde!
+c100d394	Halbzeit im Turnier! Sogar Yamchus Energie steigt!
+f06051d9	Un-unglaublich! Ich bin ganz aufgeregt!
+4941293d	Das Halbfinale!
+b62f565a	Ein Kampf unter Veteranen! Wer kommt weiter!?
+05b86403	Tja, äh... sollen wir uns aufwärmen?
+c82ed4f0	Meine Damen und Herren! Zeit fürs Finale!
+86c5f6a4	Gib dein Bestes, Yamchu!!
+5b4311fe	Nun denn,
+fd739870	die zweite Runde beginnt!
+a36c6111	die dritte Runde beginnt!
+dc3138f3	Jetzt...
+390c191b	beginnt das Halbfinale!
+474dd7a8	Bereit,
+0c9f8bca	nun beginnt das Finale!
+68e8ebf5	Wer holt den Titel!?
+7a1e6ca4	Bitte eintreeeten!
+ac5938d4	Eine interessante Paarung!
+aa525bda	Der meisterwartete Kampf des Turniers!
+2c6e7bf5	Beide haben jede Menge Kampfgeist!
+f89a4c86	Die Funken fliegen!
+18b9887d	Die Spannung steigt!
+950965f9	Dieser Kampf geht in die Geschichte ein!
+2c9f359c	Der ersehnte Kampf beginnt!
+cc4798e0	Das gibt Ärger!!
+dc944a83	Sogar ich bin aufgeregt!
+c37a020f	Aaaah, Yamchu!!
+3617d01d	Du hast es also geschafft. Hier gibt es extreme Kämpfe.
+b8de9815	Hehe, Schwächlinge unerwünscht.
+a1e4e4b5	Ein Simulator, der Training und Kämpfe wiederholt. Willst du es versuchen?
+78349d25	Dr. Gero schuf dieses Kampfprogramm, um den stärksten Cyborg zu bauen.
+25929c0f	Kämpfen bis zum Umfallen, für Fortgeschrittene. Traust du dich nicht, hör lieber auf.
+7156f372	Dr. Geros Computer liest die Disc des Vorgängers.
+7b7a6729	Verbindung mit den Daten des Vorgängers.
+705cda88	Wir haben reichlich Zeit. Spielen wir ein wenig.
+413643dd	Männer mögen so was. Man merkt, dass du aus einem Menschen gemacht bist.
+15a37698	He, 17, gehen wir wohin, wo mehr los ist. Ich will neue Kleider kaufen.
+0023a1ea	Danke, aber nein danke!
+e0fa0cd6	Du willst wissen, was für Kämpfe Dr. Geros Computer erzeugt, oder?
+71671992	Hmph... Du bist echt kindisch, 17...
+d3e0ec1b	Komm schon! Das solltest du doch wissen!
+79e9dc36	Komm besser wieder. Ich warte.
+bf865325	Bis dann.
+de4fe3be	Bis dann. (Küsschen!)
+22607727	Nun, los geht das Training. Bist du bereit?
+68ae285d	In diesem Modus siehst du deine Kampferfahrung.
+42b7a116	Hier ist die Erklärung zum Modus. Wirf doch einen Blick rein.
+66bbd26e	Was starrst du so? Soll ich dir die Hand halten?
+00f5445d	(gähnt) Wie öde. Lass nie eine Dame warten.
+df2e7994	Wen forderst du heraus?
+2cefae5e	Na, mach schon.
+6c7acb64	Ich spiele ein bisschen mit dir.
+a957637b	Ein Herausforderer ist da!
+3c12c24f	Ich zeige dir, was mein Training gebracht hat.
+28ba60fe	Ich will deine Kraft sehen. Versuch's.
+2dac6620	Der letzte Gegner!
+71732194	Ein Eindringling!
+3180ac77	Ich dachte nicht, dass er so stark ist!
+5f8085f3	Hehe... Du hast gewonnen.
+11fb5167	Hmmm, nicht schlecht.
+dfdcde23	In dem Kampf gab es keinen einzigen ernsten Schlag.
+19c12589	Schade, aber das war's. Komm viel stärker wieder, ja?
+c3b5413f	Hm, war keine große Sache.
+6af79d05	Ooch, das Spiel ist aus.
+5dba41e9	Weiter zur nächsten Stufe? Gib nicht auf, wenn's hart wird!
+5a318a16	Willst du weitermachen?
+f085c853	Wenn du aufhören willst, nur zu. Aufgeber interessieren uns nicht.
+efa2c913	Ich überlasse es dir.
+d43fb95c	Los geht's!
+fa6348ff	Das war unnötig.
+50d197ce	Wie langweilig.
+5a37cfd4	Das Training war ein Erfolg. Bis hierher zu kommen ist gut.
+fbb4b054	Glückwunsch zur geschafften Ultimativer Kampf. Willst du es jetzt mit mir versuchen...?
+7146b872	Du bist erstaunlich stark. Vielleicht verknalle ich mich noch...... Ja, klar!
+609e2fcc	Ein Computer ist kein Gegner für mich.
+6528bbc6	Hier ist deine Belohnung. Nutze sie klug.
+814c0cc5	Neue Kleider wären mir lieber als Zeni!
+99db574d	Nun, welchen Kampf genieße ich?
+82c6cd2a	Also, wähle deinen Kampf. Zeig mir deine Kraft.
+49559e95	Was, hast du Angst zu kämpfen? Ich zwinge dich nicht.
+c64cd819	Gegen wen kämpfst du?
+9ab1893d	Nun, unterhalte mich!
+281f4805	Das war eine recht interessante Show.
+bb9c52f6	Oh Mann... Mehr kannst du nicht?
+8dea3223	Du bist kein Cyborg, aber du hast große Kraft.
+2144deda	Diese Stärke stand nicht in den Daten.
+2303dbbd	Ich warte auf dich.
+7b39281c	Ein Geschenk. Nimm es, bevor ich es mir anders überlege.
+5aa8de7f	Ich staune... Ich dachte nicht, dass du alle Kämpfe schaffst. Sehr beeindruckend.
+60f523f2	Es gibt also einen stärkeren Kämpfer als mich... Respekt.
+140953a5	Kampfdaten der Vorgänger-Disc werden gelesen.
+d3e10471	Bestreite einen neuen Kampf.
+b2f33c92	Lese die Disc DBZ Budokai Tenkaichi.
+b72e6a66	Lese die Disc DBZ Budokai Tenkaichi 2.
+cbea3c8f	Verbindung mit dem Spielstand von DBZ Budokai Tenkaichi.
+3e969b8d	Verbindung mit dem Spielstand von DBZ Budokai Tenkaichi 2.
+f7fb57e0	Viel Spaß.
+c9957420	Super, die Disc-Fusion hat geklappt!
+849d2815	Disc-Fusion fehlgeschlagen? Aaah...
+622b2be5	Disc-Fusion geht nicht. Gib auf.
+dfcbb98f	Dein Rang ist gestiegen.
+ae9ce3bc	Ha ha ha... Du bist ganz gut.
+1be61691	He, du hast es geschafft!
+0dbab783	Dein Rang ist gefallen?
+821e94c8	Oh Mann...
+6c93304e	Das Spiel ist aus. Werde besser und komm wieder.
+cace182b	Ein neuer Herausforderer.
+2e27a9de	Du zählst nun zu den ultimativen Kämpfern.
+51f3b113	Kämpfe dich gegen 100 Gegner in der Rangliste hoch!
+8b40318e	Wähle einen Weg zu einem starken Gegner und bekämpfe ihn.
+56716932	Suche einen Herausforderer.
+bd6508e0	Dein nächster Gegner ist... genau hier.
+acf3a1bc	Wähle deinen Weg.
+a451a0d6	Mann... Ich hätte dich mehr schonen sollen.
+5336317d	In Dragon-Sim trainierst du, wirst stärker und triffst auf mächtige Gegner.||Siege und Ereignisse erhöhen deine Punktzahl. Sammle so viele Punkte wie möglich.
+cc6f8295	Bis zum Kampf sind es 10 Tage.||Befehle und Ereignisse kosten Zeit. Nach 10 Tagen beginnt der Kampf.
+0ffee0e0	Training ⇒ Kampf ⇒ Training ⇒ Kampf||So vergehen die zehn Tage, und das Spiel geht weiter.
+5988583e	Bis zum Kampf gibt es 4 Befehle: [Training], [Erkunden], [Ausruhen] und [Senzu]. Nutze sie klug, um in Form zu bleiben.
+70f97596	Besiege sieben Gegner, um den Modus zu schaffen. Du kannst alle 7 am Stück bekämpfen oder zwischendurch aufhören und später weitermachen.
+c813c533	Deine Punkte werden in Z-Punkte umgewandelt.||Hohe Punktzahlen landen in den Kampfrekorden.
+6cb2730a	Verlierst du aber einen Kampf, ist das Spiel aus.||Deine Punktzahl fällt auf null, und es gibt keine Z-Punkte.
+20794a51	Komm so weit wie möglich und sammle viele Punkte, aber hör rechtzeitig auf, wenn der Gegner zu stark ist.
+4b89ab61	Punktzahl, Gesundheit, Angriff, Abwehr und andere Werte sind hier besonders wichtig.||Bei jedem Neustart werden sie zurückgesetzt.
+57c24022	Bei der Auswahl sind Formen und Evolution-Z-Figuren nicht verfügbar.||Du beginnst stets mit der normalen Version, kannst dich aber im Spiel verwandeln.
+4b8712e2	Hinweis: In Mission 100 kann die Zahl der Stufen steigen. Vielleicht erfindet Bulma etwas für dich...?
+7579f39e	Zurück zum Spiel
+9c9a3fb1	Z-Items ansehen
+fd1c0c48	Dragon-Sim beenden
+539e575e	Zurück zum Ultimate-Battle-Menü. Hörst du jetzt auf, gibt es keine Z-Punkte. OK?
+c99fe685	Weiter trainieren?
+3dfe8f53	30 Missionen geschafft!
+04012cb9	50 Missionen geschafft!
+209cc335	Alle Missionen geschafft!
+471b4001	Du kannst jetzt den Survival-Modus spielen!
+ea2f48c2	Daten der Disc Dragon Ball Z Budokai Tenkaichi lesen. OK?
+566c1818	Daten der Disc Dragon Ball Z Budokai Tenkaichi 2 lesen. OK?
+f003f5f5	Bitte das Disc-Fach öffnen.
+faf5a1e7	Disc Dragon Ball Z Budokai Tenkaichi einlegen und Fach schließen.
+d394f825	Disc Dragon Ball Z Budokai Tenkaichi 2 einlegen und Fach schließen.
+5246832d	Disc wird geprüft. Fach nicht öffnen.
+b8925ad3	Falsche Disc.||Disc-Fusion abbrechen?
+82fda68a	Lesen beendet. Bitte das Disc-Fach öffnen.
+523e339e	Disc Dragon Ball Z Budokai Tenkaichi 3 einlegen und Fach schließen.
+f34da227	Keine Disc.||Disc-Fusion abbrechen?
+ee386ada	Keine Disc. Bitte Tenkaichi 3 einlegen.
+e2a129c9	Sieg per Ultimate Blast
+1032233e	Sieg per Blast 2
+cbf4ece5	Sieg per Blast 1
+31a083cc	Perfekter Sieg
+f4cc184f	Wende
+f2362896	Sieg unter Wasser
+8645c3da	Mehr Treffer als der Gegner.
+84b6a137	Luftansturm
+e4f96226	In alle Richtungen schleudern
+15c03cdf	Gefallene verfolgen
+3bb539dd	Deckung brechen
+b9d8c4ed	Gegner hochschleudern
+16913b0a	Gegner umwerfen
+95ad79cd	Hyper-Smash-Treffer
+dae1014d	Dragon-Heavy-Treffer
+e5e078dc	Dragon-Smash-Treffer
+fcbd967e	Burning-Attack-Treffer
+a3ab0633	Burst-Meteo-Treffer
+fcd4815b	Sprintangriff-Treffer
+312626a3	Sprungangriff-Treffer
+eeef73da	Luftkombos
+fc9126c7	Blast-Combo-Treffer
+d4fa65e2	Nur Ki-Angriffe
+52c612c9	Ki-Salven-Treffer
+7a4047a7	Ki-Smash-Treffer
+197e471b	Blast 1 benutzt
+64a57c34	Blast 2 benutzt
+307ceb05	Ultimate Blast benutzt
+dbf541a7	MAX-POWER-Modus
+bcae6862	Nur Blast-Angriffe
+0bf23550	Nur Würfe
+474bcad8	Geglückte Würfe
+9fdd295c	Ausweichen bei Höchsttempo
+e578e1bf	Blaster Wave
+41810602	Geglückte Z Counter
+b3240a6f	Auto-Counter
+59f8cdeb	Sonic-Sway-Ausweicher
+9e577e21	Nie umgeworfen
+2a88f68b	Geglückte Abwehr
+78cbb349	Ki reflektiert
+8e7f695c	Sieg ohne Wechsel
+536b4e50	Verspottungen
+80ec8c24	Erster Treffer
+3428e7b2	Gegner kontern.
+ccb2af51	Maximaler Blast Stock
+9953a830	Wahre Kraft
+dbf9d4a0	Crash Battle gewonnen
+89801595	Fighting Battle gewonnen
+9348c3d7	[Training] Trainiere deinen Körper auf Kosten der Gesundheit.
+50f84b93	[Erkunden] Durchstreife die Welt. Ohne Training kann deine Form etwas nachlassen.
+2fd1ab38	[Ausruhen] Ruh dich einen Tag aus und erhole dich. Ohne Training kann deine Form etwas nachlassen.
+d8c4bddd	[Senzu] Iss eine Senzu-Bohne und erhole dich völlig. Danach eine Weile nicht verfügbar.
+b3ea1cdc	[Angriffstraining] Schwerpunkt Angriff.
+8101625e	[Abwehrtraining] Schwerpunkt Abwehr.
+e1dc38e0	[Training am Limit] Treib deinen Körper ans Äußerste. Kostet sehr viel Gesundheit.
+58b228c4	Aufgestiegen! Dein Limit ist gestiegen!
+febd6575	Deine 10 Trainingstage sind um. Der Tag des Kampfes ist da!
+95856733	Training...
+c28f44f1	Du hast übertrainiert, mit negativen Folgen...
+ab5687df	Keinerlei Erfolg...
+306df667	Das Training hat etwas gebracht!
+8424e09a	Das Training war sehr wirksam!
+89246dbe	Dein Körper fühlt sich viel leichter an. Das Training war ein Erfolg!
+528eb7dd	Das Training hat verborgenes Potenzial geweckt!
+1270d2c2	Du hast einen Tag geruht und dich etwas erholt!
+7f8b1517	Dank der Senzu-Bohne bist du völlig erholt!
+320210ab	Erkundung...
+709c064a	Dein Körper ist etwas schwächer geworden...
+1cf1ecb6	Heute hast du niemanden getroffen...
+41f8da37	Du hast Zeni gefunden!
+98336eac	Du hast Punkte bekommen!
+5ad3cb1c	Potara-Ohrringe gefunden!
+4c8e362a	Z-Item ausrüsten? *Hast du schon 3, geht die älteste Fähigkeit verloren.
+f570dd8d	Z-Item ausgerüstet
+de5e53fd	Du triffst Chi-Chi.
+23a59ff8	Chi-Chi: "Du trainierst ja fleißig. Hier, iss das!"
+c987ab73	Dank Chi-Chis Hausmannskost hast du dich etwas erholt.
+368915e7	Außerdem ist dein Körper stärker geworden!
+8280ea76	Chi-Chi: "Und übertreib es nicht, ja?"
+5acb75c7	Chi-Chi: "Hast du nicht genug gespielt? Du musst auch lernen."
+67bb5c0d	Chi-Chi: "Heute passe ich beim Lernen auf! Du gehst erst, wenn du fertig bist!
+cd42dd93	Du hast den ganzen Tag gelernt. Deine Gesundheit ist gesunken...
+29c5e266	Chi-Chi: "Wer nicht lernt, wird kein großer Gelehrter."
+4d91a771	Du triffst Bulma.
+cbd534cd	Bulma: "Ich hab eine Idee für eine Erfindung... Hilfst du mir?"
+18a77ccf	Das kostet dich 10.000 Punkte. Hilfst du?
+ab5adeb8	Bulma: "Danke! Warte nur kurz!"
+c71bcbd6	Bulma: "Ich glaube, das hier wird richtig toll..."
+8e10ff4a	Bulma: ".................."
+c8e7b740	Bulma: "Oh Mann... Hat nicht geklappt... Ahahah..."
+119be7f2	Bulma: "T-tja, auch Genies haben mal einen schlechten Tag. Tschüss!"
+879c32c4	Bulma: "So, endlich habe ich alle Daten von Dr. Gero ausgewertet!"
+fa6ccec1	Neue Kämpfe in Mission 100 verfügbar.
+b3a1826d	Bulma: "Na dann, bis zum nächsten Mal."
+496a7652	Bulma: "Tada! Ein Super-Z-Drink!"
+7e8044f5	Dein Körper ist stärker geworden.
+86567ade	Bulma: "Schau mal! Ein neues Z-Item!"
+bda56005	Bulma: "Tada! Ein neuartiger Scouter!"
+f97925ca	Du triffst Dende.
+d7b70125	Dende: "Viel helfen kann ich nicht, aber viel Glück beim Training."
+b3bc33ca	Dank Dendes Kraft bist du völlig erholt!
+c62ff8cf	Dende: "Na dann, bis später..."
+9667a33c	Dende: "Wiederholst du dasselbe Training, erzielst du leicht gute Ergebnisse."
+5a769a9a	Dende: "In diesem Modus sind nur drei Z-Items möglich. Überleg gut."
+7a53e675	Dende: "Steigt deine Punktzahl, steigt auch dein Limit."
+513c43d7	Dende: "Deine Gesundheit ist so niedrig, dass Ausruhen kaum hilft."
+195071c7	Du triffst die Wahrsagerin Baba.
+3c3efb07	Baba: "Hohoho. Ich lese dir die Zukunft, aber das kostet."
+0b8e44e6	Die Wahrsagung kostet 20.000 Punkte. OK?
+ffd3ead0	Baba: "Hah. Geizkragen."
+e6fdcba2	Baba: "Mal sehen... Hoihoihoihoisasaaaa."
+b602e62a	Baba: "Hmm... Morgen hast du Glück. Das Wetter wird gut fürs Training."
+b09732b1	Baba: "Das war deine Zukunft. Beehre mich wieder."
+6c15232a	Baba: "Hmm... Morgen hast du Pech. Bleib lieber daheim."
+0a9a6137	Du triffst Meister Quitte.
+9c8d45f2	Quitte: "Dieses heilige Wasser weckt dein verborgenes Potenzial."
+2d8a4355	Quitte: "Aber bist du nicht bereit, geht es nach hinten los. Versuchen?"
+2682f7b0	Quitte: "Gut. Trainiere lieber einfach weiter."
+653e4eb4	Quitte: "Hmm... Du bist mutig. Lebe ohne Reue."
+7f98ec8b	Du trinkst das heilige Wasser!
+870f2611	Quitte: "Hm? Verzeihung, das war nur gewöhnliches Wasser."
+f2817245	Quitte: "Du hast wohl gar keine verborgene Kraft. Zu schade."
+32f97b69	Quitte: "Wow! Du hast das heilige Wasser bezwungen! Du strotzt sicher vor Kraft."
+7ba139ac	Dank des heiligen Wassers bist du stärker geworden!
+ffd7ccd7	Quitte: "Na dann, man sieht sich."
+739cf693	Quitte: "Na, trainierst du ein bisschen mit mir?"
+9b06e7e2	Quitte: "Pah. Dann eben nicht."
+c125eca4	Quitte: "Hmm. Gut, fangen wir an."
+0c9187df	Quitte: "Merk dir die Zahlen auf den Karten und wähle sie der Reihe nach, die kleinste zuerst!"
+52b498b5	Quitte: "Gut gemacht!"
+994766e1	Quitte: "Schade... Du bist noch nicht so weit."
+7f24ccd2	Du triffst den alten Kaioshin.
+f3cff446	Der Alte: "Na, du bist aber weit weg von daheim."
+4ef1f3a9	Der Alte: "Weißt du, ich kann deine verborgene Kraft wecken."
+9413a7c5	Der Alte: "Weil du so weit gereist bist, mache ich es gratis!"
+368698c0	Der Alte: "Na ja, werd lieber aus eigener Kraft stärker."
+22a8ee50	Der Alte: "Gut, setz dich da hin. Es dauert nur ein Weilchen."
+31ff7764	Der Alte: "Hmm Hmmmm Hm Hmm Hmmmm Hmmm Hmmmmmm Hm Hm Hmmm Hei Hei!"
+896ef9a8	Der Alte: "Hmm Hmmmm Hm Hm Hm Hm Go Go..."
+20e5179c	Der Alte: "So, fertig. Na, wie fühlst du dich? Du strotzt vor Kraft, was?"
+2017194f	Dank des Rituals bist du viel stärker geworden!
+644ca763	Der Alte: "Na, dann geh. Zeig mal, was du jetzt kannst."
+883764f3	Du triffst Lunch.
+b6acd238	Lunch: "Oh, hallo! Schönes Wetter, was? Haaa... haaaahhh..."
+a2df6b45	Lunch: "HATSCHI!"
+7ccfd645	Lunch: "Hä? ...Was willst du, verdammt? Ich mach dich kalt!"
+b53b1917	Lunch greift dich an!
+8979263d	Lunch: "Beim nächsten Mal bin ich nicht so nett, du Idiot!"
+4f870cc7	Lunch: "Aaaah... Verzeihung, bei dem Wetter muss man gähnen."
+3b2b2500	Lunch: "Oh, das kannst du haben, wenn du magst."
+69522895	Lunch: "Bis bald."
+bcd01baf	Du triffst Meister Kaio!
+6c01d56c	Kaio: "Sieh an. Du scheinst viel Potenzial zu haben."
+2c9edb5d	Kaio: "Willst du mit mir trainieren?"
+0cce5727	Kaio: "Hä? Du brauchst kein Training im Witzeerzählen?"
+aa2e136d	Kaio: "Gut, fangen wir an."
+8cfdc6fa	Kaio: "Drück im richtigen Moment, um die Felsen genau in der Mitte zu spalten."
+0b00141d	Kaio: "Wow! Jetzt kannst du die Genkidama einsetzen!"
+520ff30c	Kaio: "Gut, pass auf dich auf."
+c45b24ec	Kaio: "Für die Genkidama bist du wohl noch nicht bereit."
+a3bcf70c	Du triffst Mr. Popo!
+4f9dde05	Popo: "Willst du stärker werden, trainiere im Raum von Geist und Zeit."
+c445f2c1	Popo: "Verstehe. Komm jederzeit vorbei."
+5a0a65f9	Popo: "Dort schaffst du ein Jahr Training an einem Tag."
+174d558e	Du hast im Raum von Geist und Zeit trainiert!
+f7f28704	Popo: "Ich erkenne dich kaum wieder. Gut gemacht."
+81b114d4	Popo: "Schön, dich zu sehen. Willst du mit mir trainieren?"
+2da1392f	Popo: "Oh? Schade."
+117d9ada	Popo: "In Ordnung."
+532f5805	Popo: "Folge meinen Bewegungen und finde mich, wenn ich die Zunge rausstrecke."
+6da6a203	Popo: "Gut gemacht. Du hast ein gutes Auge."
+22f61e05	Popo: "Das hat Spaß gemacht. Komm mal wieder."
+b7ed03ec	Popo: "Du bist noch nicht so weit."
+0fb80d96	Lunch: "He, du hast da ja was Interessantes."
+4f926919	Lunch: "Das nehm ich mal. ...Hä? Hast du ein Problem damit?"
+9c5f5153	Lunch hat dir ein Z-Item abgenommen...
+f22c6570	Lunch hat dir Punkte abgenommen...
+099c72bd	Lunch: "Hehehe! Mach's gut, du Trottel!"
+5cedfa03	Lunch: "Hää? Woher hab ich das...? Oh, ich hab's wohl wieder getan."
+ed0eced0	Lunch: "Gehört das dir? Tut mir leid. Hier."
+e2ac89c9	Du bekommst Punkte von Lunch!
+6f7c7a53	Lunch: "Komm mal beim Kame-Haus vorbei, ja?"
+9450fe91	Nicht genug Punkte.
+23eed772	Kranich- und Schildkrötenstil
+ebd69b24	Tor zum Berg Paozu
+4f8d2f02	Des Wolfes natürlicher Feind
+56fee169	Rächer
+0fa52208	Verteidiger der Welt
+dad70192	Kampf gegen Vegeta
+a6b25a3b	Freezers Gefolgsmann
+6cfb1cee	Besiege Kakarott!
+6ac9b6c9	Dende-Trupp
+4cbf22a7	Purpurkomet
+f1c02f4d	Meister und Schüler
+82ce10cf	Held und Dämon
+3c56d09f	Kiwi-Zug
+e0d92c12	Kame-Haus-Konzert
+0d3d1ec1	Krieger von Namek
+6d03bb7e	Halb-Saiyajin
+db09ad92	Die beliebte C18
+0078d6b3	Die Schöne und das Biest
+67e18d1b	Stoiker
+a28587cb	Unterklasse-Krieger
+d64f1806	Junger Patriot
+6e793c6c	Cell-Belagerung
+31fedf24	Der Held ist da!
+c5bf7a1b	Dämoneninvasion
+5bb15edc	Kaiserfamilie
+a483e19f	Dr. Geros Traum
+f07d5d1b	Körpertauscher
+a0570240	Übermacht
+d6428a29	Majin-Jäger
+cf82b8b3	Himmelskrieger
+600ef319	Nutze die Zeitmaschine
+63df4367	Bardocks Blut
+bb26d94a	Höllenrüpel
+7d928e7c	Doppelpaar
+eeae3d74	Team Tenkaichi
+0edfbc47	Muskel-Docking
+5a2ac280	Treuer Krieger
+80b759d3	Suche die Dragonballs
+8877ae38	Familienbild
+f0972771	Krieger des Drachenschatzes
+d9a3c3f2	Tod und Wiedergeburt
+f09ed61b	Stolz des Ältesten
+1a6e20bb	Metamor-Mode
+038d48c4	Wandernder Nappa
+f4ba6e13	Salza-Spezialtrupp
+04452b77	Schwarzhaariger Kämpfer
+f4f6da1b	Meisterwerk des Professors
+46f4e2a4	Verlorene Königsfamilie
+2b676066	Vereint! Fusionskrieger
+6989901f	Sanfter Cyborg
+9c10d485	Rückkehr der Besiegten
+0d55b7c5	3-Mann-Cell
+7a1d9a9c	Videl-Nächte
+f0e1fc6a	Der Geflügelte
+9b768999	Großer Reisender
+ce7bd231	Baby-Karneval
+e395ac83	Wütender böser Krieger
+aa77a163	Team Psycho
+d7cb046c	Ein Tag im Pinguindorf
+00565e4d	Nahkampf
+3bdbd4b0	Zellteilung
+792917f7	Heldin und Enkelin
+d6a90806	Galaktische Banditen
+29f39f43	Perfekte Maschine
+b5316841	Plan der Tsufurujin
+661a6836	Spezialmischung
+ad41c207	Schwertheiliger
+a9600d9e	Babyclub
+848d2eb7	Cooler Typ
+9d2e4cfc	Hübsche Kämpferin
+750ad10b	Team M
+629651b3	Super-Trunks-Form
+92f46b4e	Majins 5 Formen
+13ff1386	Super-Saiyajin-Legende
+e0b1c38f	17.000.000 Zeni
+cb213e40	Doppel-X
+83ed851d	Dämonentreffen
+e69e1b10	Jäger böser Drachen
+e7973f7f	Galaktisches Armeekorps
+c6ed9d1e	Erwachen des Retters
+bb8e637f	Bruder über der Elite
+f456f102	Ultimativer Erdling
+efe15a69	Dämonenanführer
+2dc64c75	Zerstörungsmaschine
+83f24220	Galaktischer Champion
+ab5b28ed	Das wahre Böse
+2c8d358f	Metallische Katastrophe
+cf8e0428	Amoklaufender Cyborg
+9faa8f2b	Sternenstaub-Fusion
+a33e03e0	Drache mit voller Kraft
+576187d5	Herrscher des Weltalls
+fcee879a	Makelloses Lebewesen
+00566569	Verkörperung des Bösen
+998330f9	Verkörperung der Zerstörung
+6b2317f0	Unschuldiger Majin
+02657d84	Ultimativer Mischling
+693b085d	Potara-Wunder
+a765aeb7	Zorniger Prinz
+baa1a3f3	Drachenkämpfer
+74ff20eb	Letzte Mission
+a88cb483	Bardocks Krieg
+c27f102e	Dragon-Klassiker
+8960e6a7	All-Stars
+de04df65	Z-Karneval
+7b110f53	Rang gestiegen!
+c6cae4c1	You Win!
+969d8659	You Lose...
+3d0e646c	Ginyu-Kommando
+a128549a	Cyborg 103
+8a4bcad0	Kakarott-Weg
+80a85030	Saiyajin-Blut
+3b835e95	Ultimativer Drache
+1ad1dcdb	Besiege die Gegner mit 1 Kämpfer!
+c9d230ed	Besiege die Gegner mit 2 Kämpfern!
+00b25562	Besiege die Gegner mit 3 Kämpfern!
+e5bae2f7	Besiege die Gegner mit 4 Kämpfern!
+686f4bcc	Besiege die Gegner mit 5 Kämpfern!
+34f43b11	Zerstöre alle Objekte!
+303e290b	Besiege den ultimativen Gegner!
+a3ff3f1c	Besiege das ultimative Team!
+4c1017ac	Besiege Gegner in Folge!
+87b7123c	Besiege alle Gegner!
+baa6fd18	Stelle ein Team auf und schlage das andere!
+b8fea31f	Besiege deine Gegner!
+2a6eba2d	(Keine Blasts)
+0101f4c9	(Keine eigenen Figuren)
+976d2083	(Sudden Death)
+7be819ab	(DP 10)
+27f46162	(DP 15)
+e6eb6456	(DP 20)
+e9ab89fc	Budokai Tenkaichi
+64c67f92	Budokai Tenkaichi 2
+5a44b1f1	Ranglistenkampf
+d20a42b2	Kurskampf
+db8d69dd	He! Z-Items? Überlass das mir!
+9d693184	Kombiniere Z-Items und stärke deine Figur. Zeig mir, was dein Training gebracht hat!
+3e35d7f6	Du willst ein Z-Item? Lunch ist drinnen, frag sie.
+bae21661	Ich erkläre dir alles über Evolution Z!
+d5e66bd5	Evolution Z ist ein tolles Aufbausystem mit Z-Items.
+29ade577	Es gibt viele verschiedene Z-Items.
+774d02af	Sie stärken Angriff oder Abwehr oder geben Spezialfähigkeiten!
+0cf5ebfe	Du bekommst Z-Items, wenn du Spielmodi abschließt,
+ab8d3450	oder du tauschst Z-Punkte in Lunchs Laden ein.
+508d805f	Verteile Z-Punkte unter "Anpassen", um stärker zu werden,
+b6d290b5	dann steigt auch dein Fähigkeitslimit.
+7fb3b4ba	Das Limit bestimmt, wie viele Z-Items du ausrüsten kannst.
+280e9e8f	Jedes Z-Item hat Kosten. Übersteigen sie dein Limit,
+1717a828	kannst du es nicht ausrüsten, also Vorsicht!
+1700be55	Ach ja! Eins noch.
+a08cd784	Z-Items haben Eigenschaften. Hast du nicht dieselbe, kannst du sie nicht ausrüsten.
+8be95b1f	Das war etwas lang. Danke fürs Zuhören! Gib alles und werde stärker!
+09aa0fcb	Hach... Ich will heiraten...
+fd9a0213	Hier kannst du Z-Punkte gegen Z-Items tauschen.
+d1fec470	Suchst du Z-Items? Es gibt viele Arten, sieh dich in Ruhe um.
+4211978f	Ich habe neue Z-Items! Sieh dich in Ruhe um.
+2765dbcb	Ich sehe die Z-Items, die du hast.
+df98d650	Oh, brauchst du noch etwas? Frag ruhig.
+eda945b1	Welches Z-Item möchtest du?
+9d6dec05	Möchtest du dieses?
+3a8d7f40	Ich habe noch viele andere, lass dir Zeit.
+4ce93b31	Oh, du hast wohl nicht genug Z-Punkte.
+09db7071	Glückwunsch! Du hast alle Z-Items gesammelt!
+40545a8e	Zurzeit habe ich keine Z-Items für dich. Komm wieder.
+c240ade9	(summt). Das hast du schon.
+96d5129b	Du hast alle Z-Items! Wow, eine tolle Leistung!
+d759386f	Ha, hah, hatschi!
+c4d375ae	Vielen Dank! Komm bald wieder.
+04e09f85	Her mit deinen Z-Punkten! Ich tausche sie gegen Z-Items.
+8c3800fe	He! Was willst du, verdammt? Hä!? Ach so... Z-Items? Überlass das mir!
+bb798c28	He! Du kommst gerade recht! Ich hab neue Z-Items!
+03fc319b	Ich sehe all deine Z-Items!
+6db4f645	He he he! Hast du was zu meckern?
+abe5ea29	Was willst du? Entscheide dich endlich!
+504d1ba0	Häää?! Willst du das wirklich?
+d7584449	Ich hab noch andere tolle Sachen! Sei nicht geizig, nimm alles!
+947c836a	Hä!? Willst du mich veräppeln? Zu wenig Z-Punkte! Komm später wieder!
+762b5dbf	Na, du bist mir ja einer!? Du hast alle Z-Items!
+31d67d94	Sorry, keine Z-Items mehr. Schau ein andermal vorbei.
+afa2650f	Das hast du schon. Wach auf, Mann!
+b8f7653b	He, sieh mal an! Da hat einer alle Z-Items! Nicht übel!
+1e25bd07	Ha-ha-hatschi!!!
+97335fd7	Hmph! Ich geh nach Hause! Ich bin nicht hier, um mich zu erkälten!
+cb4fbcfa	Z-Punkte verwenden?
+3198c3c3	Alle Z-Items ablegen. OK?
+620ccf98	Hier stellst du die Optionen ein.
+b925a31f	Speichern und laden. Am besten oft speichern.
+9432f7f6	Kampfkamera einstellen.
+9aa84e4c	Passe den Ton an deine Umgebung an.
+b896f545	Steuerung ändern.
+f51ab26a	Änderungen speichern und zum Hauptmenü zurück.
+9e9cbdaf	Die Optionen wurden geändert.
+45fc8544	Kameratyp ändern.
+2a05b988	Bildschirmwackeln ON oder OFF.
+7b0ed72c	Bildposition anpassen.
+c19688e9	Einstellungen werden auf Standard gesetzt.
+4a8b4fc2	Ton einstellen.
+c75db51e	Ausgabe: Mono, Stereo oder Surround.
+3fc6968b	Lautstärke von Musik und Effekten.
+d48f3965	Musiklautstärke.
+619b295b	Effektlautstärke.
+4f496458	Stimmenlautstärke.
+a2a077fc	Musik anhören.
+01a0c632	Stimmen auf Englisch oder Japanisch.
+51278593	Lautsprecher der Wii Remote ON oder OFF.
+b0c37e3e	Bei ON kommen einige Effekte aus dem Lautsprecher.
+3e9c3471	Tastenbelegung im Kampf ändern.
+16a94f1b	Steuerungstyp ändern. Nur für den Nunchuk-Stil.
+ceb569b9	Steuerungstyp ändern.
+29522677	Vibration ON oder OFF.
+c25666d2	Rumble ON oder OFF.
+b68fdeb9	Ist Rumble bei der Wii Remote auf OFF, funktioniert es nicht.
+7f007be1	Empfindlichkeit der Wii Remote.
+e362043e	Controller von Spieler 1.
+c1c02cf8	Controller von Spieler 2.
+1f83561d	Normal, ja? Das ist die Standardbelegung.
+227ef047	Okay, eigene Belegung. Drück die Taste, die du ändern willst, und wähle eine Aktion.
+39af36e8	Mit diesem Typ bewegst du deine Figur frei.
+35a67606	Techniken ganz einfach durch Schütteln der Wii Remote.
+395f0940	Tasten auf Standard zurücksetzen.
+706a1b71	Belege die Tasten, wie du magst.
+a316eb69	Einfache Steuerung ON oder OFF.
+0d743eb2	Einfache Steuerung ist ON.
+428d7b64	Einfache Steuerung ist OFF.
+afb60f27	Vibration ist ON.
+ab6c251b	Vibration ist OFF.
+29421bca	Rumble ist ON.
+dde461dc	Rumble ist OFF.
+eaf8b761	Verschiedene Angriffe durch Schwingen der Wii Remote.||*Nur im Nunchuk-Stil.
+a1fe0334	Saiyajin-Saga
+66246d02	Freezer-Saga
+bcf599a0	Cyborg-Saga
+60e01508	Majin-Buu-Saga
+d018f5d4	Spezial-Saga
+3a2f1502	Dragon-Ball-GT-Saga
+2547adc5	Dragon-Ball-Saga
+b8989c3e	Was-wäre-wenn-Saga
+54534ff0	Gemeinsamer Feind
+cdea1df2	Gokus stille Wut
+6b6e6f0e	Die ultimative Entscheidungsschlacht
+b83849e5	Super-Saiyajin?!
+46035895	Freezers ultimative Verwandlung!
+3b67fb08	Besiege Freezer!
+98b0742e	Wütender Cyborg
+8ccdfe14	Vegetas Neugier
+5d8a6cce	Der perfekte Körper
+6b29109b	Die Cell-Spiele beginnen
+a7736cbb	Gohan explodiert!
+20790827	Der letzte Kampf
+80b1238c	Frieden in der Zukunft
+931204ea	Schicksalskampf: Goku gegen Vegeta
+e80ef999	Abschied vom stolzen Krieger
+bd47c6ed	Die letzte Fusion
+6f11ee8a	Kampf ums Universum
+efe2576e	Abschluss
+0306dbaa	Allein in den letzten Kampf
+e5c82feb	Zerstört den Makyo-Stern
+d743811e	Der Stärkste der Welt
+250e0c34	Endkampf um die Erde
+e2606b75	Super-Saiyajin Goku
+a3b656d0	Der Stärkste gegen den Stärksten
+ea55fbe2	Duell der ultimativen Krieger
+74c78f70	Ultimativer Kampf! Drei Super-Saiyajins
+40e7847e	Lodere! Der brennende Kampf
+c86ee806	Krise der Galaxis
+96b0600b	Ich beschütze die Erde!
+b856f1b5	Gefährliches Duo! Der Krieger schläft nie
+256f0651	Das unschuldige Monster
+9d8bf105	Fusion! Goku und Vegeta
+e0f51dce	Drachenfaust! Wenn nicht Goku, wer dann?
+73b4ee02	Das unsterbliche Monster
+74caabd9	Der ultimative Cyborg
+faedd99a	Sonnenkrieger: 6000 Grad!
+9c233e6e	Der ultimative Super-Gogeta
+d6874c4b	Rettung durch ein Wunder!
+d7d0cf6e	Decke gegen Boden
+f1412ad4	Kampf im Quittenturm
+00e0cd5f	Goku schlägt zurück
+68f0bf8b	Pinguindorf
+7cdf3417	Traumduell: Goku gegen Arale
+99d520cd	Der liebevolle Cyborg
+22db0071	Kampf der Galaxis
+b10b78ed	Unerwartete Hilfe
+008831ff	Ödland - Tag
+c1437227	Felsgebiet - Tag
+92f4758b	Planet Namek
+0da0389a	Sterbendes Namek
+9396568f	Weltturnier - Tag
+8200c4dc	Gottes Palast
+d2911536	Cell-Spiele - Abend
+71d5bfc1	Welt der Kaioshin
+ce68314d	Raum von Geist und Zeit
+5cc7e2f8	Stadtruinen - Tag
+b5ec7fb4	Bergstraße
+5a7e0aed	Inseln
+6947666f	Kame-Haus
+cb06854a	Planet - Nacht
+d7ff11d2	Gletscher
+95029e3e	Zerstörte Erde
+b5da1f22	Weltraum
+9c9dc406	Hölle
+e7fe338f	Wüste - Tag
+7d9b4dc4	Königsschloss
+bc9cd603	Muscle Tower
+4fe98c5f	Berg Paozu
+0c1babe3	Ödland - Abend
+e75d2f5d	Ödland - Nacht
+4699aecb	Felsgebiet - Abend
+e57caf25	Felsgebiet - Nacht
+eb7bc673	Weltturnier - Abend
+4a517d3c	Cell-Spiele - Tag
+5095c7a6	Stadtruinen - Abend
+491e6060	Stadtruinen - Nacht
+d3708573	Wüste - Abend
+b7fe0aed	Wüste - Nacht
+9ae1ab6b	Bergstraße - Abend
+4cece4a8	Planet - Abend
+cadbe1cc	Dragonball, 1 Stern
+53475097	Dragonball, 2 Sterne
+a9f3e6e2	Dragonball, 3 Sterne
+149d6eb5	Dragonball, 4 Sterne
+f1431940	Dragonball, 5 Sterne
+bc3aebab	Dragonball, 6 Sterne
+f6999b36	Dragonball, 7 Sterne
+a7772a41	Lange nicht gesehen. Geht's dir gut?
+9d0a5c91	Hier gibt es viel Spaßiges zu entdecken!
+66e7d079	He, weißt du... Wenn du Zeit hast, willst du mal?
+4526273a	Wenn du dich gut anstellst...
+b1d579f5	Passiert vielleicht was Schönes...
+0ff3fc6e	Ah, willkommen.
+de1928ab	Du bist ja richtig begeistert.
+1d258d62	Schönheit ist eine Sünde... Aa ha ha ha!!
+bad2d314	Schön, dass du hier bist... He! Was geht in deinem Kopf vor?
+24848b63	Tut mir leid, aber mein Mann ist furchterregend, also keine Dummheiten!
+8bb9478f	Und weshalb bist du hier?
+f520ac51	Gib ein Passwort ein, um einen neuen Kämpfer zu rufen.
+22ec1f28	Vegeta hängt nur faul rum, also ruf einen richtig starken Kämpfer!
+5209a2b1	Aber ich will nicht, dass ständig gefährliche Typen kommen...
+25ea91cc	Ich würde ja lieber einen netten Mann rufen als einen starken...
+32ff6245	Hier kannst du Kampf-Replays ansehen. Kampffanatiker kriegen nie genug!
+16d68c20	Speichere deine Replays, dann kannst du sie hier ansehen!
+2246f4d3	Vegeta sieht ständig seine Replays. Er ist seltsam... aber das seid ihr ja alle.
+46135dab	Ach, und spiel nicht zu lange!
+3a5f5f0e	Ähm... Das Passwort scheint falsch zu sein. Es kommt kein Kämpfer.
+282540eb	Okay, neuer Kämpfer wird registriert. Wähle wo.
+778f4158	Registriert! Jetzt kannst du die Details ansehen.
+660819f0	Details deines Kämpfers ansehen.
+d447e400	Registrierte Kämpfer können gegen andere antreten.
+8946ca79	Warum sind alle so verrückt nach Kämpfen? Ich kapier's nicht.
+e130fe9b	Vegeta sieht sich die Liste auch oft an. Überraschend, aber irgendwie süß
+7e682cb0	Na los, wähle einen Kämpfer.
+f21c24df	So, die Daten sind gelöscht. Endgültig.
+96876bf1	Passwort-Figur überschreiben?
+739d1253	Registrierung der Passwort-Figur abbrechen?
+a9261748	Passwort-Figur löschen?
+d639e14e	Replay ansehen?
+6b1a353d	Replay löschen?
+a76c21cb	Hallo! Ich bin Goku.
+03147460	Was du tust, verändert, was deine Gegner tun,
+8167c4aa	du kannst also unsere Erlebnisse nachspielen oder deine eigenen Kämpfe führen!
+913970ae	Na dann, probieren wir's!
+78ce5098	Bestreite viele einzigartige Kämpfe!
+c20f4e88	Stell die Stärke der Gegner ein! Probier verschiedene Stufen aus.
+b92eeb21	Die empfehle ich dir, wenn du noch nicht geübt bist.
+462774b1	Wenn du geübt bist, passt diese Stufe. Sie ist recht schwer, also sei wachsam.
+1a53d7e2	Wenn du richtig starke Kerle willst, ist das super!
+74584d31	Hä? Was ist los?
+079b174b	Hier habe ich Bulma getroffen.
+839307ef	Hier bin ich aufgewachsen. Ich habe viele Erinnerungen an Opa.
+f76bebe8	Der Fisch hier ist lecker. Als Kind habe ich viel davon gegessen.
+94a40d82	He! Da bist du ja wieder! Zeigst du mir heute wieder tolle Kämpfe?
+08bb531c	Du kämpfst wohl auch gern. Du bist interessant.
+bd4bead3	Heee! Bist du zum Kämpfen hier? Los, beeil dich.
+b79b0046	Oh! Wie geht's? Kämpfen wir, du und ich.
+69539e00	Heee! Ich habe auf dich gewartet. Kämpfen wir weiter!
+f834ab58	Gut, wähle das Szenario.
+7c1dd516	Welches Szenario spielst du heute?
+a08fbe9d	Egal welches Szenario, es gibt jede Menge tolle Kämpfe.
+909196dd	Die Saiyajin-Saga. Mit tollen Kämpfern wie meinem Bruder, Vegeta und vielen mehr.
+d859ee8e	Vegeta war brutal! Wir konnten uns kaum wehren.
+ae03a83a	Die Freezer-Saga. Das war der große Kampf auf Namek.
+e05ba79c	Meister Kaio sagte, Freezer sei stark, und wie recht er hatte!
+76fe77ef	Die Cyborg-Saga. Gohan spielt hier eine große Rolle!
+b9af561d	Viele neue Super-Saiyajins... oh, und auch Cyborgs!
+efb998f9	Die Majin-Buu-Saga. Der bisher stärkste Gegner. Nicht mal ich weiß, was passiert.
+c990eb4a	Und die Fusion ist unglaublich.
+0bf4c01f	Die Dragon-Ball-GT-Saga. Ich bin wieder... klein!
+71dd4ae7	Sogar meine Enkelin ist dabei.
+114c8213	Die Spezial-Saga. Viele interessante Gegner und Begegnungen.
+00be6053	Das musst du ausprobieren! So viele Kämpfe! Und verrückte dazu!
+b9900367	Die Dragon-Ball-Saga. Die Geschichte aus meiner Kindheit.
+5266ea2e	Ahhh... Kämpfe voller Nostalgie!
+2c8a472c	Die Was-wäre-wenn-Saga. Was, wenn es Kämpfe gibt, die nicht mal ich kenne?!
+6ecd00da	Die gibt es nämlich, genau hier!
+d46da6eb	OK! Dann los!
+355b7e13	Gut! Mit Schwung, und los!
+8b98770a	Dieses Szenario, ja? OK!
+1ee3f18c	Ich will das neue Szenario sehen, das du freigeschaltet hast!
+cf5ec4b5	Oh! Gehst du schon? Bis dann.
+7b3093d4	Wow! Du hast ALLE Kämpfe geschafft! Das ist echt stark!
+c010ac9e	In Dragon-Geschichte haben wir viele Kämpfe zusammen erlebt.
+52056832	Mann, ich liebe das Kämpfen!
+d9928f27	Danke, dass du bis zum Ende gespielt hast! Komm jederzeit wieder!
+5a852146	Lange nicht gesehen, Goku.
+8a3ebf06	Piccolo! Was machst du hier?!
+2889ab32	Anscheinend kommen Außerirdische namens Saiyajins zur Erde
+1f98e45c	Sie sollen ungeheuer stark sein.
+fe3c978c	Wie wär's, wenn wir uns zusammentun?
+e278372b	Du und ich, was? Klingt spaßig. Gut.
+cfd17be1	Hmph. So sorglos.
+2d2b5dd1	Packen wir's an!
+11d85f0f	Tja, die Saiyajin-Gefahr scheint vorbei.
+28ca73a0	Goku ist schuld. Er war zu weich und ließ Vegeta entkommen.
+58093b55	Hehehe. Sieh an. Was treibst du, Namekianer?
+da175ca4	Du! Du lebst also noch?
+07477ab5	Ich fliege zu deiner Heimat, dem Planeten Namek.
+d1054a32	Mit den Dragonballs werde ich unsterblich.
+f0cbc676	Dachte ich mir. Aber das lasse ich nicht zu.
+63ac57f1	Gohan und Krillin müssten schon auf dem Weg nach Namek sein.
+acd14fce	Goku ist wohl gerade angekommen.
+42db3c0b	Was? Goku ist Kakarott? Das wird ja immer verzwickter!
+61f7a346	Ich muss mich beeilen. Bis dann!
+19f90743	Ich führe dich. Heulst du weiter, breche ich dir den Hals.
+e486d773	Gut. Gehen wir.
+c2e66f2f	Nach den Saiyajins bist du dran.
+0e7ac699	Gut, ein neuer Kampf.
+35161ae4	Der Kampf gegen Gokus Bruder Radditz. Vom Bündnis mit Goku wurde mir fast übel.
+68497652	Der Kampf gegen den Saiyajin Nappa. Gohan! Sei auf der Hut!
+937d3f0a	Goku ist enorm stark geworden, doch Vegeta scheint ihn noch zu übertreffen.
+25c69d60	Heee! Piccolo!
+c8dfa295	Goku. Ich muss dir was sagen. Offen gesagt: Du bist stark.
+bfb93389	Aber merk dir! Eines Tages übertreffe ich dich
+127d874a	und herrsche wieder als Oberteufel Piccolo.
+f96c8b66	Piccolo. So bist du gar nicht. Gohan hat mir mal gesagt:
+62007849	"Herr Piccolo ist streng, aber ein sehr guter Mensch."
+8a0363f1	Hmph. Mir wird schlecht... Und sag das Gohan.
+55495e88	Er muss wirklich mehr trainieren.
+ad9c7a2f	Ja, er hat sich etwas verändert.
+de123599	Okay, entschuldige. Wollen wir anfangen?
+92ac0f11	Sie sind Goku, richtig?
+956571fe	Ja. Wer bist du?
+64345836	Ich bin Trunks. Ich komme aus der Zukunft.
+63b84f7b	Aus der Zukunft? Unmöglich!
+64632b18	In drei Jahren erscheinen Cyborgs auf der Erde.
+d21bcafc	Wenn wir sie besiegen, ist doch alles gut, oder?
+aa7f6c44	Nein, sie sind zu stark!
+6a65ae33	Verstehe. Ich trainiere mit aller Kraft. Ich werde sie besiegen.
+e5a5b3f1	Ich wusste, auf Sie ist Verlass. Bitte kommen Sie mit.
+9efabbb5	Endlich ist Cell weg.
+30949d89	He, Junge! Was machst du hier?
+7a7127a9	He, sind Sie nicht...
+123115aa	Ja, ich bin der Weltmeister der Kampfkünste, der große Mr. Satan!
+20202cbc	Ich bin hier, um Majin Buu zu erledigen.
+d96bf730	Majin Buu? Wer ist das? Soll ich Goku und den anderen Bescheid sagen?
+7486417e	Goku? Ach, der Blonde mit den Tricks?
+f071fc10	Keine Sorge. Na dann, ich erledige jetzt Majin Buu.
+bb11c47d	Hoffentlich geht das gut.
+730c5004	Ich führe Sie.
+55b662dd	So, los geht's!
+3c5a17be	Die Cyborgs sind zu stark!
+0cb37e78	Ich habe einen neuen Kampf freigeschaltet.
+fee192a0	C19 und C20. Ganz anders als in meiner Zukunft.
+8742d51b	Vater irrt sich! Er darf seine perfekte Form nicht erreichen.
+cb47d760	Cells Körper ist vollendet. Ich werde ihn besiegen!
+fb51194b	Der erste Kampf der Cell-Spiele. Goku hat sicher einen Plan.
+792276ab	Unglaublich, diese Cell Juniors... So stark wie ich als Super-Saiyajin...
+a1e9caec	Wahnsinn! Cell hat sich gesprengt und ist noch stärker.
+a1bb84ff	Das beendet alles. Cell, du gehst nicht in die Vergangenheit!
+58ea6824	He, Goku! Lange nicht gesehen!
+2599c238	Wenn das nicht Trunks ist! Wie geht's?
+7dbc5fb8	Dank Ihnen habe ich Cell und die Cyborgs der Zukunft besiegt.
+2a2907b7	Verstehe. Dann ruhen die Toten der Zukunft in Frieden.
+a8b8630b	Trunks! Ab jetzt musst du deine Zeit beschützen!
+d7b54f2c	Jawohl!
+6cbe4dad	Aber komm ab und zu in meine Zeit zum Kämpfen.
+505c71cf	Jawohl!! Danke, Goku!
+7b040935	Ach, und meine Mutter grüßt Sie. Also, bis dann!
+edef43bb	Los, kämpfen wir schnell weiter!
+beeff95a	Oh! Dich kenn ich doch irgendwoher.
+962e9b27	Ah! Satan!
+c42c8842	Ja, ich bin es.
+71bbe3d1	Sag mal, Kleiner! Hast du hier Majin Buu gesehen?
+3005989d	Majin Buu? Kenn ich nicht.
+581165ec	Ist er stark? Klingt spaßig.
+d8eccc29	Gut, ich komme mit!
+190b15b8	Hmph. Überlass das lieber dem Weltmeister.
+2386cbbc	Aber ich mache mal eine Ausnahme und nehme dich mit.
+abb6655a	Hehe. Je mehr, desto lustiger.
+9a771b26	Ba haa haa haa, ja! Geschafft! Majin Buu ist besiegt!
+1b81bab5	Die riesige Genkidama hat geholfen,
+356c6304	aber das Wichtigste war mein furchterregendes Gebrüll!
+4d6ca674	Mensch, Opa Satan... Immer noch redet er Unsinn.
+8e48b567	Hm? Wer bist du denn, Kleine?
+66feb87a	Lass den Quatsch! Opa Goku ist in Schwierigkeiten.
+24c31a48	Ein Bösewicht namens Pilaw
+0cefcb3b	hat Opa mit den ultimativen Dragonballs in ein Kind verwandelt.
+96e6940d	Jetzt suchen wir diese Dragonballs, um ihn zurückzuverwandeln.
+d56a58fb	Bis dann, Opa Satan.
+cc301404	Seltsames Mädchen. Sie ähnelt Videl, aber...
+6c1d444a	Ich werde eure Tricks besiegen.
+d1672ab3	Fangen wir den Kampf an.
+6b596014	Ich besiege Majin Buu in fünf Sekunden.
+cc2b13d7	Ein neuer Kampf ist hinzugekommen!
+9471e197	Deine Tricks wirken bei mir nicht. Ich bin Satan!
+c3ee55ae	Der Stachelkopf und die anderen kämpfen wohl gegen Majin Buu.
+27b99841	Die sind verschmolzen? Klar! Das ist ein Traum. Ein Traum.
+c54b7179	Der letzte Kampf zwischen dem blonden Jungen und Buu. Wie kriegen die nur solche Haare hin!
+177e90f1	Da bist du ja endlich. Für die Menschen schreite ich zur Tat!
+5b01484c	Oh! Wenn das nicht Satan ist!
+062cd9ef	Hallo, Kumpel! Lange her.
+4e101cd0	Seit ich Majin Buu besiegt habe, habe ich so viele Fans. Manchmal echt anstrengend, weißt du?
+64966a6e	Ach so. Du bist also ein großer Held.
+98e3d727	Ach, hör auf, Goku. So, ich muss los.
+3095a622	Okay! Bis dann!
+bccfe3d3	Er ist wirklich ein Volksheld. Als Kampfsportler taugt er aber wenig.
+568c5d30	Gegen Buu war er großartig. Davon sollte ich lernen.
+0c57e352	In diesem Sinne: Heute gebe ich mein Bestes.
+69deb049	He! Goku!
+7cae2272	Hä? Bist du Krillin? Was ist mit deinen Haaren?
+449823bb	Ich bin älter geworden.
+3197a0a8	Du trägst deinen alten Anzug. Da wird man nostalgisch.
+9d4e2f04	Egal. Ein tolles Szenario. Hier warten viele starke Gegner.
+10f24b31	Es gibt sogar eine Geschichte über deinen Vater, Goku.
+39395d31	Wow, da kommen viele harte Kämpfe. Ich bin ganz aufgeregt.
+f189bf4d	Ha ha ha. Wie ich dachte, Goku bleibt eben Goku.
+87c5b1ec	Okay, sehen wir's uns gleich an.
+5375570b	Hm. Jede Menge toller Kämpfer sind aufgetaucht!
+c33a773b	Ich bin froh, dass ich gegen so viele kämpfen konnte.
+0c3ecba6	Hahaha. Du hast mir ganz schön oft den Hintern gerettet, was?
+93d91a18	Ich dachte immer, es sei aus, aber du hast es stets geschafft.
+ad8d6d53	Bulma meint, ich ziehe Bösewichte an.
+ec096aa3	Goku, ziehst du vielleicht eher die Kämpfe an?
+52745a6d	Der Kampf zog dich an, und so haben Yamchu und ich dich getroffen. Glaube ich.
+4979e246	Dann kamen die Bösen, und du hast sie der Reihe nach besiegt.
+46c8bc75	Ja. Ich werde niemals verlieren.
+8eb7312f	Ich überlasse es dir, Kumpel.
+54b7e27c	Du zeigst mir viele Kämpfe, ja?
+4f14d01b	Okay. Der Kampf sieht gut aus!
+e020ac73	Alle werden zu stark.
+4b3dc275	He! Ein neuer Kampf ist verfügbar!
+e4dd8e8f	Gokus Vater kämpft tolle Kämpfe. Na ja, er ist eben Gokus Vater.
+df41bd3f	Dr. Uiro! Der Schurke, der Gokus Körper wollte.
+3c36dfbe	Der verrückte Tales. Er sieht Goku echt ähnlich!
+c3e2563d	Namekianische Schnecken sollen kein Pfeifen vertragen.
+c54fb2a7	Garlic Jr. scheint zurück zu sein. Hatten wir ihn nicht versiegelt?
+02607dae	Freezer hatte einen großen Bruder? Verschone mich.
+da5aabfc	Cooler verwandelt sich. Er hat so viele Formen. Was ist da los?
+63b02500	Es gibt noch unbekannte Cyborgs. Aber gut, dass ich 18 getroffen habe! Hehe!
+f246ad78	Der legendäre Super-Saiyajin. Dass es jemanden gibt, der stärker ist...
+cf994c3d	Goku forderte Broly mit letzter Kraft heraus. Wie gedacht, Goku tritt ihm in den Hintern!
+c8857825	Böse Weltraumkrieger griffen die Erde an! Zangya war süß. Sag 18 nichts!!
+083625c1	Goku ist weg, nur Gohan kann die Erde schützen. Die Geschichte ist mir unheimlich.
+22e801c2	Broly wurde wiederbelebt? Und wer hat ihm den Weg zur Erde gezeigt!?
+507ba547	Janemba entstand aus böser Energie. Er wirkt niedlich, aber... er ist gemein!
+f23cc4be	Wow, Goku und Vegeta fusionieren... Eine irre starke Fusion!
+baf4a48b	Im Westen ist ein Riesenmonster! Auf nach Westen, Goku!
+ffb31fee	Heee! Goku!
+4f1ac15a	Krillin! Was machst du hier?
+2a94e661	Na, na. Ich bin gekommen, um dich zu sehen.
+c4fcfd07	Entschuldige. Toll jedenfalls, dass du geheiratet hast, Krillin!
+04edc891	Ja, endlich habe ich eine Frau. Das Leben ist SCHÖN!
+95cea6d8	Aber eins habe ich gelernt...
+8e8abe27	...Ehefrauen sind furchterregend.
+be3419e4	Ha ha ha, stimmt. Gegen eine wütende Chi-Chi komme nicht mal ich an.
+82c99304	Na, ich komme wieder. Grüß Chi-Chi von mir.
+6fdf6f51	Alle fürchten wohl ihre Frauen. Okay, packen wir's an!
+6a367394	Ah! Opa, was machst du denn hier?
+0789200d	Hä? Wer bist du? Irgendwie sind wir uns ähnlich.
+8221ef5d	Mensch, das hat Opa Satan auch gesagt.
+bc42c2b6	Damit du wieder erwachsen wirst, haben wir...
+b70b9f5d	Was? Du bist ja gar kein Kind mehr!
+8bd5b5e5	Ich geb's auf. Ich bin nicht dein Opa und wurde nicht in ein Kind verwandelt.
+fa746908	Hoffnungslos...
+d6eb305b	Na gut, du bist nicht mein Opa! Ich gehe auf ein großes Abenteuer!
+1f1097b5	Um meinen echten Opa zurückzuverwandeln. Ja! Auf geht's!
+1362ab7b	Auf geht's!
+d16f0bbf	Wir hatten echt starke Gegner, aber jetzt ist es vorbei.
+058292d4	He!
+86cccdd1	Ah! Opa! Gut gemacht.
+bbb4ff24	Was meinst du? Mein Opa ist tot.
+90d2edf5	Ich suche die Dragonballs. Weißt du was darüber?
+cdadd117	Du wirkst stark. Wer ist wohl stärker, du oder Meister Roshi?
+c07ff14a	Und du riechst genau wie ich.
+cc30037c	Ich mag dich. Nächstes Mal kämpfen wir mit voller Kraft.
+485e9563	Also dann. Tschüss.
+be152c06	Das ist nicht Opa...
+21510b2f	Opa und ich kümmern uns darum.
+64f142b4	Der Kampf beginnt. Pass auf dich auf, ja?
+99b45e37	Warum versteht niemand meinen Charme?
+0caacfde	Ein neuer Kampf! Schnell, probier ihn aus.
+3996f970	Baby kontrolliert alle auf der Erde! Opa! Schnell, tu was!
+29c75600	Die besiegten Cyborgs sind zurück! Schick sie ins Jenseits!
+0132bd17	Ein böser Drache, heißt es. Aber er ist netter, als ich dachte.
+bcfde431	Omega Shenlong ist stärker als alle bisherigen. Gib alles, Opa!
+9fd5beed	Er hat sich hinreißen lassen. Die Verwandlung ist weg. Super, Opa!
+dffbfd31	Ah! Opa! Wo warst du? Alle suchen dich.
+94fbcf65	Heee! Wenn das nicht Pan ist.
+e8a9765c	Pan, willst du einen Kampf?
+59fa0f51	Mann, du denkst nur ans Kämpfen.
+e080595f	Außerdem fordert man keine Dame zum Kampf heraus!
+48797d60	Echt? Als Kind haben Chi-Chi und ich bei so "Dates" oft gekämpft!
+2bb3b0f3	Typisch Opa...
+d74a696b	Na ja. Komm später wieder, ja!
+90e274d5	Okay! Jetzt aber schnell anfangen.
+cfe4c890	Hä? Ich heiße auch Goku. Du siehst aus wie ich als Kind.
+a4ef2de8	Ich suche die Dragonballs.
+d5f476b6	Lustig, die habe ich in deinem Alter auch gesucht.
+3bf09326	Du suchst sie auch? Dann machen wir ein Spiel daraus.
+ff8a2423	Ich verliere nicht! Bis dann!
+15ca242d	Ich bin noch nicht so weit. Die Welt ist voller starker Leute.
+c1a1396a	Wenn ich nicht viel stärker werde...
+c8053c5d	Ich werde stärker! Jawohl!
+e1496b8b	Wow. Er hat Energie.
+c31bb527	Verstehe. Das bin ich aus der Vergangenheit.
+97c2bb5e	Wenn ich so überlege, habe ich gegen viele gekämpft.
+16f73fd4	Aber viel geändert habe ich mich nicht. Ich will immer noch starke Gegner.
+2064cd6e	Du bist jedenfalls klasse! So weit bist du gekommen!
+5e61c6b9	Es gab viele Kämpfe, aber das scheint das Ende zu sein.
+b1198b01	Kämpfen wir eines Tages wieder zusammen! Also, bis dann!
+2927de53	He! Hier tauchen viele starke Kämpfer auf.
+a46933a6	Gut, ich muss mein Bestes geben.
+38b3e1e2	Ich verliere auf keinen Fall.
+ef5d3d0e	Geschafft! Es gibt wohl einen neuen Kampf.
+c31b4f64	Dieser Nam ist ganz schön stark. Aber ich verliere nicht.
+0b0ff035	Gegen so einen Bösen wie Tao Baibai verliere ich nie!
+936d5a99	Das Duell zwischen mir und Piccolo. Ich darf nicht sterben. Ich muss dich besiegen!
+bc297ad5	Da kommt wohl ein unglaublich starker Kerl. Ich bin ganz aufgeregt.
+c2099fc2	He! Da sind Sie ja wieder!
+2fb6ae9b	He! Wie geht's?
+6284426e	Sie sind komisch. Sie sehen aus wie ich.
+b83bd52d	So ein Zufall, was? Hast du die Dragonballs gefunden?
+7335fdfc	Noch nicht. Bis dann. Nächstes Mal bilden wir ein Team!
+25593703	Weg ist er.
+9d0e6dfc	Mein kindliches Ich weiß echt gar nichts.
+f21e3082	Aber die Einstellung ist dieselbe: Wir lassen uns nie besiegen.
+93865c60	Kämpfen wir mit diesem Geist weiter.
+7e0a750a	Goku!
+be33d542	Ah! Kaioshin!
+dbe55d98	Sie haben so viel für diese Welt getan, da will ich mich revanchieren.
+831905e4	Gibt es eine Welt, die Sie nicht kennen, bringe ich Sie hin!
+89bb7d3f	Hä? Eine Welt, die ich nicht kenne?
+561a9e2c	Genau. Es gibt viele Welten, die Sie nicht kennen.
+fd1394b1	Ich kann Sie ein wenig herumführen.
+a8554606	Toll, Kaioshin. Schnell, gehen wir!
+8505e5e5	Kaioshin, schnell zur nächsten.
+44a0ee70	Es tut mir leid, Goku. Weiter kann ich Sie nicht führen.
+4571edf8	Verstehe. Es gibt noch so vieles, das ich nicht kenne.
+c93ca96a	Ich bin also noch nicht so weit. Ich muss mehr trainieren.
+5a48d398	Sie wollen noch stärker werden, Goku?
+d07749a0	Na klar! Danke, Kaioshin!
+806cc340	Ich zeige Ihnen eine seltene Welt.
+ec8260d2	Na dann, los geht's!
+62ef21f0	Na, was sagen Sie? Diese Kämpfe sind unglaublich!
+eed13021	Wow. Jetzt gibt es einen neuen Kampf.
+8b727f95	Sehen Sie, Arale! Ich war ein Fan von ihr!
+7157ca5f	Die Geschichte zweier gutherziger Cyborgs.
+9467f64e	Die Saiyajins vereinten sich gegen Freezer. Ein totaler Krieg gegen seine Armee.
+c6deaaa0	Als Metal Freezer auf die Erde kam. Aber er kann doch gar nicht dort gewesen sein...
+221d1559	Kaioshin! Was machen Sie da?
+4ad220cf	Ach, nichts Besonderes. Ich wollte mal versuchen, mit Ihnen zu kämpfen..
+0d48eb51	Ach, deshalb sind Sie gekommen?
+b882bf75	Vielen Dank.
+2ade447f	Bis dann! Wir sehen uns wieder!
+b5f50ea4	Warum nimmt mich keiner ernst?
+03739b0e	Also, auch heute mit Begeisterung!
+974bc1d1	Der böse Saiyajin Radditz ist erschienen. Goku und Piccolo müssen sich gegen ihn verbünden.
+a10f965f	Der Kampf auf Z-Niveau hat begonnen.
+0c54c223	Der Saiyajin Nappa ist übermächtig, und die Z-Krieger kämpfen verzweifelt,
+23d185ef	bis Goku eintrifft.
+1e862129	Goku schaltet Nappa aus. Doch Vegeta könnte ein Problem werden.
+d25a6579	Goku kämpft um sein Leben gegen Vegeta, der seine volle Kraft entfesselt!
+662ac787	Dank Goku ist die Erde gerettet.
+fb6b4151	Um ihre toten Freunde mit den Dragonballs von Namek zu erwecken, ziehen die Z-Krieger zu den Sternen.
+668269a1	Wer holt die Dragonballs zuerst? Die Z-Krieger? Oder Vegeta? Alles ist offen.
+21ca1a90	Der wilde Vegeta, einst Gokus erbitterter Gegner, wird vom Ginyu-Kommando wie ein Kind behandelt.
+528ae3b9	Goku erreicht Namek. Er kennt die Lage und kämpft in stiller Wut.
+d68bfa8a	Freezer tobt: Sein Wunsch blieb unerfüllt, und Krillin und Gohan haben ihn überlistet.
+3ba39e60	Mit brutaler Kraft bekämpft er die Z-Krieger.
+8af5b899	Goku heilt seine Wunden aus dem Ginyu-Kampf im Heiltank von Freezers Raumschiff.
+00defd55	Dem Tod entronnen, ist Goku noch stärker geworden. Er ist die beste Hoffnung des Universums!
+4ab245d5	In Wut über den Tod seines besten Freundes Krillin erwacht Goku zum Super-Saiyajin!
+6e894cc2	Von Gokus Macht überwältigt, kämpft auch Freezer mit voller Kraft.
+ef438d30	Freezer ist von Goku besiegt, und das Universum hat wieder Frieden.
+fa83a63f	Doch der wahre Frieden ist das noch nicht.
+926c1569	Ein nie gesehener Schrecken kommt aus der Zukunft...
+7885c331	Drei Jahre später tauchen die Cyborgs in der Stadt auf.
+79040ffa	Goku will sie abwehren, doch ein seltsames Herzleiden lähmt ihn. Da erscheint Vegeta.
+6282d57d	Vegeta trainierte im Raum von Geist und Zeit und übertrifft Cells zweite Form.
+da8a4289	Cell stichelt, in perfekter Form würde er siegen. Gekränkt lässt Vegeta ihn C18 absorbieren.
+3346b178	Cells Körper ist vollendet. Zum Aufwärmen nimmt er es mit Vegeta und Trunks auf,
+48590d77	um seine furchterregende Kraft zu zeigen.
+adfe540a	Cell veranstaltet ein Turnier, die Cell-Spiele, um den ultimativen Kampf zu genießen.
+c4207d51	Der erste Herausforderer ist Goku.
+f9bf9f95	Cell erschafft die Cell Juniors und hetzt sie auf die Z-Krieger, um Gohans verborgene Kraft zu wecken.
+70965426	Als die Z-Krieger einer nach dem anderen fallen, erreicht Gohans Zorn seine Grenze.
+ac2438d9	Goku teleportiert den sich sprengenden Cell zum Planeten von Meister Kaio.
+2e825d77	Doch Cell regenerierte sich und wurde noch stärker.
+8ddfe22c	Gohan ist die letzte Hoffnung der Erde. Der Endkampf gegen Cell beginnt.
+109dce57	Durch das Training in der Vergangenheit ist Trunks sehr stark. Zurück in der Zukunft besiegt er C17 und C18 mühelos.
+10400ede	Drei Jahre später will Trunks Cells Reise in die Vergangenheit verhindern. Sein letzter Kampf beginnt.
+da5a92e3	Dank Gohan und den anderen ist Cells Bedrohung vorbei. Auf der Erde herrscht wieder Frieden.
+a30623e1	Bis zur nächsten Bedrohung herrscht kurz Frieden ...
+12326101	Goku und die anderen dringen in Babidis Raumschiff ein, um seine bösen Pläne zu stoppen.
+2d043205	Im Kampf mit Babidis Schergen lässt sich Vegeta, besessen vom Kampf gegen Goku, absichtlich verhexen.
+b90b2f76	Der Kampf zwischen Goku und Vegeta hat Majin Buu geweckt.
+cb08aa95	Auch Vegeta fällt, doch zum ersten Mal kämpfte er für jemand anderen als sich selbst.
+f4119f6e	Die Potara-Ohrringe sind ein geheimnisvoller Gegenstand, der zwei Träger verschmilzt.
+74eea74d	Goku zieht mit den Potara in den Kampf. Da erscheint der tot geglaubte Vegeta, dank König Enmas Umsicht.
+ec742b9f	Der Endkampf gegen Buu beginnt in der Welt der Kaioshin.
+ce07a054	Beide wollen nicht zwei gegen einen kämpfen. Schere, Stein, Papier entscheidet: Goku fängt an.
+44978e8f	Vegeta ist am Ende, und Gokus dritte Verwandlung ist verflogen. In dieser verzweifelten Lage
+54ed34b1	plant Vegeta die stärkste Genkidama aller Zeiten. Der Kampf gegen Majin Buu geht zu Ende.
+7346ea22	Majin Buu wurde besiegt: durch die Kraft von Goku, der Erde, allen Lebewesen und den Dragonballs.
+3e560044	Die Geschichte von Dragon Ball Z endet hier vorerst.
+5826ad15	Doch der Kampf von Goku und den anderen geht weiter.
+905afd94	Goku und die anderen kehren mit den im All verstreuten Dragonballs triumphierend heim.
+ad6bff74	Doch die Erde ist in Babys Hand. Nur sie können seine finsteren Pläne stoppen und die Menschen retten.
+207134df	Dank Goku sind Babys Pläne vereitelt. Vorerst kehrt Frieden ein.
+b4bd19c4	Aus der Hölle zurück, ist C17 stärker denn je und stellt sich Goku in den Weg.
+1ceff753	Goku und Pan reisen weiter, um die verstreuten Dragonballs erneut zu sammeln.
+aea258f6	Da treffen sie auf Nuova Shenlong, einen der bösen Drachen. Gokus Herz pocht, als er dessen Stärke spürt.
+c6ebf32e	Omega Shenlong, der böseste aller Drachen, erscheint vor Goku und den anderen.
+a2beeb3c	Weder Gokus noch Vegetas Techniken wirken gegen Super Omega Shenlong. Doch sie setzen auf einen geheimen Trumpf.
+f9e6cd99	Als die Fusion scheitert, wendet sich das Blatt. Goku und Vegeta sind in Not.
+e5225b2c	Es gibt nur noch einen Weg, Omega Shenlong zu besiegen. Mit letzter Kraft legt Goku das Schicksal der Erde in eine riesige Genkidama.
+455af42a	Der erbitterte Kampf um die Dragonballs ist vorbei. Nach langem Ringen ist dies das Ende.
+689d5a0a	Doch wo ein Ende ist, ist auch ein Anfang. Nun folgt der Beginn der Dragon-Ball-Geschichte.
+bfc70842	Bei seinem ersten Turnier trifft Goku auf Nam, der Wasser für sein Dorf kaufen soll.
+12f51987	Nam stürmt auf den gelassenen Goku zu und greift mit einer gewaltigen Spezialtechnik an.
+00d805b5	Der Söldner Tao Baibai von der Red-Ribbon-Armee stellt sich Goku, der die Dragonballs sammelt.
+9cfd8fad	Nach seiner einzigen Niederlage im Quittenturm gestärkt, tritt Goku erneut gegen den Söldner an.
+791dfbc0	Zu Pilaws Plan der Weltherrschaft gehört die Wiederkehr von Oberteufel Piccolo.
+5aafea44	Piccolo tötete viele seiner Freunde. Voller Zorn eilt Goku zum Königsschloss.
+d0f386ff	Goku und Oberteufel Piccolo prallen aufeinander. Die letzte Entscheidungsschlacht beginnt.
+a539ed39	Goku folgt General Blue, dem Dieb der Dragonballs, bis nach Pinguindorf.
+e55e9349	Dort trifft er ein seltsames Mädchen. General Blue will sie als Geisel nehmen, aber...
+6f6e8430	Mit Goku war es lustig. Alle mochten Goku. Danke, Goku.
+c7e86849	Sein ehrlicher Wunsch, stärker zu werden, hat die Erde oft gerettet.
+ffefd7a0	Bardock, Gokus Vater, verlor seine Freunde durch Freezers Verrat.
+6435ae76	Für die Zukunft und den Stolz der Saiyajin zieht er allein in den letzten Kampf.
+cefce8ab	Nach fünfzig Jahren erwacht ein Wissenschaftler aus dem ewigen Eis.
+44ab8b6c	Er heißt Dr. Uiro und sucht den stärksten Menschen der Welt. Was will er? Goku bekämpft diese Verschwörung.
+0f15725f	Tales ist ein Saiyajin wie Goku. Mit dem Baum der Macht, der dem Planeten Energie entzieht, will er die Erde vernichten.
+deeffbf0	Kann Goku die Erde retten und den Frieden zurückbringen?
+2fb43ef8	Slug, der böse Namekianer mit Plänen zur Weltraumherrschaft, erscheint auf der Erde.
+f2be7193	Als Slugs brutale Kraft alle zu zerschmettern droht, bricht in Goku eine unbekannte Saiyajin-Macht hervor.
+4c5e1777	Der von Goku besiegte und versiegelte Garlic Jr. ist zurück und hat alle Menschen zu Dämonen gemacht.
+9aecc42f	Ohne Goku kann nur sein Sohn Gohan die Erde schützen. Sein Kampf beginnt.
+adb9a1fa	Nach dem Sieg über Freezer kehrt Goku zur Erde zurück. Doch dann kommt eine schockierende Wahrheit ans Licht...
+bd02fa9b	Freezer hatte einen älteren Bruder, und der ist auf dem Weg zur Erde.
+3a689e85	Hat Goku gegen einen Feind, der sogar Freezer übertrifft, eine Chance?
+562a7af5	Ein unbekannter Stern klammert sich an das friedliche neue Namek.
+d8dcfb6b	Goku und die anderen wollen alle retten, da erscheint Cooler, wiederbelebt mit einem Metallkörper.
+9587e0a8	Der Todeskampf des Super-Saiyajin-Duos Goku und Vegeta gegen Metal Cooler beginnt.
+cb64c76e	Nach Dr. Geros Tod vollendet sein Computer Cyborg 13. Plötzlich steht er vor Goku und den anderen.
+426853c1	Die drei großen Super-Saiyajin Goku, Vegeta und Trunks kämpfen mit einer Kraft jenseits des Super-Saiyajin!
+8f981ba5	Vor dem Kampf mit den Cyborgs gönnen sich die Z-Krieger eine Pause mit Familie und Freunden.
+5646e392	Plötzlich erscheint der legendäre Super-Saiyajin Broly. Mit einem Schlag könnte er den Planeten vernichten.
+55bb858f	Brolys wilde Angriffe treiben die Z-Krieger in die Enge.
+b4c66552	Gohan, Piccolo, Trunks und sogar Vegeta übertragen Goku ihre Kraft.
+4dfd5ef2	Mit der gesammelten Kraft der anderen kämpft Goku eine gewaltige Schlacht gegen Broly.
+b9771777	Die Cell-Spiele enden mit einem großen Opfer: Gokus Tod.
+3c85e6be	Doch weil Meister Kaios Planet zerstört wurde, erwacht ein großes Übel aus langem Schlaf.
+24eebec1	Beim großen Turnier werden die Z-Krieger von den Weltraumkriegern angegriffen.
+3a1ef531	Die Z-Krieger kämpfen hart gegen Bojacks gewaltige Kraft.
+8daacc72	Doch die Vision seines Vaters Goku, der im Kampf mit Cell starb, gibt Gohan Mut.
+b831f095	Seiner Aufgabe bewusst, erwacht in Gohan eine unbekannte Kraft.
+3237febc	Broly, der von Goku besiegte legendäre Super-Saiyajin, ist zurück.
+afad239c	Goten und Trunks geraten in sein Visier und in eine verzweifelte Lage.
+a8d6901f	Während Gohan mit aller Kraft um die beiden kämpft... erscheint der stärkste Helfer.
+10ac4db8	Im Jenseits geschieht Schlimmes. Janemba, die Verkörperung böser Energie, erscheint.
+063a0f9a	Janemba saugt böse Energie auf. Goku und die anderen bekämpfen dieses einfältige Monster.
+4a2d9060	Doch der verwandelte Janemba überwältigt sogar Goku als Super-Saiyajin 3.
+980c2557	In höchster Not kämpfen Goku und Vegeta mit der stärksten Fusion aller Zeiten!
+c6324b9c	Nach tausend Jahren erwacht ein legendärer Held. Doch mit ihm das in ihm versiegelte Monster.
+48aee6d8	Um Hirudegarn aufzuhalten, entfesselt Goku eine neue Spezialtechnik.
+d0bb169d	Es gab viele Kämpfe, und wo gekämpft wurde, war Goku.
+57bcec50	Zieht der Kampf Goku an? Oder Goku den Kampf?
+57d53789	Der Kampf von Goku und den anderen geht weiter.
+a6caa716	Goku sammelt die Dragonballs, als er Arale wiedertrifft.
+bd482064	Ihre stürmische Begrüßung und ihre wilde Art verwirren ihn.
+ec87cf79	Da taucht noch eine Arale auf. Was ist hier los?
+d0480416	Es ist C16, der Cyborg, der Goku töten soll.
+afa00a1c	C16 reist in Gokus Kindheit zurück, um ihn auszuschalten.
+384b9f43	Diesmal hilft Goku eine Freundin, die selbst ein Roboter ist.
+238ac94f	Die Saiyajins in Freezers Diensten entdecken ein Geheimnis.
+164bdbc4	Freezer fürchtet sie und plant, die Saiyajins auszulöschen.
+093bddbc	Wütend über den Verrat sammeln die Saiyajins ihre Truppen: der totale Krieg gegen Freezers Armee.
+3fd0fc2a	Goku glaubte, Freezer besiegt zu haben, doch dem war nicht so.
+41c23749	Nun kommt Freezer zur Erde, um sich zu rächen.
+2c91568e	Ungeduldig auf Goku wartend, terrorisiert er die Menschen, als sich ihm ein unerwarteter Held entgegenstellt.
+6041377a	Was Goku in der Welt sah... waren Möglichkeiten.
+0f542726	Und diese Möglichkeiten sind endlos...
+d0af34ed	Solange es Menschen gibt, die Dragon Ball lieben...
+93c42413	Mn! Du hast also meine Geheimbasis entdeckt!
+c830bf79	Hier lernst du die Bewegungen und übst das Kämpfen.
+ee32cfbf	Man muss täglich trainieren, damit das Böse nicht siegt!
+630e9014	Wenn du die Kampftechniken nicht verstehst, kannst du hier gut üben.
+1a59f1ed	Ich bin der Freund der Gerechtigkeit! Der Grooooße Saiyaman!
+5f4d19b2	(kichert)... Auch heute muss ich glänzen.
+a265d023	Und nun, lebt wohl! Haah!
+f7e2818d	Übung eins gegen eins. Trainiere, so viel du willst!
+dbac3e7d	Übung für Teamkämpfe. Mit mir im Team sind wir unschlagbar!
+3e32aaf6	Mit wem willst du üben?
+042bc664	Wer wird dein Gegner?
+23a4da40	Nun, wähle den Ort für die Übung.
+ae2e6b30	Also los!
+7dd7bd94	Lernen wir zusammen zu kämpfen!
+bbc5585d	Zuerst die Grundsteuerung.
+41cb49b1	Dann die echten Kampftechniken. Schaffst du die nicht, hast du gegen meinen Vater keine Chance!
+96421b24	Training für Fortgeschrittene. Lerne die Bewegungen der Meister!
+8dbf2718	Beim nächsten Weltturnier werde ich siegen!
+660a8f6a	Übe die schweren Bewegungen, bis du sie beherrschst. Du schaffst das!
+53848387	Befehle mit Wii Remote und Nunchuk üben..
+32db3709	Befehle mit dem Classic Controller üben.
+ec8e9900	Befehle mit dem GameCube-Controller üben.
+710c52fc	Wähle dein Training.
+191d7cf4	Bewegungstraining. Schnelle Bewegung schafft mehr Angriffschancen.
+d4dc1e4a	Grundlagen des Angriffs. Meine Spezialität, der Nahkampf!
+51d29c24	Training für Ki-Angriffe. Gohan sagt, es sei kein Trick, aber... stimmt das?
+c6f6f79e	Flugtraining. Ich übe heimlich, um meinen Vater zu überraschen.
+833bb10f	"Dragon Dash" und "Z Burst Dash" sind Hochgeschwindigkeitsbewegungen.
+e6b97ec6	Dragon Homing ist wichtig, um jede Angriffschance zu nutzen.
+0f389d64	Setzt du deine Energie im "Max Power"-Modus frei, überwältigst du den Gegner!
+a4722ac5	Auch die Abwehr ist wichtig... Halte den Schaden stets gering.
+14afc222	Training für Spezialtechniken. Überleg, was du einsetzen willst, und los!
+456f67d5	Spezialangriffe richten viel Schaden an! Ein Volltreffer und ab ins Krankenhaus!
+5e017a52	Im Max-Power-Modus kannst du ultimative Spezialangriffe einsetzen!
+7c946224	Saiyajins können sich verwandeln, heißt es. Ob ich das eines Tages auch kann...
+729ccb01	Im Team kämpfst du mit einem Freund. Wird's eng, wechselt ihr euch ab.
+e4bf1b2b	Merken wir uns diese Techniken, um im Kampf besser zu werden!
+68594d16	Ki-Angriffe abwehren, hm...? Das ist wichtig, zumal ich Fernkampf hasse.
+91539ac1	Ein Meister muss Spezialangriffen blitzschnell ausweichen...
+c6dc7f29	Würfe helfen gegen Gegner mit guter Deckung. Aber lass dich nicht treffen!
+8bbf330e	Alles über Nahkampf. Nutze verschiedene Techniken, damit man dich nicht durchschaut.
+84a36a00	Die Bewegungen wirken schwer, aber wer sie sich merkt, kämpft besser.
+a5ddd8f2	Ist der Gegner in der Luft, kannst du ihn weiter bearbeiten. Klingt nützlich!
+67e82c85	Man kann sogar vom Dragon Homing in die Verfolgung übergehen!
+7aa33d03	Dauerangriffe entstehen aus Rush-Techniken? Je nach Kämpfer sind sie anders, also pass auf.
+fb49d1b2	Parieren hilft, wenn du die Bewegungen des Gegners lesen kannst.
+a04559d2	Prallt Energie auf Energie, heißt das "Energy Crash". Ich verliere nicht!
+1373e03b	Ein starker Spezialangriff, der aus dem Nahkampf folgt. Kannst du das, bist du wirklich stark!
+c64e8cec	Training für eine schwere Technik, den Z Counter. Ob ich da mithalten kann...
+bc09f4ff	Stehst du nach einem Sturz nicht schnell auf, wird's sehr schmerzhaft.
+0707f545	Nah am Gegner kannst du ihn mit allerlei Techniken durcheinanderbringen!
+eaa1bf17	Ein Cancel taugt wohl als Bluff. So was mag ich eher nicht...
+7bb8082b	Es ist vielleicht keine Kampftechnik, aber merk dir die besonderen Aktionen im Kampf.
+4e416c09	Diese Cyborgs können anscheinend Energie absorbieren.
+39bcc4bf	Manche Kämpfer können nicht fliegen, so wie ich früher.
+4ea48d79	Es gibt auch starke Gegner, die riesig sind. Ob ich gewinnen kann...
+7b0a0394	Beim Weltturnier solltest du deinen gewohnten Kampfstil ändern.
+355386d8	Lernen wir Technik von den Bewegungen der Meister!
+37c7ff23	Ich messe mich gern mit starken Kämpfern. Ich schaffe das!
+909c9a02	Ich messe mich gern mit starken Kämpfern. Gohans Vater ist echt toll...
+b5bbb3cc	Diese Bewegungen sind wichtig... Übe, bis sie dir leichtfallen.
+7d15f8db	Es gibt viele Arten von Kämpfern. Treten wir gegen ein paar komische an!
+8b63f829	Es gibt so viele Abwehr- und Ausweichtechniken... Merk sie dir gut!
+64bd7580	Spezialtechniken wirken je nach Kämpfer anders.
+e594820c	Ziele mit Spezialangriffen gut, um keine Energie zu vergeuden.
+74309678	Dieses Training, ja!
+a7350216	Gut, geben wir unser Bestes!
+9d3846d7	Okay!
+72d26985	Super! Ich bin etwas stärker geworden!
+05f71a37	Gut gemacht! Das leichte Training ist geschafft!
+241658c4	Das mittlere Training ist vorbei. Jetzt gewinnst du öfter... vielleicht.
+e12edcf4	Das schwere Training ist geschafft! Jetzt sind deine Kampftechniken makellos!
+6c59573a	Danke, dass du bis zum Ende meines Trainings geblieben bist!
+53b15724	Vergisst du eine Bewegung oder willst üben, komm jederzeit wieder.
+9964988a	Mit dieser Steuerung bewegst du dich frei!
+9af1fa90	Es ist wichtig, im Kampf deinen Zustand zu kennen.
+d6fbcef4	Anfänger gewöhnen sich damit am besten an das Spiel.
+98811d02	Nach der Vorführung kannst du es selbst versuchen. Weiter zum Training?
+f32e6159	Okay, nach der Vorführung folgt das eigentliche Training.
+48eb8629	Bewegung und Dash
+495bf62a	Angriffe
+869fd37f	Ki und Ki-Salven
+b8ed5c87	Fliegen und Springen
+df5f2d48	Schneller Dash
+d4e55b9e	Dragon Homing
+1b1e4097	MAX POWER!
+d18e660e	Deckung
+08f644fe	Blast 1
+07f6436b	Blast 2
+575c6180	Ultimate Blast
+0d96ab9f	Verwandlung D
+d9f3d991	Wechsel
+3bd4191f	Erfassen
+e04f56cb	Blast abwehren
+a7884922	Blitzbewegung
+2033e7cf	Wurf
+c327384d	Rush-Technik
+2ba1bbdc	Hebe- und Schmetterangriffe
+0739c7b4	Verfolgungsangriffe
+ac0dc087	Folgeangriff zur Kombo
+c64089d8	Spezialabwehr (Auto-Counter/Sonic Sway)
+a69face6	Schlag- und Blast-Abtausch
+aa89c093	Blast Combo
+8ccd7379	Z Counter
+0a130d62	Perfect Smash
+0526156d	Abwehr am Boden
+e6e63700	Step-In-Angriffe
+d291a445	Charge Cancel
+47a3fd35	Spezialsteuerung
+1dbe3eac	Cyborg-Typ
+abbff466	Kämpfer, die nicht fliegen
+5f960030	Riesige Kämpfer
+6ce93a12	Arena des Weltturniers
+6eb14241	Gegen die Elite, Replay 1
+6bb13d88	Gegen die Elite, Replay 2
+6cb13f1b	Gegen die Elite, Replay 3
+e675e9b0	Probieren wir's. (Zum Beenden "Training beenden" im Pausemenü wählen).
+f4c39915	★Bewegung
+d962f620	Dein Kämpfer bewegt sich in Richtung des linken Sticks.
+e0b716ae	Nah genug am Gegner wechselst du in den Nahkampf.
+d5b8e61d	Dann funktioniert die Bewegung etwas anders.
+b38945b3	<PAD=↑> bringt dich näher an den Gegner, <PAD=↓> weiter weg.
+8ad8fb66	Mit <PAD=←／→> umkreist du den Gegner.
+6868880c	★Dash
+ef387c5a	Linker Stick und <PAD=×>: Dash in die gewünschte Richtung.
+25e135f6	<PAD=↑＋×>: Dash auf den Gegner zu.
+a193a0da	Während des Dashs kannst du <PAD=×> antippen,
+5120a86d	um ihn zu stoppen. (Dash Cancel)
+e7f8ee5c	★Step-In und Ausweichschritt
+5ac60b94	Drückst du im Nahkampf <PAD=×>,
+3649a534	wird der Dash zum "Step-In".
+aafec752	Beim Step-In bist du gegen manche Angriffe kurz unverwundbar
+f0f22e05	und kannst mit gutem Timing die Oberhand gewinnen.
+6f2e72d4	Drückst du im Nahkampf <PAD=←／→／↓＋×>,
+8a50561d	weichst du in diese Richtung aus.
+4255f6a0	Unverwundbar wie beim Step-In bist du dabei aber nicht.
+a4b5e252	★Rush Attack
+0209d121	<PAD=□> nah am Gegner: Schlagangriff.
+54a69e0a	Tippe <PAD=□> mehrfach für eine Schlagserie. Das ist die Rush Attack.
+2914eacb	Rush Attacks sind die Grundlage des Nahkampfs.
+321dd7f1	★Rush Finish
+6d86ed73	<PAD=□□> nach dem fünften Treffer einer Rush Attack:
+cdb45f4f	So gelingt dir ein Rush Finish.
+456f07e4	Tippe <PAD=□> mehrfach: eine einfache Serie, die Gegner wegschleudert.
+07208834	Ungeübte sollten vor allem Rush Finish nutzen.
+460e9770	★Smash Attack
+f217817d	Halte <PAD=□> zum Aufladen.
+bdd65f92	Lass <PAD=□> los für eine starke Smash Attack.
+dba94b7e	Halte die Taste, bis deine Figur aufleuchtet und der Ton für volle Ladung erklingt,
+c3c3b8bf	und schleudere den Gegner mit einer Full Power Smash Attack weg.
+321a4dab	Der Angriff geht in fünf Richtungen: <PAD=□／↑＋□／↓＋□／> <PAD=←＋□／→＋□>.
+f9c96a7d	★Aus der Bewegung zuschlagen
+0e9d10c0	<PAD=□> beim Springen, Steigen oder Dash für verschiedene Schläge.
+9e7cec39	Probier es in verschiedenen Lagen aus.
+1e4355e3	★Ki-Salven
+a5e7ce85	<PAD=△>: Energiestrahlen abfeuern.
+b9979456	Tippe <PAD=△> mehrfach für einen "Rush Blast", eine Salve aus Energie.
+5fd9445e	Halte <PAD=△> zum Aufladen für einen Smash Blast.
+08efdf2c	★Ki aus der Bewegung
+6bd88412	<PAD=△> beim Springen, Steigen oder Dash für verschiedene Salven.
+3f9780b4	★Ki aufladen
+3646d61d	Ki-Salven treffen aus der Ferne, verbrauchen aber Ki.
+6ffa600c	Die gelbe Leiste oben links zeigt dein Ki.
+7f5f4e21	Durch Aufladen gewinnst du Ki zurück.
+16585c39	Halte <PAD=Ｌ２>, um Ki aufzuladen.
+c2a7cf12	Auch viele andere Aktionen verbrauchen Ki.
+0cfe599e	Warte im Kampf auf den richtigen Moment zum Aufladen.
+0898b1f4	★Springen und Fliegen
+da3a7243	Am Boden: <PAD=Ｒ１> zum Springen.
+f44cb263	Halte beim Springen <PAD=Ｒ１>, um dich in der Luft zu bewegen.
+df91e717	So fliegst du.
+57c0f933	★Steigen und Sinken
+80134c1b	In der Luft: <PAD=Ｒ１> zum Steigen
+cf99a99f	und <PAD=Ｒ２> zum Sinken.
+e96f806d	★Schnelles Steigen/Sinken
+2ed902c6	Tippe <PAD=Ｒ１> zweimal schnell, um rasch zu steigen.
+bf3e3ac6	Ebenso <PAD=Ｒ２> zweimal, um rasch zu sinken.
+ca7cfc00	Achtung: Beides verbraucht Ki.
+95f21909	★Dragon Dash
+b3fdcdc1	Der "Dragon Dash" ist schneller als der normale Dash, verbraucht aber Ki.
+4415adfe	<PAD=Ｌ２＋×>: Dragon Dash.
+42b6e52d	Mit <PAD=↑／↓／←／→> bestimmst du dabei die Richtung.
+bbd93a8b	Beim Dragon Dash durchbrichst du Felsen und Hindernisse.
+a573bc5c	★Z Burst Dash
+fa8ff04a	<PAD=Ｌ２＋×> während des Dragon Dash löst
+fb917b9e	einen Z Burst Dash aus: noch schneller und hinter den Gegner.
+b92e8980	Richtig genutzt, weichst du Angriffen aus und kommst nah an den Gegner.
+20c07a57	Behalte aber deine Ki-Leiste im Auge.
+af622e6c	Auch während Dragon Dash und Z Burst Dash kannst du zuschlagen.
+f64e0575	★Dragon Homing
+b187e154	Die Full Power Smash Attack mit <PAD=□♂> schleudert den Gegner weg.
+e9b699de	Mit Dragon Homing greifst du weiter an.
+bcf5a2f8	<PAD=×> direkt nach einer Full Power Smash Attack:
+64e30eff	Du verfolgst den Gegner per Dragon Dash. Das ist Dragon Homing.
+10a55be3	★Dragon Smash
+b710452a	<PAD=（↑／↓／←／→＋）□> während Dragon Homing
+80d310ac	löst einen Dragon Smash aus: verfolgen und wegschleudern.
+7111bcb5	Merk dir diese Folge: <PAD=□♂>⇒<PAD=×>⇒<PAD=□>
+4b0f83cb	★Vanishing Attack
+263ada2b	<PAD=（↑／↓／←／→＋）△> direkt nach dem Treffer einer Full Power Smash Attack:
+7792ff4e	Du verfolgst den Gegner mit Höchsttempo per Vanishing Attack.
+d0ab40fc	Manche Kämpfer beherrschen keine Vanishing Attack.
+51f3f421	★Blast Stocks
+63aab446	Im Kampf füllt sich deine Blast-Leiste mit der Zeit.
+1b6eb0d2	Schneller geht es, wenn du etwa Ki-Salven abwehrst.
+35823030	Ist sie voll, bekommst du einen Blast Stock.
+a4200b1b	Mit einem Blast Stock kannst du vorteilhafte Spezialaktionen ausführen.
+ab14009e	★MAX-POWER-Modus
+4fe1dbe0	Ist deine Ki-Leiste voll und hast du mindestens einen Blast Stock,
+5a473b78	halte <PAD=Ｌ２>: Über der Ki-Leiste erscheint eine blaue Leiste.
+a8e5e3dc	Ist die blaue voll, beginnt der MAX-POWER-Modus.
+8c172925	Im MAX-POWER-Modus wirken Smash Attacks anders,
+90dd621c	du feuerst automatisch Ki-Salven, und je nach Kämpfer gibt es weitere Vorteile.
+daedc9e5	In diesem Modus sinkt die MAX-POWER-Leiste mit der Zeit.
+95da1e0a	Ist sie leer, endet der MAX-POWER-Modus.
+069b25a5	★Deckung
+a9412d31	Halte <PAD=○>, um Angriffe abzuwehren.
+e3c43089	<PAD=↑／↓> während der Deckung: nach oben oder unten decken.
+d02c73aa	Manche Angriffe wehrst du nur mit hoher oder tiefer Deckung ab.
+3dc74772	Die Deckung ist grundlegend und wichtig, hat aber Grenzen.
+f51818c1	Starke Angriffe wie Blast 2 schaden dir trotz Deckung.
+8d9c1d66	Außerdem kann ein Guard Crush deine Deckung brechen.
+2b2bb8c5	★Emergency Blaster Wave
+dcb78963	Mit der Emergency Blaster Wave entkommst du Angriffen gewaltsam.
+5712c017	Drücke <PAD=Ｌ１> schnell zweimal, wenn du getroffen oder weggeschleudert wirst.
+13dd8a01	Das kostet Gesundheit und geht nicht, wenn sie zu niedrig ist.
+776c7799	Damit kommst du aus fast jeder Klemme heraus,
+025cd620	also merk dir: In Not drück <PAD=Ｌ１>.
+91bfe8b4	★Blast 1 (Spezialtechnik)
+c128c91a	Für einen Blast Stock kannst du Blast 1 einsetzen.
+f4d87935	Jeder Kämpfer hat zwei Arten von Blast 1,
+9feece64	auszulösen mit <PAD=Ｌ２＋○> oder <PAD=Ｌ２＋↑＋○>.
+b768c5e4	Je nach Art kosten sie unterschiedlich viele Blast Stocks.
+37679867	Sieh dir die Techniken deines Kämpfers unter Technikliste im Pausemenü an.
+c1542558	Blast 1 dient als unterstützende Technik.
+470dd337	Achte auf deine Blast Stocks und nutze sie klug.
+8180f18f	★Blast 2 (Supertechnik)
+e0bb1ff8	Für Ki kannst du Blast 2 einsetzen.
+52db4bc6	Jeder Kämpfer hat zwei Arten von Blast 2,
+76a0f304	auszulösen mit <PAD=Ｌ２＋△> oder <PAD=Ｌ２＋↑＋△>.
+431b26ea	Je nach Art kosten sie unterschiedlich viel Ki.
+7726b596	Bei manchen sind weitere Eingaben möglich.
+1b4fb613	Blast 2 kann dem Gegner viel Schaden zufügen.
+72601bcd	Aber es verbraucht viel Ki, also setz es mit Bedacht ein.
+47036316	★Ultimate Blast (Ultimative Technik)
+b458e77c	<PAD=Ｌ２＋↓＋△> im MAX-POWER-Modus
+6b3fc9df	löst einen Ultimate Blast aus.
+6b489963	Jeder Kämpfer hat genau einen Ultimate Blast.
+28118488	Der Ultimate Blast richtet gewaltigen Schaden an,
+7429aec0	beendet aber sofort den MAX-POWER-Modus.
+05987f60	★Verwandlung D
+fe4842d0	Goku (Mitte), Gohan (Jugendlicher), Freezer und einige andere
+1f13bf9c	können sich mit <PAD=Ｒ３> verwandeln.
+73a4f70b	Gohan (Jugendlicher) kann etwa Super-Saiyajin oder Super-Saiyajin 2 werden.
+3395eb55	Jeder Druck auf <PAD=Ｒ３> geht eine Stufe weiter.
+ef519f36	Verwandlungen kosten Blast Stocks.
+c11284c6	★Verwandlung aufheben
+3a77c5ce	Mit <PAD=↓＋Ｒ３> hebst du eine Verwandlung auf.
+fb8091ba	Das kostet keinen Blast Stock.
+8af41f0a	★Volle Verwandlung
+543617ae	Mit <PAD=↑／←／→> dazu verwandelst du dich sofort ganz.
+36a1661a	Mit Gohan (Jugendlicher) führt <PAD=↑＋Ｒ３> direkt zum Super-Saiyajin 2.
+aa303b5a	Das kostet genauso viele Blast Stocks wie Stufe für Stufe.
+dfc3ce9b	Sieh dir die Verwandlungen deines Kämpfers unter Technikliste im Pausemenü an.
+0a522a1b	★Verwandlung D (Zusatz)
+684377a0	Manche, wie Freezer, können nicht zurückverwandelt werden.
+91804643	Um eine Verwandlung im Kampf zu nutzen,
+50840baf	muss die Form in Dragon-Geschichte freigeschaltet sein.
+f37f76ac	★Wechsel
+ca9601ee	Im Teamkampf kannst du den Kämpfer wechseln.
+2d52ada0	Dazu muss deine Wechsel-Leiste voll sein.
+b69056b8	Die Wechsel-Leiste füllt sich mit der Zeit.
+fcb59778	<PAD=Ｌ３＋Ｒ３> bei voller Leiste wechselt den Kämpfer.
+edafd8d6	★Kämpfer zum Wechsel wählen
+eb0e9d51	Ab drei Kämpfern kannst du wählen, wer hereinkommt.
+18857d7c	Rechter Stick <PAD=↑／↓>: Mitstreiter auswählen.
+303ed7bc	So wechselst du gezielt zu bestimmten Mitstreitern.
+f24974d0	★Erfassen
+a2f1feb3	Normalerweise beginnst du den Kampf mit dem Gegner im Blick.
+558dc7bc	Das nennt man "Lock on".
+87d268ea	Doch durch Luftkombos, Ultimate Blasts und Ähnliches kannst du ihn aus den Augen verlieren.
+abaf265b	Dann verlierst du die Erfassung.
+bbf11edc	Das ist gefährlich, denn du weißt nicht, woher Angriffe kommen.
+92f57426	Um ihn wieder zu erfassen, musst du ihn erneut sehen.
+62b032a0	Kommt er in dein Sichtfeld, erfasst du ihn wieder.
+850dbfc2	Drückst du ohne Erfassung keine Taste,
+fc834cc0	sucht dein Kämpfer den Gegner automatisch.
+bf608c13	Hat er ihn gefunden, ist die Erfassung wieder da.
+d4f15281	★Fähigkeit beim Erfassen
+73200036	Nicht jeder Kämpfer erfasst Gegner gleich gut.
+fad757f9	Kämpfer wie Goku haben den normalen Z Search.
+98cbe7aa	Figuren mit Scouter erfassen Gegner besser,
+850b99ab	doch bei viel Schaden verlieren sie den Scouter und werden viel schlechter.
+928eda29	★Ki-Salven abwehren
+ec0edb43	Halte <PAD=○> und drücke <PAD=←／→>, kurz bevor dich ein Rush Blast trifft:
+2a5ddb8d	Du wehrst ihn ab, und er bleibt wirkungslos.
+8a1b4536	Drücke weiter abwechselnd <PAD=←／→>, um mehr abzuwehren.
+c5a93df6	Das ist "Ki-Salven abwehren".
+4512ace0	★Ki-Salven zurückwerfen
+d36292e2	Einen Smash Blast wehrst du nicht ab, du wirfst ihn zurück.
+b9058966	Halte <PAD=○>, kurz bevor dich der Smash Blast trifft,
+a1ac8821	und du wirfst den Angriff zurück.
+57210367	Ein zurückgeworfener Smash Blast kann erneut zurückgeworfen werden.
+50e89338	Da Tempo und Art der Salven je nach Figur variieren,
+cfa51afe	ändert sich auch das Timing. Übe, bis du den Dreh raushast.
+a424fba7	★Blitzbewegung
+a66c72a7	<PAD=○>, kurz bevor dich ein Superangriff trifft:
+a53e49c5	Du weichst mit einer Blitzbewegung aus.
+576f11c9	Auch gegen Smash, Heavy Finish und andere Aufladeangriffe
+add92375	kannst du mit <PAD=○> blitzschnell ausweichen.
+2cd3a111	Mit <PAD=↓／←／→> bestimmst du dabei die Richtung.
+5bca5186	Die Blitzbewegung hilft gegen sehr viele Angriffe.
+fb026417	Denk daran: <PAD=○> kurz vor dem Treffer. Ein wichtiger Schritt zur Meisterschaft.
+7c80ca07	Gelingt sie, verbraucht das etwas Ki.
+f4b328e5	★Rush Rapid Movement
+6df5bb0b	Die Blitzbewegung geht auch während einer Rush Attack.
+2e50057a	Mit <PAD=□□□○（＋↑／↓／←／→）> etwa folgt sie auf den dritten Schlag.
+425a2f37	Das kostet etwas Ki, täuscht aber den Gegner.
+cb6d1f0e	<PAD=○>, wenn der Gegner dich damit gleich trifft:
+d0b3b226	Du gelangst selbst blitzschnell hinter ihn.
+80171958	Ideal als Konter gegen Gegner, die das ständig machen.
+bf818d71	★Würfe
+c1abbf0d	<PAD=××> im Nahkampf:
+0a8018cf	Du packst den Gegner und wirfst ihn, wenn es klappt.
+e20a7d0b	Ein Wurf klappt auch, wenn der Gegner deckt.
+419da935	★Würfen entkommen
+76f4de5b	Deckung hilft nicht gegen Würfe,
+73361b18	aber mit <PAD=○> kurz davor kannst du ausweichen.
+0c7c3fb0	Nach dem Entkommen gleich kontern.
+0aa20a89	★Angriffe aus der Rush Attack
+1e1cdd04	<PAD=△> während einer Rush Attack ergibt verschiedene Angriffe.
+4249c220	Mit Videl ergibt <PAD=□□□□△> einen Heavy Finish.
+fd27d732	<PAD=□□△> ergibt einen Sprungtritt.
+2a96ae5c	Welcher Angriff mit <PAD=△> folgt,
+e8c83ab7	hängt vom Schlag der Rush Attack ab, bei dem du bist.
+79692d8d	Auch der Kämpfer spielt eine Rolle.
+1d41e296	Mehr dazu in der Technikliste im Pausemenü.
+067d2419	Die meisten lassen sich mit <PAD=△♂> aufladen und werden stärker.
+d00d6fcc	So sind deine Angriffe schwerer zu durchschauen.
+4faecd15	★Lift Strike
+f683b3e3	<PAD=↑＋△> während einer Rush Attack
+2eea14c8	schleudert den Gegner per Lift Strike in die Luft.
+3f819b63	Mit <PAD=↑＋△♂> aufgeladen fliegt er noch höher!
+df1044c6	★Ground Slash
+4a2968e1	<PAD=↓＋△> während einer Rush Attack
+753864c7	reißt den Gegner per Ground Slash von den Füßen.
+aa443529	Mit <PAD=↓＋△♂> aufgeladen bleibt er länger am Boden.
+4d9d4682	Gegen Ground Slash hilft nur tiefe Deckung.
+249019d3	Lift Strike und Ground Slash lähmen den Gegner kurz,
+79b07ce4	aber auf verschiedene Weise.
+0fcf4b73	Ist er gelähmt, kannst du erneut angreifen.
+5e2022dd	Wähle die Technik je nach Lage.
+4085d7d5	★Rolling Hammer
+97018f4b	<PAD=←／→＋△> während einer Rush Attack
+f327c97c	dreht den Gegner per Rolling Hammer halb herum.
+d2ee6aa0	Mit <PAD=←／→＋△♂> aufgeladen gelingt ein Guard Crush.
+d232c4e0	Allerdings beherrschen ihn nur manche Kämpfer.
+4e96d40c	★Luftkombo
+f1e0a217	Ein Lift Strike (<PAD=↑＋△>) in der Rush Attack hebt den Gegner in die Luft.
+d3d6ccc2	Dann kannst du ihn verfolgen und eine Luftkombo starten.
+cdf37286	Direkt nach dem Lift Strike <PAD=×>:
+9026c8ed	Du folgst ihm mit einem Homing Jump.
+a4656e49	Auf gleicher Höhe schnell <PAD=□> drücken.
+568e3acd	So schließt du eine Rush Attack mit weiteren Schlägen an.
+064abe42	Drückst du nach dem Homing Jump stattdessen <PAD=△>,
+4ff87a23	folgt ein Aerial Heavy Finish.
+44652f82	Danach kannst du ebenfalls eine Rush Attack anschließen.
+d02912f4	In der Luftkombo schmettert <PAD=△> den Gegner zu Boden.
+9668336e	Mit einem Wurf (<PAD=×>) direkt nach dem Homing Jump
+ae01809f	folgt Rush Attack (<PAD=□>), Aerial Heavy Finish (<PAD=△>) oder Wurf (<PAD=×>).
+dfcdce27	★Luftkombos ausweichen
+7f3b5ad6	Fliegst du in die Luft, entgehst du mit <PAD=○> der Luftkombo.
+42d652d9	<PAD=↑＋○> in der Luft löst einen Auto-Counter aus.
+c56c5b8b	Das hilft, wenn der Gegner mit einer Rush Attack kommt.
+9170208a	Gegen Heavy Finish oder Wurf in der Luft klappt es nicht.
+f32bc5d5	Denen entgehst du mit <PAD=↓＋○>.
+4b24eb94	Lies den Gegner und wähle die passende Abwehr.
+f705ae23	Eine Luftkombo ist eine starke Angriffsserie.
+b375bb6d	Übe das Ausweichen, bis du es sicher beherrschst.
+53db8019	★Verfolgung mit Dragon Homing
+3e3b898f	<PAD=×> direkt nach dem Treffer einer Full Power Smash Attack startet Dragon Homing.
+ab4e4bc8	Mit <PAD=□> folgt dann ein Dragon Smash,
+54c2c2e2	danach geht es mit Dragon Homing, Vanishing Attack usw. weiter.
+73310131	Wie beim ersten Mal: <PAD=×> direkt nach dem Dragon Smash,
+7cecc3fd	und du verfolgst ihn erneut mit Dragon Homing.
+11d9c036	Mit <PAD=△> folgt stattdessen eine Vanishing Attack.
+7cc3586e	★Vanishing Attack zur Verfolgung
+e9a88333	Direkt nach einer gelungenen Vanishing Attack
+92e7af8f	kannst du ebenfalls Dragon Homing und Vanishing Attack anschließen.
+217ae812	Wer Verfolgungen verketten übt, richtet nicht nur viel Schaden an,
+0da7d5f0	sondern kämpft insgesamt viel besser.
+a6db5e0c	Die Zahl der Angriffe ist begrenzt. Manche Z-Items ändern sie.
+f0ecc736	★Folgeangriff zur Kombo
+c34be39a	Aus Rush-Folgen, Dash- und Sprungangriffen usw.
+49a7eec3	ergeben sich verschiedene Kombos und Spezialaktionen.
+ed9c5aff	Zum Beispiel <PAD=↑＋△> direkt nach einem Heavy Finish:
+2f4e296a	Es folgt ein Delta Storm hinter dem Rücken des Gegners.
+20853da6	Und <PAD=↑＋△□> direkt nach einem Ground Slash:
+e08af48d	Ein Aerial Barrage schleudert den Gegner fort.
+d600258e	Welche Angriffe folgen, hängt vom Kämpfer ab.
+8f722c55	Es gibt viele Kombos und Spezialaktionen,
+c675ecfd	also sieh in der Technikliste nach, wie sie gehen.
+3eeedeae	★Auto-Counter
+4c968cc2	Der Auto-Counter ist Abwehr und Konter gegen Rush Attacks.
+6e628875	<PAD=○＋△>: Auto-Counter-Haltung.
+9bb126dd	Halte nach <PAD=○＋△> weiter <PAD=○>, um sie zu halten. Das kostet Ki.
+932e1530	Triffst dich eine Rush Attack in der Haltung, konterst du.
+188a7341	Während des Konters greifst du mit <PAD=△> erneut an.
+23e4ed94	★Sonic Sway
+4bb6582a	Trifft dich eine Smash Attack in der Haltung <PAD=○＋△>, folgt Sonic Sway.
+de6f2224	Dabei weichst du Angriffen automatisch aus
+0b83cfbd	und kannst danach kontern. Außerdem sinkt das Ki des Gegners.
+ffaa33b3	★Rush Attack zum Auto-Counter
+35e6ad00	<PAD=○> während einer Rush Attack führt zur Auto-Counter-Haltung.
+eb3bcb85	Sonic Sway gibt es in diesem Fall aber nicht.
+696c71e1	★Blast-Duell
+9aebec8c	Prallen zwei Superangriffe wie Kamehameha und Galick Gun aufeinander,
+1cd86ec4	kann ein "Blast-Duell" entstehen.
+a480d1d6	Drehe dann den linken Stick, so schnell du kannst: Wer öfter dreht, gewinnt.
+182f67ff	Nur der Verlierer nimmt Schaden.
+cff9837e	Mit <PAD=Ｌ２> lädst du dabei deinen Angriff auf und hast einen kleinen Vorteil,
+1ed8c817	aber danach ist dein Ki verbraucht und du wirst bewusstlos.
+b68cf20f	★Schlagabtausch
+7eacccbe	Prallen zwei Figuren bei Superangriffen im Dragon Dash zusammen,
+b7b1dbd8	kann ein "Schlagabtausch" entstehen.
+abae6e43	Solche Duelle beginnen oft plötzlich,
+3252fc86	sei also jederzeit bereit.
+bb727db5	Sie gezielt herbeizuführen ist auch eine Strategie.
+48f0c4e8	★Blast Combo
+a3dd44e7	Im MAX-POWER-Modus kannst du eine starke Energieserie abfeuern, die Blast Combo.
+088c231a	Dafür gibt es eine besondere Eingabe.
+7cfc8dda	★Z Counter
+b0ee19c9	Der Z Counter ist selbst unter den Profitechniken schwierig.
+69d9ae65	<PAD=↑＋□> genau in dem Moment, in dem dich ein Schlag trifft:
+9c5a68c2	Du blockst den Angriff
+b50cf788	und konterst automatisch mit einem Z Counter.
+6c7e49ba	Du musst ihn genau dann ausführen, wenn dein Kämpfer zu taumeln beginnt,
+146bb6e1	aber das Timing ist sehr knapp, und <PAD=↑＋□> muss exakt gleichzeitig gedrückt werden.
+55d67e20	Mit <PAD=○> entgehst du so auch einer Vanishing Attack.
+82ef1811	★Antwort auf den Z Counter
+16b5b9a4	<PAD=○> genau dann, wenn der Gegner dir per Z Counter in den Rücken fallen will:
+8f76e31b	Du konterst erneut und greifst von hinten an.
+82b1fd64	Z Counters können aufeinanderfolgen, bis einer scheitert.
+1640ab23	Je länger die Kette, desto größer am Ende der Schaden.
+89e6e14d	★Perfect Smash
+74bc715d	Beim Aufladen einer Smash Attack leuchtet der Körper bei voller Kraft auf.
+648f2e73	Lass bei voller Kraft <PAD=□> los für einen Just Smash.
+96b52a19	Du stürmst vor und landest einen nicht blockbaren Full Power Smash.
+8424ae00	Das Timing ist sehr knapp, aber gelingt es, bist du sofort nah dran und triffst.
+a04c0881	Bewegung und Angriff kommen zugleich, das ist schwer zu kontern.
+465ea551	Das ist eine Technik auf sehr hohem Niveau.
+4b7af434	★Wieder aufstehen
+3e5e156b	Drücke schnell <PAD=○／×／△／□>, um rasch aufzustehen.
+108257b2	<PAD=↑> im Moment des Sturzes: Aufstehen mit Dash.
+d5793c9d	<PAD=↓> im Moment des Sturzes: Aufstehen und zurückweichen.
+c26d92dd	★Wenn du weggeschleudert wirst
+44efe495	<PAD=↑> oder <PAD=↓> genau beim Aufprall:
+4b22f0f2	Du rollst dich ab und nimmst viel weniger Schaden.
+565a01b7	<PAD=↑> kurz vor dem Aufprall bringt dich per Dragon Dash sofort zurück.
+639a95d1	Praktisch zum schnellen Kontern, kostet aber Ki.
+c76a4659	★Step-In-Aktionen
+41f0b66f	Nach einem Step-In (<PAD=×> im Nahkampf) kannst du sofort angreifen.
+53310d15	So gelingen Rush Attacks und Ähnliches aus nächster Nähe.
+7043e682	<PAD=△> während des Step-In ergibt einen Step-In Heavy.
+399fa886	Aus einer Rush Attack kannst du in einen Step-In übergehen. (<PAD=□□□□□×>).
+8f62ff4e	★Rush-In Attack
+42512470	<PAD=□□□□□×>, dann <PAD=□／↑＋□／↓＋□>: Step-In mit Rush Attack.
+f3b43319	Direkt nach einem Treffer der Rush-In Attack folgt die nächste Rush Attack.
+d5ec3c26	Abwehren lässt sie sich mit Deckung in der passenden Richtung.
+0d37e623	★Aufgeladene Angriffe abbrechen
+5e25127c	Einen Aufladeangriff brichst du mit <PAD=□／△／×／○> ab.
+6c613878	Angriffe mit <PAD=□♂> brichst du mit <PAD=△／×／○> ab, solche mit <PAD=△♂> mit <PAD=□／×／○>.
+2b840b89	Kurz: Drücke eine der Tasten <PAD=○／×／△／□>, die du gerade nicht benutzt.
+9a9ee5df	Einen Wurf brichst du beim Greifen mit <PAD=□／△／×／○> ab.
+e74b1945	Das nützt nicht oft, taugt aber zum Täuschen.
+915fa314	★Verspotten
+aaa120d9	Drückst du beim Suchen kurz keine Taste, verspottet dein Kämpfer den Gegner.
+dd18a95c	Das bringt nichts und macht dich angreifbar, also nur, wenn du sicher bist.
+447463c6	★Kamerasteuerung
+ff8f93b7	Mit SELECT änderst du den Kamerawinkel.
+9a44baab	Rechter Stick links/rechts bewegt die Kamera.
+8c3009bd	★Cyborg-Typ
+17c40d85	Cyborgs und Maschinen können mit <PAD=Ｌ２> kein Ki aufladen.
+597fc864	Dafür regeneriert es sich viel schneller von selbst.
+10159bfc	Den MAX-POWER-Modus nutzen sie genauso (<PAD=Ｌ２> halten).
+6306bf59	Außerdem sind sie schwerer aufzuspüren.
+b3f33c2d	★Ki absorbieren
+8a14e6d6	Einige Cyborgs können gegnerisches Ki absorbieren.
+0311a876	Dazu gehören Dr. Gero, C19 und andere.
+f274de20	Bei ihnen absorbiert der Befehl zum Abwehren <PAD=（○＋←／→）> stattdessen Energie.
+d311cb9a	Auch Kamehamehas und andere Angriffe absorbierst du mit <PAD=○＋←／→> kurz vor dem Treffer.
+8e4261ce	Das Absorbieren füllt dein eigenes Ki auf.
+829e2da5	★Kämpfer, die nicht fliegen
+030806b7	Manche Kämpfer halten sich schlecht in der Luft.
+4897f403	Steigen und Sinken kostet sie Ki.
+0ee7bee6	Mit einem Z-Item können sie aber normal fliegen.
+7b6b32b5	★Riesige Kämpfer
+59f811d2	Riesenaffen und andere Riesen sind langsam und schwer zu steuern,
+595953f3	aber man kann sie nicht werfen oder mit Rush Attacks zurückdrängen.
+6bc08988	Sie sind von Natur aus sehr stark und setzen Gegner mit ihrer Kraft unter Druck.
+b5f7aa8f	★Sonderregeln des Weltturniers
+00025eb9	In der Arena des Weltturniers gelten besondere Regeln.
+4f572032	Berührst du außerhalb des Rings den Boden, verlierst du durch Ring-out.
+25a70a2f	Außerdem fliegen Gegner weniger weit, mit mehr Schaden aber weiter.
+1aeb916b	Sei besonders vorsichtig, wenn dein Kämpfer nicht fliegen kann.
+7fc587f2	Studieren wir Kämpfe auf hohem Niveau!
+c64fc426	Hier gibt es Infos über Goku und die anderen!
+11daac6d	Schau, ich zeig's dir mit diesem Computer!
+7ffdd33c	Also, wessen Daten willst du sehen?
+ecc1b85e	Wessen Infos willst du sehen?
+37a9f250	Das hat Gohan wohl heimlich gemacht.
+186a09df	Vielleicht stehen da Dinge, die ich lieber nicht wüsste.
+347e1944	Solche genaue Arbeit lag Gohan schon als Kind...
+feec4a58	Ich hab auch nicht alles gesehen. Hoffentlich steht da nichts Schlimmes...
+37ed4c28	Auf Goku zu warten reicht mir.
+96284a5f	Als Goku jung war... war ich eine muntere junge Ehefrau!
+6d05a23a	Und munter bin ich immer noch!!
+ff7d6495	Mensch, dieser Goku will einfach nicht arbeiten!
+a63415aa	Deswegen sind wir bettelarm!
+56c1b0ea	Aaaah!! Dieser Super-Saiyajin, den ich so hasse!!
+197cf344	Warum sind in meiner Familie alle zu Rowdys geworden!!
+07219635	Goku arbeitet auch heute noch nicht.
+c8ed06fa	Ist mir egal, wo er hin ist. Er kam nicht zurück!!
+4a0e4d6a	Er war schon immer ein Problem!
+3e28563c	Hmm, er ist wohl anders als ein gewöhnlicher Rowdy...
+9b28ccb6	Ich will keine Super-Saiyajins mehr sehen...
+d2dbc180	Und wie immer... arbeitet Goku nicht...
+38d33f34	Na ja, Hauptsache, er ist gesund!
+0787623e	Sogar in seinem Alter benimmt er sich noch wie ein Rüpel...
+4de3f727	Ist etwa auch Pan so ein schlimmer Rowdy geworden...?
+5879ac7a	Nicht mal ich weiß das...
+1ef743ba	Aber egal, wie sehr er sich verändert, Goku bleibt mein geliebter Mann!
+184a6657	Ahh... Wie nostalgisch! Das ist der ganz junge Goku!!
+b27f8ab7	Damals hat er versprochen, mich zu heiraten!!
+837ce883	Saiyajins werden wohl zu Riesenaffen, wenn sie den Mond ansehen.
+296911cb	Das ist unser Sohn, unser ganzer Stolz! Manchmal...
+0de93307	Super-Saiyajins mag ich nicht. Die verpesten die Nachbarschaft!
+723796cb	Das ist Gohan, als er gegen diesen Cell kämpfte...
+0f1b81f0	Man geht in diesen komischen Raum und ist plötzlich gewachsen...
+929f3819	Auch um die Erde zu retten, warum muss mein Gohan in Gefahr...
+94ea01e3	Da kann man nichts machen, wenn sonst die Erde verschwindet.... Ich hab's ertragen.
+36176587	Mein Gohan wird immer mehr zum Rowdy...
+ec80f4cf	Aber er kämpft für uns alle... Schwierig...
+626fe07a	Das ist Gohan kurz vor der Oberschule.
+4dc7783e	Oh, er sieht Goku so ähnlich. Er ist richtig hübsch geworden.
+55d513d0	Nur werd bloß kein Super-Saiyajin, hab ich gesagt!
+24b5cb31	Aber dann kam das Geheimnis beim Weltturnier heraus...
+6bfc93f7	Da wusste nicht mal ich, was ich sagen soll...
+38747647	Das ändert nichts daran, dass er ein Unruhestifter ist.
+7b1ea81e	Das ist der scheußliche Anzug, mit dem Bulma meinen Sohn zum Trottel macht!
+46eaf387	Dieser Gohan, spielt noch in seinem Alter herum...
+b2f56f59	War das, bevor oder nachdem Majin Buu ihn in Süßes verwandelt hat...?
+d8d1c94b	Nach unserer Wiederbelebung wirkte er etwas reifer...
+584f25f1	Grr... Piccolo!!
+4e09792b	An vielen von Gohans Dummheiten ist er schuld!
+ca05e82a	Wie immer dieser böse Blick...
+a88aed52	Der heckt bestimmt was Böses aus.
+0398f6cc	Viel weiß ich nicht, aber er sieht Piccolo sehr ähnlich...
+5bda087e	Er ist wohl ein Namekianer wie Piccolo.
+cdece190	Krillin und Goku sind alte Freunde. Schon ewig!
+e5ddbab5	Krillin hat C18 geheiratet und wohnt bei Meister Roshi!
+0e1e949a	Yamchu, was... Der war von Anfang an ein Taugenichts!
+02c16db5	Er war das schlimmste Vorbild für Gohan!!
+baafce10	Ein Freund von Goku. Er hat drei Augen... vielleicht ganz praktisch.
+bc21a204	Oh! Der kleine Freund von Tenshinhan. Gewachsen ist er nicht.
+c0412056	Vegeta... Immer böse.
+9484aa89	Er hat sich in all den Jahren kaum verändert...
+8f6f270f	Das ist Vegeta als Affe. So viele Haare am Rücken!
+ea82640b	Sogar Gohan trug heimlich solche Kleidung.
+3162596f	Rowdy-Kleidung, ganz klar!
+f250e0aa	Das ist Vegeta, als er zum Rowdy wurde... Na ja, das war er schon immer...
+23f1112c	Super-Saiyajins sind mir egal, aber diese Muskeln sind unglaublich.
+859be230	Um diese Zeit haben Vegeta und Bulma geheiratet.
+2c02b144	Bulma hat's schwer mit dem Faulpelz. Im Haushalt tut er nie was.
+8e337cb2	Er ist wie mein Goku. Will kein verantwortungsvoller Ehemann sein.
+3a039792	Wie soll ich sagen... das ist sehr... Ach, ich weiß nicht...
+876a1eb5	Das ist der böse Vegeta, der beim Weltturnier gegen Goku kämpfte!
+2ed925e9	Er verschwand, tauchte wieder auf und zerstörte das Gelände. Schrecklich..
+f97b877a	Er ist nicht blond, wirkt aber wie ein Super-Saiyajin...
+f99742f1	Er ist kein Rowdy... Ich glaube, das ist nur eine Verwandlung...
+61962013	Das ist der Sohn von Bulma und Vegeta aus der Zukunft.
+12f898cc	So einen höflichen, netten Jungen hätte ich nicht erwartet!
+8f30f131	Selbst so ein höflicher Junge kann zum Rowdy werden...
+b245000c	Man soll nicht nach dem Äußeren urteilen.
+0b3c8f18	Auch ein höflicher Rowdy ist ein Rowdy.
+0c59c65c	Das ist Trunks mit mehr Kraft. Diese Muskeln sind nicht normal...
+d539a2b6	Trunks als Kind, was... Er ist ein Jahr älter als Goten.
+827bed83	So ein Frechdachs. Daran sind die Eltern schuld.
+e706c5fd	Als Vegetas Sohn wurde er ganz schnell zum Rowdy.
+9cd27110	Das ist Gokus und mein zweiter Sohn.
+2e6517ca	Frisur und Gesicht sind wie bei Goku, als er klein war.
+8830ea97	Sag bloß nicht, dass auch mein Goten zum Rowdy wird!
+5f26426f	Goku ging ins Jenseits, und ich lag vor Schock krank im Bett.
+4b49b9ce	Das sind Goten und Trunks nach ihrer Fusion.
+892b1b62	Wie hieß er noch? Trunkten oder Gotrunks?... Keine Ahnung.
+d26b337e	Weil er mit Trunks verschmolz, ist er ein unzähmbarer Rowdy geworden.
+1ada96c3	Ah... Er rasiert sich doch nicht etwa die Augenbrauen...
+b93eedac	Das sind Goku und Vegeta, verschmolzen durch die Potara-Ohrringe.
+ebb4a0ed	Und ich dachte, Goku könnte mich nicht mehr überraschen...
+c8849c42	Zwei Rowdys verschmelzen zum größten Rowdy...
+88d5b828	Der Jenseits-Goku und der Jenseits-Vegeta...
+7783fc32	Ah... Mir fällt nichts ein.
+4eb78dc1	Wer sich vor jeder Kleinigkeit fürchtet, kann nicht Gokus Frau sein.
+b3f57ab8	Aber irgendwie hab ich's bis hierher geschafft...
+2f4f9813	Der gefeiertste Kampfsportler der Welt und ein sehr reicher Mann!
+f86be7f7	Übrigens, seine Tochter Videl ist Gohans Frau!
+48987f8a	Die heißgeliebte Frau meines geliebten Gohan!
+bc2b1f20	Sie ist ehrlich, gut und klug! Und habe ich erwähnt, dass sie reich ist?
+51f24bd2	Den passenden Anzug trägt sie, wenn sie mit Gohan Superheld spielt.
+96245a28	Goten wollte früher auch so einen, aber jetzt ist es ihm egal...
+29d28202	Eine unglaubliche Person, noch über Meister Kaio und dem Großkaio... Hahaha.
+828496b3	Das kam heraus, als der Kaioshin und ein gewisser Kibito verschmolzen.
+a0250f14	Yajirobi kennt Goku schon lange.
+242ba903	Ein Vielfraß und ein Flegel!
+ab8fc611	Er soll ein starker Kämpfer sein, der beim Jenseitsturnier gegen Goku antrat.
+602ba99b	Er sieht aus wie ein Rowdy, soll aber ein großer Held sein...
+3ecce210	Das ist die Tochter von Gohan und Videl!
+a4a1214f	Und plötzlich bin ich Oma...
+26173039	Das ist der Junge, der nach Buus Niederlage beim Weltturnier gegen Goku kämpfte.
+86e41faf	Danach ging Goku mit dem Jungen wieder fort...
+f19acf17	Goku hat Uub ziemlich gut trainiert...
+3a4bc234	Jetzt ist er wunderbar. Ich sehe in ihm nicht die Wiedergeburt von Majin Buu.
+88cf9c3a	Er soll ein großer Kampfkünstler sein, aber ich halte ihn für einen Lustmolch.
+7d13d972	Wenn du mit all den Mädchen flirtest, setzt es was!
+b586252e	Das ist Meister Roshi, wenn er ernst macht... So sehe ich ihn zum ersten Mal.
+bf0dd2d0	Hoffentlich wird seine Lüsternheit nicht auch "stärker"...
+d8481cbf	Das ist der wunderbare Mann, der Goku aufnahm und großzog.
+de91a7ec	Ich hätte ihn gern kennengelernt.
+13bfd62d	Das ist der Kämpfer, der beim Weltturnier gegen Goku antrat.
+f3bed865	Das ist Cyborg 8. Er und Goku sind Freunde seit der Kindheit...
+77f12830	Goku und dieser C16 haben so eine ähnliche Art...
+8b681ff3	Das ist Vegetas Vater. Sehr ähnlich... bis auf den Bart.
+559d4086	Als Affen kann man Saiyajins nicht mehr unterscheiden...
+e6255105	Das ist Gokus Vater... Eigentlich haben weder Goku noch ich ihn je getroffen.
+61e55a88	Wenn ich ins Jenseits komme, muss ich ihm meine Aufwartung machen...
+a667d162	Sogar Gokus Vater wird zum Affen. Liegt wohl in der Familie.
+1dab1fd0	Dieses Mädchen ist Saiyajin wie Goku.
+2371bbb5	Ich bin etwas neidisch, weil Saiyajins nicht altern...
+d477fae7	Auch Saiyajin-Mädchen werden wohl zu Affen. Oh nein! Pan!
+840cef48	Das ist Gokus älterer Bruder. Keine Ahnung, wo er steckt.
+2658bf13	Wahrscheinlich im Jenseits. Eines Tages sehe ich ihn...
+31d21b68	Sogar Gokus Bruder... Ich hasse diese Affensache...
+d1d0e2f0	So ein widerliches Tier...
+829ae3c5	Er ist wohl Saiyajin wie Goku. Mit dem will ich nicht befreundet sein...
+584d42e5	Ich tue so, als hätte ich das nicht gesehen...
+df464938	So ein Gesicht gefiele der oberflächlichen Bulma. Ich mag lieber Goku... Hehe.
+ad596bf5	Iih... Dass so ein hübsches Gesicht so schrecklich wird...
+caed4a29	Was für ein grimmiges Gesicht! Ich will nicht wissen, wie seine Eltern aussehen!
+2a7cf895	Er war wohl Vegetas Rivale... Noch ein Rowdy...?
+781deb38	Er mag wohl Comichelden. Daraus sollte er bald rauswachsen...
+af8d58d0	Diese Leute posieren gern. Peinlich, wenn du mich fragst.
+73fbaf79	Er behauptet, der Schnellste im All zu sein. Stimmt das...?
+129aeafd	Er heißt... Jeice...? Zuerst dachte ich, er heißt Juice.
+39a312d7	Der hat was von einem Frosch... Der hat bestimmt Mundgeruch...
+5add6af8	Das ist der Boss der Bösen, als Gohan und die anderen auf Namek kämpften...
+1fb7ae11	Was für eine Erziehung hatte der bloß... Eine schlimme Geschichte!
+4657fdad	Er heißt Freezer und hat sich viele Male verwandelt!
+b8a783c2	Ob sich in seiner Familie alle verwandeln...?
+369e26ce	Solche Gesichter kenne ich nur aus Gruselsendungen im Fernsehen!
+eb4139dd	Er sieht ganz schlicht aus, soll aber sehr stark gewesen sein.
+24762ae5	Egal wie stark sie sich nennen, mein Goku ist der Stärkste!!
+8a768708	Weil die zur Erde kamen, hat Gohan das Lernen geschwänzt!
+c0a3b2d6	Ein übles Pack! Gerade dachte ich, es sei friedlich und Gohan könne in Ruhe lernen.
+e9d367c9	Das ist der Vater von diesem Freezer...
+64f7a498	Ob seine Mutter auch so ein Gesicht hat...?
+0005b9a5	Ein Scherge von Freezer. Er sieht eher schwach aus...
+9e3ea26b	Auch ein Scherge von Freezer. Den könnte sogar ich besiegen.
+fd79d4a0	Das ist der Cyborg, der Goku ans Leben will...
+ced81215	Er wirkt ähnlich wie Gokus Freund Acht.
+5c4b08d5	Er soll der jüngere Bruder von C18 sein.
+3a6e8878	Ich weiß gar nicht mehr, was los ist...
+dfdacbba	Früher war sie Gokus Feindin, jetzt ist sie Krillins Frau.
+cb2b50d1	Ich bin etwas neidisch, weil sie nicht altert...
+cc5299d7	Sein Gesicht ist wie ein Marshmallow... Er soll Energie absorbieren.
+e19f96a2	Vor langer Zeit war er wohl ein großer Wissenschaftler wie Bulmas Vater.
+cdbabc22	Der Cyborg namens Cell, den Gohan zu Brei geschlagen hat...
+219ef96e	So sah er aus, nachdem er C17 gefressen hatte.
+fb479140	Und das ist Cell, nachdem er C18 gefressen hatte.
+f74bbe7b	Was er mit perfekt meint, weiß ich nicht, aber er scheint stärker zu sein.
+94d3f378	Ein kleiner Cell... So ein fieser kleiner Käfer.
+0c5796c7	Der böse Zauberer, der Majin Buu erweckte! Seinetwegen habe ich Schreckliches erlebt!!
+0bba2f2c	Er war wohl König der Dämonenwelt, aber im Jenseits war er ganz nett.
+1552deb9	Früher war er gruselig. Jetzt lebt er auf Mr. Satans Kosten.
+806d51dd	Das ist wohl Majin Buu, als sein Herz böse war... Ja, so sieht's aus.
+fbb8c502	Er sieht böse aus, und das war er auch.
+9fe8f1e7	So wurde er, als er meinen Goten und Trunks fraß... Oh, sogar Piccolo...
+abd3daf5	Da hat er meinen Gohan gefressen... Wenn ich das nur sehe, werde ich wütend!
+e5f82aec	Sein Körper ist klein, aber er soll stark sein.
+0248f8b0	Der Schurke, der Gottes Platz wollte. Und Gott sieht aus wie Piccolo...
+eb8b7086	Verwandelt sieht er so aus!
+98fb1534	Ein böser Wissenschaftler, der Gokus Körper stehlen wollte. Unglaublich, oder?
+5eea2436	Er sieht aus wie Goku, ist aber der fiese Saiyajin, der die Erde angriff.
+ace7d2c3	Jep, er wird zum Affen.
+d0c8c470	Ein Namekianer wie Piccolo und ein Rowdy... natürlich.
+4d78b009	Beim Weltturnier soll ihm etwas Seltsames passiert sein.
+792fa882	Das ist einer von Coolers Handlangern.
+a64d3c0e	Das ist Cooler, Freezers großer Bruder...
+715cfc13	Was für garstige Kinder! Wie haben die Eltern sie bloß erzogen?...
+22e9f9c4	Coolers Körper wurde zu Metall. Wie hat er das überlebt?
+d32354e8	Der böse Cyborg, der die Stadt angriff, als wir weg waren.
+3824ebfd	So sieht er aus, nachdem er seine Cyborg-Kumpel absorbiert hat...
+8a1179ed	Er scheint ein Saiyajin wie Goku zu sein ... Er sieht ganz normal aus... Oder? Haahaha!
+a4c59470	Ich wusste es. Auch der ist ein Rowdy! Werden alle Saiyajins zu Rowdys?
+861a4a25	Ein legendärer Rowdy ist wirklich nichts Tolles!
+31f984bf	Sie gehörte einst zu einer Bande, die in der Galaxis wütete. Geh bloß nicht mit der aus!
+7a5ad731	Der Anführer der Weltraumkrieger. Wie viel Böses muss er tun, bis er zufrieden ist?
+ebbfa9ad	Das ist wohl seine verwandelte Form, aber ich sehe keinen Unterschied...
+96c985e5	Ein Monster aus dem Jenseits, geboren aus der bösen Energie vieler Menschen.
+2cf71cb2	Verwandelt ist er keine Schönheit.
+dff1421b	So riesige Monster gibt es tatsächlich.
+eb8ff96f	Oh, das ist der Außerirdische Baby, als er Vegetas Körper stahl.
+f3ff00c3	Wenn er schon so weit ist, kann er sich natürlich verwandeln...
+ad007278	Hmmm... Nicht mal ich blicke noch durch...
+aa41dc40	Ich wusste es! Der wird auch zum Affen!
+3d7aaa4e	Das ist der bekannte C17, verschmolzen mit einem anderen C17. Glaube ich.
+0057508a	Einer der bösen Drachen, die entstanden, weil man die Dragonballs zu oft nutzte...
+28edae61	Der Boss der sieben bösen Drachen. Sieht hart aus.
+dc2a0d9d	So sieht er aus, nachdem er die Dragonballs verschluckt hat...
+d86db31e	Der böse Söldner, der vor langer Zeit gegen Goku kämpfte.
+6f6b7237	Nach der Abreibung durch Goku hat er sich zur Maschine umbauen lassen...
+f0d13c14	Er gehört zur bösen Red-Ribbon-Armee. Er redet wie eine Frau und ist mir unheimlich...
+f35381bf	Die Wahrsagerin Baba stellte ihn als Leibwächter ein. Er nutzt schreckliche Techniken.
+abc7e851	Pilaw war ein winziger Bösewicht. Sehr klug ist er nicht.
+af2bb6b9	Drei komische Roboter bilden einen noch größeren. Na und?
+e5025068	Er schlüpfte aus einem Ei, das Oberteufel Piccolo ausgespuckt hat... Igitt!
+59ec9aca	Daher kommt also Piccolo. Das erklärt einiges.
+e6e5f187	Dieses Mädchen wohnt in Pinguindorf. Sie ist ein Wirbelwind!
+e474222d	Wie peinlich. Das bin ich als Kind... Ungefähr da versprach Goku, mich zu heiraten... Hahaha.
+4014731e	Der Böse, der Videl verletzt hat... Beim nächsten Mal kriegt er eine Ohrfeige!!
+3675fdd1	Das ist der Gohan der Zukunft... So großartig und hübsch ist er geworden!!
+52293206	Aber bestimmt ist er ein Rowdy geworden... Ich geb's auf...
+6edbaba2	Der Held von Dragon Ball, ein Nachkomme des Kriegervolks der Saiyajin.||Als Kind wurde er von Planet Vegeta geschickt, um die Erde zu erobern. Doch ein Schlag auf den Kopf löschte sein Saiyajin-Wesen, und er wuchs bei seinem Ziehvater Großvater Gohan als gutherziger Erdling auf.||Später trifft er seinen Bruder Radditz und erfährt das Geheimnis seiner Herkunft. Goku, der die Brutalität der Saiyajin hasst, will als Goku von der Erde kämpfen.||Sein Saiyajin-Blut treibt ihn zu starken Gegnern. Je stärker der Gegner, desto aufgeregter wird er.||Sein Ziel ist aber nur der Sieg. Töten will er nicht, und so ließ er Piccolo und Vegeta nach ihrer Niederlage gehen.||Außer Kämpfen interessiert ihn wenig. Selbst Unvernünftiges tut er oft mit einem "Na ja" ab.||Seine Frau Chi-Chi hat es mit dem Haushaltsgeld schwer, weil Goku auch Arbeit und Lohn so locker nimmt. Irgendwie kommen sie durch.||Leben kann die Familie vom reichen Schatz, den der Rinderteufel angespart hat.
+08a35c09	Goku, nach dem Training bei Meister Kaio um ein Vielfaches stärker.||Er hat dort viel gelernt und wirkt im Kampf gegen starke Feinde kühler als früher.||Er folgt Bulma und den anderen nach Namek, um die von Vegeta und Nappa getöteten Freunde zu erwecken. Im Raumschiff trainiert er bei erhöhter Schwerkraft und wird noch stärker.||So stark, dass er gleich nach der Ankunft das Ginyu-Kommando, das Vegeta gequält hatte, mühelos besiegt.
+a9220f49	Goku als Super-Saiyajin.||Auf Namek erwachte Goku in höchster Wut zum Super-Saiyajin, weil Freezer Krillin tötete. Dabei stellen sich die Haare auf, Haare und Brauen werden blond, und eine goldene Aura umgibt ihn.||Beim ersten Mal wurde sein Wesen brutal, als wäre er ein anderer.||Die Kraft steigt auf das bis zu 50-Fache. Bis dahin in der Defensive, zog er mit Freezer gleich und siegte.
+e0253acb	Goku nach vielen harten Kämpfen. Er wirkt ruhiger und gelassener.||Er starb im Kampf gegen Cell und war im Jenseits, kam aber für das Weltturnier zurück.||Dort plant der Zauberer Babidi, Majin Buu zu erwecken, und Goku wird in den Gegenplan des Kaioshin hineingezogen.||Wie Vegeta ist er nicht mehr jung, doch weil Saiyajin kaum altern, sieht er fast aus wie früher.
+7a4450c2	Goku als Super-Saiyajin nach der Buu-Saga.||Früher wurde er dabei hitzig und brutal, aber seit dem Training im Raum von Geist und Zeit vor dem Cell-Kampf bleibt er ruhig.||Auch ohne starke Gefühle verwandelt er sich nach Belieben.
+0d012059	Goku als Super-Saiyajin 2.||Diese Form übertrifft den Super-Saiyajin. Er erlangte sie im Training bei Meister Kaio im Jenseits.||Sie sieht ähnlich aus, doch Blitze durchzucken die goldene Aura. Die Kraft steigt enorm, belastet aber den Körper.||Er nutzt sie gegen Majin Vegeta in der Buu-Saga und gegen Paikuhan beim Jenseitsturnier.
+739d2d12	Goku als Super-Saiyajin 3.||Hier ändert sich das Äußere bisher am stärksten: Die Haare reichen bis zur Hüfte, die Augenbrauen verschwinden.||Er nutzt sie, damit Babidi nicht mit Majin Buu massenhaft Menschen tötet, später auch gegen Majin Buu, Janemba und Hirudegarn, mit Kraft in einer ganz anderen Liga.||Der Schwachpunkt: Außerhalb des Jenseits hält sie nur sehr kurz, weil sie ungeheuer viel Energie verbraucht.
+02b85283	Der Held aller, der die Erde unzählige Male rettete. Hier Goku, durch Pilaws finsteren Plan in ein Kind verwandelt.||In Dragon Ball GT sucht er mit Pan und Trunks die im All verstreuten Dragonballs.||Der Körper ist kleiner, die Kraft dieselbe. In der Hölle gefangen, besiegte er sogar Cell und Freezer mühelos.||Sein Wesen ist unverändert, aber täuscht es, oder benimmt er sich nun auch kindlicher?
+deb8dff6	Der Goku aus GT als Super-Saiyajin.||Auch mit kleinem Körper kann er sich verwandeln und die meisten Gegner besiegen.||Brutal wird er dabei nicht mehr. Er wirkt wie ein erstklassiger Krieger, nur das kindliche Aussehen stört leider etwas.
+d7c525af	Der Goku aus GT als Super-Saiyajin 3.||Die Haare wachsen, die Brauen verschwinden, die Kraft steigt enorm.||Doch wegen des kleinen Körpers hält die Form noch kürzer als sonst. Gegen Baby endete sie gegen seinen Willen nach Sekunden.
+fb34ba71	Super-Saiyajin 4, Gokus ultimative Super-Saiyajin-Form.||Im Kampf gegen Baby Vegeta wurde er zum goldenen Riesenaffen und tobte ohne Verstand. Pans Tränen brachten ihn zur Besinnung, und er wurde zum Super-Saiyajin 4. Hier ändert sich das Aussehen am meisten: schwarze Haare, rotes Fell am Oberkörper, wildes Wesen. Auch seine alte Größe hat er zurück. Pan fand das cool und empfand erstmals Respekt vor ihm.||Neben Drachenfaust und momentaner Teleportation beherrscht er nun das neue 10-fache Kamehameha.
+7b0bcb6f	Goku als Junge.||Bei der Geburt wird die Kampfkraft der Saiyajin gemessen und so ihr Schicksal bestimmt. Goku galt als schwach und kam auf die Erde, wo Großvater Gohan ihn fand und aufzog.||Anfangs war er wild, doch nach einem schweren Schlag auf den Kopf verschwand sein Saiyajin-Wesen, und er wurde ein lieber, gerechter Junge.||Noch hat er den Saiyajin-Schwanz und wird bei Vollmond zum Riesenaffen. So brach er aus Pilaws Gefängnis aus und vermöbelte die ganze Bande.||Danach erinnert er sich an nichts, auch nicht daran, dass er so als Kind seinen Großvater zertrampelte.||In den Bergen aufgewachsen, fehlt ihm jede Bildung: Mann und Frau unterscheidet er nur durch Anfassen, und Heirat hielt er für etwas zu essen.
+00f50f85	Ein Unterklasse-Saiyajin, bei Vollmond zum Riesenaffen geworden.||Mit einem "künstlichen Mond" können sich Saiyajin auch nach Belieben verwandeln.||Die Kampfkraft steigt auf das Zehnfache, aber sie verlieren den Verstand und werden zu rasenden Bestien. Einzige Schwäche: Ohne Schwanz werden sie wieder normal.||Planeten mit starken Bewohnern greifen sie bei Vollmond an, um sie mit einem Schlag zu erobern.
+db03d9d6	Gohan als kleines Kind, Sohn von Goku und Chi-Chi. Benannt ist er nach Großvater Gohan, der Goku aufzog.||Nach Chi-Chis Plan bekommt er kein Kampftraining, sondern soll für die Zukunft lernen.||So wurde er sehr höflich, ganz anders als Goku, aber auch verwöhnt, ängstlich und schüchtern.||Sind seine Freunde in Gefahr, bricht seine schlummernde Kraft hervor. Blind vor Wut stürmt er los und verwundet den Feind schwer: gegen Radditz, als Goku verloren schien, und gegen Freezer, als Krillin und Piccolo in Not waren.||Wie Goku als Kind hat er einen Schwanz und wird bei Vollmond zum Riesenaffen.
+58ecfdbf	Gohan als Junge. Zurück von Namek lernt er fleißig, um Gelehrter zu werden, und wartet mit Chi-Chi auf Goku.||Doch als Trunks aus der Zukunft vor den Cyborgs warnt, trainiert er mit Goku und Piccolo.||Er ist gewachsen und viel stärker, bleibt aber sanft und kämpft ungern. Er zweifelt, ob er sein Potenzial nutzen kann.||Piccolo ist weiter sein Lehrer, und in der Not helfen sie einander.
+b148c122	Gohan als Super-Saiyajin. Das harte Training mit Goku im Raum von Geist und Zeit machte es möglich.||Sein Potenzial war schon groß, aber so übertrifft er Goku im selben Alter.||Auch verwandelt kämpft er ungern, recht unpassend für einen Krieger.||Gegen Cell und den Cyborg Tao versuchte er, seine Gegner nicht zu verletzen. Doch gerade dieses Wesen führt zur nächsten Form.
+94d5f00b	Gohans weiterentwickelter Super-Saiyajin. Er erreichte ihn aus Wut, als C16 vor seinen Augen zerstört wurde.||Zusätzlich umgibt ihn eine blitzende Aura, und die Kraft steigt gewaltig.||Auch sein Wesen kehrt sich völlig um: hart und unerbittlich, ohne jedes Zögern im Kampf.||Ohne zu zaudern tötete er die Cell Juniors, die die Z-Krieger quälten, und trieb Cell gnadenlos in die Enge.
+2da070fd	Gohan als kräftiger junger Mann.||Mit sechzehn beendete er das Fernstudium und kam auf die Orange-Star-Oberschule in Satan City.||Er lebt als normaler Schüler mit Videl und den anderen und schützt heimlich den Frieden.||Ohne Training rostete er ein. Doch als Goku fürs Weltturnier zurückkam, trainierte er mit seinem Bruder Goten und fand zu alter Stärke.||Nach Babidis Auftauchen kämpft er mit seinen Freunden gegen Dabra und Majin Buu.||Er ist sorgloser als früher und zeigt als Great Saiyaman eine schräge Seite, vielleicht ein Einfluss des Ginyu-Kommandos aus Kindertagen.||Zu Beginn von Dragon Ball GT trägt er eine Brille, wohl vom vielen Lernen.
+cd810077	Der jugendliche Gohan als Super-Saiyajin.||Am ersten Schultag stoppte er so einen Räuber, wurde aber gesehen und verwandelt sich seither möglichst nicht öffentlich.||In dieser Form kämpfte er schwer gegen Dabra und Majin Buu.||Nach Jahren ohne Training sind seine Fähigkeiten nicht so ausgefeilt, wie sie sein sollten.
+5c16d514	Der jugendliche Gohan als Super-Saiyajin 2.||Beim 25. Weltturnier, an dem er als Great Saiyaman teilnahm, verwandelte er sich auf Kibitos Herausforderung hin.||Danach nahm er diese Form nie wieder an. Der Grund ist unbekannt.
+df6816e8	Gohan als Great Saiyaman.||Am ersten Schultag stoppte er als Super-Saiyajin einen Räuber. Als Gerüchte aufkamen, bat er Bulma um Rat, um weiter normal zur Schule gehen zu können.||Sie baute ihm eine Uhr zum Verwandeln. Seitdem bekämpft er als Great Saiyaman das Verbrechen.||Doch Videl verfolgte ihn hartnäckig und überführte ihn mit simplen Fangfragen. Damit erpresste sie ihn: Er muss ihr das Fliegen beibringen und am 25. Weltturnier teilnehmen.||Helme sind dort verboten, also trägt er Turban und Sonnenbrille. Seine Heldenposen verrieten ihn jedoch einem Mitschüler.||Posen und Sprüche hat er selbst erfunden und findet sie cool. Außer Goten und Chi-Chi finden sie alle albern, was Gohan natürlich nicht ahnt.
+8b92bd9e	Gohans ultimative Form, nachdem der alte Kaioshin sein ganzes Potenzial freigesetzt hat.||Von Majin Buu schwer verletzt, wurde Gohan in die Welt der Kaioshin gebracht. Dort stärkte ihn der aus dem Z-Schwert befreite Alte mit seiner langsamen, aber wirksamen Magie.||Weil all seine Kraft frei ist, ist er stärker als in Super-Saiyajin-Form.||Äußerlich ändert sich wenig, nur Frisur und Blick. Sein Wesen aber umso mehr: Er zögert nicht mehr und greift gnadenlos an.
+9cd3e7a8	Die Wiedergeburt von Oberteufel Piccolo, auch Ma Junior genannt.||Anfangs war er Gokus Feind und schwor Rache. Im Finale des 23. Weltturniers hätte er ihn fast besiegt.||Gegen Radditz verbündete er sich mit Goku und schaffte es knapp mit der Höllenspirale.||Danach trainierte er Gohan für die Ankunft der Saiyajin. Er wollte ihn zum Dämon machen, wurde aber sein Lehrer und opferte im Kampf gegen Vegeta und Nappa sein Leben für ihn. Seither schützt er mit Goku die Erde.||In der Freezer-Saga schlug er klug vor, ihn wiederzubeleben, damit auch Gott zurückkehrt. Er verschmilzt mit Nail und übertrifft Freezers zweite Form.||Er ist sehr ernst und hasst Witze. Um Meister Kaios Schüler zu werden, quälten er und Tenshinhan sich mit einem guten Witz ab.
+ebeba38e	Piccolo nach der Verschmelzung mit Gott.||In der Cyborg-Saga gegen C17 am Ende seiner Kräfte, überwand er sein Zögern und verschmolz mit Gott. So wurde er wieder ein wahrer Namekianer und dominierte im Kampf den unfertigen Cell.||Seinen echten Namen wird er nie erfahren, denn Gott hatte die Erinnerungen an Namek verloren.
+0f3d872e	Nail ist ein Namekianer der Kriegerklasse und bewacht den Oberältesten.||Er forderte Freezer heraus, damit Dende Porunga rufen konnte. Schwer verletzt und dem Tod nah, erfüllte er seine Pflicht.||Dann verschmolz er mit Piccolo, den Porunga wiederbelebt hatte.||Die beiden sehen sich ähnlich: Als Piccolo gegen Freezer kämpfte, staunte Dende, weil er Nail so glich.
+d874b447	Ein Kampfsportler der Schildkrötenschule und Gokus bester Freund.||Beide lernten bei Meister Roshi. Anfangs war er gemein, wurde aber bald netter und Gokus enger Freund.||Seit Tamburin ihn tötete, trifft ihn ständig Unglück. Trotzdem trainiert er unverdrossen weiter. Yamchu meint, er werde der stärkste Erdling.||In Wahrheit begann er mit dem Kampfsport, um Mädchen zu beeindrucken, ohne Erfolg. Sogar auf Gokus Ehe war er neidisch. Am Ende heiratet er seine Traumfrau C18. Ihre Tochter heißt Marron, wie seine Freundin aus der Garlic-Jr.-Saga.||Körperlich nicht gesegnet, beherrscht er viele Techniken, vor allem den Umgang mit Energie.
+2ad25b1d	Er traf Goku und die anderen auf der Suche nach den Dragonballs. Anfangs feindselig, wurde er ihr Freund und schließlich Schüler von Meister Roshi.||Einst erstarrte er schon beim Anblick hübscher Mädchen. Die Reise mit Bulma heilte ihn, und ironischerweise wurde er ein Frauenheld.||Bulma, lange seine Freundin, war wütend und trennte sich. Seine Liebeleien ließ er trotzdem nicht.||In der Serie spielt er zwischen den Abenteuern als Baseballprofi.||Und auf Meister Kaios Planet zeigt er echte Klasse, als er Rikoom und Guldo besiegt.||Alles in allem ist Yamchu wohl doch ein ziemlich cooler Typ.
+8d3026a4	Tenshinhan ist ein ernster Krieger aus der Kranichschule.||Anfangs war er ziemlich böse, im Grunde ein bezahlter Schläger. Beim Weltturnier brach er Yamchu aus purer Grausamkeit das Bein.||Durch den Kampf mit Goku sah er seine Fehler ein. Er überwarf sich mit seinem Meister, dem Herrn der Kraniche, und verließ mit Chao-Zu die Schule für immer.||Seither will er nur stärker werden und reist mit Chao-Zu trainierend um die Welt. Ist die Erde in Gefahr, eilt er stets herbei.||Früh verliebte sich die wilde Lunch in ihn und folgt ihm überallhin. Vielleicht wechselt er auch deshalb so oft den Ort...
+130a8d71	Ursprünglich Schüler des Herrn der Kraniche, Meister Roshis Rivalen.||Er lernte mit Tenshinhan, verehrt ihn und geht überall mit ihm hin.||Seine Stärke sind übersinnliche Kräfte. Gegen Krillin und bei Tenshinhans Kampf gegen Goku quälte er die Gegner, indem er sie lähmte.||Er hat ein großes Herz: Gegen Nappa sprengte er sich in die Luft, um Tenshinhan zu retten.||In Wahrheit hat er nur ein einziges Haar auf dem Kopf.
+91155c4d	Vegeta, als er mit Scouter als Freezers Untergebener zur Erde kam.||Durch einen Funkspruch von Radditz erfuhr er von den Dragonballs und kam mit Nappa, um unsterblich zu werden und Freezer zu besiegen.||Er verlässt sich auf den Scouter und kann noch keine Energie spüren. Als echter, kriegerischer Saiyajin quält er Goku gnadenlos, und auch besiegte Kameraden wie Nappa und die Saibaimen behandelt er wie Müll.||Nach der Niederlage floh er. Er lernte in hartem Training, Energie zu spüren, und zerstörte im Kampf gegen Dodoria sogar den eigenen Scouter.
+d69ca3fd	Vegeta als Riesenaffe.||Beim ersten Kampf überraschte ihn Gokus Stärke. Er schluckte seinen Stolz hinunter und schoss einen künstlichen Mond in die Luft, um sich zu verwandeln.||Anders als die meisten Saiyajin behält er den Verstand und nutzt die gewachsene Kraft voll aus.||Seine einzige Schwäche: Ohne Schwanz wird er wieder normal.
+e390de72	Nach der Erde kämpft Vegeta auf Namek gegen Freezer und muss sich mit Goku und den Z-Kriegern verbünden. Dank der Dragonballs entkommen, lebt er danach bei Bulmas Familie.||Um Kakarott zu schlagen, trainiert er täglich unermüdlich. Irgendwann kommen er und Bulma sich näher, und Trunks wird geboren.||Der grausame Krieger ist auf der Erde milder geworden. Aus Stolz und Scham darüber gibt er sich kalt, sogar gegenüber seinem Sohn Trunks aus der Zukunft.||Wie Goku interessiert ihn nur das Kämpfen, eine Arbeit hat er nie. Bulma ärgert das, ihn kümmert es nicht: Es zählt nur, Goku zu besiegen.
+e9343d57	Vegeta als Super-Saiyajin.||Wütend, Kakarott trotz härtesten Trainings nicht zu übertreffen, trieb er sich an den Rand des Zusammenbruchs. Genau diese Wut weckte den Super-Saiyajin in ihm.||Neben Aussehen und Kraft ändert sich auch sein Wesen: Er wird überaggressiv und zu selbstsicher.||Beim ersten Auftritt zeigt er seine Spezialtechnik, Big Bang Attack.
+1fc17d8c	Vegetas weiterentwickelter Super-Saiyajin: eine Vorstufe zum Super-Saiyajin 2, quasi die zweite Stufe.||Nach der Niederlage gegen C18 wusste er, dass Super-Saiyajin nicht unbesiegbar sind, und trainierte mit Trunks hart im Raum von Geist und Zeit. Dort erlangte er diese Form.||Als Super-Vegeta wird der Körper massiger, die Blitze des Super-Saiyajin 2 fehlen aber.||Im ersten Kampf überwältigte er Cell. Doch als Cell sagte, vollendet würde er siegen, kochte Vegetas Blut, und er half ihm dabei.
+49ca361b	Der etwas ältere Vegeta nach der Majin-Buu-Saga.||Nach den Cell-Spielen trainierte er weiter brutal, um Goku zu übertreffen, und ist noch stärker geworden.||Er ist stolz und stur wie eh und je, doch mit Familie nicht mehr so grausam. Manchmal beschützt er sogar Fremde.||In Dragon Ball GT hat er eine neue Frisur und einen Schnurrbart. Als seine Tochter Bra meinte, der stehe ihm nicht, rasierte er ihn ab.||Im Anime fährt er Bra zum Einkaufen, also hat er irgendwann den Führerschein gemacht.
+fd6b15b3	Vegeta als Super-Saiyajin ab der Majin-Buu-Saga.||Durch stetes Training ist seine Grundkraft noch höher als früher.||In Dragon Ball GT zeigt er gegen Super C17 seine neue Final Shine Attack.
+c2af75ac	Vegeta als Super-Saiyajin 2.||So verwandelte er sich im Kampf gegen Kid Buu auf dem Planeten der Kaioshin, um Goku Zeit für die Genkidama zu verschaffen.
+378a3940	Vegeta, dessen verborgene Kraft durch Babidis Magie voll entfesselt ist.||Nach den Cell-Spielen trainierte er unerbittlich. Als Goku aus dem Jenseits zurückkam, traf ihn der Schock: Der Abstand war nicht kleiner geworden.||Um wieder zu kämpfen wie früher, ohne Rücksicht auf Familie und Freunde, ließ er sich absichtlich verhexen und wurde Majin Vegeta.||Trotzdem verweigerte er Babidi den Gehorsam und forderte Goku zum Duell auf Leben und Tod.||Danach fühlte er sich für Buus Erweckung verantwortlich und stellte sich ihm allein. Dem unsterblichen Buu unterlegen, sprengte er sich in die Luft, um Trunks und die anderen zu schützen.||Wegen der Blitze in der Aura gilt diese Form als so stark wie ein Super-Saiyajin 2.
+498ae1b3	Vegeta als Super-Saiyajin 4, seine ultimative Super-Saiyajin-Form.||Anders als Goku kann er nicht allein zum goldenen Riesenaffen werden. Doch mit Bulmas selbst gebautem Blutz-Wellen-Generator erreicht auch er den Super-Saiyajin 4.||Hier ändert sich das Äußere am stärksten: schwarze Haare, rotes Fell am Oberkörper, wildes Wesen.||So kämpft er selten, aber wenn, dann mit dem mächtigen "Final Shine Attack".
+315df4ec	Trunks ist der Sohn von Vegeta und Bulma.||In seiner tragischen Zukunft sind Goku und die anderen tot, und Cyborgs verwüsten die Erde. Um sie zu retten, reist er mit einer Zeitmaschine in die Zeit, in der Goku noch lebt.||Mit seinem Schwert zerteilte er Freezer, gegen den nicht einmal Piccolo und Vegeta ankamen.||Kämpfen lernte er in der Zukunft von Gohan, dem einzigen überlebenden Z-Krieger. Er freute sich, seinen Vater Vegeta zu treffen, der starb, bevor er ihn kennenlernen konnte.||Weil er Goku vor dem Tod durch ein Herzleiden rettete, entstanden Zeitparadoxa, und nun gibt es drei Zukünfte für Trunks.
+484caa76	Trunks als Super-Saiyajin. Erstmals verwandelte er sich, als sein Lehrer Gohan von den Cyborgs getötet wurde.||In der Vergangenheit nahm er diese Form wieder an, um Mecha-Freezer und King Cold zu besiegen.||Im Film mit Super C13 kämpfen die drei Super-Saiyajin Goku, Vegeta und Trunks erstmals Seite an Seite.
+b08e0a2d	Trunks aus der Zukunft als Jugendlicher. Das Schwert auf dem Rücken verlor er im Kampf gegen die Cyborgs.||Nach einem Jahr Training mit Vegeta im Raum von Geist und Zeit wirkt er reifer. Seine Haare sind lang geworden, doch Mutter Bulma bot an, sie zu schneiden.||Er ist viel stärker und entdeckte sogar eine Form jenseits des Super-Saiyajin.||Nach den Cell-Spielen kehrte er in seine Zukunft zurück und stellte sich mit neuer Kraft Cell und den Cyborgs.||Anfangs fürchtete er, seinen Vater nie wirklich kennenzulernen, aber nach dem gemeinsamen Jahr versteht er, was für ein Mann Vegeta ist.
+a5c8a660	Der jugendliche Trunks als Super-Saiyajin.||Das Training mit Vegeta im Raum von Geist und Zeit machte ihn viel stärker.||Nach den Cell-Spielen kehrte er in seine zerstörte Zukunft zurück und kämpfte so gegen Cell und die Cyborgs.
+56ebaf25	Trunks auf einer Stufe zwischen Super-Saiyajin und Super-Saiyajin 2.||Nach der Niederlage gegen C18 trainierte er mit Vegeta hart im Raum von Geist und Zeit und erlangte diese Form.||Als "Super-Trunks" kämpfte er tapfer gegen Cell, der durch C18 vollkommen geworden war.||Größe und Kraft übertreffen Vegetas Stufe, aber er wird langsamer. Und weil die Form enorm viel Energie kostet, hält sie nicht lange.
+c961112b	Trunks als Kind, der Sohn von Vegeta und Bulma.||Als Erbe der Capsule Corporation verwöhnt, ist er ganz anders als der Trunks aus der Zukunft: frech, stur und manchmal ein Scherzbold.||Meist spielt er mit dem ein Jahr jüngeren Goten, und wann immer es geht, trainiert er mit Vegeta.||Sein Potenzial ist riesig: Zum Super-Saiyajin wird er fast mühelos.||Mit der von Goku und Piccolo gelehrten Fusion stellten er und Goten sich als letzte Hoffnung der Welt Majin Buu.||Er liebt seinen Vater, ist aber oft enttäuscht, dass der nur zum Trainieren Zeit für ihn hat.
+97548532	Der kleine Trunks aus der friedlichen Gegenwart als Super-Saiyajin.||Er trainierte nicht dafür, sondern verwandelte sich eines Tages spontan beim Üben mit Vegeta. Das entlockte seinem Vater sogar ein kleines Lächeln.||Seine ohnehin große Kraft steigt weiter, weit über sein Alter hinaus. Vegeta vergisst manchmal, sich zurückzuhalten.||Das Aussehen ändert sich, das freche, sture Wesen nicht. Selbst im Kampf muss er auch furchterregende Gegner aufziehen.||In den DBZ-Filmen kämpft er oft so, auch wenn er sich gegen Broly in die Hose gemacht hat.
+991c1701	Goten als Kind, Gokus zweiter Sohn. Er sieht aus wie Goku als Junge.||Anders als sein Bruder Gohan wuchs er unbeschwert auf und spielte meist mit seinem besten Freund Trunks.||Sein Potenzial ist aber ebenso groß. Beim gemeinsamen Training staunte Gohan, wie leicht er zum Super-Saiyajin wurde.||Mit der von Goku und Piccolo gelehrten Fusion stellten er und Trunks sich als letzte Hoffnung der Welt Majin Buu.||Später gab er das Kämpfen auf und interessierte sich mehr für Mädchen...
+cc41a61f	Der kleine Goten als Super-Saiyajin.||Anders als sein Bruder musste er nicht dafür trainieren: Beim Karate mit Chi-Chi verwandelte er sich eines Tages von selbst.||Sie schimpfte und verbot es ihm. Doch beim Training mit Gohan konnte er nicht widerstehen, seinen Bruder zu überraschen.||Das Aussehen ändert sich, das Wesen nicht. Selbst mitten im Kampf bleibt er kindlich unschuldig.||In den DBZ-Filmen kämpft er oft so mit Trunks, zweimal gegen Broly.
+1a3fc1c6	Gotenks, der Superkrieger aus der Fusion von Goten und Trunks.||Dank Gokus und Piccolos Unterricht lernten sie die Technik schnell, und nach vielen Fehlversuchen war Gotenks endlich da.||Er scheint nur die schlechtesten Eigenschaften geerbt zu haben: selbstsüchtig, frech und viel zu selbstsicher. Piccolo bereitet er endlos Kopfzerbrechen. Seine unglaubliche Kraft macht das aber mehr als wett.||Kaum erschienen, forderte er sofort Majin Buu heraus und bezog tüchtig Prügel.||Danach trainierte er mit Piccolo im Raum von Geist und Zeit für die Revanche.
+ee748856	Gotenks als Super-Saiyajin.||Die Verwandlung fällt ihm natürlich leicht. Zu Piccolos Leidwesen wächst mit der Kraft auch sein nerviges Wesen.||Im Raum von Geist und Zeit erfand er ein ganzes Arsenal an Superangriffen, was zu einem interessanten (und etwas albernen) Kampf gegen Majin Buu führte.||Der hohe Energieverbrauch verkürzt die Fusion stark. Da er sich leicht ablenken lässt, ist das ein echter Nachteil.||Eine seiner Spezialitäten ist der Super Ghost Kamikaze Attack: Er hetzt explodierende Geister auf den Gegner.
+45c88fb4	Gotenks als Super-Saiyajin 3.||Erstmals nahm er diese Form an, um dem Raum von Geist und Zeit zu entkommen. Dann nannte er sich "Sensenmann der Gerechtigkeit" und überwältigte Majin Buu.||Hinzu kommen neue verrückte Techniken wie der "Ultra Buu-Buu Volleyball".||Bei so viel Können und eigenen Techniken könnte man ihn für unbesiegbar halten. Doch die große Schwäche bleibt: Die Fusion hält nur kurz.
+aefbd8db	Vegetto, der Superkrieger aus Goku und Vegeta, verschmolzen durch die Potara-Ohrringe.||Goku wollte eigentlich mit Gohan verschmelzen, doch Majin Buu absorbierte ihn. So bat er Vegeta, der gerade aus dem Jenseits kam.||Als Fusion zweier Saiyajin ändert sich außer dem Aussehen wenig, aber die Kraft ist unvorstellbar.||Im Manga wird er schnell zu Super-Vegetto, in der Serie kämpft er zuerst in normaler Form gegen Majin Buu.
+2533a578	Vegetto als Super-Saiyajin. So kämpfte er gegen Majin Buu, der Gohan absorbiert hatte.||Seine Kraft steigt noch weiter, sodass selbst der mächtige Majin Buu unterlegen ist.||Neben Gokus und Vegetas Spezialtechniken kann er Gegner mit einer Klinge aus Energie zerschneiden.
+df2aa26b	Der Superkrieger aus der Fusion von Goku und Vegeta.||Seite an Seite konnten sie Janemba nicht besiegen. Goku überredete Vegeta schließlich zur Fusion, und Gogeta war geboren.||Er trägt Züge von beiden, dazu die Tracht der Metamoraner, von denen Goku die Technik lernte.||Neben beider Techniken hat er eigene wie den "Soul Punisher", regenbogenfarbene Energie, die den Gegner in Stücke reißt.||Der erste Versuch misslang übrigens und brachte einen kleinen Dicken namens "Veku" hervor...
+ca649dee	Gogeta, der ultimative Krieger aus Goku und Vegeta als Super-Saiyajin 4.||Auf Vegetas Vorschlag vereinen sie sich gegen den scheinbar unaufhaltsamen Omega Shenlong.||Bis auf das knallrote Haar gleicht er einem Super-Saiyajin 4: rotes Fell am Oberkörper, wildes Auftreten. Noch immer trägt er die Metamoraner-Tracht.||Mit dieser Macht wischt er Omega Shenlong weg wie ein Insekt. Er ist ein Krieger ohnegleichen und zeigt es mit dem "Big Bang Kamehameha", einer Mischung aus beider Spezialtechniken.||Doch er hat eine große Schwäche: Die Fusion hält nur zehn Minuten.
+7548bd9b	Videls Vater und amtierender Weltmeister der Kampfkünste. Den Titel holte er in einem Jahr, in dem Goku und die anderen fehlten. Anders als frühere Champions lebt er für den Ruhm.||Zuerst sieht man ihn bei den Cell-Spielen: Vor den Augen der Welt forderte er tollkühn Cell heraus und wurde weggewischt. Im Durcheinander danach galt er aber als Cells Bezwinger, und die Menschen feierten ihn als Welthelden.||Seitdem lebte er wie ein König in Satan City. Als Majin Buu auftauchte, rief man wieder nach ihm, und widerwillig stellte er sich dem Monster...||Er bietet stets eine gute Show, ist aber viel schwächer als Goku und die anderen. Für seinen Ruf begibt er sich oft in Gefahr und rettet sich mit Tricks und großen Worten.||In Dragon Ball GT tut er sich mit Buu zusammen und verteidigt Titel und Heldenstatus wie immer durch Schummeln...
+5f55972e	Einzige Tochter von Mr. Satan, dem selbst ernannten Champion. Sie besucht mit Gohan die Orange-Star-Oberschule.||Im Nahkampf ist sie begabter als ihr Vater. Der quirlige Wildfang stoppt die Schurken in Satan City.||Klug ist sie auch: Mit ein paar Fangfragen kam sie dahinter, dass Gohan der Great Saiyaman ist.||Dann verlangte sie, dass er ihr das Fliegen beibringt. Dabei lernte sie ihn wirklich kennen. In den Wirren der Buu-Saga verliebte sie sich, und viele Jahre später heiratete sie ihn und bekam die Tochter Pan.||In Dragon Ball GT ist sie ruhiger und kämpft nicht mehr. Doch als Super C17 auftaucht, kocht ihr Kämpferblut, und sie wird noch einmal zu Great Saiyaman 2.
+57e26f14	Videl als Great Saiyaman 2.||Im passenden Anzug bekämpft sie mit dem Great Saiyaman (Gohan) das Verbrechen. Sein Einsatz für den Frieden der Stadt hat sie inspiriert.||Nur Helmform und Umhangfarbe weichen etwas ab. Meist ist sie mit Gohan eine normale Schülerin, doch im Ernstfall eilt sie aus dem Klassenzimmer zum Tatort.||Bei ihren Auftritten zeigt sie dieselben Posen und Heldengesten wie der Great Saiyaman.
+09df2177	Der Kaioshin steht an der Spitze der himmlischen Welt. Er wacht über die Ostgalaxie, daher heißt er vollständig Ost-Kaioshin.||Einst gab es fünf, doch Majin Buu tötete und absorbierte die anderen vier. Nur er blieb übrig.||Als er von Babidis Plan erfuhr, Majin Buu zu erwecken, kam er mit Kibito auf die Erde.||Er beherrscht Telepathie und Telekinese, war aber nicht der Stärkste und kommt allein nicht gegen Majin Buu an.||Trotz seines hohen Rangs ist er nicht allwissend: Vom alten Kaioshin im Z-Schwert und von den Potara wusste er nichts.
+99ee340a	Die Fusion des Ost-Kaioshin mit seinem Diener Kibito.||Als er die Potara-Ohrringe erklärte, verschmolz er aus Versehen und blieb so.||Mit Kibito ist er deutlich stärker und beherrscht die momentane Teleportation. Im Kampf ist trotzdem nicht viel Verlass auf ihn.||Nach dem Sieg über Majin Buu ruht er sich mit dem Alten in der Welt der Kaioshin aus.
+5d6c9bb4	Yajirobi ist ein verfressener Landstreicher. Die erste Begegnung mit Goku lief schlecht, weil der ihm Essen wegnahm, aber irgendwann wurden sie Freunde.||Er ist klein und rund, doch ein erstaunlich guter Schwertkämpfer: Das Monster Cymbal erschlug er mit einem Hieb.||Vor starken Feinden läuft er meist davon. Greift er aber ein, stiehlt er allen die Show.||Er wohnt im Quittenturm, wo es reichlich zu essen gibt und er mit Meister Quitte ein bequemes Leben führt.||Am Weltturnier nahm er nur einmal teil, als "Maskenmann", und verlor in der Vorrunde gegen Shen.
+e8263199	Paikuhan wurde vom West-Kaio für das Jenseitsturnier trainiert.||Zu Lebzeiten war er der stärkste Kämpfer der Westgalaxie. Nach seinem Heldentod trainierte er weiter und zählt nun zu den Besten aller Galaxien. Als Cell und Freezer in der Hölle tobten, besiegte er sie mühelos allein.||Beim Turnier vertrat er die Westgalaxie und kämpfte im Finale gegen Goku.||Als später Janemba wütete, stellte er sich ihm mit Goku entgegen.||Wegen seiner Stärke hält er die Schurken in der Hölle in Schach. Auch als Broly entkam, stand er Goku zur Seite.
+59fb37b1	Tapion ist ein Krieger vom Planeten Konats in der Südgalaxie. Berühmt wurde er, als er mit seinem Bruder Minotia und anderen das Monster Hirudegarn versiegelte.||Beide Brüder trugen je eine Hälfte in sich. Tapion wurde in eine Spieldose gesperrt und in eine andere Galaxie geschickt.||Doch nach 1000 Jahren fand der böse Zauberer Hoy die Spieldose und brach das Siegel.||Auf der Erde befreit, wollte er anfangs mit niemandem reden. Mit der Zeit öffnete er sich Trunks, der ihn an seinen Bruder erinnerte.||Schwert und Flöte haben die besondere Kraft, Hirudegarn zu versiegeln.
+83f02dd3	Pan ist die Tochter von Gohan und Videl. Mit ihrem typischen Kopftuch ist sie noch lebhafter als Goku.||Abenteuerlustig schlich sie sich an Bord von Gokus und Trunks' Raumschiff, um ihnen zu helfen, ob sie wollten oder nicht.||Sie ist zu einem Viertel Saiyajin und kann weder Riesenaffe noch Super-Saiyajin werden, ist aber viel stärker, als man ihr ansieht.||Sie ist ein Wildfang und sehr ehrgeizig, und ihre Impulsivität bringt sie oft in Schwierigkeiten.||Aus irgendeinem Grund hasst sie ihre V-förmigen Augenbrauen und explodiert, wenn sich jemand darüber lustig macht.||Mr. Satan wollte sie zur Nachfolgerin machen, aber sie fürchtete, zu stark für einen Freund zu werden.
+9b70088a	Uub als Jugendlicher.||Er ist die Wiedergeburt des am Ende von DBZ vernichteten Majin Buu. Goku erkannte sein Talent und trainierte ihn.||Zum Abschluss kämpfte er in Gottes Palast mit voller Kraft gegen Goku. Danach ging er heim auf seine Südinsel, kam aber zurück, um Babys Plan zu stoppen.||Er hat Gokus gutes Herz und seinen Gerechtigkeitssinn. Er ist der Kämpfer der neuen Generation, der mit seinen Freunden die Erde schützt.||Nach der Verschmelzung mit Buu trifft er im Finale des Weltturniers auf Mr. Satan. Buu sorgt sich um Satan und drängt Uub zu verlieren, also lässt er ihn gewinnen.
+ffb94ca8	Uub, dessen kindlicher Körper mit Majin Buu eins wurde. Im Kampf gegen Baby Vegeta verschmolz er mit dem zerfetzten Majin Buu.||Äußerlich ändert sich wenig, aber Majin Buus einst geteilter Geist ist wieder ganz. Die Kraft steigt stark, und er kann Buus Techniken nutzen.||Da aber Uubs Körper die Grundlage ist, kann er sich weder regenerieren noch die Gestalt ändern.
+9f38d767	Meister Roshi lehrte Goku und Krillin das Kämpfen. Sein Markenzeichen: Sonnenbrille, Hawaiihemd und Schildkrötenpanzer.||Er erfand den Schildkrötenstil, das Kamehameha und viele andere Techniken.||Sein Können ist legendär, aber dem alten Lustmolch traut man kaum zu, ein Meister zu sein.||Meist denkt er an hübsche Mädchen und erzählt schlechte Witze, doch im Kampf wird er sehr ernst und beschützt seine Schüler.||Seit Krillin und C18 verheiratet im Kame-Haus wohnen, ist es sein Hobby, mit C18 zu flirten.
+1ec446d9	Meister Roshi mit voller Kraft.||So sah man ihn erstmals, als er mit dem Kamehameha die Flammen des Feuerberges löschte.||Seine Angriffe sind dann viel stärker, doch wegen seines Alters hält er das nicht lange durch.
+fb9d0d0c	Der gütige Alte, der Goku großzog. Einst war er Meister Roshis bester Schüler.||Er zog ihn wie einen Enkel auf, doch in einer Vollmondnacht zerquetschte ihn Goku als Riesenaffe aus Versehen.||Die Schwäche für Frauen teilt er mit Meister Roshi. Im Jenseits lebt er vergnügt mit einigen Mädchen. Als Goku Baba besuchte, kehrte er für einen Tag zurück, um gegen seinen Enkel zu kämpfen.||Man sieht ihn selten, aber die letzte Szene des Bardock-Specials zeigt, wie er Baby Goku in der Raumkapsel findet.
+470e5553	Nam ist der junge Mann, der beim 21. Weltturnier gegen Goku kämpfte.||Mit dem Preisgeld wollte er Wasser für sein von Dürre geplagtes Dorf kaufen. Seine Stärke ist die Konzentration. Im Halbfinale hätte er Goku fast besiegt, verlor aber leider.||Danach schämte er sich, weil er kein Wasser kaufen konnte. Doch der als Jackie Chun verkleidete Meister Roshi gab ihm einen Rat, und er bekam reichlich Wasser.||Beim 22. Turnier schied er in der Vorrunde gegen Tenshinhan aus.||Später tötete ihn Tamburin, der auf Befehl von Oberteufel Piccolo alle Kampfkünstler der Welt ermorden sollte.
+3d6ffd9b	Cyborg 8 gehörte zur Red-Ribbon-Armee. Dr. Gero schuf ihn auf Grundlage eines Menschen.||Wie C16 hat er gewaltige Kraft, ist aber sanft, hasst Kämpfe und ist gut zu den Menschen. Gegen Goku wollte er nicht kämpfen. Goku bewahrte ihn davor, wegen Ungehorsams gesprengt zu werden, und sie wurden Freunde.||Sonst ist er ängstlich und läuft weg. Doch als General White Goku töten wollte, geriet er in Wut und schlug ihn weit fort.||Seit der Zerstörung des Muscle Tower lebt er bei den Bewohnern von Jingle.
+a7766e6e	Vegetas Vater, der König von Planet Vegeta.||Er ist es dem Namen und dem Blut nach: äußerst gewalttätig, herrisch und voller Würde. Wenn er einen Untergebenen wegen einer verspäteten Eroberung sofort auslöscht, erkennt man Vater und Sohn.||Er hasste Freezer, weil der die Saiyajin ausnutzte, und wartete auf die Gelegenheit zum Aufstand. Er stürmte Freezers Raumschiff, wurde aber im Zweikampf besiegt und getötet.||Dann zerstörte Freezer Planet Vegeta und fast alle Saiyajin.
+3a257519	König Vegeta, verwandelt im Licht des Vollmonds.||Seine Kraft steigt auf das Zehnfache. Außer dem Schwanz, ohne den er wieder normal wird, hat er keine Schwäche.||Von anderen Riesenaffen ist er kaum zu unterscheiden, nur an Jackenform und Farbe.||Weder Anime noch Manga zeigen diese Verwandlung. Das Design wurde eigens für dieses Spiel entworfen.
+bda7beea	Bardock, ein Saiyajin der Unterklasse, ist der Vater von Goku und Radditz.||Beim Angriff auf den Planeten Kanassa gab ihm der Überraschungsangriff eines Kanassaners die Gabe, die Zukunft zu sehen.||Er sah, wie Freezer die Saiyajin verrät und vernichtet und dass sein Sohn Kakarott (Goku) eines Tages gegen Freezer antreten wird. Um das zu ändern und seine Freunde zu rächen, forderte er Freezer allein heraus.||Als einfacher Soldat geboren, steigerte er sich in vielen Kämpfen bis auf fast 10.000 Kampfkraft.||Er ist kriegerisch wie alle Saiyajin, hängt aber sehr an seinen Freunden.||Im Original-Manga ist er übrigens nur in einem einzigen Bild zu sehen.
+5680d941	Bardock, verwandelt im Licht des Vollmonds.||Als Riesenaffe verliert er den Verstand, aber seine Kraft steigt auf das Zehnfache.||Die Affen der Saiyajin gleichen sich sehr, doch die Fellfarbe hilft beim Unterscheiden.
+c22304db	Seripa ist eine Saiyajin-Kriegerin der Unterklasse und die einzige Frau in Bardocks Eliteteam. Sie ist gewalttätig und reizbar, vielleicht wegen ihres Saiyajin-Bluts.||Nach der Eroberung Kanassas mit Bardock ging sie mit den anderen auf Mission zum Planeten Meat. Doch Freezer verriet sie, und Dodoria und seine Leute töteten sie.||Weibliche Saiyajin sind sehr selten. Im Manga kommt keine vor, im Anime außer Seripa kaum eine.
+3f929613	Seripa, verwandelt im Licht des Vollmonds. Beim Angriff auf Kanassa wurde sie zum Riesenaffen.||Dabei verliert sie den Verstand, wird aber zehnmal so stark.||Von anderen Riesenaffen ist sie kaum zu unterscheiden, nur an Jackenform und Farbe.
+7f8c2719	Radditz ist einer der wenigen überlebenden Saiyajin und Gokus älterer Bruder.||Er kam zur Erde, um Goku für die Eroberungen der Saiyajin zu gewinnen. Enttäuscht, dass der alles vergessen und sich eingelebt hatte, entführte er Gohan, um Goku zu zwingen.||Im Kampf setzt er auf rohe Kraft, ist aber auch gerissen: Er täuschte Reue vor, damit Goku unachtsam wird.||Goku und die Z-Krieger staunten über seine Macht. Für Elite-Saiyajin wie Vegeta und Nappa ist er trotzdem nur ein schwacher Unterklasse-Kämpfer.
+5230e9c6	Radditz, verwandelt im Licht des Vollmonds.||Als Riesenaffe verliert er den Verstand, aber seine Kraft steigt auf das Zehnfache.||Von anderen Saiyajin-Affen unterscheidet ihn nur die Fellfarbe.||In Anime und Manga verwandelt er sich nie. Diese Version wurde eigens für dieses Spiel geschaffen.
+1125d20b	Saibaimen sind seltsame Wesen, halb Pflanze, halb Mensch, die man bei Bedarf in der Erde züchtet.||Auf der Erde wuchsen sie aus sechs Samen, die Nappa bei sich hatte, und kämpften gegen Yamchu und Tenshinhan.||Jeder ist etwa so stark wie Radditz, doch gegen die in Gottes Palast trainierten Z-Krieger hatten sie keine Chance. Die Niederlage vor Augen sprengte sich einer in die Luft und riss Yamchu mit in den Tod.
+ac414941	Nappa ist ein Elitekrieger der Saiyajin.||Er kam mit Vegeta auf der Suche nach den Dragonballs zur Erde und vernichtete zur Begrüßung eine ganze Stadt. Er hat die Aggressivität und Zerstörungslust der Saiyajin.||Gegen die Z-Krieger zeigte er überwältigende Kraft und besiegte Tenshinhan, Chao-Zu und Piccolo mühelos.||In Dragon Ball GT entkommt er der Hölle und wütet auf der Erde, wo Vegeta ihn erneut tötet.
+128b9d6c	Nappa, verwandelt im Licht des Vollmonds.||Als Riesenaffe hat er die zehnfache Kraft, aber ohne Schwanz wird er wieder normal.||Die Affen der Saiyajin gleichen sich sehr, doch die Fellfarbe hilft beim Unterscheiden.||In Anime und Manga verwandelt er sich nie. Diese Version wurde eigens für dieses Spiel geschaffen.
+35ef421c	Zarbon ist einer von Freezers wichtigsten Gefolgsleuten.||Seine furchterregende Stärke zeigte er auf Namek, wo er Vegeta gründlich besiegte.||Wie Freezer kann er sich verwandeln. Er ist ungewöhnlich schön für einen Schurken, wird dabei aber zum wilden, hässlichen Monster. Das macht ihn stärker, doch er erträgt es nicht, so gesehen zu werden. Nur wenige sahen es, und noch weniger überlebten es.
+c1f989c3	Zarbons wahre, monströse Gestalt.||Viele Jahre hielt er sie verborgen. Doch als Vegeta ihn auf Namek zu überwältigen drohte, legte er die Eitelkeit ab und verwandelte sich.||Auf den ersten Blick wirkt sie vielleicht nicht beeindruckend, aber hinter dem hässlichen Äußeren lauert furchterregende Kraft.
+1d4d23af	Dodoria ist einer von Freezers wichtigsten Gefolgsleuten.||Mit seiner groben, vulgären Art ist er das Gegenteil des feinen Zarbon.||Mit Freezer auf Namek zeigte er seine Macht und besiegte allein eine Gruppe wilder namekianischer Krieger.||Er tritt auch im TV-Special über Bardock, Gokus Vater, auf. Auf dem Planeten Meat tötet er Toma und Bardocks übrige Freunde und lauert dann Bardock selbst auf.
+4fffa4ef	Kiwi ist einer von Freezers Handlangern.||Er gilt als Elite unter Freezers Soldaten und ist etwa so stark wie Vegeta vor der Erde. Die beiden stritten schon früher, und er hält sich für Vegetas Rivalen.||Vegeta sieht das anders.||Als Vegeta auf Namek Freezer verrät, stellt sich Kiwi ihm als Erster.||Sonst grausam und überheblich, wird er in der Klemme zum jammernden Feigling und kämpft unfair, um sich zu retten.
+72c87a33	Ginyu ist der Hauptmann des Ginyu-Kommandos, Freezers Eliteeinheit.||Von Vegetas Einmischung genervt, rief Freezer das Kommando nach Namek, wo Ginyu gegen Goku kämpfte.||Er ist anspruchsvoll, wirkt aber eher wie ein Anführer als ein kaltblütiger Feind. Er denkt sich die Posen des Kommandos aus und will einen fairen Kampf mit Goku. Sein Können ist jedoch echt.||Laut seinen Leuten ist er ein sehr schlagfertiger Hauptmann.||Er hat schon oft den Körper getauscht. Seine ursprüngliche Gestalt ist ein Rätsel, das nur wenige kennen.
+3fe0b3e3	Rikoom gehört zum Ginyu-Kommando, Freezers Eliteeinheit.||Er kam, um bei der Suche nach den Dragonballs von Namek zu helfen, und ließ seine gewaltige Kraft an Vegeta, Krillin und Gohan aus.||Er hat viele eigene Techniken wie Eraser Gun und Recoome Kick. Seine geheime Supertechnik, den Ultra Fighting Bomber, verhinderte Goku. Willst du sie sehen, dann spiel!
+99d59b1c	Barta gehört zum Ginyu-Kommando, Freezers Eliteeinheit.||Er ist der Größte der Truppe, nennt sich den Schnellsten im Universum und hat sich selbst "Blauer Taifun" getauft.||Er kam wegen der Dragonballs nach Namek und kämpfte mit seinem Partner Jeice gegen Goku.||Zusammen beherrschen sie den "Purple Comet Flash", einen Kombinationsangriff, der ihre Fähigkeiten voll ausnutzt.
+63665538	Jeice gehört zum Ginyu-Kommando, Freezers Eliteeinheit.||Mit hübschem rotem Gesicht und langem weißem Haar ist er wohl der Eitelste der Truppe, und das will etwas heißen.||Er kam wegen der Dragonballs nach Namek und kämpfte mit seinem Partner Barta gegen Goku.||Seine Spezialität ist der "Crusher Ball", den er auch beim Purple Comet Flash mit Barta einsetzt.
+8b1e0a1a	Guldo hat vier Augen und gehört zum schrägen Ginyu-Kommando.||Viel Kraft hat er nicht, doch mit übersinnlichen Kräften kann er die Zeit anhalten. Das brachte ihm wohl den Platz in der Elitetruppe ein.||Freezer rief ihn nach Namek, wo er gegen Krillin und Gohan kämpfte, aber von Vegeta überrascht und leicht besiegt wurde.||Angeblich hat er sehr schlechten Atem.
+4b0a7236	Freezer, ein Außerirdischer mit der Gabe der Verwandlung, nutzt seine furchtbare Macht als galaktischer Planetenmakler.||Viele Planeten eroberte er mit den Saiyajin, dem Ginyu-Kommando und anderen Kriegern, die die Drecksarbeit machen.||Er macht daraus Villen oder verkauft sie dem Meistbietenden. Er war es, der Planet Vegeta zerstörte und die Saiyajin fast auslöschte.||Um unsterblich zu werden, suchte er mit seinen Schergen auf Namek die Dragonballs. Dort musste er feststellen, dass Vegeta ihn verraten hatte.||Einer nach dem anderen fielen seine Leute. Als sein Traum geplatzt war, ließ er seine ganze Wut an allen aus, die ihm getrotzt hatten.||Als Vegeta prahlte, ein Super-Saiyajin zu sein, zeigte Freezer nach und nach seine schrecklichen Verwandlungen.||So gnadenlos er kämpft, sein Auftreten bleibt vornehm, fast königlich.
+01fd8453	Freezers zweite Form.||Vegeta glaubte sich ebenbürtig und beging den Fehler, den Tyrannen zu verhöhnen. Darauf verwandelte er sich.||Nun ähnelt er seinem Vater King Cold. Die feine Art ist verschwunden, stattdessen wirkt er wild, fast blutrünstig.||So kämpft er gegen Piccolo, der durch die Verschmelzung mit Nail stärker geworden ist.
+c6d280d4	Freezers dritte Form.||Als Piccolo sich der zweiten Form gewachsen zeigte, verwandelte er sich erneut, um dem Namekianer Angst einzujagen.||Diese Form ist noch hässlicher, doch seine kühle Art kehrt zurück. Gerade dieser Gegensatz macht sie so unheimlich.||Kraft und Tempo steigen gewaltig, und er wird mit dem stärkeren Piccolo schnell fertig.
+19dec9da	Freezers letzte Verwandlung.||Er nimmt sie an, damit seine Feinde vor dem Tod wahren Schrecken kennenlernen.||Anders als bei den monströsen Formen zuvor ist er nun kleiner und schlanker. Trotzdem steigt seine Kraft ins Unvorstellbare, würdig des Stärksten im Universum.||Von den Super-Saiyajin besiegt, landet er in der Hölle. Doch sein Rachedurst lebt weiter...||Goku und seine Freunde haben den mächtigen Freezer nicht zum letzten Mal gesehen!
+40f84afb	Freezers letzte Form mit 100 % Kraft.||Nun gleicht er in Kraft und Tempo dem Super-Saiyajin Goku, aber zu einem hohen Preis: Seine Energie schwindet langsam, und langes Kämpfen hält er nicht durch.||Als er das merkt, feuert er eine gewaltige Energiekugel in Nameks Kern, um den Planeten samt Goku zu vernichten.
+d05f9906	Freezer trieb halb tot im All, als King Colds Wissenschaftler ihn retteten. Das ist seine wiederhergestellte Gestalt.||Im Anime wird es nicht erwähnt, aber vielleicht ist er dadurch stärker geworden?||Mit King Cold kommt er zur Erde, um sich an Goku zu rächen und die Saiyajin zu vernichten, doch Trunks, ein Junge aus der Zukunft, stellt sich ihnen entgegen.||Techniken und Kampfstil dürften etwa so sein wie in seiner letzten Form.
+68574e03	Der Vater von Freezer und Cooler, Anführer der stärksten Rasse im All.||Er griff mit Mecha-Freezer die Erde an, doch Trunks aus der Zukunft besiegte Freezer und alle Schergen im Nu. Weil er im fairen Kampf keine Chance sah, schwatzte King Cold ihm das Schwert ab und griff plötzlich an. Trunks fing es mit bloßen Händen und feuerte.||Im Manga löscht ihn der Schuss sofort aus, im Anime bettelt er noch jämmerlich um sein Leben.||Offiziell ist er stärker als Freezer und Cooler, doch dieses klägliche Bild haftet ihm an.
+a021e228	Appule ist ein mittlerer Soldat in Freezers Armee.||Klüger und stärker als die einfachen Soldaten, entdeckte er auf Namek ein von Vegeta zerstörtes Dorf.||Danach nahm er sich den von Zarbon schwer verwundeten Vegeta vor. Doch der erholte sich, griff an und tötete ihn.
+7a537265	Ein einfacher Soldat, einer von vielen, die auf Freezers Befehl durchs Universum wüten.||In der Truppe dienen allerlei Außerirdische. Sie sind stolz auf ihren Dienst, aber meist hirnlose Handlanger mit wenig Kraft und schlichtem Gemüt.
+77de306b	C16 wurde von Dr. Gero erschaffen.||Er ist rein mechanisch und mit seiner unbegrenzten Energie so stark wie Cells erste Form. Doch er liebt die Natur, ist sanft und kämpft ungern. Darum legte Gero ihn als Fehlschlag still.||Von C17 und C18 geweckt, begleitet er sie auf der Suche nach Goku. Während sie kämpfen, sitzt er oft still abseits und spielt mit den Vögeln. In großer Not aber, etwa als Cell die beiden absorbieren wollte, kämpft er für die Welt, die er liebt.
+b8a940da	C17 wurde von Dr. Gero erschaffen.||C17 und C18 sollten vor allem Goku töten, sind aber auch der Schlüssel zu Cells Vollendung.||Früher ein jugendlicher Rowdy, wurde er gegen seinen Willen mit C18 zum Cyborg umgebaut. Er hasst Gero und rächte sich, kaum dass er im Labor aktiviert war.||Dank unbegrenzter Energie beherrscht er vielerlei Energieangriffe. Seine Spezialität ist eine starke Barriere, die Angriffe abwehrt.
+c8ce2f1e	C18 wurde von Dr. Gero erschaffen.||Sie ist der einzige weibliche Cyborg, doch stark genug, selbst einen Super-Saiyajin zu überwältigen. Dank ewigem Energiekern wird sie nie müde.||Früher ein rebellisches Mädchen, wurde sie von Gero entführt und umgebaut. Sie hasst ihn und gehorchte nicht, deshalb legte er sie im Labor still. In der Not weckte er sie wieder.||Nach den Cell-Spielen heiratet sie Krillin, mit dem sie anfangs nichts zu tun hatte, und bekommt die Tochter Marron.||In Dragon Ball GT kämpft sie mit Goku gegen Super C17, um Krillin zu rächen.
+27fb6346	C19 wurde von Dr. Gero erschaffen.||Drei Jahre nach Trunks' Rückkehr in die Zukunft erschien er mit C20 (Dr. Gero) und kämpfte gegen den herzkranken Goku.||Er gilt als Geros erster voller Erfolg. Weil er aber Energie absorbieren muss, ist seine Kampfkraft geringer als bei anderen Cyborgs.||Er leitete Geros eigenen Umbau zum Cyborg und ist entsprechend sehr intelligent.||In Trunks' Zukunft wurde seine Existenz nie bestätigt.
+f1bfa26a	Der wahnsinnige Wissenschaftler Dr. Gero, der sich selbst zum Cyborg machte.||Einst war er Waffenexperte der Red-Ribbon-Armee. Nach deren Untergang widmete er sich aus Rachedurst Cyborgs, die Goku besiegen können.||Drei Jahre nach Trunks' Rückkehr in die Zukunft tauchte er mit C19 auf. Nach dem Angriff auf die Stadt überraschten sie Yamchu und hätten ihn fast getötet.||Selbst in der Hölle lebt sein Rachedurst weiter. In Dragon Ball GT schuf er mit Dr. Myu einen neuen C17. Mit dem alten verschmolzen, wurde daraus Super C17, ein fast unbesiegbarer Cyborg nur zu Gokus Vernichtung.
+8824ac59	Cell ist ein künstliches Wesen, erschaffen von Dr. Gero.||Er entstand in Geros unterirdischem Labor aus Zellen der Z-Krieger.||Seine perfekte Form erreicht er nur, wenn er C17 und C18 absorbiert.||Dafür tötete er Trunks in der Zukunft, stahl dessen Zeitmaschine und kam in die Gegenwart.||Neben dem Absorbieren von Energie erbte er eine wichtige namekianische Fähigkeit: die Regeneration.
+880839a3	Cells zweite Form.||Nur knapp C16 entkommen, gelang es ihm, C17 zu absorbieren und sich zu verwandeln.||Größe und Kraft nehmen gewaltig zu, und C16 fegt er mühelos beiseite.||Selbst mit viel Nachsicht kann man ihn kaum schön nennen. Er selbst hält sich aber für das schönste Wesen des Planeten. Vielleicht stammt dieser Narzissmus aus Vegetas Genen...
+1b9ccff7	Cells perfekte Form, nachdem er den Widerstand der Z-Krieger brach und C18 absorbierte.||Sein Körper wird ebenmäßiger und die Kraft wächst gewaltig: wahrlich der ultimative Cyborg.||Um seine Grenzen zu testen, veranstaltete er nach Vorbild des Weltturniers die "Cell-Spiele".||Trotz würdevollem Auftreten ist er skrupellos und vernichtet Gegner ohne Zögern. Gerät er aber in Bedrängnis, verliert er die Fassung und greift zu verzweifelten Mitteln.||Nach der Niederlage kam er in die Hölle und tat sich mit Freezer zusammen. Goku und Paikuhan mussten ihn stoppen.
+cf71803e	Cell in perfekter Form mit maximaler Kraft.||Man hielt ihn nach der Selbstsprengung auf Meister Kaios Planeten für vernichtet, doch der Kern in seinem Kopf überlebte, und er regenerierte sich.||Dank seiner Saiyajin-Gene steigerte dieses Nahtoderlebnis seine Kraft gewaltig. Zudem lernte er die momentane Teleportation. Damit kehrte er zur Erde zurück, zum Endkampf mit Gohan.
+edf2e90c	Die Cell Juniors sind Ableger des perfekten Cell. Bei den Cell-Spielen tauchen sieben auf.||Sie sind klein und fast niedlich, aber nicht weniger tödlich: Jeder hat die volle Kraft des perfekten Cell.||Um Gohans Zorn zu wecken, spielten sie mit den Z-Kriegern und quälten sie mit ihrer Übermacht.
+08122a43	Babidi ist der böse Zauberer, der Majin Buu erweckt und das Universum erobern will.||Seine Stärke ist die Magie. Mit Dabra und anderen Schergen kam er zur Erde und weckte Majin Buu, den einst sein Vater Bibidi versiegelt hatte.||Er ist äußerst böse und hinterhältig und lenkt Menschen mit Magie für seine Ziele.||Auch grausam ist er: Er zerstörte eine Stadt und tötete Menschen, um Piccolo, Goten und Trunks hervorzulocken.||Doch seine selbstsüchtige, herrische Art wird ihm zum Verhängnis: Am Ende tötet ihn Majin Buu.||Stark ist er nicht, aber je böser ein Mensch, desto leichter verhext er ihn. So unterwarf er selbst stolze Männer wie Dabra und Vegeta.
+f847928f	Dabra ist der König der Dämonenwelt auf der Kehrseite der Welt der Lebenden.||Selbst der Kaioshin fürchtet seine Kraft. Doch Babidis Magie ist noch stärker: Verhext wurde er zu dessen treuem Sklaven.||Als Goku und die Z-Krieger Buus Erweckung verhindern wollten, verwandelte er Piccolo und Krillin mit seiner Spucke in Stein. Später lieferte er sich in Babidis Raumschiff einen harten Kampf mit Gohan.||Von Majin Buu getötet, kam er natürlich in die Hölle. Dort fühlte er sich aber so wohl, dass König Enma ihn lieber in den Himmel schickte.
+be958c53	Buu ist ein furchtbares Monster, das der Zauberer Babidi erweckte.||Den ursprünglichen, abgrundtief bösen Majin Buu schuf Babidis Vater Bibidi. Er war so böse, dass er nicht gehorchte und wütete. Dann absorbierte er den Süd-Kaioshin und den Großkaioshin und wurde zum dicken, kindlichen Majin Buu. Durch sie wurde seine Bosheit viel kleiner und er ließ sich halbwegs lenken.||Trotzdem wurde er Bibidi zu viel, und er versiegelte ihn. Viel später brach Babidi das Siegel.||Nach der Vernichtung des bösen Buu freundete sich Mr. Satan mit dem guten an und lehrte ihn Recht und Unrecht. Buu versprach, nie mehr zu töten, nennt sich nun Mr. Buu und lebt bequem bei Mr. Satan.
+7af6778b	Das reine Böse aus Majin Buu in Person.||Als Mr. Satan und sein Welpe vor seinen Augen verletzt wurden, spaltete sich Majin Buu vor Wut in den guten Buu und diesen hier.||Er ist dürr und wirkt kränklich, aber brutal und gnadenlos, denn er behielt den Großteil der Kräfte.||Seine Techniken ähneln denen des guten Buu, doch seine Bewegungen sind viel trickreicher.
+68bf00e2	Der böse Majin Buu, nachdem er den guten absorbiert hat.||Er ist viel dümmer als der gute, aber durch seine Brutalität weit gefährlicher.||Anders als frühere Formen kann er Energie spüren. So folgte er einer Quelle bis zu Gottes Palast und kämpfte dort erbittert gegen Gotenks.||Klug ist er nicht, aber Verlieren hasst er über alles, und gegen Stärkere ist ihm jedes Mittel recht.||Interessanterweise nahm auch der ursprüngliche Kid Buu diese Form an, als er den Süd-Kaioshin absorbierte, den stärksten und kräftigsten von allen.
+2784c056	Majin Buu, nachdem er Gotenks als Super-Saiyajin 3 und Piccolo absorbiert hat.||Von Gohan bedrängt, holte er sich die beiden, um stärker zu werden.||Mit Gotenks' Kraft und Piccolos Verstand ist er stärker und viel klüger als zuvor.||Der Schwachpunkt: Endet Gotenks' Fusion, verliert er einen Teil der Kraft.
+58e89c82	Majin Buu, nachdem er Gotenks und Gohan absorbiert hat. Dazu kam es, als er Gokus Versuch unterbrach, mit Gohan per Potara-Ohrringen zu verschmelzen.||Nun verfügt er über Gotenks' Techniken, Piccolos Verstand und Gohans rohe Kraft. Auch seine Ausdauer ist nahezu grenzenlos. Zu Recht heißt er auch "Ultimativer Buu".
+8e8a4222	Kid Buu, die ursprüngliche Schöpfung des Zauberers Bibidi und reinste Form von Majin Buu.||Er kehrte zurück, nachdem Goku und Vegeta in seinen Körper eindrangen und alle Absorbierten retteten.||Er ist so brutal und mächtig, dass nicht mal Bibidi ihn lenken konnte. Kaum zurück, zerstörte er die Erde.||Als er Gokus und Vegetas Energie spürte, erschien er auf dem Planeten der Kaioshin, wo die Schlacht um das Universum entbrannte.||Mit Regeneration und momentaner Teleportation hält ihn kaum etwas auf. Er hört erst auf, wenn alles vernichtet ist.
+1b5b777e	Garlic Jr. ist ein mächtiger Schurke, der Gottes Platz einnehmen und die Welt beherrschen will. Die Dragonballs machten ihn unsterblich.||Sein Vater Garlic war einst Anwärter auf Gottes Nachfolge, doch Gott durchschaute seine Absichten.||Voller Groll verriet Garlic ihn und wurde versiegelt.||Um den Vater zu rächen, sammelte Garlic Jr. Anhänger, doch Goku und die Z-Krieger stellten sich ihm entgegen.||In die Dead Zone gesperrt, gelang ihm doch die Flucht. Wieder kam er zu Gottes Palast, um Rache und Weltherrschaft zu erlangen.||Er ist stark und listig, und der Makyo-Stern verleiht ihm zusätzliche Kraft.
+c6508802	Garlic Jr. in seiner riesigen, verstärkten Form. Von den Z-Kriegern genervt, verwandelte er sich, um sie zu erledigen.||Seine Kraft steigt deutlich. Weil er unsterblich ist, kämpft er völlig rücksichtslos und setzt den Körper als Waffe ein.||Sein Finale öffnet einen Dimensionswirbel, die Dead Zone.
+b0b21fd8	Uiro ist ein böser Wissenschaftler, der die Welt erobern will.||Eine Wetterkatastrophe schloss ihn ins ewige Eis ein, doch er überlebte, weil sein Gehirn in einen Maschinenkörper verpflanzt wurde. Er sucht den stärksten Körper und hat es auf Meister Roshi und Goku abgesehen.||Seine Panzerung hält eine vierfache Kaioken und die gleichzeitigen Kamehamehas von Goku, Meister Roshi und Krillin aus.||Sein Plan, Goku und die Erde zu vernichten, scheiterte an Gokus Genkidama.
+dfc78d65	Tales ist ein Saiyajin der Unterklasse und früherer Diener Freezers. Mit einer kleinen Gruppe Abtrünniger zieht er zerstörend durchs Universum.||Auf jedem Planeten pflanzen sie den Baum der Macht und essen dessen Früchte, um stärker zu werden. So will er das Universum erobern.||Weil sich die Erde für den Baum eignet, fielen sie dort ein, wo Goku und die Z-Krieger sie schon erwarteten.||Er sieht Goku verblüffend ähnlich, ist aber das genaue Gegenteil: das Böse schlechthin.||In Not versteckt er sich lieber, bis er mit einer weiteren Frucht stärker wird. Zudem kann er einen künstlichen Mond erzeugen und jederzeit zum Riesenaffen werden.
+6a3f645a	Tales, verwandelt im Licht des Vollmonds.||Als Riesenaffe verliert er den Verstand, aber seine Kraft steigt auf das Zehnfache.||Von anderen Saiyajin-Affen unterscheidet ihn nur die Fellfarbe.||Im Film verwandelt er sich nie. Diese Version wurde eigens für dieses Spiel geschaffen.
+95633874	Slug, durch die Dragonballs wieder jung.||Auf der Suche nach Treibstoff für seinen Planetenkreuzer kam er zur Erde und stieß überrascht auf die Dragonballs. Shenlong gab seinem alten Körper die Jugend zurück. Verjüngt wollte er wieder die Galaxis erobern, doch Goku stand ihm im Weg.||Er ist ein uralter Namekianer mit außergewöhnlicher Macht, einer der letzten legendären Super-Namekianer.||Er ist viel stärker als Piccolo, kämpft ohne Gnade und setzt den Z-Kriegern schwer zu.||Er hat nur eine echte Schwäche: menschliches Pfeifen.
+8ab77dc3	Lord Slug, riesig geworden und gewaltig verstärkt.||Seine Techniken ändern sich kaum, doch durch Größe und Kraftzuwachs ist er viel stärker.||Die Schwäche gegen menschliches Pfeifen bleibt.
+4be9112a	Salza führt Coolers Panzerschwadron an.||Mit Cooler und den anderen kam er zur Erde, um Goku zu besiegen.||Die Truppe ähnelt Freezers Ginyu-Kommando und hat sogar eigene Posen.||Im Anime wird es nicht erwähnt: Er stammt aus demselben Sternsystem wie Jeice und stritt mit Ginyu um den Posten des Anführers.||Nach Coolers Niederlage tauchte er überraschend auf. Er hätte Goku und die anderen besiegen können, doch eine Höllenspirale aus der Ferne durchbohrte ihn.
+42f5c366	Die Grundform von Freezers älterem Bruder Cooler. Schon im Ruhezustand ist er so stark wie Freezers letzte Form, und er hat eine noch mächtigere Verwandlung.||Als er erfuhr, dass ein Saiyajin Freezer besiegt hatte, kam er mit seiner Panzerschwadron zur Rache auf die Erde.||Sein Kampfstil gleicht Freezers, aber er ist viel stärker und noch grausamer (falls das geht).
+803cf323	Freezers älterer Bruder Cooler in seiner letzten Form.||Er ist viel stärker als sein kleiner Bruder und droht Goku und die Z-Krieger zu überwältigen.||Technik und Wesen ändern sich kaum, aber die Kraft steigt gewaltig.
+33f53037	Freezers älterer Bruder Cooler, durch Mechanisierung wiedergeboren.||Man hielt ihn nach dem Kampf mit Goku für vernichtet. Doch er trieb dem Tod nah im All, bis ihn der Maschinenplanet Big Gete Star auffing.||Er verschmolz mit dessen Hauptcomputer, und sein Geist wurde zum Kern des Planeten. Sein Körper entstand neu als "Metal Cooler".||Er ist so stark wie ein Super-Saiyajin und repariert sich selbst, nach jeder Verletzung stärker als zuvor. Selbst Goku und Vegeta zusammen hatten schwer zu kämpfen.||Der Kampfstil ist fast gleich, aber er beherrscht nun die momentane Teleportation und weitere Überraschungen.||Zudem baut der Big Gete Star eine ganze Armee von Metal Coolern, alle vom Kern gesteuert.
+616403cb	Noch ein Cyborg des hartnäckigen Dr. Gero.||Mit C14 und C15 sucht C13 Goku, um Geros Rache zu vollstrecken.||Er wurde vom Computer in Geros Labor geschaffen und darauf programmiert, Goku zu vernichten. Dank vieler Daten über Goku kann er dessen Bewegungen vorhersagen.||Er soll auch jeden vernichten, der seinem Ziel im Weg steht.||Er ist eindeutig der Anführer der drei, klüger und stärker als die anderen.||Sein Finale, der S.S. Deadly Bomber, verfolgt das Ziel unerbittlich.
+ae07eb2a	C13 in verstärkter Form.||Nachdem Vegeta und Trunks C14 und C15 zerstört hatten, absorbierte er deren Bauteile und verwandelte sich.||Mit ihren Daten und ihrer Energie ist er viel stärker. Auch sein Äußeres ändert sich stark, und er wird viel wortkarger.||Die Techniken sind fast dieselben, doch nun reichen sie, um selbst einen Super-Saiyajin zu besiegen.
+7882fcfb	Die normale Form von Broly, dem legendären Super-Saiyajin.||Er kam am selben Tag wie Goku auf Planet Vegeta zur Welt. Gokus Geschrei im Nachbarbettchen quälte ihn, und daher rührt sein tiefer Groll.||König Vegeta sah die gewaltige Kraft des Kindes als Bedrohung und befahl, es zu töten. Deshalb hasst Broly auch die Königsfamilie.||Weil seine Zerstörungskraft zu gefährlich war, setzte ihm sein Vater Paragus einen Reif auf, um ihn zu lenken. So wurde der jugendliche Broly still und ausdruckslos.||Doch als er zufällig Goku trifft, erwachen die Erinnerungen, und seine Kraft gerät erneut außer Kontrolle.
+a92e3abd	Broly als Super-Saiyajin. Die zufällige Begegnung mit Goku weckt verdrängte Erinnerungen, und seine Kraft bricht hervor.||Der Reif zügelt sonst sein brutales Wesen, doch als Super-Saiyajin ist die Kraft zu groß.||Seine Stärke ist unglaublich: Selbst Vegetas wildeste Angriffe wischt er beiseite.
+f66294c5	Wird Brolys Kraft entfesselt, wird er zum legendären Super-Saiyajin.||Die Begegnung mit Goku weckte seine verborgene Macht, und der Energiestoß zerbrach den Reif, der die Verwandlung verhindert hatte.||Nun bricht seine wahre, brutale Natur durch, und die Kraft scheint endlos zu wachsen. Neben den verhassten Goku und Vegeta vernichtet er jeden, der ihm in die Quere kommt.||Man hielt ihn mit dem neuen Planeten Vegeta für vernichtet, doch kurz vor der Explosion entkam er in einem Raumschiff und musste auf der Erde notlanden.||Halb tot fror er ein, bis Gotens Weinen ihn aus tiefem Schlaf weckte.
+b2c6dbbb	Zangya gehört zu Bojacks Schergen und zieht mit ihm zerstörend durch die Galaxis.||Die Kaio versiegelten sie mit Bojack, doch als das Siegel brach, kam sie frei. Sie folgt ihm zur Erde und stört das Finale des Turniers.||Wie Krillin bemerkt, ist sie recht hübsch, aber auch stark genug, ihn mit einem Schlag umzuhauen!||Als Gohan gegen Bojack kämpfte, wollte sie ihn mit übersinnlichen Kräften lähmen.
+a0af1622	Bojack, der gefürchtete Weltraumpirat, in normaler Form.||Einst wütete er mit seinen vier Schergen Kogu, Bido, Zangya und Bujin in der ganzen Galaxis. Die vier Kaio vereinten ihre Kräfte und versiegelten ihn.||Doch bei den Cell-Spielen starb der Nord-Kaio mit Goku, das Siegel brach, und Bojack kehrte zurück.||Erneut will er die Galaxis erobern und beginnt mit der Erde. Mit seinen Schergen taucht er beim Turnier auf, und für Gohan und die anderen wird es ein immer härterer Kampf.||Schon normal ist er sehr stark, kann sich aber noch verwandeln. Seine Schergen führt er wie eigene Glieder, doch in Not zeigt er sein herzloses Wesen und benutzt sie als Schild.
+60503bd9	Der gefürchtete Weltraumpirat Bojack nach der Verwandlung.||Er nahm diese Form in einem heftigen Kampf an.||Sie gleicht in vielem dem Super-Saiyajin: Haut und Haare ändern die Farbe, eine Aura umgibt ihn, und die Kraft steigt gewaltig.||Mit seinen Schergen fällt er brutal über Gohan her, und zeitweise scheint es für ihn kaum Hoffnung zu geben.
+5be8ec24	So erscheint Janemba zuerst im Jenseits.||Ein kleiner Diener von König Enma passte an der Seelenwaschmaschine nicht auf. Sie ging kaputt, das darin gereinigte Böse trat aus und verwandelte ihn in das Monster Janemba.||Kurz darauf versiegelte er Enmas Palast und schickte die Seelen der schlimmsten Schurken zurück in die Welt der Lebenden.||Als Goku und Paikuhan davon erfuhren, eilten sie herbei, um ihn aufzuhalten.||Er wirkt dumm und unschuldig, ist aber sehr stark und beherrscht mächtige Telekinese. Außerdem kann er sich in seine wahre, stärkere Form verwandeln.
+43237811	Janemba, nachdem er seine komische erste Form abgelegt hat.||Die alberne Form war dem Super-Saiyajin 3 Goku nicht gewachsen. In dieser aber dreht er den Spieß um und schlägt Goku nieder.||Neben Techniken mit Teleportation und Telekinese kämpft er mit einem Schwert aus einer Ogerkeule.
+342cae20	Hirudegarn ist die Bestie, die einst auf dem Planeten Konats wütete.||Er war nur eine Dämonenstatue, die über den Planeten wachte, bis der böse Zauberer Hoy ihn mit Magie zum Leben erweckte.||Dank dem Helden Tapion wurde er geteilt und je zur Hälfte in Tapion und dessen Bruder versiegelt.||Tapion wurde in eine Spieldose gesperrt, doch Hoy fand sie und erweckte die Bestie auf der Erde.||Er ist so stark, wie er aussieht, und kann zu Nebel werden, sodass die meisten Angriffe ins Leere gehen.||Eine Schwäche hat er: Der Klang der legendären Flöte von Konats kann ihn versiegeln.
+f99a21b8	Vegeta, kurz nachdem Baby seinen Körper übernommen hat.||Goku und die anderen hatten Baby schon einmal gestoppt. Doch er kam ihnen auf der Erde zuvor, übernahm Gohan und Goten und schließlich auch Vegeta.||Er sieht aus wie Vegeta, nur mit weißem Haar und Linien an Gesicht und Augen.||In Wahrheit ist er ein Parasit der von den Saiyajin ausgelöschten Tsufurujin und trägt sogar Gene ihres Königs.||Daher hat er zwei Ziele: Rache an den Saiyajin und überall in der Galaxis Eier abzulegen, um ein neues Volk der Tsufurujin zu schaffen.||Er ist äußerst selbstsüchtig und benutzt übernommene Menschen, bis sie sterben.
+26280d3d	Babys verstärkte Form in Vegetas Körper.||Im Kampf gegen Goku erreichte er sie mit der von Gohan und Trunks aufgenommenen Kraft.||Er ist stärker und sieht Baby selbst ähnlicher.
+d3e044d9	Baby in Vegetas Körper, in einer noch stärkeren Kampfform.||Im Kampf gegen Goku erreichte er sie mit der gesammelten Energie seiner Diener.||Neben Vegetas Techniken zeigt er ein mächtiges neues Finale, den "Revenge Death Ball".||So selbstsüchtig und grausam er ist, er ist auch stolz und kämpft am liebsten eins gegen eins. Vielleicht liegt das an der DNA des Tsufuru-Königs...
+fe494e56	Solange Baby Vegetas Körper beherrscht, kann er zu diesem riesigen goldenen Affen werden.||Vom Super-Saiyajin 4 Goku bedrängt, griff er zu drastischen Mitteln: Mit dem Blutz-Wellen-Generator von Bulma, ebenfalls seiner Dienerin, verwandelte er sich.||Anders als gewöhnliche Saiyajin behält er den Verstand und nutzt die Kraft voll aus.||Zu den bisherigen Techniken kommen neue wie die Super Galick Gun.
+b245a7cf	Der ultimative Cyborg aus der Fusion beider C17.||Nach seiner Niederlage landete Dr. Gero in der Hölle. Dort schuf er mit Dr. Myu einen neuen C17, der mit dem auf der Erde verschmelzen sollte.||Das Ergebnis ist der fast unzerstörbare Super C17. Er kann jeden Energieangriff absorbieren, sogar Gokus 10-faches Kamehameha.||Er ist eine gnadenlose Tötungsmaschine ohne Reste seines alten Wesens. Trotzdem zögerte er vor dem Angriff auf C18, vielleicht blieben ihm also einige Erinnerungen.||Beim Absorbieren kann er nichts anderes tun und ist kurz schutzlos. Das ist seine einzige Schwäche.
+f77adc78	Einer der bösen Drachen aus den Dragonballs. Nuova Shenlong entstand aus der negativen Energie, als der erste Oberteufel Piccolo verjüngt wurde.||Er steuert seine Körpertemperatur frei und erreicht 6.000 Grad, so heiß wie die Sonne. Mit einem Tempo, das selbst den Super-Saiyajin 4 übertrifft, setzte er Goku zu.||Anders als die übrigen Drachen hasst er Feigheit und will fair kämpfen. Im Kampf lernten er und Goku, einander zu vertrauen. Gegen Omega Shenlong kämpft er an Gokus Seite.
+2f656e27	Syn Shenlong ist der stärkste der bösen Drachen aus den Dragonballs.||Bei jedem Wunsch verbraucht sich positive Energie, und negative sammelt sich an. Eigentlich sollte man die Dragonballs nur einmal im Jahrhundert nutzen.||Die Z-Krieger nutzten sie aber immer wieder. So staute sich zu viel negative Energie, und sieben böse Drachen entstanden.||Jeder hat eigene Kräfte, doch Syn Shenlong übertrifft alle. Seine negative Energie könnte die ganze Galaxis zerstören.||Er hält selbst dem Super-Saiyajin 4 Goku stand, und mit Regeneration und gewaltiger Kraft ist er der mächtigste Feind, dem die Z-Krieger je begegneten.
+dd005758	Syn Shenlong, nachdem er alle anderen Drachen absorbiert hat: Omega Shenlong.||Er sieht fast gleich aus, doch die sieben Kugeln auf seiner Brust zeigen, dass er alle Dragonballs in sich trägt.||Seine Kraft ist unvorstellbar und überwältigt sogar den Super-Saiyajin 4 Goku.||Er beherrscht die Fähigkeiten aller sieben Drachen und kann negative Energie zu einem mächtigen Finale bündeln.
+bf9dd3b3	Tao Baibai ist seit 20 Jahren als Auftragskiller tätig.||Die Red-Ribbon-Armee heuerte ihn an, Goku zu töten und die Dragonballs zu stehlen, und er besiegte Goku tatsächlich.||Er ist der jüngere Bruder des Herrn der Kraniche und beherrscht Dodonpa und andere tödliche Techniken der Kranichschule.||Gewöhnlich erledigt er Feinde mit grausamer Effizienz. Gerät er aber in Not, ist ihm jedes schmutzige Mittel recht.||Später kehrt er mit einem Cyborg-Körper zurück und nimmt am Weltturnier teil.
+c2b85473	Tao Baibai, nach einer Operation als Cyborg zurück.||Man hielt ihn nach dem Kampf mit Goku für tot. Für seine Rache gab er fast sein ganzes Geld aus und ließ sich zum Cyborg machen.||Er ist um ein Vielfaches stärker als bei der ersten Begegnung und besiegte Chao-Zu in der Vorrunde des Weltturniers mühelos.||Feige ist er geblieben und tut alles für den Sieg. In der linken Hand steckt eine Klinge.||Im Anime half er im Chaos der Cell-Spiele Banden und Schurken, um sich zu bereichern, bis Goku und Gohan ihn stoppten.
+3c7d9a8a	General Blue ist Offizier der Red-Ribbon-Armee.||Er sollte Goku die Dragonballs abnehmen und kam ihm oft in die Quere. Ein furchtbarer Gegner.||Mit seinen Psychokräften hätte er Krillin fast getötet und einmal auch Goku. In Pinguindorf hatte er Goku gelähmt und wollte ihn erledigen, da schleuderte ihn Arale beim Wrestling-Spielen weit weg.||In einer Unterwasserhöhle erschreckte ihn kurz vor dem Todesstoß eine Maus, und Goku besiegte ihn. Er ist so reinlich, dass er einen Untergebenen fürs Nasebohren hinrichten ließ.||Er ist sehr selbstverliebt und berauscht sich im Anime am eigenen Spiegelbild.
+383ebfff	Akkuman ist ein echter Teufel, geboren in der Unterwelt.||Wer sich von Baba die Zukunft lesen lassen will, aber kein Geld hat, kann stattdessen fünf Kämpfer besiegen. Akkuman ist der vierte, der fünfte übrigens Großvater Gohan.||Er war zweimal Weltmeister. Sein Devilmite Beam verstärkt das Böse im Gegner, bis er explodiert. Sehr gefährlich, doch beim reinherzigen Goku wirkungslos, der ihn mit einem Schlag besiegte.
+632f20fd	Ein Kampfroboter, gebaut und gesteuert vom wahnsinnigen Genie Pilaw.||Nachdem der junge Goku seine Pläne mit den Dragonballs durchkreuzt hatte, baute er diese starke Maschine. Der Rumpf aus angeblicher "Superlegierung Alpha" soll Gokus verheerenden Angriffen standhalten.||Zwei weitere gibt es für seine treuen Untertanen Mai und Shu. Vereint bilden die drei einen noch stärkeren Kampfroboter.
+1b41d162	Vereinen sich die Maschinen von Pilaw, Shu und Mai, entsteht diese Form.||Sie ist sehr stark und hat die Waffen aller drei Maschinen. Ein gewöhnlicher Gegner hielte sie für unbesiegbar.||Gegen Goku half das nichts: Ein Kamehameha zerstörte sie fast völlig.||In Dragon Ball GT treten Pilaw, Shu und Mai gealtert auf. Mit den Dragonballs aus Gottes Palast wollten sie die Welt beherrschen, wünschten aber versehentlich Goku zum Kind.
+42705f5f	Ein Dämon, erschaffen von Oberteufel Piccolo.||Nach dem 22. Weltturnier tötete er Krillin mit einem Schlag und stahl den Dragonball und die Teilnehmerliste. Er besiegte sogar Goku, der ihm auf der Wolke Jindujun folgte.||Auf Piccolos Befehl tötet er die Kämpfer auf der Liste und griff auch Nam und Yamchu an.||Yajirobi besiegte Cymbal, einen weiteren Dämon dieser Art. Als Tamburin nachsehen ging, traf er erneut auf Goku. Vom ersten Kampf noch angeschlagen, bezog er schwere Prügel.||Er sah keine Chance und floh, doch Goku folgte ihm auf der Wolke und tötete ihn mit einem Kamehameha.
+30d8758b	Oberteufel Piccolo auf dem Höhepunkt seiner Macht.||Er entstand, als ein Namekianer seine böse Seite ausstieß, um Gott der Erde zu werden. Schnell machte er sich an die Eroberung der Welt, wurde aber durch Meister Roshis Lehrer in ein Gefäß versiegelt.||Mit der Zeit vergaß man ihn. Jahrzehnte später entkam er, doch geschwächt. Mit den Dragonballs wünschte er sich ewige Jugend und wollte die Welt erneut in Angst versetzen.
+15fa3d7a	Arale ist ein starkes, kurzsichtiges Mädchen aus Pinguindorf. In Wahrheit ist sie ein Roboter des Erfinders Senbei Norimaki.||Als der junge Goku General Blue bis nach Pinguindorf verfolgte, wurden die beiden Freunde. Als Blue ihn dann töten wollte, lud sie Blue zum "Spielen" ein.||Unschuldig tollt sie mit Gatchan herum, rennt aber schneller als Mach 1 und könnte die Erde zerstören. Schon beim Spielen richtet sie schlimme Schäden an.||Ihre Spezialitäten sind Arale Punch, Arale Kick und Cannon. Normalerweise verbietet Senbei ihr das "Spielen", weil es zu gefährlich ist.||Im Film "Mystical Adventure" kämpft sie mit Goku gegen Tao Baibai.||Eigentlich kann sie nicht fliegen, aber in diesem Spiel klappt es mit einem Bonbon!
+0ac35240	Chi-Chi als Kind, Gokus spätere Frau und einzige Tochter des Rinderteufels: ein naives, gefühlvolles und reiches Mädchen.||Sie suchte den Herrn der Schildkröten, um das Feuer am Bratpfannenberg zu löschen, und traf dabei Goku.||Dank ihres reinen Herzens konnte sie auf der Wolke Jindujun mitfliegen, bis zum Kame-Haus.||Unterwegs beschloss sie, Gokus Frau zu werden, und verliebte sich. Goku versprach sogar, sie zu heiraten.||Weil er aber nie kam, suchte sie ihn beim Weltturnier auf. Ohne ihren Namen zu nennen, kämpfte sie gegen ihn und verlor haushoch.||Danach erinnerte sich Goku an sein Versprechen und willigte gern ein. Sie hatte alles erreicht.||Hat sie sich etwas in den Kopf gesetzt, hält sie nichts auf, auch wenn sie irrt. Als sie für Fleisch einen Dinosaurier erlegt hatte und Yamchu traf, hielt sie ihn für einen Feind und griff an. Auch den Herrn der Schildkröten überfiel sie, denn der echte wäre ja ausgewichen.
+07da0024	Einer der Männer, die Babidis Magie zu Dienern machte.||Beim 25. Weltturnier sollte er Energie für die Erweckung von Majin Buu sammeln.||Zuerst kämpfte er gegen Videl. Ihr Tritt brach ihm das Genick, doch dank der Magie machte er weiter, als wäre nichts. Dann zog er den Kampf grausam in die Länge, um sie zu quälen, ohne sie zu töten. Auf Drängen seines Gefährten Yamu warf er sie aus dem Ring und gewann.||Später störte er Gohans Kampf, saugte dessen Energie ab und floh. Er brachte sie Babidi, doch der brauchte ihn nicht mehr und tötete ihn.||Schon früher hatte er am Weltturnier teilgenommen und war von Mr. Satan k. o. geschlagen worden.||Übrigens hatte er einst langes, glattes Haar.
+340caef1	Der erwachsene Gohan aus Trunks' anderer Zukunft.||In dieser trostlosen Welt starb Goku an einem Herzleiden. Während die Cyborgs wüten, ist Gohan der letzte Krieger.||Er war Trunks' Lehrer und brachte ihm Fliegen, Kämpfen, Masenko und mehr bei.||Seine Kleidung ist der seines verstorbenen Vaters nachempfunden. Sein Auftreten ist aber ganz anders als das des heutigen Gohan.||Von der früheren Naivität ist nichts geblieben, und in Wort und Tat zeigt er keine Furcht.||Im Anime verlor er einen Arm, als er Trunks beschützte, und fiel dann im Kampf.||Doch sein Schüler erbte seine Entschlossenheit.
+43d63b4d	Der Gohan der Zukunft als Super-Saiyajin.||In dieser anderen Zukunft töteten die Cyborgs Vegeta, Piccolo und alle anderen außer Gohan und Trunks. Wut und Verzweiflung darüber weckten den Super-Saiyajin in ihm.||So konnte er mit C17 und C18 mithalten. Er verlor im Kampf einen Arm und starb in seiner letzten Schlacht gegen sie.
+68a9bad0	Ich gewähre euch einen Wunsch.
+82801e21	Wer die Dragonballs gesammelt hat, trete vor und nenne seinen Wunsch.
+fad82ab8	Nennt mir eure Wünsche.
+98310df5	Wie ihr wünscht.
+c649495f	Sehr wohl.
+9e20c5b8	Diesen Wunsch kann ich nicht erfüllen.
+c25f8fbc	Dein Wunsch ist erfüllt. Leb wohl.
+1bdccc21	Lebt wohl.
+18e37494	Ich gewähre euch drei Wünsche.
+b4679746	Die sieben Dragonballs sind vereint. Nennt eure Wünsche.
+0ea8bc03	Nennt drei beliebige Wünsche.
+50e68df0	Ich verstehe.
+b350e835	Nichts leichter als das. Ich erfülle diesen Wunsch.
+d5e80658	Okay!
+af2ee3e5	Eure drei Wünsche sind erfüllt. Lebt wohl!
+14dcc11c	Lebt wohl!

@@ -23,12 +23,12 @@ def disco(r):
     return x * x + y * y <= r * r + r * 0.5
 
 
-def main():
-    salida = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../Logic/psp/ajustes_titulo.h")
+def dibujar(titulo):
+    """La paleta (256 x 4) y los índices del título."""
     f = ImageFont.truetype(FUENTE, 27 * SS)
     lienzo = Image.new("L", (ANCHO * SS, ALTO * SS), 0)
     x = 0.0
-    for c in "PSP Settings":
+    for c in titulo:
         g = Image.new("L", (60 * SS, ALTO * SS), 0)
         ImageDraw.Draw(g).text((4 * SS, 28 * SS), c, font=f, fill=255, anchor="ls")
         g = g.resize((int(60 * SS * 1.17), ALTO * SS))
@@ -71,7 +71,13 @@ def main():
     idx[transparente] = 0
     ancho = (int(np.nonzero(idx.any(0))[0].max()) // 16 + 1) * 16
     alto = (int(np.nonzero(idx.any(1))[0].max()) // 8 + 1) * 8
-    datos = idx[:alto, :ancho]
+    return pal, idx[:alto, :ancho]
+
+
+def main():
+    salida = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "../Logic/psp/ajustes_titulo.h")
+    pal, datos = dibujar("PSP Settings")
+    alto, ancho = datos.shape
     with open(salida, "w", encoding="utf8", newline="\n") as h:
         h.write("/* Lo escribe Scripts/generar_titulo_ajustes.py. Índices de TITULO_PALETA (RGBA, alfa de 0 a 128); el 0 es transparente. */\n")
         h.write("#define TITULO_ANCHO %d\n#define TITULO_ALTO %d\n" % (ancho, alto))
@@ -81,7 +87,8 @@ def main():
                 h.write("    " + ",".join(map(str, d[i:i + 32])) + ",\n")
             h.write("};\n")
     if len(sys.argv) > 2:
-        v = pal[idx].copy()
+        v = np.zeros((ALTO, ANCHO, 4), np.uint8)
+        v[:alto, :ancho] = pal[datos]
         v[..., 3] = np.minimum(v[..., 3].astype(int) * 2, 255)
         fondo = Image.new("RGBA", (ANCHO, ALTO), (40, 90, 160, 255))
         fondo.alpha_composite(Image.fromarray(v, "RGBA"))
@@ -89,4 +96,5 @@ def main():
     print(salida, ancho, alto)
 
 
-main()
+if __name__ == "__main__":
+    main()

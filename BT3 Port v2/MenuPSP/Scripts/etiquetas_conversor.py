@@ -2,7 +2,10 @@
 """Dibuja los textos de las opciones del conversor (Logic/conversor) con DejaVu Sans Condensed Bold, que es libre: malva con el borde morado, y los de la
 opción elegida, de amarillo a naranja con el borde oscuro.
 
-    python3 etiquetas_conversor.py <etiquetas.bin> <dibujo del título> [hoja.png]
+    python3 etiquetas_conversor.py <etiquetas.bin> <dibujo del título> [hoja.png | --solo-titulo]
+
+La ventana de Windows dibuja sus propios textos, en cualquier idioma (Logic/conversor/rotulos.c): a ella le basta el título. Los demás son para
+prueba_escena.c, que no tiene ventana.
 
 El título es el dibujo que dio el dueño del proyecto (Logic/conversor/titulo.png): aquí solo se le quita el fondo, si es blanco.
 
@@ -76,7 +79,8 @@ def titulo(ruta):
 
 def main():
     sale, hoja = [], []
-    for opcion, texto in TEXTOS.items():
+    solo = "--solo-titulo" in sys.argv
+    for opcion, texto in ({} if solo else TEXTOS).items():
         for n, como in enumerate((NORMAL, ENCENDIDA)):
             im = etiqueta(texto, *como)
             sale.append(struct.pack("<4H", opcion, n, *im.size) + im.tobytes())
@@ -84,7 +88,7 @@ def main():
     hecho = titulo(sys.argv[2])
     sale.append(struct.pack("<4H", 200, 0, *hecho.size) + hecho.tobytes())
     open(sys.argv[1], "wb").write(b"BT3E" + struct.pack("<I", len(sale)) + b"".join(sale))
-    if len(sys.argv) > 3:
+    if len(sys.argv) > 3 and not solo:
         t = Image.new("RGB", (900, 32 * E * len(hoja)), (90, 170, 230))
         for i, im in enumerate(hoja):
             t.paste(im, (0, i * 32 * E), im)

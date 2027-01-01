@@ -1,6 +1,6 @@
-# BT3 Port v2: proyecto completo para seguir desarrollando
+# Dragon Ball Z: Budokai Tenkaichi 3 Definitive: proyecto completo para seguir desarrollando
 
-Segunda versión del port, a 28-12-2026. Sustituye a la 70 y a las anteriores: parte de esta carpeta, no de un parche.
+El port de PSP, a 31-12-2026 (antes, «BT3 Port v2»). Sustituye a la 70 y a las anteriores: parte de esta carpeta, no de un parche.
 
 **Por dónde empezar**
 
@@ -12,7 +12,10 @@ Segunda versión del port, a 28-12-2026. Sustituye a la 70 y a las anteriores: p
 
 **Lo nuevo respecto a la 70**: Dragon History entera (48 peleas, con escenas, voces y subtítulos), el plantel completo (161 formas), ropa que se rompe, poses finales en su sitio, cámara sin temblor, desenfoque de lo lejano, y arreglos de la IA, los agarres y los rayos.
 
-**Sin probar en una PSP real**: casi todo lo anterior. Está visto en PPSSPP y en el simulador (576 de 576).
+**Sin probar en una PSP real**: casi todo lo anterior. Está visto en PPSSPP y en el simulador (612 de 612).
+
+**El nombre**: es el título que se ve en la consola, en la ISO y en el conversor. La carpeta de la tarjeta sigue siendo `PSP/GAME/BudokaiTenkaichi 3/`, para que una versión nueva
+vaya encima de la anterior y conserve los ajustes.
 
 Port de *Dragon Ball Z: Budokai Tenkaichi 3* para PSP, en dos proyectos que se unen al compilar.
 
@@ -27,7 +30,7 @@ compartirlos: cada uno los saca de su copia legal del disco, y los scripts lo ha
 
 ## 1. Qué hace falta
 
-- Tu copia del disco de PS2 USA (**SLUS-21678**), con sus archivos en una carpeta: `SLUS_216.78`, `PZS3US1.AFS` (1 462 016 000 bytes),
+- Tu copia del disco de PS2 USA (**SLUS-21678**), con sus archivos en una carpeta: `SLUS_216.78`, `PZS3US1.AFS`,
   `PZS3US2.AFS`, `ZS3USOP.PSS`, `ZS3USOP.ADX`, `ZS3USED.PSS` y `ZS3USED.ADX`.
 - Unos 10 GB libres.
 - Windows con WSL (Ubuntu), y dentro:
@@ -77,6 +80,29 @@ Tras cambiar código no hay que exportar otra vez: basta `pelea`, `menu` o `unio
 `union`**: `COMBATE.PBP` es una copia de `RemakePSPAlpha/Logic` con los cambios de `MenuPSP/Scripts/parche_combate.py`.
 
 No uses `BT3Extractor.exe` encima de lo exportado: cambia el terreno del escenario 0 por una versión que el juego no carga.
+
+### El programa de Windows
+
+`sh Conversor/empaquetar.sh` (WSL) monta en `RESULTADO/Dragon Ball Z - Budokai Tenkaichi 3 Definitive Converter` un programa con ventana que hace el juego desde el disco de cada uno, sin instalar nada: ocho idiomas y una página «Online» con los
+pasos. No lleva datos del juego y se puede compartir. Sus textos están en `Conversor/idiomas/`.
+
+También hace las sombras y los mapas ligeros («Low») con un Blender reducido que va dentro (`Conversor/ligeros.py` y `Conversor/reducir_blender.py`): 465 MB en vez de 920.
+
+Además de la carpeta y del ZIP, hace una ISO de PSP (`Conversor/hacer_iso.py`) y deja elegir el icono, el splash art, el fondo, la música y el vídeo del menú de
+la consola (`Conversor/presentacion.py`; la música, con `Conversor/atrac3.py`). Sin elegir nada, salen del propio disco. La ISO lee de `disc0:/PSP_GAME/USRDIR/` y
+escribe en `ms0:/BT3PSP/` (`MenuPSP/Logic/psp/rutas.h`). De una carpeta ya hecha: `python3 Conversor/hacer_iso.py <carpeta del juego> <salida.iso>`.
+
+### Jugar en Online
+
+Una PSP necesita [aemu](Online/aemu/CREDITOS.md), de Coldbird, Kethen y colaboradores (GPL-3.0 o posterior), que va incluido en `Online/`. `juntar` lo deja en `RESULTADO/aemu_para_la_tarjeta`. Para
+instalarlo, con la tarjeta de la PSP conectada:
+
+```sh
+WIFI="nombre de tu wifi" sh generar_todo.sh aemu E:
+```
+
+Los dos jugadores usan el mismo servidor (`Online/servidor.txt`, o `SERVIDOR=<otro>`); en PPSSPP se elige en Ajustes > Red. El resto, en `RemakePSPAlpha/Docs/port/EN_LINEA.md`.
+Si compartes el proyecto, `Online/aemu/` va entero: su licencia pide que las fuentes y los créditos acompañen a los programas.
 
 ## 3. Dónde incorporar tu parte
 

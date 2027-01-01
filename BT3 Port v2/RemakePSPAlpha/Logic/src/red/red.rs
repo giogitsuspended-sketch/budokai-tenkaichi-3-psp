@@ -46,6 +46,13 @@ struct Red {
     /// Cada cuánto se repite lo que se envía mientras se espera. Los repetidores de internet van por TCP, que ya repite lo perdido:
     /// insistir más solo llena la cola.
     repite: u32,
+    /// Por internet: a 30 FPS, y con el ritmo y el retardo ajustándose (`protocolo::Holgura`). De cerca no hace falta.
+    online: bool,
+    /// Vblanks que se han pasado esperando al otro desde el último cuadro, y si hay que perder uno para no ir adelantada.
+    parados: u32,
+    frena: bool,
+    /// Los que se han perdido así, para el registro.
+    frenadas: u32,
     listo: bool,
     otro_listo: bool,
     jugando: bool,
@@ -89,6 +96,25 @@ pub fn jugando() -> bool {
     red().is_some_and(|r| r.jugando)
 }
 
+/// Los dos ya pelean a la vez, por internet.
+pub fn en_linea() -> bool {
+    red().is_some_and(|r| r.jugando && r.online)
+}
+
+/// Los pasos que tocan tras `pasados` vblanks: lo que se ha esperado al otro no se recupera.
+pub fn pasados(pasados: u32) -> u32 {
+    red().filter(|r| r.jugando && r.online).map_or(pasados, |r| protocolo::sin_parados(pasados, core::mem::take(&mut r.parados)))
+}
+
+/// 1 si esta consola va adelantada: que este cuadro dure un vblank más.
+pub fn frenar() -> u32 {
+    let Some(r) = red().filter(|r| r.online && r.frena) else { return 0 };
+    r.frena = false;
+    r.parados += 1;
+    r.frenadas += 1;
+    1
+}
+
 /// El luchador de esta consola: 0 (el de siempre) o 1.
 pub fn yo() -> usize {
     red().map_or(0, |r| r.prot.yo)
@@ -123,6 +149,10 @@ pub unsafe fn iniciar() {
         config: protocolo::Suma(programa()).mas(unsafe { PELEA }).0,
         retardo: if yo == 0 { b[7] as u32 } else { 0 },
         repite: if b[11] != 0 { 33 } else { 8 },
+        online: b[11] != 0,
+        parados: 0,
+        frena: false,
+        frenadas: 0,
         listo: false,
         otro_listo: false,
         jugando: false,
@@ -402,7 +432,7 @@ pub fn paso(en_tick: Option<bool>, mando: Toma, suma: impl FnOnce() -> u32) -> O
     }
     r.prot.tomar(mando);
     r.enviar_tomas();
-    let t0 = ms();
+    let (t0, v0) = (ms(), unsafe { sys::sceDisplayGetVcount() });
     loop {
         r.atender();
         if r.separadas() {
@@ -426,6 +456,11 @@ pub fn paso(en_tick: Option<bool>, mando: Toma, suma: impl FnOnce() -> u32) -> O
     let e = ms().wrapping_sub(t0);
     r.esperado += e;
     r.esperas += (e > 4) as u32;
+    if r.online {
+        r.parados += unsafe { sys::sceDisplayGetVcount() }.wrapping_sub(v0);
+        r.prot.medir_holgura(t0, t0.wrapping_add(e));
+        r.frena |= r.prot.ajustar();
+    }
     let suma = suma_si(r.prueba.is_some() || r.prot.n % protocolo::COMPRUEBA == 0, suma);
     if r.prueba.is_some() {
         let mut n = [[0u8; 24]; 4];
@@ -436,14 +471,16 @@ pub fn paso(en_tick: Option<bool>, mando: Toma, suma: impl FnOnce() -> u32) -> O
     if r.prot.n % protocolo::COMPRUEBA == 0 {
         r.prot.comprobar(suma);
         if r.prot.n % 320 == 0 {
-            let mut n = [[0u8; 24]; 7];
-            let [a, b, c, d, f, g, h] = &mut n;
+            let mut n = [[0u8; 24]; 11];
+            let [a, b, c, d, f, g, h, i, j, k, l] = &mut n;
             registro::linea(&[b"red: actualizacion ", registro::num(r.prot.n as i64, a), b", ida y vuelta ",
                 registro::num(r.prot.ida_vuelta as i64, b), b" ms, esperas ", registro::num(r.esperas as i64, c), b" (",
                 registro::num(r.esperado as i64, d), b" ms), reloj ",
                 registro::num(unsafe { sys::scePowerGetCpuClockFrequencyInt() } as i64, f), b"/",
                 registro::num(unsafe { sys::scePowerGetBusClockFrequencyInt() } as i64, g), b", ms por actualizacion ",
-                registro::num((ms().wrapping_sub(r.marca) / 320) as i64, h)]);
+                registro::num((ms().wrapping_sub(r.marca) / 320) as i64, h), b", libre ",
+                registro::num(unsafe { sys::sceKernelTotalFreeMemSize() } as i64 / 1024, i), b" KB, bloque mayor ",
+                registro::num(unsafe { sys::sceKernelMaxFreeMemSize() } as i64 / 1024, j), b" KB, retardo ", registro::num(r.prot.retardo as i64, k), b", frenadas ", registro::num(r.frenadas as i64, l)]);
             r.marca = ms();
             (r.esperado, r.esperas) = (0, 0);
         }

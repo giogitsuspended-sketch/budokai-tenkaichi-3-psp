@@ -12,8 +12,9 @@ use psp::sys::{self, IoOpenFlags, IoWhence, SceUid};
 
 /// Characters with their pack open at once: the two that fight, the forms read ahead, their partners in a technique.
 const PACKS: usize = 10;
-/// Files in a pack (now 40) and files open at once.
-const DENTRO: usize = 48;
+/// Files in a pack and files open at once. The original disc has 47 at most; a modified one with eight outfits, 55. It's DENTRO of Scripts/pack_data.py and
+/// EN_PERSONAJE of MenuPSP/Logic/psp/paquete.c: a pack with more is not read at all, and its character isn't seen.
+const DENTRO: usize = 64;
 const ABIERTOS: usize = 24;
 /// Packs that stay open with nobody reading them. With one per character that had appeared, the first transformation reached the limit of 10 files and nothing
 /// else could be opened: neither effects nor the model of the rival.

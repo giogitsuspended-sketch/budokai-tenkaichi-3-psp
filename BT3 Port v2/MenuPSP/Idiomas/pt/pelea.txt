@@ -1,0 +1,101 @@
+4ce7450c	Ataques especiais
+090da4a7	Técnicas Rush
+48fcad1f	Técnicas próprias
+83cd7fa1	Combos
+5b484e50	Transformação
+72bf25ca	Após acertar um Dash Smash
+688d39a6	Após acertar um Smash de poder total
+93f622a0	Após acertar uma rasteira
+a0ed2e58	Após acertar um Heavy Finish
+4a46de47	Após acertar um Rolling Hammer
+de6298aa	Durante um Rush
+c665cede	Logo após um Auto-Counter
+70d3336f	Logo após uma Blaster Wave carregada
+929a80fe	Logo após um canhão de ki carregado
+452a3715	Logo após uma Rush Ki Wave total
+9f9f46cc	Logo após um Jump Smash
+d8b19465	Logo após um Sonic Sway
+e58ebdaa	Logo após um ataque relâmpago
+3720b1b3	Logo após o 1º ataque relâmpago
+ac7630ab	Logo após o 2º ataque relâmpago
+2826fbc0	Logo após o 3º ataque relâmpago
+7e6218c3	Logo antes de levar um Rush
+6b0057db	Logo antes de um Z Counter
+d76993c9	Perto de adversário atordoado
+d52a5fad	Parceiro: Goku (final)
+d68f3530	Parceiro: Goten
+487e084c	Parceiro: Trunks (criança)
+889436a7	Parceiro: Goku Super Saiyajin 4
+cfa8d917	Parceiro: Vegeta Super Saiyajin
+65cf3895	Parceiro: Vegeta (final)
+ee1680a0	Só com transformação limitada
+d02aa8bb	Ao atacar com um Z Burst Dash
+99b63f30	Com o adversário em mov. rápido
+db59a2df	Em um mapa com lua cheia
+67678eaa	(De frente)
+2fd19359	+1 ataque possível em MAX POWER
+c7931325	+2 ataques possíveis em MAX POWER
+e1f6f83e	+3 ataques possíveis em MAX POWER
+8f82e991	Pode ser carregado
+1d8c5769	Indefensável
+dac6f40e	Resposta ao Z Counter
+8ccd7379	Z Counter
+aa588945	Movimento rápido
+c408ea60	Resposta ao mov. rápido
+bfe144de	Golpe ascendente
+a91c463f	Rasteira
+f43c5af6	Combo aéreo 1
+f33c5963	Combo aéreo 2
+f23c57d0	Combo aéreo 3
+f93c62d5	Combo aéreo 4
+7ef65d84	Chute voador
+14cf1aca	Passo à frente
+300572fa	Ataque Rush-In
+8aca5f2e	Ataque relâmpago
+b3240a6f	Auto-Counter
+a3d06a4a	Arremesso gigante
+86281295	Onda explosiva
+22939630	Super onda explosiva
+986e815c	Voltar à forma normal
+8149c0af	2ª forma
+91e54552	3ª forma
+e01e8817	Forma final
+f70546bc	Forma perfeita
+9660591c	Forma gigante
+08682a02	Grande Macaco
+2fa62ca8	Dormir
+c40a1440	Barreira
+4353b0dd	Fusão
+ba763b3e	Fusão [Gotenks]
+bba4fa3f	Fusão [Super Gotenks]
+d9de8a74	Fusão [Super Gotenks 3]
+c094b7b3	Fusão [Super Gogeta]
+a4344d90	Fusão [Gogeta Super Saiyajin 4]
+8768fde2	Potara [Vegetto]
+201f755d	Potara [Super Vegetto]
+b3a43630	Sim
+61e6be1a	Não
+5321e9e6	Continuar a luta
+41aa9271	Lutar de novo
+416c7ed7	Lista de golpes
+55244cd9	Trocar de personagem
+2f8fb314	Menu principal
+6ddd7af2	Menu de duelo
+efe12ecd	Desistir
+7b779bdb	Ver a lição
+8ed2cef9	Continuar a lição
+b4ab4311	Sair do treino
+193554df	Ajustes da CPU
+1b04a4c3	Parada
+e851de62	Nível 1
+e751dccf	Nível 2
+e651db3c	Nível 3
+e551d9a9	Nível 4
+e451d816	Nível 5
+56344edb	Voltar à posição inicial
+34ce44a5	Sair
+4f637915	Salvar replay
+bb774605	Ver replay
+38944deb	Continuar o replay
+6e8dc609	Encerrar o replay
+327de8fd	Ver o replay de novo

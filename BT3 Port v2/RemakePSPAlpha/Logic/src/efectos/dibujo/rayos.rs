@@ -3,7 +3,7 @@
 //!
 //! Diferencias: la capa de la tabla de orden (EftRaysRayDef.blend, el arg1 de EftGfx_DrawPolyAvgZFront) se aproxima
 //! como en las partículas: impar aditiva, par normal; con prueba de profundidad (front 0); el recorte contra los
-//! cinco planos lo hace el GE. Textura con CLAMP.
+//! cinco planos, en la CPU (`ptcl::si_no_cabe`): el GE no recorta. Textura con CLAMP.
 
 use core::ffi::c_void;
 use psp::sys::{self, BlendFactor, BlendOp, GuPrimitive, GuState, TextureColorComponent, TextureEffect, TextureFilter,
@@ -29,6 +29,7 @@ impl Modulo {
             z: f32,
         }
         let mut hay = false;
+        let mut pv = [[0.0f32; 4]; 4];
         for (h, a) in self.partes.iter().enumerate() {
             if a.flags == 0 {
                 continue;
@@ -61,6 +62,7 @@ impl Modulo {
                         sys::sceGuTexOffset(0.0, 0.0);
                         sys::sceGumMatrixMode(sys::MatrixMode::Model);
                         sys::sceGumLoadIdentity();
+                        pv = crate::ptcl::proy_vista();
                     }
                     if !tex.usar(q.tex, q.tex) {
                         continue;
@@ -75,6 +77,9 @@ impl Modulo {
                 let cols = crate::ptcl::colores(aditiva, p, if aditiva { 1.0 } else { unsafe { crate::ptcl::refuerza(&tex, q.tex, p[3]) } });
                 for col in cols.into_iter().filter(|c| *c != 0) {
                 // EftRays_DrawRay: (0, 1, 2) y (1, 2, 3)
+                if unsafe { crate::ptcl::si_no_cabe(&pv, &q.esq, &q.uv, [[0, 1, 2], [1, 2, 3]], [col; 2], st) } {
+                    continue;
+                }
                 let vt = unsafe { sys::sceGuGetMemory((6 * core::mem::size_of::<Vt>()) as i32) as *mut Vt };
                 for (k, j) in [0usize, 1, 2, 1, 2, 3].into_iter().enumerate() {
                     unsafe {

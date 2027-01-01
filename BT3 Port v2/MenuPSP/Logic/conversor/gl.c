@@ -31,6 +31,7 @@ static HDC sDc;
 static HGLRC sGl;
 static Ecuacion sEcuacion;
 static GLuint sTex[2048];
+static u32 sSerie[2048];               /* la imagen que hay en cada una */
 
 static s32 formato(void)
 {
@@ -76,8 +77,10 @@ static void textura(const Imagen *im, s32 repetir)
     GLuint *t = &sTex[im->serie % 2048];
     s32 borde = repetir ? GL_REPEAT : GL_CLAMP_TO_EDGE;
 
-    if (*t == 0) {
-        glGenTextures(1, t);
+    if (*t == 0 || sSerie[im->serie % 2048] != im->serie) {
+        if (*t == 0)
+            glGenTextures(1, t);
+        sSerie[im->serie % 2048] = im->serie;
         glBindTexture(GL_TEXTURE_2D, *t);
         glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, im->ancho, im->alto, 0, GL_RGBA, GL_UNSIGNED_BYTE, im->px);

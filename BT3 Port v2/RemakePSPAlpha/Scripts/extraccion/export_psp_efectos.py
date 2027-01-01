@@ -17,6 +17,7 @@ cual, 1 paquete de texturas convertido a "BT3T", 2 un BT3C anidado):
   c<pers>_r<n>.bin  n = 0..4, el paquete de la ranura; no se escribe si su cabecera no tiene grupos;
   c<pers>_kb.bin    2 entradas BT3C anidadas: 1 = r5[3], 2 = r5[4];
   c<pers>_abs.bin   r5[11], el brillo de absorber (EftAbsorbMgr_Init, eft_l_c.c); solo lo tienen seis;
+  c<pers>_jet.bin   r5[9], la llama del cohete de Mr. Satan (EftCharaFxMgr_Init, eft_q.c): solo 55, 152 y 153;
   comun_eft.bin     el archivo común 3 con solo los 14 conjuntos de impacto y sus recursos y definiciones (las
                     demás entradas, vacías).
   tr_eft.bin        el archivo común 3 con solo los 8 conjuntos de la transformación (EftTransformMgr_Init,
@@ -119,8 +120,13 @@ def exportar_kb(afs, chara):
 
 
 def exportar_absorber(afs, chara):
+    return exportar_suelto(afs, chara, 11)
+
+
+def exportar_suelto(afs, chara, n):
+    """La entrada `n` del paquete común del personaje, un conjunto con su cabecera en la 1; None si va vacía."""
     r5 = tecnicas(afs, chara)[5]
-    sub = entrada(r5, 11) if u32(r5, 0) >= 11 else b""
+    sub = entrada(r5, n) if u32(r5, 0) >= n else b""
     if len(sub) < 8:
         return None
     _, res, _ = recorrer(sub, 1)
@@ -178,6 +184,9 @@ def main():
     b = exportar_absorber(afs, chara)
     if b is not None:
         escribir(os.path.join(out, "c%d_abs.bin" % chara), b)
+    b = exportar_suelto(afs, chara, 9)
+    if b is not None:
+        escribir(os.path.join(out, "c%d_jet.bin" % chara), b)
 
 
 if __name__ == "__main__":

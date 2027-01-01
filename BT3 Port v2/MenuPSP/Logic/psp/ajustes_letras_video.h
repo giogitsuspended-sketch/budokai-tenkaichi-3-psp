@@ -1,5 +1,5 @@
 /* Lo escribe Scripts/generar_letras_ajustes.py --video. Índices de la paleta de la textura, filas de `ancho`, 32 de alto. */
-static const struct { u8 textura, vacio; s16 x, y, ancho; s32 datos; } LETREROS_VIDEO[] = {
+static const Letrero LETREROS_VIDEO[] = {
     { 1, 0, 0, 0, 96, 0 }, /* Video */
     { 1, 0, 96, 0, 112, 3072 }, /* Preset */
     { 1, 0, 208, 0, 160, 6656 }, /* Framerate */

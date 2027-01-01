@@ -29,7 +29,7 @@ impl Modulo {
         // del GS. El GE de la PSP recorta cada triángulo por separado: sin esta prueba, de un cuadro que atraviesa
         // la cámara queda un triángulo suelto (cuñas de bordes duros con la cámara pegada, como en la
         // transformación). Proyección × vista del cuadro, en las coordenadas del port
-        // (la forma 0 con la flag 2 no: esa se recorta, recortar_cuadro)
+        // (la forma 0 no: esa se recorta, recortar_cuadro)
         let pv = unsafe { proy_vista() };
         let [eje_x, eje_y] = ejes_pantalla(&pv);
         let cabida = Cabida::de(&pv);
@@ -162,8 +162,12 @@ impl Modulo {
                     continue;
                 }
                 let entero = sobra || q.iter().all(|v| cabe_en_el_ge(&pv, v));
-                // EftPtcl_Draw: forma 0 con la flag 2 = EftPtcl_DrawAxisPolys, que recorta en vez de descartar
-                if !entero && !(forma == 0 && df.u32(d::FLAGS) & 2 != 0) && !q.iter().all(|v| proyectable(&pv, v)) {
+                if !sobra && forma == 0 && !graba {
+                    acerca_el_plano(&pv, &q);
+                }
+                // EftPtcl_Draw: forma 0 con la flag 2 = EftPtcl_DrawAxisPolys, que recorta en vez de descartar. Aquí se recorta toda la forma 0 (no es del
+                // juego): son trazos largos, y a la espada de luz de Super Vegito le faltaba un trozo, con el borde recto a la vista
+                if !entero && forma != 0 && !q.iter().all(|v| proyectable(&pv, v)) {
                     continue;
                 }
                 // Vec4_ToInt del color (0x80 = neutro / opaco); con Fragment2X el RGB va tal cual y el alfa se dobla
@@ -306,6 +310,56 @@ pub unsafe fn dibujar_recortado(pv: &[[f32; 4]; 4], q: &[V3; 4], uv: &[[f32; 2];
     }
     st.llamadas += 1;
     st.triangulos += (n / 3) as u32;
+}
+
+/// Un trazo largo (rayos, cadenas, cintas, enlaces) que pasa junto a la cámara: que el plano cercano del cuadro siguiente lo deje entero
+/// (graficos/profundidad.rs). Sin esto llegaba a 1 m y cortaba en recto la espada de luz de Super Vegito.
+pub fn acerca_el_plano(pv: &[[f32; 4]; 4], q: &[V3; 4]) {
+    let v = q.map(|g| {
+        let c = a_recorte(pv, &g);
+        [c[0], c[1], -c[3]]
+    });
+    // (las coordenadas de recorte ya llevan el foco)
+    crate::profundidad::mira_triangulo([v[0], v[1], v[2]], 1.0, 1.0);
+    crate::profundidad::mira_triangulo([v[1], v[2], v[3]], 1.0, 1.0);
+}
+
+/// Si el GE no puede con el cuadro `q` (`cabe_en_el_ge`), lo dibuja recortado y devuelve true: si no, tiraba el triángulo entero y al rayo le faltaba un
+/// costado. `col`: el color de las esquinas 0 y 1, y el de las 2 y 3.
+pub unsafe fn si_no_cabe(pv: &[[f32; 4]; 4], q: &[V3; 4], uv: &[[f32; 2]; 4], tris: [[usize; 3]; 2], col: [u32; 2], st: &mut Stats) -> bool {
+    acerca_el_plano(pv, q);
+    if q.iter().all(|v| cabe_en_el_ge(pv, v)) {
+        return false;
+    }
+    let mut out = [([0.0f32; 3], [0.0f32; 2]); 36];
+    let n = recortar_cuadro(pv, q, uv, tris, &mut out);
+    // el mismo recorte otra vez, con lo avanzado de un color al otro en lugar de la textura
+    let mut t = [([0.0f32; 3], [0.0f32; 2]); 36];
+    if col[0] != col[1] {
+        recortar_cuadro(pv, q, &[[0.0; 2], [0.0; 2], [1.0; 2], [1.0; 2]], tris, &mut t);
+    }
+    if n > 0 {
+        unsafe {
+            let vt = sys::sceGuGetMemory((n * 24) as i32) as *mut [u32; 6];
+            if vt.is_null() {
+                return true;
+            }
+            for (k, ((p, u), (_, t))) in out[..n].iter().zip(&t).enumerate() {
+                let c = |s: u32| {
+                    let (a, b) = ((col[0] >> s & 0xff) as f32, (col[1] >> s & 0xff) as f32);
+                    ((a + (b - a) * t[0] + 0.5) as u32).min(255) << s
+                };
+                *vt.add(k) = [u[0].to_bits(), u[1].to_bits(), c(0) | c(8) | c(16) | c(24), (p[0] * 0.1).to_bits(), (-p[1] * 0.1).to_bits(),
+                    (-p[2] * 0.1).to_bits()];
+            }
+            sys::sceGumDrawArray(GuPrimitive::Triangles,
+                VertexType::TEXTURE_32BITF | VertexType::COLOR_8888 | VertexType::VERTEX_32BITF | VertexType::TRANSFORM_3D,
+                n as i32, core::ptr::null_mut(), vt as *const c_void);
+        }
+        st.llamadas += 1;
+        st.triangulos += (n / 3) as u32;
+    }
+    true
 }
 
 /// Normal blending with a vertex alpha over 0x80. In the GS the alpha is texture x vertex / 128 and reaches almost 2, so what is half

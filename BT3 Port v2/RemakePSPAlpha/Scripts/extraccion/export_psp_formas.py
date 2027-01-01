@@ -56,9 +56,9 @@ def main():
                 if not 1.0 < alt[t] < 200.0:
                     raise SystemExit("personaje %d, traje %d: altura %g" % (c, t, alt[t]))
                 q = pista(m, linea)
-                if p is not None and p != q:
-                    raise SystemExit("personaje %d: la pista del traje %d es distinta" % (c, t))
-                p = q
+                if p is not None and p != q:        # disco modificado: vale la del primero, como en export_psp_labios.py
+                    print("aviso: personaje %d: la pista del traje %d es distinta" % (c, t))
+                p = q if p is None else p
             p = p or b""
             reg = struct.pack("<8fI", *alt, len(p) // 4) + p
             if len(reg) > TAM:

@@ -1,0 +1,56 @@
+PSP Settings	PSP設定
+Menus	メニュー
+Clashes	ぶつかり合い
+Unlock All	全解放
+Mods	MOD
+16:9	16:9
+4:3	4:3
+Stick	スティック
+Square	四角
+ON	ON
+OFF	OFF
+Back	戻る
+CPU Level	CPUレベル
+Normal	ふつう
+Hard	難しい
+Extreme	極限
+Filter	フィルター
+CRT	CRT
+PS2	PS2
+Clock	クロック
+222 MHz	222 MHz
+333 MHz	333 MHz
+443 MHz	443 MHz
+Debug Info	デバッグ情報
+64 MB Mode	64MBモード
+Username	名前
+Map Quality	マップ画質
+Auto	自動
+30 FPS	30 FPS
+Auto Save	オートセーブ
+Blur	ぼかし
+Text	言語
+Full	全画面
+Subtitles	字幕
+Big	大きい
+Video	ビデオ
+Preset	プリセット
+Framerate	フレームレート
+Intro	オープニング
+Fidelity	画質優先
+Performance	速度優先
+60 FPS	60 FPS
+Custom	カスタム
+Outline	輪郭線
+Shadows	影
+Aura	オーラ
+Glare	太陽のまぶしさ
+Effects	エフェクト
+Quality	品質
+High	高い
+Low	低い
+Local	ローカル
+Online	オンライン
+Create Room	部屋を作る
+Join Room	部屋に入る
+Room	部屋

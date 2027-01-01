@@ -171,6 +171,7 @@ extern MenuProgress *gProgress;
 /* ---- MainMenu (menu_a.c) ---- */
 
 #define MAINMENU_ITEM_MAX 11
+#define MAINMENU_MODS 11       /* PSP: «Mods» (Logic/psp/menu_mods.h). The list never holds item 4, so it still fits in items[] */
 #define MAINMENU_FLASH_NUM 1    /* the code loops over the movies although there is one: see menu_a.c */
 #define MAINMENU_ROWS 4        /* plates the cursor can be on */
 

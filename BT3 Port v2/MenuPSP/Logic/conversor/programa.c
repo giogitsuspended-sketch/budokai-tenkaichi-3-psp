@@ -16,7 +16,7 @@ void Error_Memoria(const char *que, u32 pedidos)
     char t[200];
 
     snprintf(t, sizeof t, "Out of memory: %s, %u bytes", que, (unsigned)pedidos);
-    MessageBoxA(NULL, t, "BT3 PSP Converter", MB_ICONERROR);
+    MessageBoxA(NULL, t, "Dragon Ball Z: Budokai Tenkaichi 3 Definitive", MB_ICONERROR);
     ExitProcess(1);
 }
 

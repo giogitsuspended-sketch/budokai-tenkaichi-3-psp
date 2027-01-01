@@ -2458,6 +2458,11 @@ pub struct Batalla {
     /// Sin el flag 5 porque lo quitó el juego (flag 0xB2 por el teletransporte del rival, o agarrado; ver
     /// BtlChar_UpdateLockOn en `paso`): cerca vuelve solo, lejos la búsqueda 0x36 lo puede volver a fijar.
     pub perdido: bool,
+    /// La Llamarada Solar lo ha cegado (+0xFF8): actualizaciones que le quedan. Mientras tanto (flag 0x93) no tiene fijado a nadie ni puede
+    /// buscarlo, y lleva los ojos cerrados. `velo` (+0xFFC) es lo que se ve en su pantalla: sigue al doble de la cuenta, de 15 en 15.
+    ciego: i32,
+    velo: i32,
+    pub cegado: bool,
     /// El rival está en el desvanecimiento de su habilidad de teletransporte (su flag 0x26 levanta aquí 0xB2).
     pub rival_oculto: bool,
     /// pose->rootRot.y de la animación (radianes del juego), sin objetivo fijado; lo pone el bucle principal.
@@ -3190,6 +3195,9 @@ impl Batalla {
             hay_congelado: false,
             retener: 0,
             perdido: false,
+            ciego: 0,
+            velo: 0,
+            cegado: false,
             rival_oculto: false,
             giro_raiz: 0.0,
             busq_ang: 0.0,
@@ -4274,7 +4282,7 @@ impl Batalla {
         self.cola = None;
         self.kb_carga = 0.0;
         if !cargado {
-            self.ki = (self.ki - p.kb_tipos[4].ki).max(0.0);
+            self.gastar_ki(p.kb_tipos[4].ki, false);
         }
         self.kb_serie += 1; // +0xDE0 (0xB0: los disparos de su evento 4, uno)
         self.kb_t = 30;
@@ -4292,7 +4300,7 @@ impl Batalla {
         self.bucle = false;
         self.kb_carga = 0.0;
         if !cargado {
-            self.ki = (self.ki - p.kb_tipos[8].ki).max(0.0);
+            self.gastar_ki(p.kb_tipos[8].ki, false);
             self.v = 0.0;
             self.vy = 0.0;
         }
@@ -4656,6 +4664,11 @@ impl Batalla {
             || self.efe.vol_reg.iter().flatten().any(|g| va(g.pos, g.prev))
     }
 
+    /// Le queda alguna técnica de las ranuras 2..4 en el aire, esté donde esté.
+    pub fn tecnica_en_vuelo(&self) -> bool {
+        self.proyectiles.iter().flatten().any(|p| p.ranura >= 2)
+    }
+
     fn probar_efectos(&mut self) {
         self.tec_en_camino = self.tecnica_llega(90.0);
         self.proyectiles_rafaga();
@@ -4782,6 +4795,7 @@ impl Batalla {
                             p.vida = 0.0;
                             break;
                         }
+                        self.acaba_bola(&p, true);
                         self.evento = Some(if p.ranura >= 2 {
                             Evento::ImpactoTec(p.ranura, p.dano, p.dano_guardia, yaw_golpe, 0, true)
                         } else {
@@ -4811,6 +4825,7 @@ impl Batalla {
                     if p.rayo {
                         p.parado = true;
                     } else {
+                        self.acaba_bola(&p, false);
                         p.vida = 0.0;
                     }
                 }
@@ -4820,6 +4835,13 @@ impl Batalla {
             // límite de vida: 1.5 radios del mapa (sin colisiones, del escenario de prueba)
             let lim = crate::colision::limites().map(|(r, _)| r).unwrap_or(RADIO_ESCENARIO) * 1.5;
             self.proyectiles[i] = if p.vida > 0.0 && r < lim { Some(p) } else { None };
+        }
+    }
+
+    /// La bola que dibuja el efecto de clase 9 (EftRushShot) acaba donde acaba el disparo: contra el rival que la para o el escenario.
+    fn acaba_bola(&mut self, p: &Proyectil, rival: bool) {
+        if p.ranura >= 2 && !p.rayo && !p.ajeno && self.efe.proyectil[(p.ranura as usize).min(4)] {
+            self.efe.resultado = Some((rival, p.cabeza));
         }
     }
 
@@ -4856,7 +4878,11 @@ impl Batalla {
         if fuera {
             (cab[0], cab[2]) = (cab[0] * dentro / lejos, cab[2] * dentro / lejos);
         }
-        // forma 1 (EftDet_CapsuleVsFighter / VsStage): en cada actualización, una esfera barrida de la boca a la cabeza
+        // EftBlast_AddHit (0x1556A4) y EftDet_TestStage (0x1B0EF0 / 0x1B0F78): en cada actualización, lo que se barre es de la cola (al salir,
+        // el pecho; después, la cabeza anterior) a la cabeza; contra el escenario, también con la forma 1. Desde la mano, un rival pegado quedaba
+        // detrás y el rayo acababa en el suelo
+        let ini = if self.tick { cola } else { p.cabeza };
+        // forma 1 (EftDet_CapsuleVsFighter): contra el rival, una esfera barrida de la boca a la cabeza
         if let Some(boca) = self.efe.boca {
             if !self.tick {
                 if p.golpe {
@@ -4879,17 +4905,22 @@ impl Batalla {
             }
             p.golpe = false;
         }
-        let antes = p.cabeza;
-        let d = [cab[0] - antes[0], cab[1] - antes[1], cab[2] - antes[2]];
-        let largo = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).raiz();
         let choque = if self.efe.atraviesa {
-            crate::colision::golpear_objetos(antes, cab, (radio * p.esc_escenario).max(0.008), crate::destructibles::DANO_TECNICA);
+            crate::colision::golpear_objetos(ini, cab, (radio * p.esc_escenario).max(0.008), crate::destructibles::DANO_TECNICA);
             None
         } else {
-            crate::colision::barrer_disparo(antes, cab, (radio * p.esc_escenario).max(0.008),
+            crate::colision::barrer_disparo(ini, cab, (radio * p.esc_escenario).max(0.008),
                 crate::destructibles::DANO_TECNICA)
         };
-        let f = choque.map(|(f, _)| f).unwrap_or(1.0);
+        let antes = self.efe.boca.unwrap_or(ini);
+        let d = [cab[0] - antes[0], cab[1] - antes[1], cab[2] - antes[2]];
+        let largo = (d[0] * d[0] + d[1] * d[1] + d[2] * d[2]).raiz();
+        // hasta dónde puede tocar al rival: el contacto con el escenario, medido desde donde empieza su barrido (`stageDist` contra `dist`,
+        // EftDet_FighterPass 0x1B011C)
+        let f = choque.map_or(1.0, |(_, q)| {
+            let e = [q[0] - antes[0], q[1] - antes[1], q[2] - antes[2]];
+            ((e[0] * e[0] + e[1] * e[1] + e[2] * e[2]).raiz() / largo.max(1e-5)).min(1.0)
+        });
         // en subpasos de 0.2 m, empezando por el tramo que puede tocar al rival (el barrido de la boca es largo)
         let (n, k0) = if self.efe.boca.is_some() && largo > 1e-3 {
             let o = [self.opp[0] - antes[0], self.opp[1] - antes[1], self.opp[2] - antes[2]];
@@ -4929,7 +4960,7 @@ impl Batalla {
                 return;
             }
         }
-        p.cabeza = [antes[0] + d[0] * f, antes[1] + d[1] * f, antes[2] + d[2] * f];
+        p.cabeza = choque.map_or(cab, |(_, q)| q);
         if choque.is_some() || fuera {
             if choque.is_some() {
                 if p.rayo {
@@ -5917,7 +5948,7 @@ impl Batalla {
             }
             Esquiva::Pagada => {
                 self.esquivo = true;
-                self.ki = (self.ki - 20000.0).max(0.0);
+                self.gastar_ki(20000.0, false);
                 self.forzado = Some(Pedido::EsquivaPagada);
             }
             Esquiva::Vaiven => self.forzado = Some(Pedido::Vaiven41),
@@ -5950,7 +5981,7 @@ impl Batalla {
         }
         if r == Esquiva::Vaiven {
             if n_golpe == 0 {
-                self.ki = (self.ki - 2000.0).max(0.0);
+                self.gastar_ki(2000.0, false);
             }
             self.forzado = Some(Pedido::RushAuto45);
         }
@@ -6113,8 +6144,36 @@ impl Batalla {
     /// salvo con el flag 0x93), también con un agarre. `pierde`: el susto de la habilidad de id 1 (BtlHit_CheckGrab,
     /// btl_char_hit.c:408) se lo quita en cambio.
     pub fn objetivo_por_golpe(&mut self, pierde: bool) {
-        self.fijado = !pierde;
-        self.perdido = pierde;
+        self.fijado = !(pierde || self.cegado);
+        self.perdido = !self.fijado;
+    }
+
+    /// BtlHit_CheckGrab (btl_char_hit.c:404): cegado lo que dura la habilidad del otro (BtlSkill_GetFrames).
+    pub fn cegar(&mut self, actualizaciones: i32) {
+        self.ciego = actualizaciones.max(0);
+        (self.fijado, self.perdido) = (false, true);
+    }
+
+    /// BtlAct_UpdateTimers (btl_char_action.c:1030), al empezar cada actualización: la cuenta y el flag 0x93, con el que
+    /// BtlChar_UpdateLockOn quita el objetivo aunque el rival esté cerca.
+    pub fn paso_ceguera(&mut self) {
+        self.cegado = self.ciego > 0;
+        if self.cegado {
+            self.ciego -= 1;
+            (self.fijado, self.perdido) = (false, true);
+        }
+        let quiere = self.ciego * 2;
+        self.velo += (quiere - self.velo).clamp(-15, 15);
+    }
+
+    /// BtlSkill_GetFrames de la última habilidad que ha usado.
+    pub fn dura_habilidad(&self) -> i32 {
+        (self.hab_def.tiempo * 30.0) as i32
+    }
+
+    /// Cuánto blanco hay en su pantalla, 0..1 (BtlCharApi_GetBlindRatio).
+    pub fn deslumbrado(&self) -> f32 {
+        (self.velo as f32 / 90.0).clamp(0.0, 1.0)
     }
 
     /// Modo agresivo: un golpe del oponente con IA hizo reaccionar al jugador (rival::Rival::recibir sobre una copia
@@ -6403,7 +6462,7 @@ impl Batalla {
     /// perdedor de un choque (0x176, btl_act_e.c:1434 y 1614).
     pub fn flag_dolor(&self, baja: bool) -> bool {
         use Accion as A;
-        match self.accion {
+        self.cegado || match self.accion {
             A::ChoqueGolpes | A::ChoqueIntercambio => self.anim == 0x176,
             A::Neutral | A::Andar | A::AndarCerca | A::Dash | A::Salto | A::Subir | A::Bajar | A::Paso
                 | A::PasoAdelante => baja,
@@ -6414,7 +6473,7 @@ impl Batalla {
     /// Flag 0x137 (ojos cerrados): en neutral con poca vida si el personaje tiene el bit 0x10000 de sus flags
     /// (BtlAct_NeutralHandler) y en la postura de la habilidad 1 (BtlAct_SkillBasic, btl_act_h_b.c:2019).
     pub fn flag_ojos(&self, baja: bool, p: &Params) -> bool {
-        match self.accion {
+        self.cegado || match self.accion {
             Accion::Neutral => baja && p.flags & 0x10000 != 0,
             Accion::Habilidad => {
                 let h = &p.hab[self.hab_ranura.min(1)];
@@ -6759,7 +6818,7 @@ impl Batalla {
         if ki > 0 {
             self.ki = (self.ki + ki as f32).min(KI_MAX);
         } else if ki < 0 {
-            self.ki = (self.ki + ki as f32).max(0.0);
+            self.gastar_ki(-ki as f32, true); // 0x2007BC: forzado, también en Max Power
         }
         // atributo 0x800000: BtlStat_SetPenalty(chr, 2, ranura, −10); niveles según BtlSkill_GetStatKind
         if h.flags & 0x800000 != 0 {
@@ -7556,7 +7615,7 @@ impl Batalla {
                 // 0x12C (`esquivar`) y, con el flag 0x78, sin seguir al rival (work[0] |= 2). Sin el evento 0x41, los
                 // bits de cuadro 0x8000 ni los 2 s del reloj del escenario (BtlChar_AddStageTimer)
                 if antes == Accion::Rush {
-                    self.ki = (self.ki - p.objetos.ki_desvanecer()).max(0.0);
+                    self.gastar_ki(p.objetos.ki_desvanecer(), false);
                 }
                 self.desv_83 = antes == Accion::Rush;
                 self.id = 0x20 + d as u16;
@@ -8143,7 +8202,7 @@ impl Batalla {
             Pedido::Desvanecer(d) => {
                 // BtlAct_VanishStepHandler (0x20..0x23): anim 0xF6; desde el combo paga BtlParam_GetAmountA (10000)
                 if antes == Accion::Rush {
-                    self.ki = (self.ki - p.objetos.ki_desvanecer()).max(0.0);
+                    self.gastar_ki(p.objetos.ki_desvanecer(), false);
                 }
                 self.desv_83 = antes == Accion::Rush;
                 self.id = 0x20 + d as u16;
@@ -8170,7 +8229,7 @@ impl Batalla {
             Pedido::Detras => {
                 // BtlAct_VanishBehindHandler fase 0: anim 0xF6 (0.15), BtlParam_GetAmountB (20000; 0 con la
                 // habilidad 0x24), vuelo (held 0xE), velocidad a 0, contador 7
-                self.ki = (self.ki - p.objetos.ki_detras()).max(0.0);
+                self.gastar_ki(p.objetos.ki_detras(), false);
                 self.id = 0x24;
                 self.accion = Accion::Detras;
                 self.vuelo = true;
@@ -8545,7 +8604,7 @@ impl Batalla {
             if self.termino() || !e.blast {
                 self.anim_fundido(prep + 2, false, 0.0);
                 if let Some(k) = self.kb_tipo_actual() {
-                    self.ki = (self.ki - p.kb_tipos[k as usize].ki).max(0.0);
+                    self.gastar_ki(p.kb_tipos[k as usize].ki, false);
                 }
             }
         }
@@ -8958,7 +9017,7 @@ impl Batalla {
         }
     }
 
-    /// BtlMember_SpendKi: en Max Power solo pagan los gastos forzados (técnicas); cualquier gasto pagado vacía la barra
+    /// BtlMember_SpendKi (0x1CEC40): en Max Power solo pagan los gastos forzados (técnicas); cualquier gasto pagado vacía la barra
     /// de Max Power (por eso una técnica termina el modo). Devuelve true si el ki se acabó.
     fn gastar_ki(&mut self, c: f32, forzado: bool) -> bool {
         if self.potenciado && !forzado {
@@ -9402,7 +9461,7 @@ impl Batalla {
                 self.fijado = false;
                 self.perdido = true;
             }
-        } else if cerca {
+        } else if cerca && !self.cegado {
             self.fijado = true;
             self.perdido = false;
         }
@@ -9827,7 +9886,7 @@ impl Batalla {
                 }
             } else if self.accion != Accion::Neutral && self.accion != Accion::KiBlast {
                 pedido = Some(Pedido::Neutral);
-            } else if self.accion == Accion::Neutral && !self.fijado {
+            } else if self.accion == Accion::Neutral && !self.fijado && !self.cegado {
                 // máscara 0x200000 (solo la de neutral, el último grupo de BtlDecide_Main): sin el flag 5 (el rival
                 // perdido de vista) -> búsqueda 0x36
                 pedido = Some(Pedido::Buscar);
@@ -14605,7 +14664,7 @@ impl Batalla {
         // 2)
         // con la acción anterior 0x11B..0x123); el rayo que agarra ya lo pagó entero al empezar
         if t.es_rush() {
-            self.ki = (self.ki - (t.ki as i32 / 2) as f32).max(0.0);
+            self.gastar_ki((t.ki as i32 / 2) as f32, true);
         }
         self.v = 0.0;
         self.vy = 0.0;
@@ -14820,6 +14879,40 @@ impl Batalla {
 #[cfg(test)]
 mod pruebas {
     use super::*;
+
+    /// BtlMember_SpendKi (0x1CEC40): en Max Power solo pagan los gastos forzados (las técnicas y las habilidades que cuestan ki), que además vacían
+    /// la barra; los demás ni tocan el ki ni la barra. Fuera de Max Power pagan todos.
+    #[test]
+    fn en_max_power_solo_gastan_las_tecnicas() {
+        let mut p = Params::por_defecto();
+        for t in p.kb_tipos.iter_mut() {
+            t.ki = 5000.0;
+        }
+        let gastos: [(&str, fn(&mut Batalla, &Params)); 5] = [
+            ("esquiva pagada", |b, _| b.esquivar(Esquiva::Pagada)),
+            ("Sonic Sway", |b, _| b.golpe_esquivado(Esquiva::Vaiven, 0)),
+            ("ki blast en el dash", |b, p| b.lanzar_kb_dash(p, false)),
+            ("ki blast en el salto", |b, p| b.lanzar_kb_salto(p, false)),
+            ("ki blast cargado", |b, p| {
+                b.accion = Accion::KiBlastDashCargado;
+                b.anim = 0x85;
+                b.cadena_cargado(&Entrada::default(), p, 0x84);
+            }),
+        ];
+        for (nombre, gasta) in gastos {
+            for mp in [true, false] {
+                let mut b = Batalla::nuevo();
+                (b.ki, b.max_power, b.potenciado) = (KI_MAX, 20000, mp);
+                gasta(&mut b, &p);
+                assert_eq!((b.ki == KI_MAX, b.max_power == 20000), (mp, mp), "{nombre}, Max Power {mp}");
+            }
+        }
+        // la segunda mitad de un rush es de las forzadas (0x1F8D10)
+        let mut b = Batalla::nuevo();
+        (b.ki, b.max_power, b.potenciado) = (KI_MAX, 20000, true);
+        assert!(!b.gastar_ki(30000.0, true));
+        assert_eq!((b.ki, b.max_power), (KI_MAX - 30000.0, 0));
+    }
 
     /// 3.txt punto 1: al volver al rango cercano con el rumbo del modo lejano (otra dirección), andar cerca (0xE,
     /// BtlMove_Step modo 2) deja el rumbo hacia el rival, y el neutral (modo 6, mantener) sigue mirándolo.

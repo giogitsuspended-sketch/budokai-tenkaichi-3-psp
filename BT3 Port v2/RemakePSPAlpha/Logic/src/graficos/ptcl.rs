@@ -1350,7 +1350,7 @@ mod dibujo;
 #[cfg(target_os = "psp")]
 pub(crate) use dibujo::{capa_ge, colores, refuerza};
 #[cfg(target_os = "psp")]
-pub use dibujo::{dibujar_recortado, profundidad, proy_vista};
+pub use dibujo::{acerca_el_plano, dibujar_recortado, si_no_cabe, profundidad, proy_vista};
 
 #[cfg(test)]
 mod pruebas_cabida {

@@ -118,6 +118,10 @@ pub unsafe fn pedir_cpu(si: bool) -> bool {
 }
 
 const MAX_LOTES: usize = 16;
+/// Metros. El exportador parte los triángulos hasta que ningún lado pasa de 20° visto desde el centro del mapa, y eso solo vale para lo que está lejos: las
+/// nubes de la Hyperbolic Time Chamber van 10 m por debajo del suelo, que es transparente, y el GE descartaba enteras las que cruzaban el plano cercano o se
+/// salían de su banda de guarda. Las más bajas de los demás escenarios están a 127 m.
+const BAJO: f32 = 60.0;
 
 #[derive(Clone, Copy)]
 struct Lote {
@@ -128,6 +132,8 @@ struct Lote {
     /// Sus cubos (CUBOS[c0..c0 + nc]); nc = 0: se dibuja entero.
     c0: usize,
     nc: usize,
+    /// Pasa a menos de `BAJO` del centro del mapa: el GE no puede con él (`recortar_bajo`).
+    bajo: bool,
     /// Todos sus vértices y los colores de su paleta con alfa 255: la mezcla y la prueba de alfa no cambian nada.
     opaco: bool,
 }
@@ -365,12 +371,12 @@ pub unsafe fn cargar(esc: u8) -> Option<Cielo> {
         if nl > MAX_LOTES || 16 + nl * 16 > len {
             return None;
         }
-        let mut lotes = [Lote { grupo: 0, entrada: 0, n: 0, off: 0, c0: 0, nc: 0, opaco: false }; MAX_LOTES];
+        let mut lotes = [Lote { grupo: 0, entrada: 0, n: 0, off: 0, c0: 0, nc: 0, bajo: false, opaco: false }; MAX_LOTES];
         let mut rmax = 1.0f32;
         for i in 0..nl {
             let o = 16 + i * 16;
             let mut l = Lote { grupo: buf[o], entrada: buf[o + 1], n: rd32(buf, o + 4) as usize, off: rd32(buf, o + 8) as usize,
-                               c0: 0, nc: 0, opaco: false };
+                               c0: 0, nc: 0, bajo: false, opaco: false };
             if l.n % 3 != 0 || l.off % 4 != 0 || l.off + l.n * 24 > len || tex.entrada(l.entrada as usize).is_none() {
                 return None;
             }
@@ -383,6 +389,7 @@ pub unsafe fn cargar(esc: u8) -> Option<Cielo> {
                 if d > rmax {
                     rmax = d;
                 }
+                l.bajo |= d < BAJO;
             }
             // la segunda mitad de la textura partida no lleva paleta: la de la entrada 0 (como en dibujar_tramos)
             let pal = match tex.entrada(l.entrada as usize) {
@@ -440,6 +447,64 @@ fn mezcla(a: &V, b: &V, t: f32) -> V {
         x: a.x + (b.x - a.x) * t,
         y: a.y + (b.y - a.y) * t,
         z: a.z + (b.z - a.z) * t,
+    }
+}
+
+/// Vértices que junta `recortar_bajo` antes de pasarlos a la lista del GE: un tramo por cada tanda.
+const TANDA: usize = 144;
+
+/// Un cubo de un lote que pasa cerca de la cámara (`Lote::bajo`) y que el GE no puede dibujar tal cual: lo que se ve de cada triángulo, recortado si cruza el
+/// plano cercano o la banda de guarda, en coordenadas del mundo. `m`: la vista; `k`: la escala hacia el ojo. Devuelve los tramos usados.
+unsafe fn recortar_bajo(m: &ScePspFMatrix4, k: f32, vs: &[V], modelo: Tramo, tramos: &mut [Tramo; MAX_TRAMOS], mut nt: usize) -> usize {
+    use crate::escenario::{recortar as recorta, GUARDA as BANDA, P, V as Ve, V0 as V0E};
+    unsafe {
+        let mut junta = [V0E; TANDA];
+        let mut n = 0;
+        let cerca = crate::profundidad::recorte();
+        let mut suelta = |junta: &[Ve; TANDA], n: &mut usize, nt: &mut usize| {
+            if *n > 0 && *nt < MAX_TRAMOS {
+                let p = sys::sceGuGetMemory((*n * core::mem::size_of::<V>()) as i32) as *mut Ve;
+                if !p.is_null() {
+                    core::ptr::copy_nonoverlapping(junta.as_ptr(), p, *n);
+                    tramos[*nt] = Tramo { vs: p as *const V, n: *n, ..modelo };
+                    *nt += 1;
+                }
+            }
+            *n = 0;
+        };
+        for t in vs.chunks_exact(3) {
+            let mut vis = [[0.0f32; 3]; 3];
+            // fuera de la pantalla (todos del mismo lado) y planos que hay que recortar (los de escenario::recortar)
+            let (mut fuera, mut planos) = (0x1fu8, 0u8);
+            for (v, q) in t.iter().zip(vis.iter_mut()) {
+                let x = (m.x.x * v.x + m.y.x * v.y + m.z.x * v.z + m.w.x) * k;
+                let y = (m.x.y * v.x + m.y.y * v.y + m.z.y * v.z + m.w.y) * k;
+                let z = (m.x.z * v.x + m.y.z * v.y + m.z.z * v.z + m.w.z) * k;
+                *q = [x, y, z];
+                let (w, gx, gy) = (-z, x * F_X, y * F_Y);
+                let (s, g) = (w * MARGEN_CULL, w * BANDA);
+                fuera &= (w < 0.0) as u8 | ((gx > s) as u8) << 1 | ((-gx > s) as u8) << 2 | ((gy > s) as u8) << 3 | ((-gy > s) as u8) << 4;
+                planos |= (w < cerca) as u8 | ((gx > g) as u8) << 1 | ((-gx > g) as u8) << 2 | ((gy > g) as u8) << 3 | ((-gy > g) as u8) << 4;
+            }
+            if fuera != 0 {
+                continue;
+            }
+            // un triángulo recortado por cinco planos: seis como mucho
+            if n + 18 > TANDA {
+                suelta(&junta, &mut n, &mut nt);
+            }
+            let ve = |v: &V| Ve { u: v.u, v: v.v, color: v.color, x: v.x, y: v.y, z: v.z };
+            if planos == 0 {
+                for v in t {
+                    junta[n] = ve(v);
+                    n += 1;
+                }
+            } else {
+                n = recorta(core::array::from_fn(|i| P { vis: vis[i], v: ve(&t[i]) }), planos, &mut junta, n);
+            }
+        }
+        suelta(&junta, &mut n, &mut nt);
+        nt
     }
 }
 
@@ -590,10 +655,17 @@ impl Cielo {
                                 continue;
                             }
                             let vs = base.add(cb.off) as *const V;
+                            // entero entre el plano cercano y la banda de guarda, el GE puede con él
+                            let banda = crate::escenario::GUARDA;
+                            if l.bajo && ((w - cb.r) * k < crate::profundidad::recorte() || banda * w - F_X * px.abs() < 6.0966 * cb.r
+                                || banda * w - F_Y * py.abs() < 6.3001 * cb.r) {
+                                nt = recortar_bajo(vista, k, core::slice::from_raw_parts(vs, cb.n), nuevo, &mut tramos, nt);
+                                continue;
+                            }
                             if nt > ini {
                                 let t = &mut tramos[nt - 1];
                                 // contiguo al anterior, o no quedan tramos: se alarga (dibuja también lo de en medio)
-                                if t.vs.add(t.n) == vs || nt == MAX_TRAMOS {
+                                if t.vs.add(t.n) == vs || nt == MAX_TRAMOS && !l.bajo {
                                     t.n = (vs.offset_from(t.vs) as usize) + cb.n;
                                     continue;
                                 }

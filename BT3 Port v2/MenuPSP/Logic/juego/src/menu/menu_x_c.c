@@ -11,9 +11,66 @@
 #define sVitaFromTop 0
 /* En la PSP no hace falta ajustar la pantalla, ni hay segundo mando: se ven atenuados y no se pueden elegir. Decisión del dueño
  * (Docs/2026-12-23-plan-fase-2.md). El cursor sí pasa por la fila, para que el guía la explique. La de la vibración, que tampoco hay,
- * es ahora «PSP Settings» (ajustes.h). */
+ * no sale en Controller: OPT_ITEM_VIB es ahora «PSP Settings» (ajustes.h), la quinta fila de la primera página. */
 #define OPT_NO_EN_PSP(fila) ((fila) == OPT_ITEM_ADJUST)
 #define OPT_SE_CANCELAR 2
+
+/* La primera página del juego tiene cuatro placas. La quinta es la 4 de otra copia de la película, con todo lo demás escondido, más abajo:
+ * así entra, sale y se enciende como las otras. Las cinco van un poco más juntas, para no llegar a EXIT. */
+extern void Flash_ClipSetOffset(MFlash *flash, MFlashRef *ref, s32 x, s32 y);
+extern void Flash_Destroy(MFlash *flash);
+extern void Flash_Esconder(MFlash *flash, const char *const *empiezan);
+static MFlash sQuinta;
+static s32 sHayQuinta;
+#define QUINTA_PASO 38          /* de una fila a otra; en el juego, 43 */
+#define QUINTA_LADO 5           /* y lo que se va cada una a la izquierda; en el juego, 20. Con más, la cabeza de Dende tapa la quinta */
+
+static void Option_QuintaIniciar(void) {
+    memset(&sQuinta, 0, sizeof(sQuinta));
+    Flash_Create(&sQuinta, MPACK_AT(gOption->res, 8), gOption->tex);
+    Flash_Play(&sQuinta, 1);
+    sHayQuinta = 1;
+}
+
+/* En cada cuadro: la película vuelve a poner los clips al cambiar de página, y vuelven a la vista. */
+static void Option_QuintaEsconder(void) {
+    static const char *const RESTO[] = { "mc_title", "mc_icon", "mc_menu_plate_1", "mc_menu_plate_2", "mc_menu_plate_3", "mc_menu_plate_5",
+                                         "mc_menu_plate_6", "mc_menu_plate_7", NULL };
+    static const char *const EMPIEZAN[] = { "mc_pikkoro", "mc_guide_", "mc_window_", "mc_bottom_plate_", "mc_select_plate_", "mc_bgm_", "mc_vol_",
+                                            "mc_type_", "mc_layout_", "mc_yajirusi_", "mc_button_", NULL };
+    MFlashRef ref;
+    s32 i;
+
+    for (i = 0; RESTO[i] != NULL; i++) {
+        Flash_FindLabel(&sQuinta, NULL, (char *)RESTO[i], &ref);
+        Flash_ClipSetFlags(&sQuinta, &ref, 2, 0);
+    }
+    Flash_Esconder(&sQuinta, EMPIEZAN);
+}
+
+static void Option_QuintaAcabar(void) {
+    if (sHayQuinta) {
+        Flash_Destroy(&sQuinta);
+    }
+    sHayQuinta = 0;
+}
+
+/* El paso de una página a otra, en las dos películas. */
+static void Option_CambiarPagina(void) {
+    Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+    Flash_GotoLabel(&sQuinta, "fl_menu_change", 1);
+}
+
+/* La fila de encima o de debajo en la primera página: PSP Settings va entre Controller y EXIT. */
+static s32 Option_FilaVecina(s32 fila, s32 abajo) {
+    static const s8 FILAS[] = { OPT_ITEM_SAVE, OPT_ITEM_SCREEN, OPT_ITEM_SOUND, OPT_ITEM_CTRL, OPT_ITEM_VIB, OPT_ITEM_EXIT };
+    s32 i = 0;
+
+    while (i < 5 && FILAS[i] != fila) {
+        i++;
+    }
+    return FILAS[(i + (abajo ? 1 : 5)) % 6];
+}
 #endif
 #ifdef PORT_VITA
 #include "battle/col_c.h" /* (the game's plain font: Vita Settings' page number) */
@@ -201,6 +258,9 @@ s32 Option_Init(s32 section) {
         BgmList_ApplyUnlocks(&gOption->bgmCount, gOption->bgmIds);
         Flash_Create(&gOption->flash[0], MPACK_AT(gOption->res, 8), gOption->tex);
         Flash_Play(&gOption->flash[0], 1);
+#ifdef MENU_PSP
+        Option_QuintaIniciar();
+#endif
         /* original bug: `name` is never written, so this looks up whatever the stack holds (the result is unused) */
         Flash_FindLabel(&gOption->flash[0], NULL, name, &ref);
         Dialog_Init(MPACK_AT(gOption->res, 35), NULL, 0);
@@ -322,6 +382,11 @@ extern void Voice_StopWithLip(void);
 #define OPT_VIB_LINE 24
 #endif
 #define OPT_PLATE(kind, label) Option_PlateGoto(0, kind, label)
+#ifdef MENU_PSP
+#define OPT_CAMBIAR_PAGINA() Option_CambiarPagina()
+#else
+#define OPT_CAMBIAR_PAGINA() Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1)
+#endif
 
 
 #ifdef PORT_VITA
@@ -1282,7 +1347,11 @@ s32 Option_Input(void) {
 #ifdef PORT_VITA
             gOption->cursor = kVitaTopItem[kVitaTopRow[gOption->cursor] <= 1 ? 5 : kVitaTopRow[gOption->cursor] - 1];
 #else
+#ifdef MENU_PSP
+            gOption->cursor = Option_FilaVecina(gOption->cursor, 0);
+#else
             gOption->cursor--;
+#endif
             if (gOption->cursor <= 0) {
                 gOption->cursor = OPT_ITEM_EXIT;
             }
@@ -1293,7 +1362,11 @@ s32 Option_Input(void) {
                 OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
             }
             Snd_PlaySe(1, 0);
+#ifdef MENU_PSP
+            gOption->voiceLine = gOption->cursor == OPT_ITEM_VIB ? OPT_VIB_LINE : gOption->cursor;
+#else
             gOption->voiceLine = gOption->cursor;
+#endif
             OPT_VOICE(gOption->voiceLine);
             gOption->greeted = 1;
         } else if (gPad[0].gameRepeat & PADG_DOWN) {
@@ -1305,10 +1378,14 @@ s32 Option_Input(void) {
 #ifdef PORT_VITA
             gOption->cursor = kVitaTopItem[kVitaTopRow[gOption->cursor] >= 5 ? 1 : kVitaTopRow[gOption->cursor] + 1];
 #else
+#ifdef MENU_PSP
+            gOption->cursor = Option_FilaVecina(gOption->cursor, 1);
+#else
             gOption->cursor++;
             if (gOption->cursor > OPT_ITEM_EXIT) {
                 gOption->cursor = OPT_ITEM_SAVE;
             }
+#endif
 #endif
             if (gOption->cursor == OPT_ITEM_EXIT) {
                 OPT_PLATE(OPT_CLIP_BOTTOM, "fl_on_start");
@@ -1316,7 +1393,11 @@ s32 Option_Input(void) {
                 OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
             }
             Snd_PlaySe(1, 0);
+#ifdef MENU_PSP
+            gOption->voiceLine = gOption->cursor == OPT_ITEM_VIB ? OPT_VIB_LINE : gOption->cursor;
+#else
             gOption->voiceLine = gOption->cursor;
+#endif
             OPT_VOICE(gOption->voiceLine);
             gOption->greeted = 1;
         } else if (gPad[0].gamePressed & PADG_CROSS) {
@@ -1344,7 +1425,7 @@ s32 Option_Input(void) {
                 gOption->greeted = 1;
                 break;
 #endif
-                Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+                OPT_CAMBIAR_PAGINA();
                 OPT_PLATE(OPT_CLIP_ROW, "fl_off_start");
                 gOption->cursor = OPT_ITEM_TYPE;
                 gOption->voiceLine = gOption->cursor;
@@ -1353,7 +1434,7 @@ s32 Option_Input(void) {
                 gOption->page = 1;
                 OPT_VOICE(gOption->cursor);
             } else if (gOption->state == OPT_ITEM_SOUND) {
-                Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+                OPT_CAMBIAR_PAGINA();
                 OPT_PLATE(OPT_CLIP_ROW, "fl_off_start");
 #ifdef PORT_VITA
                 gOption->cursor = OPT_ITEM_VOICE; /* (Language, the first row) */
@@ -1367,7 +1448,7 @@ s32 Option_Input(void) {
                 gOption->page = 2;
                 OPT_VOICE(gOption->voiceLine);
             } else if (gOption->state == OPT_ITEM_CTRL) {
-                Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+                OPT_CAMBIAR_PAGINA();
                 OPT_PLATE(OPT_CLIP_ROW, "fl_off_start");
                 gOption->cursor = OPT_ITEM_KEYS;
                 gOption->voiceLine = 23;
@@ -1375,6 +1456,11 @@ s32 Option_Input(void) {
                 gOption->fromPage = 0;
                 gOption->page = 3;
                 OPT_VOICE(gOption->voiceLine);
+#ifdef MENU_PSP
+            } else if (gOption->state == OPT_ITEM_VIB) {
+                Flash_GotoLabel(&gOption->flash[0], "fl_value_in", 1);  /* el fondo se oscurece, como en las demás */
+                Ajustes_Abrir();
+#endif
             }
             gOption->greeted = 1;
         } else if (gPad[0].gamePressed & PADG_TRIANGLE) {
@@ -1487,7 +1573,7 @@ s32 Option_Input(void) {
             gOption->page = 0;
             gOption->fromPage = 1;
             OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
-            Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+            OPT_CAMBIAR_PAGINA();
             Snd_PlaySe(1, 2);
             OPT_VOICE(gOption->cursor);
         }
@@ -1692,7 +1778,7 @@ s32 Option_Input(void) {
             OPT_VOICE(gOption->voiceLine);
             gOption->fromPage = 3;
             OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
-            Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+            OPT_CAMBIAR_PAGINA();
             Snd_PlaySe(1, 2);
         }
         break;
@@ -1825,8 +1911,8 @@ s32 Option_Input(void) {
                 OPT_PLATE(OPT_CLIP_ROW_CTRL, "fl_off_start");
             }
             gOption->cursor--;
-#ifdef PORT_VITA
-            if (gOption->cursor == OPT_ITEM_VIB) { /* (Vita Settings is on the top page now) */
+#if defined(PORT_VITA) || defined(MENU_PSP)
+            if (gOption->cursor == OPT_ITEM_VIB) { /* (Vita Settings is on the top page now; PSP Settings too) */
                 gOption->cursor--;
             }
 #endif
@@ -1854,8 +1940,8 @@ s32 Option_Input(void) {
                 OPT_PLATE(OPT_CLIP_ROW_CTRL, "fl_off_start");
             }
             gOption->cursor++;
-#ifdef PORT_VITA
-            if (gOption->cursor == OPT_ITEM_VIB) { /* (Vita Settings is on the top page now) */
+#if defined(PORT_VITA) || defined(MENU_PSP)
+            if (gOption->cursor == OPT_ITEM_VIB) { /* (Vita Settings is on the top page now; PSP Settings too) */
                 gOption->cursor++;
             }
 #endif
@@ -1889,9 +1975,7 @@ s32 Option_Input(void) {
 #ifdef PORT_VITA
                 Option_VitaTouchOpen(); /* "Vita Settings" */
 #elif defined(MENU_PSP)
-                OPT_PLATE(OPT_CLIP_ROW_CTRL, "fl_ok");
-                Flash_GotoLabel(&gOption->flash[0], "fl_value_in", 1);  /* el fondo se oscurece, como en las demás */
-                Ajustes_Abrir();
+                /* está en la primera página */
 #else
                 OPT_PLATE(OPT_CLIP_ROW_CTRL, "fl_ok");
                 gOption->ctrlKind = 0;
@@ -1929,7 +2013,7 @@ s32 Option_Input(void) {
             OPT_VOICE(gOption->voiceLine);
             gOption->page = 0;
             OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
-            Flash_GotoLabel(&gOption->flash[0], "fl_menu_change", 1);
+            OPT_CAMBIAR_PAGINA();
             Snd_PlaySe(1, 2);
         }
         break;
@@ -2211,10 +2295,10 @@ s32 Option_Input(void) {
 #endif
 #ifdef MENU_PSP
         if (!Ajustes_Paso()) {
-            gOption->state = OPT_ITEM_CTRL;
+            gOption->state = OPT_ST_TOP;
             gOption->cursor = OPT_ITEM_VIB;
             Flash_GotoLabel(&gOption->flash[0], "fl_value_out", 1);
-            OPT_PLATE(OPT_CLIP_ROW_CTRL, "fl_on_start");
+            OPT_PLATE(OPT_CLIP_ROW, "fl_on_start");
             gOption->voiceLine = OPT_VIB_LINE;
         }
         break;
@@ -2598,6 +2682,46 @@ static void Option_VitaTouchPlates(MFlash *flash) {
 #endif
 
 #ifdef MENU_PSP
+/* Las filas de la primera página, más juntas: están en las placas 1 a 4, o en las 5 a 8 mientras se van; y la quinta, en la otra película.
+ * En Controller, la fila de la vibración no sale. */
+static void Option_Quinta(MFlash *flash) {
+    const s32 primera = gOption->page == 0, viene = gOption->fromPage;
+    MFlashRef ref;
+    MFlashUv uv;
+    char name[0x40];
+    s32 i, y;
+
+    for (i = 0; i < 8; i++) {
+        y = (i < 4) == primera ? i % 4 : 0;
+        sprintf(name, "mc_menu_plate_%d", i + 1);
+        Flash_FindLabel(flash, NULL, name, &ref);
+        Flash_ClipSetOffset(flash, &ref, (20 - QUINTA_LADO) * y, (QUINTA_PASO - 43) * y);
+    }
+    if (!Ajustes_Abierta()) {
+        Flash_FindLabel(flash, NULL, "mc_menu_plate_2", &ref);
+        Flash_ClipSetFlags(flash, &ref, 2, gOption->page != 3);
+        Flash_FindLabel(flash, NULL, "mc_menu_plate_6", &ref);
+        Flash_ClipSetFlags(flash, &ref, 2, !(primera && (viene == 0 || viene == 4)));
+    }
+    Option_QuintaEsconder();
+    uv.x0 = 0;
+    uv.y0 = 0x80;       /* donde ponía «Vibration» (Ajustes_Preparar) */
+    uv.x1 = 0x200;
+    uv.y1 = 0xA0;
+    for (i = 4; i <= 8; i += 4) {
+        sprintf(name, "mc_menu_plate_%d", i);
+        Flash_FindLabel(&sQuinta, NULL, name, &ref);
+        Flash_ClipSetFlags(&sQuinta, &ref, 2, (i == 4) == primera && !Ajustes_Abierta());
+        Flash_ClipSetOffset(&sQuinta, &ref, 20 * 3 - QUINTA_LADO * 4, QUINTA_PASO * 4 - 43 * 3);
+        Flash_FindLabel(&sQuinta, name, "mc_menu_text_off", &ref);
+        Flash_ClipSetUv(&sQuinta, &ref, &uv);
+        Flash_ClipSetTex(&sQuinta, &ref, 1);
+        Flash_FindLabel(&sQuinta, name, "mc_menu_text_on", &ref);
+        Flash_ClipSetUv(&sQuinta, &ref, &uv);
+        Flash_ClipSetTex(&sQuinta, &ref, 1);
+    }
+}
+
 /* Las filas que no sirven en la PSP, a media luz: las de la página, que van en las placas 1 a 4, y las de la página que se va, en las
  * placas 5 a 8 (como las reparte Option_Draw). El resto, a plena luz, porque las placas se reutilizan. */
 static void Option_AtenuarFilas(MFlash *flash) {
@@ -2638,10 +2762,11 @@ static void Option_AtenuarFilas(MFlash *flash) {
         for (i = 1; i <= 4; i++) {
             sprintf(name, "mc_select_plate_%d", i);
             Flash_FindLabel(flash, NULL, name, &ref);
-            Flash_ClipSetFlags(flash, &ref, 2, placas == 0 || gOption->state != OPT_ITEM_CTRL && !Ajustes_Abierta());
+            Flash_ClipSetFlags(flash, &ref, 2, placas == 0 || gOption->state != OPT_ST_TOP && !Ajustes_Abierta());
         }
     }
     escondidas = Ajustes_Abierta();
+    Option_Quinta(flash);
     /* el selector 1P / 2P */
     Flash_FindLabel(flash, NULL, "mc_select_plate_2", &ref);
     Flash_ClipSetColor(flash, &ref, gOption->picker == 2 ? 0.5f : 1.0f);
@@ -2677,6 +2802,9 @@ void Option_Draw(void) {
     flash = gOption->flash;
     Sprite_DrawPicture(gOption->bg, 0, 0, 0x80);
     Flash_Advance(gOption->flash);
+#ifdef MENU_PSP
+    Flash_Advance(&sQuinta);
+#endif
     Flash_FindLabel(flash, NULL, "mc_dende_eye", &eye);
     Flash_FindLabel(flash, NULL, "mc_dende_mouth", &mouth);
     FlashAnim_Blink(flash, &eye, &gOption->blink, 0);
@@ -3330,6 +3458,7 @@ void Option_Draw(void) {
 
 #ifdef MENU_PSP
     Option_AtenuarFilas(flash);
+    Flash_Draw(&sQuinta);       /* debajo: el velo de las ventanas de elegir también la tapa */
 #endif
     for (i = 0; i < OPTION_FLASH_NUM; i++) {
         Flash_Draw(&gOption->flash[i]);
@@ -3363,6 +3492,13 @@ void Option_PlateGoto(s32 unused, s32 clip, char *label) {
 
     switch (clip) {
         case OPT_CLIP_ROW:
+#ifdef MENU_PSP
+            if (gOption->cursor == OPT_ITEM_VIB) {
+                flash = &sQuinta;
+                sprintf(name, "mc_menu_plate_%d", 4);
+                break;
+            }
+#endif
 #ifdef PORT_VITA
             sprintf(name, "mc_menu_plate_%d", gOption->cursor >= 1 && gOption->cursor <= 5 ? kVitaTopRow[gOption->cursor] : gOption->cursor);
             break;
@@ -3658,6 +3794,9 @@ void Option_Term(void) {
     MsgWin_Term();
     IconWin_Term();
     McFlow_Term();
+#ifdef MENU_PSP
+    Option_QuintaAcabar();
+#endif
     for (i = 0; i < OPTION_FLASH_NUM; i++) {
         Flash_Destroy(&gOption->flash[i]);
     }

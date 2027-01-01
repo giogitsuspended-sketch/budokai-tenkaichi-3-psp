@@ -194,7 +194,7 @@ static void menu_recorre_anillo(void)
 
     if (cuadro == ANILLO_INICIO - 1) {
         assert(gMainMenu->flash[0].flags & MFLASH_PAD);
-        assert(total == 9 && gMainMenu->top == total - 1 && gMainMenu->cursor == 0);
+        assert(total == 10 && gMainMenu->top == total - 1 && gMainMenu->cursor == 0);
         inicio_opcion = opcion();
     }
     if (cuadro < ANILLO_INICIO || (cuadro - ANILLO_INICIO) % ANILLO_PASO != ANILLO_PASO - 1)

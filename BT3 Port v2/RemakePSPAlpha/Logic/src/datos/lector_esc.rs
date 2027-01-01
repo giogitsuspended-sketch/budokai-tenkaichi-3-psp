@@ -2,6 +2,7 @@
 //! y no puede haber más de 10 abiertos en todo el programa.
 
 use core::ffi::c_void;
+use core::sync::atomic::{AtomicBool, Ordering};
 use psp::sys::{self, IoOpenFlags, IoWhence, SceUid};
 
 pub const TEX: usize = 0;
@@ -18,10 +19,43 @@ static mut ARCHIVOS: [(i32, usize); 7] = [(-1, 0); 7];
 /// Escenario abierto (-1: ninguno).
 static mut ESC: i32 = -1;
 
+/// «Map quality: Low» del menú: las texturas y la malla de `data/stages_low/` (Scripts/mapas_ligeros), que ocupan menos. Solo cambia lo que se
+/// ve: las colisiones, los objetos y los caminos son los de siempre, y en una pelea entre dos consolas cada una puede llevar la suya.
+static LIGEROS: AtomicBool = AtomicBool::new(false);
+
+/// Antes de cargar ningún mapa.
+#[allow(dead_code)]
+pub fn poner_ligeros(si: bool) {
+    LIGEROS.store(si, Ordering::Relaxed);
+}
+
+/// `assets/e04_mapa.bin` -> `data/stages_low/e04/e04_mapa.bin`, con su 0. None si ese archivo no tiene versión ligera.
+fn ligera(ruta: &[u8]) -> Option<[u8; 64]> {
+    let n = ruta.strip_prefix(b"assets/")?;
+    let n = &n[..n.iter().position(|&c| c == 0).unwrap_or(n.len())];
+    if n.len() < 4 || !NOMBRES[..=MAPA].contains(&&n[3..]) {
+        return None;
+    }
+    let mut r = [0u8; 64];
+    let mut k = 0;
+    for t in [&b"data/stages_low/"[..], &n[..3], b"/", n] {
+        r.get_mut(k..k + t.len())?.copy_from_slice(t);
+        k += t.len();
+    }
+    (k < r.len()).then_some(r)
+}
+
 unsafe fn abrir_disco(esc: u8, nombre: &[u8]) -> SceUid {
     unsafe {
         let mut r = [0u8; 40];
         crate::escenario::ruta(&mut r, esc, nombre);
+        // (un mod del jugador que cambie este mapa va por delante; si falta el ligero, el de siempre: los números de las texturas son los mismos)
+        if let Some(l) = ligera(&r).filter(|_| LIGEROS.load(Ordering::Relaxed) && !crate::mods::de_otro(&r)) {
+            let fd = crate::paquetes::abrir_suelto(l.as_ptr(), 0);
+            if fd.0 >= 0 {
+                return fd;
+            }
+        }
         crate::mods::abrir(r.as_ptr(), IoOpenFlags::RD_ONLY, 0)
     }
 }

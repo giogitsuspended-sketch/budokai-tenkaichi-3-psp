@@ -188,6 +188,12 @@ def find_texfile(mems, sizes):
     return None, None
 
 
+def origen(tf, i):
+    """La entrada del disco de la que sale la entrada `i`: ella misma, menos las que añade normalizar_disco.py."""
+    e = u32(tf, 4) * 4 + i * 64
+    return tf[e + 0x29] if tf[e + 0x28] == 0xB3 and tf[e + 0x2A:e + 0x2C] == b"\0\0" else i
+
+
 def main():
     afs, fid, out = sys.argv[1], int(sys.argv[2], 0), sys.argv[3]
     name = sys.argv[4] if len(sys.argv) > 4 else "modelo_%04x" % fid

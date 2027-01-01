@@ -2,7 +2,8 @@
  * se rompe: cada recorrido va en su propio proceso.
  *
  * Con argumentos, para mirar una pantalla: prueba_menus <modo> <carpeta> <guion> [todo]. En el guion, una letra por botón (U D L R; X
- * confirmar, T cancelar, C círculo, Q cuadrado, S START, l y r), un número son cuadros de espera, y P guarda la imagen de la PSP. */
+ * confirmar, T cancelar, C círculo, Q cuadrado, S START, l y r), un número son cuadros de espera, y P guarda la imagen de la PSP.
+ * Con BT3_IDIOMA=<carpeta con data/idiomas/> y BT3_CUAL=<número> (idioma.h), en otro idioma. */
 #define _GNU_SOURCE
 #include <assert.h>
 #include <stdarg.h>
@@ -17,6 +18,8 @@
 #include "../../psp/bordes.h"
 #include "../../psp/consola.h"
 #include "../../psp/guardado.h"
+#include "../../psp/idioma.h"
+#include "../../psp/mods.h"
 #include "../../psp/programa.h"
 #include "../../psp/simulado.h"
 #include "../../psp/sonido.h"
@@ -198,6 +201,11 @@ static void correr(s32 modo, s32 todo)
     assert(mkdir(carpeta, 0777) == 0);
     GuardadoPc_Carpeta(carpeta);
     Juego_Iniciar(datos_juego);
+    if (getenv("BT3_IDIOMA") != NULL) {
+        Mods_Iniciar(getenv("BT3_IDIOMA"));
+        Idioma_Iniciar(getenv("BT3_IDIOMA"));
+        Idioma_Poner(getenv("BT3_CUAL") != NULL ? atoi(getenv("BT3_CUAL")) : 1);
+    }
     gProgress->mode = modo;
     gProgress->flags &= ~MPROG_FIRST_RUN;
     if (todo) {

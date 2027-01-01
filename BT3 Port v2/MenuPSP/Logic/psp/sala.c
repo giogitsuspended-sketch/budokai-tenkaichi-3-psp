@@ -1,14 +1,17 @@
 #include "sala.h"
+#include "rutas.h"
+#include "sala_interna.h"
 
 #include <stdio.h>
 #include <string.h>
 
 #include "ajustes.h"
 #include "dib.h"
+#include "idioma.h"
+#include "memoria.h"
 #include "programa.h"
 #include "recoloca.h"
 #include "red_adhoc.h"
-#include "teclado.h"
 #include "versus.h"
 #include "battle/battle_setup.h"
 #include "battle/col_c.h"
@@ -29,6 +32,7 @@ void Snd_PlaySe(s32 banco, s32 n);
 void Font_FlushAll(void);
 extern FontStyle gFontStyle;
 void Font_PrintAsciiAt(s32 x, s32 y, char *texto);
+s32 Font_GetWidthAscii(char *texto);
 s32 sceGsSyncPath(s32 mode, u16 timeout);
 
 /* DuelProgress (menu/menu_g.h, que choca con view_a.h) */
@@ -36,9 +40,8 @@ s32 sceGsSyncPath(s32 mode, u16 timeout);
 #define TIPO (*(s32 *)((u8 *)gProgress + 0x624))
 #define LIMITE (*(s32 *)((u8 *)gProgress + 0x630))
 
-#define VERSION 3
+#define VERSION 4
 #define SALAS 8
-#define LARGO_CODIGO 5
 #define TROZO 1024
 #define PERDIDO_MS 12000
 #define ANILLO 64
@@ -57,7 +60,7 @@ s32 sceGsSyncPath(s32 mode, u16 timeout);
 enum { P_HOLA = 1, P_TROZO, P_MANDOS, P_ADIOS, P_LLENA };
 
 /* Por qué no se puede jugar (sDistinto) */
-enum { D_NADA, D_VERSION, D_PAPEL, D_RED, D_WLAN, D_LLENA, D_CODIGO };
+enum { D_NADA, D_VERSION, D_PAPEL, D_RED, D_WLAN, D_LLENA };
 
 typedef struct {
     char magia[4];                      /* "BT3S" */
@@ -71,7 +74,8 @@ typedef struct {
     u32 programa;                       /* el mismo menú y el mismo combate */
     u32 tengo;                          /* los trozos que ya han llegado, un bit por cada uno */
     u32 pase;                           /* 0, o a la vuelta de una pelea, la semilla de esa pelea: solo la saben los dos que la jugaron */
-    u8 listo, clase, limite, nada;
+    u8 listo, clase, limite;
+    s8 mapa;
     char nombre[NOMBRE_TAM];
 } Hola;
 
@@ -94,6 +98,7 @@ typedef struct {
     u8 partida[sizeof(SaveData)];
     u32 azar[RAND_N];
     s32 azar_indice;
+    s32 mapa;
     u32 semilla;
 } Foto;
 
@@ -104,7 +109,7 @@ _Static_assert(sizeof(Foto) <= 31 * TROZO, "Foto");
 /* Lo que se lleva por la pelea y a la vuelta (red_sala.bin). */
 typedef struct {
     char magia[4];                      /* "BT3V" */
-    s32 rol, sala, online;
+    s32 rol, sala, online, mapa;
     u32 pase;
     char grupo[12];
     char nombres[2][NOMBRE_TAM];
@@ -112,10 +117,10 @@ typedef struct {
     u8 partida[sizeof(SaveData)];
 } Vuelta;
 
-static char sBase[200];
+static char sBase[200], sJuego[200];     /* donde se escribe, y donde está el juego */
 static s32 sActiva, sRol, sSala, sOnline;
-static char sGrupo[12];                 /* "BT3SALA" y el número, o en línea "BT3" y el código */
-static char sCodigo[LARGO_CODIGO + 1];  /* el que se ha escrito para unirse */
+static char sGrupo[12];                 /* "BT3SALA" y el número, o los de linea.c */
+static s32 sMapa = SALA_SIN_MAPA, sTiempo = -1;
 static u32 sPase, sAbierta;
 static u32 sTrozoEn[31];                /* cuándo se envió cada trozo de la foto; 0, nunca */
 static Vuelta sMia;                     /* la partida de esta consola */
@@ -123,7 +128,7 @@ static Foto sFoto __attribute__((aligned(16)));
 static u32 sTengo, sTieneOtro, sPrograma;
 static s32 sListo, sOtroListo, sHayOtro, sDistinto, sSeFue, sClase, sLimite;
 static char sNombreOtro[NOMBRE_TAM];
-static u32 sOido, sEnviado, sEcoEn;
+static u32 sOido, sEnviado, sEcoEn, sVistoEn;
 static u16 sEcoHora;
 static s32 sHayEco, sIdaVuelta, sRetardo, sRetardoOtro;
 
@@ -157,7 +162,7 @@ static u32 programa(void)
     FILE *f;
     long n = 0;
 
-    ruta_de(ruta, sizeof ruta, "COMBATE.PBP");
+    snprintf(ruta, sizeof ruta, "%sCOMBATE.PBP", sJuego);
     f = fopen(ruta, "rb");
     if (f != NULL) {
         fseek(f, 0, SEEK_END);
@@ -169,7 +174,8 @@ static u32 programa(void)
 
 void Sala_Iniciar(const char *base)
 {
-    snprintf(sBase, sizeof sBase, "%s", base);
+    snprintf(sJuego, sizeof sJuego, "%s", base);
+    snprintf(sBase, sizeof sBase, "%s", Rutas_Escribible(base));
 }
 
 s32 Sala_Activa(void)
@@ -215,6 +221,7 @@ static void enviar_hola(void)
     h.listo = sListo;
     h.clase = sClase;
     h.limite = sLimite;
+    h.mapa = sMapa;
     memcpy(h.nombre, sMia.nombres[sRol], NOMBRE_TAM);
     Red_Enviar(&h, sizeof h);
     sEnviado = Red_Ms();
@@ -324,7 +331,7 @@ static void recibir(void)
             if (n < (s32)sizeof(Hola))
                 break;
             if (!sHayOtro)
-                Registro("sala: conectada con %.15s", p.h.nombre);
+                Registro("sala: conectada con %.15s", p.h.nombre), sVistoEn = ahora;
             sHayOtro = 1;
             sDistinto = p.h.programa != sPrograma ? D_VERSION : D_NADA;
             sOtroListo = p.h.listo;
@@ -334,6 +341,7 @@ static void recibir(void)
             if (sRol == 1) {
                 sClase = p.h.clase % 3;
                 sLimite = p.h.limite % 3;
+                sMapa = p.h.mapa;
             }
             break;
         case P_TROZO:
@@ -400,6 +408,7 @@ static void empezar(void)
     VERSUS = 1;
     TIPO = sClase;
     LIMITE = sLimite;
+    sMapa = sFoto.mapa;
     for (i = 0; i < 2; i++) {
         delay[i] = gPad[i].repeatDelay;
         cada[i] = gPad[i].repeatInterval;
@@ -535,6 +544,7 @@ void Sala_Acabar(void)
         enviar_adios();
     }
     Red_Cerrar();
+    Memoria_Recuperar();
     {
         const s32 modo = gProgress->mode;
 
@@ -557,10 +567,14 @@ void Sala_Lanzar(void)
     despedir();
     Registro("sala: %u cuadros, %u comprobaciones iguales", (unsigned)sCuadro, (unsigned)sIguales);
     Red_Cerrar();
+    if (sOnline) {                      /* la pelea y la vuelta, en un grupo que solo saben los dos: el de la sala está en la lista de todos */
+        memcpy(sGrupo, "DF", 2);
+        Sala_Letras(sGrupo + 2, sFoto.semilla, 6);
+    }
     /* red_sesion.bin (RemakePSPAlpha/Logic/src/red/red.rs, `iniciar`) */
     memset(s, 0, sizeof s);
     memcpy(s, "BT3R", 4);
-    s[4] = 1;
+    s[4] = 2;                           /* protocolo.rs, VERSION */
     s[5] = sRol;
     /* la sesión, distinta en cada pelea: la pelea no hace caso a los paquetes de otra */
     s[8] = sFoto.semilla ^ sFoto.semilla >> 16;
@@ -582,6 +596,7 @@ void Sala_Lanzar(void)
     sMia.rol = sRol;
     sMia.sala = sSala;
     sMia.online = sOnline;
+    sMia.mapa = sMapa;
     sMia.pase = sFoto.semilla;
     memcpy(sMia.grupo, sGrupo, sizeof sMia.grupo);
     ruta_de(ruta, sizeof ruta, "red_sala.bin");
@@ -602,22 +617,20 @@ void Sala_PonerOnline(s32 online)
     sOnline = online;
 }
 
-static void codigo_nuevo(char *c)
+void Sala_Letras(char *c, u32 x, s32 n)
 {
-    u32 x = Red_Azar();
     s32 i;
 
     /* que dos momentos cercanos no den códigos parecidos */
     x = (x ^ x >> 16) * 0x45D9F3Bu;
     x = (x ^ x >> 16) * 0x45D9F3Bu;
     x ^= x >> 16;
-    for (i = 0; i < LARGO_CODIGO; i++, x >>= 5)
+    for (i = 0; i < n; i++, x >>= 5)
         c[i] = LETRAS[x & 31];
     c[i] = 0;
 }
 
-/* Lo escrito, en mayúsculas. 0 si no es un código. */
-static s32 codigo_vale(char *c)
+s32 Sala_CodigoVale(char *c)
 {
     s32 i;
 
@@ -637,7 +650,8 @@ static void abrir(s32 rol, u32 pase)
     sPase = pase;
     soltar();
     sDistinto = D_NADA;
-    sPrograma = programa();
+    if (sPrograma == 0)
+        sPrograma = programa();
     sOido = sEnviado = sAbierta = Red_Ms();
     if (Red_Abrir(rol == 0, sGrupo) == RED_ERROR) {
         s32 codigo;
@@ -648,7 +662,7 @@ static void abrir(s32 rol, u32 pase)
         sDistinto = D_RED;
         return;
     }
-    Registro("sala %s: %s", sGrupo, rol == 0 ? "creada" : "buscando");
+    Registro("sala %s: %s; fuera del heap quedan %d KB", sGrupo, rol == 0 ? "creada" : "buscando", (int)Red_Libre());
 }
 
 /* Un cuadro de red en la sala. 1 cuando empieza. */
@@ -672,6 +686,9 @@ static s32 paso_de_red(void)
             memcpy(sFoto.partida, gSaveData, sizeof sFoto.partida);
             memcpy(sFoto.azar, gRandState, sizeof sFoto.azar);
             sFoto.azar_indice = gRandIndex;
+            sFoto.mapa = sMapa;
+            if (sTiempo >= 0)
+                ((SaveData *)sFoto.partida)->rule[0] = sTiempo;
             sFoto.semilla = (Red_Azar() * 0x9E3779B9u) | 1;
             memset(sTrozoEn, 0, sizeof sTrozoEn);
         }
@@ -703,7 +720,7 @@ static s32 paso_de_red(void)
     return 0;
 }
 
-static void caja(f32 x0, f32 y0, f32 x1, f32 y1, s32 r, s32 g, s32 b, s32 a)
+void Sala_Caja(f32 x0, f32 y0, f32 x1, f32 y1, s32 r, s32 g, s32 b, s32 a)
 {
     const f32 pt[4][2] = { { x0, y0 }, { x1, y0 }, { x0, y1 }, { x1, y1 } };
     const s32 color[4] = { r, g, b, a };
@@ -711,7 +728,7 @@ static void caja(f32 x0, f32 y0, f32 x1, f32 y1, s32 r, s32 g, s32 b, s32 a)
     Dib_Plano(pt, color, 0);
 }
 
-static void letras(s32 x, s32 y, f32 escala, s32 alinea, u32 color, const char *texto)
+void Sala_Escribir(s32 x, s32 y, f32 escala, s32 alinea, u32 color, const char *texto, s32 cabe)
 {
     static char copia[16][64];          /* la fuente guarda el puntero hasta Font_FlushAll */
     static s32 turno;
@@ -720,6 +737,12 @@ static void letras(s32 x, s32 y, f32 escala, s32 alinea, u32 color, const char *
     turno = (turno + 1) % 16;
     snprintf(copia[turno], sizeof copia[turno], "%s", texto);
     antes = gFontStyle;
+    if (cabe > 0) {
+        const s32 w = Font_GetWidthAscii(copia[turno]);
+
+        if (w * escala > cabe)
+            escala = (f32)cabe / w;
+    }
     gFontStyle.scale = escala;
     gFontStyle.align = alinea;
     gFontStyle.color = color;
@@ -730,10 +753,12 @@ static void letras(s32 x, s32 y, f32 escala, s32 alinea, u32 color, const char *
     gFontStyle = antes;
 }
 
+#define caja Sala_Caja
+#define letras(x, y, escala, alinea, color, texto) Sala_Escribir(x, y, escala, alinea, color, texto, 0)
 /* r en el byte bajo */
-#define BLANCO 0x80F8F8F8u
-#define GRIS 0x80C8B8A8u
-#define AMARILLO 0x8060D8FFu
+#define BLANCO SALA_BLANCO
+#define GRIS SALA_GRIS
+#define AMARILLO SALA_AMARILLO
 #define VERDE 0x8070F078u
 
 static const char *const CLASES[] = { "Single Battle", "Team Battle", "DP Battle" };
@@ -781,27 +806,26 @@ static void dibujar_sala(s32 dentro, s32 fila)
 
     Rec_Fijar(ANC_IZQUIERDA);
     if (!dentro) {
-        if (sOnline)
-            snprintf(t, sizeof t, "%s", sCodigo[0] != 0 ? sCodigo : "-----");
-        else
-            snprintf(t, sizeof t, fila == 2 ? "<  %d  >" : "%d", (int)sSala + 1);
+        snprintf(t, sizeof t, fila == 2 ? "<  %d  >" : "%d", (int)sSala + 1);
         letras(300, 266, 1.2f, 1, fila == 2 ? AMARILLO : BLANCO, t);
     } else {
         char sala[12];
 
-        snprintf(sala, sizeof sala, "%s", sGrupo + (sOnline ? 3 : 7));
+        snprintf(sala, sizeof sala, "%s", sGrupo + (sOnline ? 2 : 7));
         ficha(0, 24, 366, 150, sMia.nombres[0], sRol == 0 ? sListo : sOtroListo);
         ficha(1, 24, 366, 194, sMia.nombres[1], sRol == 1 ? sListo : sOtroListo);
-        if (sClase == 2)
-            snprintf(t, sizeof t, "Room %s  -  %s, %d points", sala, CLASES[2], 10 + 5 * (int)sLimite);
+        if (sOnline && sMapa != SALA_SIN_MAPA)  /* una partida pública: su código no se escribe en ningún sitio */
+            snprintf(t, sizeof t, "%s", Idioma_Formato(CLASES[sClase % 3]));
+        else if (sClase == 2)
+            snprintf(t, sizeof t, Idioma_Formato("Room %s  -  %s, %d points"), sala, Idioma_Formato(CLASES[2]), 10 + 5 * (int)sLimite);
         else
-            snprintf(t, sizeof t, "Room %s  -  %s", sala, CLASES[sClase % 3]);
+            snprintf(t, sizeof t, Idioma_Formato("Room %s  -  %s"), sala, Idioma_Formato(CLASES[sClase % 3]));
         letras(30, 244, 1.0f, 0, BLANCO, sRol == 0 || sHayOtro ? t : "");
         if (sHayOtro && sHayEco) {
             if (sOnline)
-                snprintf(t, sizeof t, "Ping: %d ms%s", (int)sIdaVuelta, sIdaVuelta > PING_ALTO ? "  (high: the fight may stop)" : "");
+                snprintf(t, sizeof t, "Ping: %d ms%s", (int)sIdaVuelta, sIdaVuelta > PING_ALTO ? Idioma_Formato("  (high: the fight may stop)") : "");
             else
-                snprintf(t, sizeof t, "Delay: %d ms", (int)sIdaVuelta / 2);
+                snprintf(t, sizeof t, Idioma_Formato("Delay: %d ms"), (int)sIdaVuelta / 2);
             letras(30, 270, 0.9f, 0, GRIS, t);
         }
     }
@@ -817,15 +841,12 @@ static const char *linea_fuera(s32 fila)
         return "Turn on the WLAN switch of the PSP.";
     case D_RED:
         return "The wireless connection could not\nbe opened.";
-    case D_CODIGO:
-        return "That is not a room code: it has 5\nletters or numbers, without 0, 1, I or O.";
     }
     if (fila == 0)
-        return sOnline ? "Create a room. Tell its code to the\nother player." : "Create a room and wait for the other\nplayer.";
+        return "Create a room and wait for the other\nplayer.";
     if (fila == 1)
-        return sOnline && sCodigo[0] == 0 ? "Join a room: write the code that the\nother player gives you." : "Join the room of the other player.";
-    return sOnline ? "Cross: write the code of the room\nyou want to join."
-                   : "Left and Right: change the room. Both\nplayers must use the same number.";
+        return "Join the room of the other player.";
+    return "Left and Right: change the room. Both\nplayers must use the same number.";
 }
 
 static const char *linea_dentro(void)
@@ -846,7 +867,7 @@ static const char *linea_dentro(void)
         if (sOnline && !Red_EnGrupo() && lleva > SIN_SERVIDOR_MS)
             return "No answer from the server. Choose one\nin PPSSPP, or in the aemu plugin on\na PSP. Triangle: back";
         if (sOnline && Red_EnGrupo() && lleva > SIN_NADIE_MS)
-            return "Nobody else here yet. Both players\nneed the same code and the same relay\nserver. Triangle: back";
+            return "Nobody else here yet. The other player\nhas to use the same server.\nTriangle: back";
         return sRol == 0 ? "Waiting for the other player...\nTriangle: back" : "Looking for the room...\nTriangle: back";
     }
     if (sListo && sOtroListo)
@@ -856,16 +877,116 @@ static const char *linea_dentro(void)
     return "Are you ready?\nCross: ready     Triangle: leave";
 }
 
+/* Uno solo de los dos papeles sabe su nombre hasta que el otro saluda. */
+static void nombres(void)
+{
+    memset(sMia.nombres, 0, sizeof sMia.nombres);
+    memcpy(sMia.nombres[sRol], gAjustes.nombre, NOMBRE_TAM);
+}
+
+void Sala_Dejar(void)
+{
+    if (Red_Estado() == RED_CONECTADA)
+        enviar_adios();
+    if (sOnline)
+        Red_Salir();
+    else
+        Red_Cerrar();
+    soltar();
+    sDistinto = D_NADA;
+}
+
+void Sala_Entrar(s32 rol, const char *grupo, const SalaReglas *reglas)
+{
+    snprintf(sGrupo, sizeof sGrupo, "%s", grupo);
+    sClase = reglas->clase;
+    sLimite = reglas->limite;
+    sMapa = reglas->mapa;
+    sTiempo = reglas->tiempo;
+    abrir(rol, 0);
+    nombres();
+}
+
+s32 Sala_HayOtro(void)
+{
+    return sHayOtro;
+}
+
+s32 Sala_NoVale(void)
+{
+    return sDistinto != D_NADA;
+}
+
+s32 Sala_Mapa(void)
+{
+    return sActiva ? sMapa : SALA_SIN_MAPA;
+}
+
+/* Lo que se hace con los botones y la red dentro de la sala: 0, sigue; 1, empieza; 2, se deja. */
+static s32 dentro_paso(s32 solo)
+{
+    s32 r = 0;
+
+    /* sin preguntar, pero con la ida y vuelta ya medida: de ella sale el retardo */
+    if (solo && sHayOtro && !sDistinto && !sListo && sIdaVuelta > 0 && Red_Ms() - sVistoEn > 1000) {
+        sListo = 1;
+        enviar_hola();
+    }
+    if (paso_de_red()) {
+        r = 1;
+    } else if (gPad[0].gamePressed & PADG_TRIANGLE) {
+        Snd_PlaySe(1, 2);
+        if (!solo && sListo && sTengo == 0 && sRetardo == 0) {
+            sListo = 0;
+            enviar_hola();
+        } else {
+            Sala_Dejar();
+            return 2;
+        }
+    } else if ((gPad[0].gamePressed & PADG_CROSS) && sHayOtro && !sDistinto && !sListo) {
+        Snd_PlaySe(1, 1);
+        sListo = 1;
+        enviar_hola();
+    }
+    if (sHayOtro)
+        memcpy(sMia.nombres[sRol ^ 1], sNombreOtro, NOMBRE_TAM);
+    else
+        memset(sMia.nombres[sRol ^ 1], 0, NOMBRE_TAM);
+    return r;
+}
+
+s32 Sala_Dentro(s32 solo)
+{
+    const s32 r = dentro_paso(solo);
+
+    if (r != 2) {
+        Duel_SalaCuadro(linea_dentro());
+        dibujar_sala(1, 0);
+    }
+    return r;
+}
+
 s32 Sala_Correr(void)
 {
-    s32 fila = 0, dentro = 0, sale = -1, escribe = 0;
-    char escrito[LARGO_CODIGO + 1];
+    s32 fila = 0, dentro = 0, sale = -1;
 
     sClase = TIPO;
     sLimite = LIMITE;
     memcpy(sMia.progreso, gProgress, sizeof sMia.progreso);
     memcpy(sMia.partida, gSaveData, sizeof sMia.partida);
     sDistinto = D_NADA;
+    sMapa = SALA_SIN_MAPA;
+    sTiempo = -1;
+    Memoria_Prestar();
+    if (sOnline) {
+        sale = Linea_Correr();
+        if (sale == 0) {
+            Red_Cerrar();
+            Memoria_Recuperar();
+        }
+        sceGsSyncPath(0, 0);
+        return sale;
+    }
     Duel_SalaFase(VS_SALA, 0);
     while (sale < 0) {
         const char *linea;
@@ -873,97 +994,52 @@ s32 Sala_Correr(void)
         Gfx_BeginFrame();
         Pad_Update();
         Snd_Update();
-        if (escribe) {
-            const s32 r = Teclado_Paso();
-
-            if (r != 1) {               /* el botón que ha cerrado el teclado no es para el menú */
-                escribe = 0;
-                if (r == 2) {
-                    if (codigo_vale(escrito)) {
-                        memcpy(sCodigo, escrito, sizeof sCodigo);
-                        fila = 1;
-                        Duel_SalaMover(fila);
-                    } else {
-                        sDistinto = D_CODIGO;
-                    }
-                }
-            }
-            linea = linea_fuera(fila);
-        } else if (!dentro) {
+        if (!dentro) {
             if (gPad[0].gameRepeat & (PADG_UP | PADG_DOWN)) {
                 fila = (fila + (gPad[0].gameRepeat & PADG_DOWN ? 1 : 2)) % 3;
                 sDistinto = D_NADA;
                 Duel_SalaMover(fila);
                 Snd_PlaySe(1, 0);
             }
-            if (fila == 2 && !sOnline && (gPad[0].gameRepeat & (PADG_LEFT | PADG_RIGHT))) {
+            if (fila == 2 && (gPad[0].gameRepeat & (PADG_LEFT | PADG_RIGHT))) {
                 sSala = (sSala + (gPad[0].gameRepeat & PADG_RIGHT ? 1 : SALAS - 1)) % SALAS;
                 Snd_PlaySe(1, 0);
             }
             if (gPad[0].gamePressed & PADG_TRIANGLE) {
                 Snd_PlaySe(1, 2);
                 sale = 0;
-            } else if ((gPad[0].gamePressed & PADG_CROSS) && sOnline && (fila == 2 || (fila == 1 && sCodigo[0] == 0))) {
-                memcpy(escrito, sCodigo, sizeof escrito);
-                sDistinto = D_NADA;
-                escribe = Teclado_Abrir("Room code", escrito, sizeof escrito);
-                Snd_PlaySe(1, escribe ? 1 : 7);
             } else if ((gPad[0].gamePressed & PADG_CROSS) && fila < 2) {
                 if (!Red_HayWifi()) {
                     Snd_PlaySe(1, 7);
                     sDistinto = D_WLAN;
                 } else {
-                    char codigo[LARGO_CODIGO + 1];
-
                     Snd_PlaySe(1, 1);
-                    if (fila == 0)
-                        codigo_nuevo(codigo);
-                    else
-                        memcpy(codigo, sCodigo, sizeof codigo);
-                    if (sOnline)
-                        snprintf(sGrupo, sizeof sGrupo, "BT3%s", codigo);
-                    else
-                        snprintf(sGrupo, sizeof sGrupo, "BT3SALA%d", (int)(sSala % SALAS) + 1);
+                    snprintf(sGrupo, sizeof sGrupo, "BT3SALA%d", (int)(sSala % SALAS) + 1);
                     abrir(fila, 0);
                     dentro = sDistinto == D_NADA;
                     if (dentro)
                         Duel_SalaFase(VS_ESPERA, 0);
-                    memset(sMia.nombres, 0, sizeof sMia.nombres);
-                    memcpy(sMia.nombres[fila], gAjustes.nombre, NOMBRE_TAM);
+                    nombres();
                 }
             }
             linea = linea_fuera(fila);
         } else {
-            if (paso_de_red()) {
+            const s32 r = dentro_paso(0);
+
+            if (r == 1) {
                 sale = 1;
-            } else if (gPad[0].gamePressed & PADG_TRIANGLE) {
-                Snd_PlaySe(1, 2);
-                if (sListo && sTengo == 0 && sRetardo == 0) {
-                    sListo = 0;
-                    enviar_hola();
-                } else {
-                    if (Red_Estado() == RED_CONECTADA)
-                        enviar_adios();
-                    Red_Cerrar();
-                    dentro = 0;
-                    sDistinto = D_NADA;
-                    Duel_SalaFase(VS_SALA, fila);
-                }
-            } else if ((gPad[0].gamePressed & PADG_CROSS) && sHayOtro && !sDistinto && !sListo) {
-                Snd_PlaySe(1, 1);
-                sListo = 1;
-                enviar_hola();
+            } else if (r == 2) {
+                dentro = 0;
+                Duel_SalaFase(VS_SALA, fila);
             }
-            if (sHayOtro)
-                memcpy(sMia.nombres[sRol ^ 1], sNombreOtro, NOMBRE_TAM);
-            else
-                memset(sMia.nombres[sRol ^ 1], 0, NOMBRE_TAM);
-            linea = linea_dentro();
+            linea = dentro ? linea_dentro() : linea_fuera(fila);
         }
         Duel_SalaCuadro(linea);
         dibujar_sala(dentro, fila);
         Gfx_EndFrame(1);
     }
+    if (sale == 0)
+        Memoria_Recuperar();
     sceGsSyncPath(0, 0);
     return sale;
 }
@@ -994,6 +1070,7 @@ void Sala_Volver(void)
     sRol = sMia.rol & 1;
     sSala = sMia.sala % SALAS;
     sOnline = sMia.online != 0;
+    sMapa = sMia.mapa;
     memcpy(sGrupo, sMia.grupo, sizeof sGrupo);
     sGrupo[8] = 0;
     /* la pelea dice en red_fin.txt si se cortó */
@@ -1019,6 +1096,7 @@ void Sala_Volver(void)
     if (bien && motivo == 0x10) {
         sClase = TIPO;
         sLimite = LIMITE;
+        Memoria_Prestar();
         abrir(sRol, sMia.pase);
         sListo = 1;
         while (sale < 0 && sDistinto != D_RED) {
@@ -1044,6 +1122,7 @@ void Sala_Volver(void)
         if (Red_Estado() == RED_CONECTADA)
             enviar_adios();
         Red_Cerrar();
+        Memoria_Recuperar();
         gProgress->mode = 38;
         Battle_GetResult()->winner = 0;
         Battle_GetResult()->reason = 0;

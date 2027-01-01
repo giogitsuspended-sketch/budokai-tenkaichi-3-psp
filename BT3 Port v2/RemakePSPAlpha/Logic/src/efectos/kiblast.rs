@@ -290,6 +290,7 @@ impl KiBlasts {
     }
 
     /// EftKiBlastMgr_Init de la lista 1 o 2 (None sin paquete: sin ki blasts de efectos).
+    #[inline(never)]
     pub fn cargar(&mut self, lista: usize, c: Option<Conjunto>) {
         if (1..=2).contains(&lista) {
             self.conj[lista - 1] = c;
@@ -297,6 +298,7 @@ impl KiBlasts {
     }
 
     /// Mata todos (BtlScene_Reset / cambio de personaje); los conjuntos se quedan.
+    #[inline(never)]
     pub fn vaciar(&mut self) {
         self.kb = [KB0; TOTAL];
         self.regs = [None; TOTAL];
@@ -385,6 +387,7 @@ impl KiBlasts {
     /// no, el escenario). Pide su impacto como EftHit_SpawnBlastImpact (una vez por tarea, EFT_TASK_IMPACT_DONE):
     /// explosión 0 con escala 1, o la 1 con 0.6 si el tipo del registro es 1; sube 0.2 sobre un luchador y 1.0 en el
     /// escenario; dirección = posición − anterior del último registro. EftGndDust (EFT_HIT_FLAG_GROUND) no se porta.
+    #[inline(never)]
     pub fn resultado(&mut self, hueco: u8, serie: u16, pos: V3, luchador: bool) {
         // (un suelto en el escenario sin normal es que se salía de él)
         let r = if luchador { kb_sueltos::Resultado::Luchador } else { kb_sueltos::Resultado::Fuera };
@@ -434,6 +437,7 @@ impl KiBlasts {
     }
 
     /// Siguiente impacto pedido (para `impacto::Impactos::lanzar`).
+    #[inline(never)]
     pub fn tomar_impacto(&mut self) -> Option<Peticion> {
         self.imp.iter_mut().find_map(|x| x.take())
     }
@@ -442,6 +446,7 @@ impl KiBlasts {
     /// golpes, crea los disparos del cuadro (BtlFx_FireKiBlast → EftKiBlast_Fire, aunque los efectos estén parados),
     /// avanza y deja en `efe` el registro de cada hueco en coordenadas del port ((x, −y, −z) × 0.1). Una lista llena
     /// descarta el disparo como el juego: su proyectil no tiene registro y no golpea.
+    #[inline(never)] // fuera del bucle principal, que roza el tamaño máximo de una función en MIPS
     pub fn paso_con_batalla(&mut self, efe: &mut crate::batalla::EfeTec, parado: bool, ctx: &Ctx, p: &mut Partes) {
         let juego = |q: V3| [q[0] * 10.0, -q[1] * 10.0, -q[2] * 10.0];
         let port = |q: V3| [q[0] * 0.1, -q[1] * 0.1, -q[2] * 0.1];

@@ -233,6 +233,7 @@ impl Modulo {
             z: f32,
         }
         let mut hay = false;
+        let mut pv = [[0.0f32; 4]; 4];
         for w in self.cintas.iter() {
             if !w.viva() || !w.visible() || w.head == NIL {
                 continue;
@@ -275,6 +276,7 @@ impl Modulo {
                     sys::sceGuTexOffset(0.0, 0.0);
                     sys::sceGumMatrixMode(sys::MatrixMode::Model);
                     sys::sceGumLoadIdentity();
+                    pv = crate::ptcl::proy_vista();
                 }
                 if w.prm.b(pr::BLEND) % 2 == 1 {
                     sys::sceGuBlendFunc(BlendOp::Add, BlendFactor::SrcAlpha, BlendFactor::Fix, 0, 0xffff_ffff);
@@ -295,6 +297,9 @@ impl Modulo {
                 let vt = unsafe { sys::sceGuGetMemory((cuantos * 6 * core::mem::size_of::<Vt>()) as i32) as *mut Vt };
                 let mut nv = 0usize;
                 for c in cuadros.iter().filter(|c| c.tex == t) {
+                    if unsafe { crate::ptcl::si_no_cabe(&pv, &c.q, &c.uv, [[0, 1, 2], [2, 1, 3]], [c.col[0], c.col[2]], st) } {
+                        continue;
+                    }
                     for j in [0usize, 1, 2, 2, 1, 3] {
                         unsafe {
                             *vt.add(nv) = Vt { u: c.uv[j][0], v: c.uv[j][1], color: c.col[j], x: c.q[j][0] * 0.1,
@@ -302,6 +307,9 @@ impl Modulo {
                         }
                         nv += 1;
                     }
+                }
+                if nv == 0 {
+                    continue;
                 }
                 unsafe {
                     sys::sceGumDrawArray(GuPrimitive::Triangles,

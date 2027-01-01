@@ -647,6 +647,7 @@ impl Cpu {
             self.jug.fijar_rumbo_guardia(jug.rumbo);
         }
         self.jug.flag_40 = jug.flag_40();
+        self.jug.en_tecnica = jug.en_tecnica();
         self.jug.vuelo = jug.vuelo;
         self.jug.cuerpo = jug.cuerpo;
         self.jug.intocable = jug.intocable();
@@ -717,6 +718,7 @@ impl Cpu {
             let dura = b.puestas.dura > 0;
             r.dureza = crate::rival::dureza(d, md, dura, a, ma, false);
             r.dureza_kb = crate::rival::dureza(d, md, dura, a, ma, true);
+            r.max_power = md; // en Max Power no paga ki (también al parar o aguantar un golpe sin reaccionar)
             r.firme = b.puestas.firme > 0;
             r.aguanta = r.firme || dura;
             r.drenando_ki = b.gasta_ki();
@@ -944,6 +946,7 @@ impl Cpu {
             riv.fijar_rumbo_guardia(self.b.rumbo);
         }
         riv.flag_40 = self.b.flag_40();
+        riv.en_tecnica = self.b.en_tecnica();
         riv.vuelo = self.b.vuelo;
         riv.largo = self.b.largo;
         // BtlActChange_SetFlags (src/battle/btl_act_h_b.c:516): la transformación levanta los flags 0x42..0x46 en
@@ -1706,6 +1709,45 @@ mod pruebas {
     use super::*;
     use core::f32::consts::PI;
 
+    /// BtlColl_HitByBlast (0x1CB6A0): un ki blast no le hace nada a quien está en una técnica (0x105..0x132), tampoco en la ida de un rush; con
+    /// cualquier otra acción sí, y corta el combo.
+    #[test]
+    fn un_ki_blast_no_para_una_tecnica() {
+        let p = Params::por_defecto();
+        for (accion, le_da) in [(Accion::Tecnica, false), (Accion::Rush, true), (Accion::Neutral, true)] {
+            let (mut cpu, mut jug) = (Cpu::nuevo(), Batalla::nuevo());
+            jug.accion = accion;
+            cpu.copiar_jugador(&jug);
+            let vida = cpu.jug.salud;
+            cpu.impacto_jugador(500, PI + jug.yaw, 0, &mut jug, &p);
+            assert_eq!((cpu.jug.salud < vida, cpu.reaccionando), (le_da, le_da), "el jugador, {}", accion.nombre());
+            assert_eq!(jug.accion == accion, !le_da);
+
+            let (mut cpu, mut riv) = (Cpu::nuevo(), Rival::nuevo());
+            cpu.b.accion = accion;
+            cpu.volcar(&mut riv);
+            let (vida, n) = (riv.salud, riv.cuenta_anim());
+            riv.impacto_ki(&p.kb_golpe_de(0), 500, PI + riv.yaw);
+            assert_eq!((riv.salud < vida, riv.cuenta_anim() != n), (le_da, le_da), "la CPU, {}", accion.nombre());
+        }
+    }
+
+    /// BtlMember_SpendKi (0x1CEC40) sin forzar: en Max Power no gasta nadie, tampoco encajando golpes; fuera, sí.
+    #[test]
+    fn en_max_power_encajar_no_gasta_ki() {
+        let p = Params::por_defecto();
+        for mp in [true, false] {
+            let (mut cpu, mut jug, mut riv) = (Cpu::nuevo(), Batalla::nuevo(), Rival::nuevo());
+            (jug.potenciado, cpu.b.potenciado) = (mp, mp);
+            cpu.poner_durezas(&mut jug, &mut riv, &p, &p);
+            for r in [&mut cpu.jug, &mut riv] {
+                r.ki = 15000.0;
+                r.guardia_aplastada();
+                assert_eq!((r.ki, r.sin_ki), if mp { (15000.0, false) } else { (0.0, true) });
+            }
+        }
+    }
+
     /// El agarre (0xB4) entra como cualquier golpe y no quita el objetivo fijado a ninguno de los dos (PCSX2: flag 5 a 1 en todo 0xB8).
     #[test]
     fn el_agarre_no_quita_el_objetivo() {
@@ -1721,6 +1763,29 @@ mod pruebas {
         riv.accion = RAccion::Neutral;
         cpu.recuperar(&mut riv);
         assert!(cpu.b.fijado && !cpu.b.perdido, "la CPU agarrada");
+    }
+
+    /// La Llamarada Solar: ciego lo que dura, sin fijar ni de cerca ni con un golpe, y la pantalla en blanco hasta que se le pasa.
+    #[test]
+    fn la_llamarada_ciega_lo_que_dura() {
+        let (mut cpu, mut jug) = (Cpu::nuevo(), Batalla::nuevo());
+        assert!(cpu.asustar_jugador(PI + cpu.jug.yaw, &mut jug));
+        jug.cegar(54);
+        let mut velo = 0.0f32;
+        for n in 0..54 {
+            jug.paso_ceguera();
+            assert!(jug.cegado && !jug.fijado && jug.perdido, "{n}");
+            velo = velo.max(jug.deslumbrado());
+            jug.objetivo_por_golpe(false);
+            assert!(!jug.fijado, "un golpe no le devuelve el objetivo");
+        }
+        assert!(velo > 0.8, "{velo}");
+        for _ in 0..8 {
+            jug.paso_ceguera();
+        }
+        assert!(!jug.cegado && jug.deslumbrado() == 0.0);
+        jug.objetivo_por_golpe(false);
+        assert!(jug.fijado);
     }
 
     /// El susto de la habilidad de id 1 (BtlHit_CheckGrab) sí se lo quita.

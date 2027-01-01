@@ -14,7 +14,7 @@ enum { OPC_SALIDA = 0, OPC_DISCO = 1, OPC_PSP = 2, OPC_CONVERTIR = 3, OPC_ABRIR 
 typedef struct {
     s32 ancho, alto;
     const u32 *px;
-    u32 serie;          /* distinto para cada una: quien dibuja guarda la suya con este número */
+    u32 serie;          /* distinto para cada una: quien dibuja guarda la suya con este número. Módulo 2048, su sitio: al cambiar lo demás se vuelve a subir */
 } Imagen;
 
 /* ---- Lo que da la escena ---- */
@@ -48,5 +48,7 @@ void Escena_Dibujo(s32 i, Dibujo *d);
 void Programa_Cuadro(void);                         /* al acabar cada cuadro: dibujarlo y esperar */
 void Programa_Opcion(s32 opcion);                   /* se ha elegido una */
 const Imagen *Programa_Etiqueta(s32 opcion, s32 encendida);     /* su texto, como el de un botón del juego: 512 x 32 a la escala que sea */
+s32 Programa_Extras(void);                          /* cuántos dibujos van encima de la escena */
+void Programa_Extra(s32 i, Dibujo *d);              /* `d` llega sin piezas y sin cambios de color */
 
 #endif

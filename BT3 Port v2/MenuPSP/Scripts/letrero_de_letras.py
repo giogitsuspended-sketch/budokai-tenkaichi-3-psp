@@ -14,7 +14,7 @@ NUEVOS = [("Movies", 7, 352, [("Mods", 0, 46), ("CPU Level", 104, 121), ("Filter
           ("Full", 5, 368, [("Filter", 0, 20), ("Menus", 64, 82), ("Filter", 30, 38), ("CPU Level", 138, 160)]),
           ("Subtitles", 6, 336, [("Stick", 0, 21), ("Menus", 64, 82), ("Debug Info", 41, 60), ("Filter", 38, 51), ("Filter", 21, 30), ("Filter", 38, 51),
                                  ("Filter", 30, 38), ("CPU Level", 120, 137), ("Menus", 82, 112)]),
-          ("Big", 4, 432, [("Back", 0, 22), ("Filter", 21, 30), ("Debug Info", 78, 104)])]
+          ("Big", 5, 448, [("Back", 0, 22), ("Filter", 21, 30), ("Debug Info", 78, 104)])]
 # los que cambian de sitio, para hacer hueco: fila y columna
 MOVIDOS = {"Auto": (2, 432)}
 

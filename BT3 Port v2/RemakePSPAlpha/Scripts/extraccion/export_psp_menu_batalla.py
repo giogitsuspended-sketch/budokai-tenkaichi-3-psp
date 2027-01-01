@@ -147,7 +147,7 @@ def lista(d):
     t = d.decode("utf-16").split("\0", 1)[0]
     sal = []
     for l in t.split("\n"):
-        if not l:
+        if not l or l == "!":           # una marca suelta al final: la dejan algunas listas de un disco modificado
             continue
         if l[0] != "!":
             raise ValueError("línea sin marca: %r" % l)

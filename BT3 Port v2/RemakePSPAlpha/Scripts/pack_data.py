@@ -16,6 +16,7 @@ Written by Claude at the user's request."""
 import os, re, struct, sys
 
 SECTOR = 512
+DENTRO = 64             # files of a character that the game can read in a pack (paquetes.rs, paquete.c): with more, it reads none of them
 MENU = ("a02", "a03", "a04", "a05")
 # the common files that a change of form reads (COMUNES of Logic/src/datos/lector.rs): also in data/packs/comunes.bin, so that it's one file to open and
 # not eight. The loose ones stay
@@ -47,6 +48,8 @@ def hacer(archivos, destino):
     por = sorted((os.path.basename(p), p) for p in archivos)
     if len({n.lower() for n, _ in por}) != len(por) or any(len(n.encode("ascii")) > 31 for n, _ in por):
         raise ValueError("two files with the same name, or a name that is too long, for " + destino)
+    if len(por) > DENTRO and not os.path.basename(destino).startswith("m_"):
+        raise ValueError("%d files in %s: the game reads %d at most" % (len(por), destino, DENTRO))
     cabeza = redondo(16 + 40 * len(por))
     datos, indice, k = [], [], cabeza
     for n, p in por:

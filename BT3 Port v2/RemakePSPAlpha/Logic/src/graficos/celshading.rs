@@ -480,7 +480,7 @@ pub mod compactar {
     /// Fin de los vértices del lote de `nv` en `vo`: los de 16 bits, sus parámetros y la malla ligera con su cuenta.
     fn fin_lote(a: &[u8], vo: usize, nv: usize) -> usize {
         let p = crate::vertices16::pos_params(nv) + crate::vertices16::TAM_PARAMS;
-        if p + 4 > nv * 28 { vo + p } else { vo + p + 4 + r32(a, vo + p) * crate::sombra_simple::TAM }
+        if p + 4 > nv * 28 { vo + p } else { vo + p + 4 + crate::sombra_simple::bytes(r32(a, vo + p) as u32) }
     }
 
     /// Los trozos que se leen del modelo de `a` (BT3M validado, tras `a_ligera`), de su sombra (`sombra`, `sombra_len`; 0 =

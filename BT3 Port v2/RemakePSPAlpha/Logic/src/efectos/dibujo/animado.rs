@@ -136,7 +136,7 @@ impl Modulo {
                     quads[0] = (q.esq, q.uv);
                     1
                 };
-                if !quads.iter().take(nq).all(|(e, _)| e.iter().all(|v| crate::ptcl::proyectable(&pv, v))) {
+                if !quads.iter().take(nq).all(|(e, _)| e.iter().all(|v| crate::ptcl::cabe_en_el_ge(&pv, v))) {
                     for color in cols.into_iter().filter(|c| *c != 0) {
                         for (esq, uv) in quads.iter().take(nq) {
                             unsafe {

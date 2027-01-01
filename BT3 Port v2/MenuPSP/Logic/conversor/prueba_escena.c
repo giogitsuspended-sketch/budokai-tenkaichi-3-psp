@@ -17,6 +17,8 @@ static s32 sEspera, sFoto, sOcupado, sPico;
 void Registro(const char *f, ...) { va_list a; va_start(a, f); vprintf(f, a); va_end(a); putchar('\n'); }
 void Error_Archivo(const char *n) { fprintf(stderr, "falta %s\n", n); exit(1); }
 void Programa_Opcion(s32 o) { printf("elegida %d\n", o); }
+s32 Programa_Extras(void) { return 0; }
+void Programa_Extra(s32 i, Dibujo *d) { (void)i; (void)d; }
 const Imagen *Programa_Etiqueta(s32 o, s32 e) { return Etiquetas_Buscar(o == OPC_CONVERTIR && sOcupado ? ETI_CANCELAR : o, e); }
 
 static void foto(void)

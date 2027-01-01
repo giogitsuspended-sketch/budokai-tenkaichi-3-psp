@@ -5,30 +5,20 @@
 //! la parte entera de las coordenadas de textura de su primer vértice (la textura se repite). La capa de la tabla de
 //! orden (EftBoundParam.otZ = 1) se aproxima como en las partículas: impar aditiva; el alfa por encima de 0x80 (el GS
 //! lo deja pasar de 1×) va en una segunda pasada (`ptcl::alfa_aditiva`). Color del vértice = el de la entrada 22 del
-//! escenario (0x80 = 1 en el GS; aquí con Fragment2X).
+//! escenario (0x80 = 1 en el GS; aquí con Fragment2X). Cada triángulo se recorta en la CPU (escenario::recortar): el GE descarta entero el que
+//! cruza el plano cercano, y pegado a la pared se le abrían huecos.
 
 use core::ffi::c_void;
-use psp::sys::{self, BlendFactor, BlendOp, GuPrimitive, GuState, TextureColorComponent, TextureEffect, TextureFilter,
-    VertexType};
+use psp::sys::{self, BlendFactor, BlendOp, GuPrimitive, GuState, ScePspFMatrix4, TextureColorComponent, TextureEffect, TextureFilter};
 
+use crate::escenario::{a_vista, recortar, P, TIPO, V, V0};
 use crate::pared::{Malla, Prm, QUADS};
 use crate::texpack::Paquete;
 use crate::Stats;
 
-#[repr(C, align(4))]
-#[derive(Clone, Copy)]
-struct Vt {
-    u: f32,
-    v: f32,
-    color: u32,
-    x: f32,
-    y: f32,
-    z: f32,
-}
-
-/// Dibuja las mallas activas. `ojo`: la cámara en coordenadas del juego.
+/// Dibuja las mallas activas. `ojo`: la cámara en coordenadas del juego. `vista`: su matriz, en las del port.
 #[inline(never)]
-pub unsafe fn dibujar(mallas: &[&Malla], p: &Prm, tex: &Paquete, ojo: [f32; 3], st: &mut Stats) {
+pub unsafe fn dibujar(mallas: &[&Malla], p: &Prm, tex: &Paquete, ojo: [f32; 3], vista: &ScePspFMatrix4, st: &mut Stats) {
     unsafe {
         let c8 = |x: f32| (x.max(0.0) as u32).min(255);
         let rgb = c8(p.color[0]) | c8(p.color[1]) << 8 | c8(p.color[2]) << 16;
@@ -79,18 +69,22 @@ pub unsafe fn dibujar(mallas: &[&Malla], p: &Prm, tex: &Paquete, ojo: [f32; 3], 
                         if a.iter().all(|&x| x == 0) {
                             continue;
                         }
-                        let vt = sys::sceGuGetMemory((3 * core::mem::size_of::<Vt>()) as i32) as *mut Vt;
-                        for (n, &k) in tri.iter().enumerate() {
-                            let v = m.vtx[k];
-                            *vt.add(n) = Vt { u: v.st[0] - fs, v: v.st[1] - ft, color: rgb | a[n] << 24,
-                                x: v.pos[0] * 0.1, y: -v.pos[1] * 0.1, z: -v.pos[2] * 0.1 };
+                        let t: [P; 3] = core::array::from_fn(|n| {
+                            let v = m.vtx[tri[n]];
+                            let p = [v.pos[0] * 0.1, -v.pos[1] * 0.1, -v.pos[2] * 0.1];
+                            P { vis: a_vista(vista, p),
+                                v: V { u: v.st[0] - fs, v: v.st[1] - ft, color: rgb | a[n] << 24, x: p[0], y: p[1], z: p[2] } }
+                        });
+                        let mut sale = [V0; 24];
+                        let n = recortar(t, 0x1f, &mut sale, 0);
+                        let vt = if n > 0 { sys::sceGuGetMemory((n * core::mem::size_of::<V>()) as i32) as *mut V } else { continue };
+                        if vt.is_null() {
+                            continue;
                         }
-                        sys::sceGumDrawArray(GuPrimitive::Triangles,
-                            VertexType::TEXTURE_32BITF | VertexType::COLOR_8888 | VertexType::VERTEX_32BITF
-                                | VertexType::TRANSFORM_3D,
-                            3, core::ptr::null_mut(), vt as *const c_void);
+                        core::ptr::copy_nonoverlapping(sale.as_ptr(), vt, n);
+                        sys::sceGumDrawArray(GuPrimitive::Triangles, TIPO, n as i32, core::ptr::null_mut(), vt as *const c_void);
                         st.llamadas += 1;
-                        st.triangulos += 1;
+                        st.triangulos += n as u32 / 3;
                     }
                 }
             }

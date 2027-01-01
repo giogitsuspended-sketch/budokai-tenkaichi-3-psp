@@ -1,0 +1,56 @@
+PSP Settings	PSP सेटिंग
+Menus	मेन्यू
+Clashes	टक्कर
+Unlock All	सब खोलें
+Mods	मॉड
+16:9	16:9
+4:3	4:3
+Stick	स्टिक
+Square	चौकोर
+ON	चालू
+OFF	बंद
+Back	वापस
+CPU Level	CPU स्तर
+Normal	सामान्य
+Hard	कठिन
+Extreme	चरम
+Filter	फ़िल्टर
+CRT	CRT
+PS2	PS2
+Clock	क्लॉक
+222 MHz	222 MHz
+333 MHz	333 MHz
+443 MHz	443 MHz
+Debug Info	डीबग जानकारी
+64 MB Mode	64 MB मोड
+Username	नाम
+Map Quality	नक्शा गुणवत्ता
+Auto	ऑटो
+30 FPS	30 FPS
+Auto Save	ऑटो सेव
+Blur	धुंधलापन
+Text	भाषा
+Full	पूरा
+Subtitles	उपशीर्षक
+Big	बड़े
+Video	वीडियो
+Preset	प्रोफ़ाइल
+Framerate	फ़्रेम दर
+Intro	इंट्रो
+Fidelity	बारीकी
+Performance	रफ़्तार
+60 FPS	60 FPS
+Custom	अपना
+Outline	रूपरेखा
+Shadows	परछाई
+Aura	आभा
+Glare	सूरज की चमक
+Effects	प्रभाव
+Quality	गुणवत्ता
+High	ऊँचा
+Low	कम
+Local	लोकल
+Online	ऑनलाइन
+Create Room	कमरा बनाएँ
+Join Room	कमरे में जाएँ
+Room	कमरा

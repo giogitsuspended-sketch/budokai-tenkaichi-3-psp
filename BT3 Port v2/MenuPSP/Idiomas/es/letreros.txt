@@ -1,0 +1,56 @@
+PSP Settings	Ajustes PSP
+Menus	Menús
+Clashes	Choques
+Unlock All	Todo libre
+Mods	Mods
+16:9	16:9
+4:3	4:3
+Stick	Stick
+Square	Cuadrado
+ON	Sí
+OFF	No
+Back	Volver
+CPU Level	Nivel CPU
+Normal	Normal
+Hard	Difícil
+Extreme	Extremo
+Filter	Filtro
+CRT	CRT
+PS2	PS2
+Clock	Reloj
+222 MHz	222 MHz
+333 MHz	333 MHz
+443 MHz	443 MHz
+Debug Info	Depuración
+64 MB Mode	Modo 64 MB
+Username	Nombre
+Map Quality	Calidad mapa
+Auto	Auto
+30 FPS	30 FPS
+Auto Save	Autoguardado
+Blur	Desenfoque
+Text	Idioma
+Full	Completo
+Subtitles	Subtítulos
+Big	Grandes
+Video	Vídeo
+Preset	Perfil
+Framerate	Fotogramas
+Intro	Intro
+Fidelity	Fidelidad
+Performance	Rendimiento
+60 FPS	60 FPS
+Custom	Propio
+Outline	Contorno
+Shadows	Sombras
+Aura	Aura
+Glare	Brillo solar
+Effects	Efectos
+Quality	Calidad
+High	Alto
+Low	Bajo
+Local	Local
+Online	En línea
+Create Room	Crear sala
+Join Room	Unirse a sala
+Room	Sala

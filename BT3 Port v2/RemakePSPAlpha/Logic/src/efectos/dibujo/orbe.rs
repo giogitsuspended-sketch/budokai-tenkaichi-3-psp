@@ -51,6 +51,7 @@ impl Orbes {
             sys::sceGumMatrixMode(sys::MatrixMode::Model);
             sys::sceGumLoadIdentity();
         }
+        let pv = unsafe { crate::ptcl::proy_vista() };
         for o in self.de.iter() {
             let n = o.visibles().count();
             if n == 0 || !unsafe { tex.usar(0, o.grupo) } {
@@ -68,6 +69,14 @@ impl Orbes {
                 let (sa, ca) = unsafe { (psp::math::sinf(s.giro), psp::math::cosf(s.giro)) };
                 let color = rgb | (c8(s.a) * 2).min(255) << 24;
                 let h = s.tam * 0.1; // EftPrim_DrawQuadDepthScaled: el tamaño es medio lado
+                // esquinas en coordenadas del juego, por si hay que recortarlo
+                let q: [V3; 4] = [(-1.0f32, -1.0f32), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)].map(|(x, y)| {
+                    let (a, b) = ((x * ca - y * sa) * s.tam, (x * sa + y * ca) * s.tam);
+                    [s.pos[0] + der[0] * a + abajo[0] * b, s.pos[1] - der[1] * a - abajo[1] * b, s.pos[2] - der[2] * a - abajo[2] * b]
+                });
+                if unsafe { crate::ptcl::si_no_cabe(&pv, &q, &[[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]], [[0, 1, 2], [1, 2, 3]], [color; 2], st) } {
+                    continue;
+                }
                 for (x, y) in [(-1.0f32, -1.0f32), (-1.0, 1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, -1.0), (1.0, 1.0)] {
                     let (a, b) = ((x * ca - y * sa) * h, (x * sa + y * ca) * h);
                     unsafe {
@@ -78,6 +87,9 @@ impl Orbes {
                     }
                     k += 1;
                 }
+            }
+            if k == 0 {
+                continue;
             }
             unsafe {
                 sys::sceGumDrawArray(GuPrimitive::Triangles, VertexType::TEXTURE_32BITF | VertexType::COLOR_8888

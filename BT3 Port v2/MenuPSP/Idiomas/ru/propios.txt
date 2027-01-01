@@ -1,0 +1,183 @@
+Settings of the PSP version: your\nname, picture, clashes, CPU, speed\nand mods.	Настройки версии для PSP: имя, изображение, схватки, CPU, скорость и моды.
+Fidelity: 30 FPS, with every effect in\nfull detail. Big attacks may be\nslower.	Качество: 30 FPS и все эффекты в деталях. Большие атаки могут тормозить.
+Performance: up to 60 FPS, with\nlighter effects.	Скорость: до 60 FPS, эффекты проще.
+PS2: as close as it gets to the\noriginal. Every effect at 30 FPS, the\nPS2 filter, and 4:3 menus and movies.	PS2: ближе всего к оригиналу. Все эффекты при 30 FPS, фильтр PS2, меню и видео в 4:3.
+Custom: your own choice of the\noptions below.	Своё: параметры ниже на твой вкус.
+30 FPS: fights always run at a steady\n30, like the original on the PS2.	30 FPS: бои всегда идут на стабильных 30, как на PS2.
+60 FPS: fights run as fast as the PSP\ncan, up to 60.	60 FPS: бои идут так быстро, как может PSP, до 60.
+ON: the fighters have a dark outline,\nas on the PS2.	Вкл: у бойцов тёмный контур, как на PS2.
+OFF: the fighters have no outline.	Выкл: у бойцов нет контура.
+High: the shadow on the ground has\nthe exact shape of the fighter.	Высоко: тень на земле точно повторяет бойца.
+Low: a simpler shadow on the ground.\nIt is faster.	Низко: тень на земле проще. Так быстрее.
+OFF: no shadow on the ground.	Выкл: без тени на земле.
+High: the aura when charging ki, in\nfull resolution.	Высоко: аура при зарядке ки в полном разрешении.
+Low: the aura when charging ki, in\nlow resolution. It is faster.	Низко: аура при зарядке ки в низком разрешении. Так быстрее.
+ON: the sun dazzles in the stages\nthat have one.	Вкл: солнце слепит на аренах, где оно есть.
+OFF: the sun does not dazzle.	Выкл: солнце не слепит.
+OFF: the whole stage is sharp.	Выкл: вся арена видна чётко.
+ON: the far part of the stage is\nblurred. The fighters stay sharp.	Вкл: даль размыта. Бойцы остаются чёткими.
+Low: the far part of the stage is\nblurred very lightly.	Низко: даль размыта совсем чуть-чуть.
+High: attacks, skies and smoke as on\nthe PS2.	Высоко: атаки, небо и дым как на PS2.
+Low: lighter attacks, skies and smoke,\nif the mod Rendimiento is there.	Низко: атаки, небо и дым проще, если есть мод Rendimiento.
+High: no effect is ever left out, even\nif the fight gets slower.	Высоко: эффекты никогда не убираются, даже если бой замедлится.
+Auto: some effects are left out while\nthe PSP can't keep up.	Авто: часть эффектов убирается, когда PSP не успевает.
+Low: lighter stages, with smaller\ntextures. They leave more memory free,\nfor Online on a PSP-1000.	Низко: арены проще. Остаётся больше памяти для игры онлайн на PSP-1000.
+Auto: full detail with 64 MB Mode on,\nlighter stages without it.	Авто: все детали в Режиме 64 МБ, без него арены проще.
+High: the stages in full detail.	Высоко: арены во всех деталях.
+OFF: the clean picture of the PSP.	Выкл: чистое изображение PSP.
+CRT: the lines, phosphors and dark\ncorners of an old TV. Fights may be\na little slower.	CRT: строки и тёмные углы старого телевизора. Бои могут идти чуть медленнее.
+PS2: the slightly soft picture of a\nPS2 on a TV. Fights may be a little\nslower.	PS2: чуть мягкая картинка PS2 на телевизоре. Бои могут идти чуть медленнее.
+Stretched: the PS2 menus pulled wide\nto fill the whole screen.	Полный: меню PS2 растянуты на весь экран.
+4:3: the menus as on the PS2, with\nblack bars at the sides.	4:3: меню как на PS2, с чёрными полосами по бокам.
+16:9: the menus fill the screen of\nthe PSP.	16:9: меню занимают весь экран PSP.
+4:3: the movies as on the PS2, with\nlight at the sides.	4:3: видео как на PS2, со светом по бокам.
+16:9: the 4:3 movies are stretched to\nfill the screen. Nothing is cut.	16:9: видео 4:3 растянуты на весь экран. Ничего не обрезано.
+Go back to PSP Settings.	Вернуться в Настройки PSP.
+Username: the name other players see\nonline and in ad hoc. Up to 15\nletters.	Имя: его видят другие онлайн и в ad hoc. До 15 букв.
+Text: the language of the texts. The\npictures with words change from the\nnext screen. The voices stay.	Язык: язык текстов. Надписи-картинки сменятся на следующем экране. Голоса не меняются.
+PS2: the subtitles of the story\nfights, as in the original game.	PS2: субтитры истории, как в оригинальной игре.
+Big: larger subtitles in the story\nfights, easier to read.	Крупные: субтитры в истории больше, их легче читать.
+OFF: no subtitles in the story\nfights. The voices are still heard.	Выкл: история без субтитров. Голоса остаются.
+Video: the frame rate, the effects of\nthe fights and the screen.	Видео: частота кадров, эффекты боёв и экран.
+ON: the game saves by itself after\nfights and changes, once you have\na save.	Вкл: игра сама сохраняется после боёв и изменений, если уже есть сохранение.
+OFF: the game asks before saving,\nas on the PS2.	Выкл: игра спрашивает перед сохранением, как на PS2.
+Square: press it fast to win beam\nand rush clashes.	Квадрат: жми быстро, чтобы побеждать в столкновениях лучей и ударов.
+Stick: turn it round to win beam\nand rush clashes, as on the PS2.	Стик: вращай, чтобы побеждать в столкновениях лучей и ударов, как на PS2.
+Normal: the CPU level is the one set\nin the game's own menus.	Обычный: уровень CPU задаётся в меню игры.
+Hard: smarter than Very Strong.\nMore Z-Counters and vanishing.	Трудный: умнее, чем "Очень сильный". Больше Z Counter и уклонений.
+Extreme: smarter still. The CPU\ncounters about half your hits.	Предел: ещё умнее. CPU отвечает на половину твоих ударов.
+333 MHz: the normal full speed of\nthe PSP.	333 MHz: обычная полная скорость PSP.
+222 MHz: the battery lasts longer,\nbut fights are slower.	222 MHz: батарея держится дольше, но бои медленнее.
+443 MHz: overclock, only in fights\nand with ARK-5. It may crash, and\nthe PSP can't sleep in the fight.	443 MHz: только в боях и с ARK-5. Может зависнуть, и в бою PSP не засыпает.
+ON: fights use all 64 MB: the stage\nand the shading always stay. The PSP\ncan't sleep in the fight.	Вкл: бои используют все 64 МБ, ничего не убирается. В бою PSP не засыпает.
+OFF: fights use the memory of a\nPSP-1000. The PSP can sleep.	Выкл: бои используют память PSP-1000. PSP может засыпать.
+Done: every fighter, stage, song\nand item, and 9,999,999 Zenni.	Готово: все бойцы, арены, песни и предметы и 9 999 999 дзени.
+Done: your own unlocks and Zenni\nare back.	Готово: вернулись твои собственные открытия и дзени.
+The copy of your save from before\nis missing: nothing was changed.	Нет копии прежнего сохранения: ничего не изменено.
+Your save could not be copied, so\nnothing was changed.	Не удалось скопировать сохранение: ничего не изменено.
+ON: everything is unlocked. OFF\ngives back your own unlocks.	Вкл: открыто всё. Выкл вернёт твои собственные открытия.
+OFF: your own unlocks. ON unlocks\neverything and keeps a copy of\nyour save to undo it.	Выкл: твои открытия. Вкл откроет всё и сохранит копию для отмены.
+Mods: put them in the folder mods,\nnext to the game. None found.	Моды: положи их в папку mods рядом с игрой. Не найдено.
+Mods: ON. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	Моды: вкл. Найдено: $1 (файлов: $2). Действует со следующего экрана или боя.
+Mods: OFF. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	Моды: выкл. Найдено: $1 (файлов: $2). Действует со следующего экрана или боя.
+ON: shows the speed and the memory\nin use, in the menus and in fights.	Вкл: показывает скорость и занятую память в меню и боях.
+OFF: the speed and the memory in\nuse are not shown.	Выкл: скорость и память не показываются.
+Go back to the options.	Вернуться в настройки.
+Single Battle	Одиночный бой
+Team Battle	Командный бой
+DP Battle	Бой DP
+Waiting for the other PSP...	Ожидание другой PSP...
+Triangle: leave	Треугольник: выйти
+READY	ГОТОВ
+Room %s  -  %s, %d points	Комната %s  -  %s, очков: %d
+Room %s  -  %s	Комната %s  -  %s
+  (high: the fight may stop)	  (много: бой может прерваться)
+Delay: %d ms	Задержка: %d мс
+Turn on the WLAN switch of the PSP.	Включи переключатель WLAN на PSP.
+The wireless connection could not\nbe opened.	Не удалось открыть беспроводное соединение.
+That is not a room code: it has 5\nletters or numbers, without 0, 1, I or O.	Это не код комнаты: в нём 5 букв или цифр, без 0, 1, I и O.
+Create a room. Tell its code to the\nother player.	Создай комнату. Сообщи её код другому игроку.
+Create a room and wait for the other\nplayer.	Создай комнату и жди другого игрока.
+Join a room: write the code that the\nother player gives you.	Войди в комнату: введи код, который даст другой игрок.
+Join the room of the other player.	Войди в комнату другого игрока.
+Cross: write the code of the room\nyou want to join.	Крест: введи код комнаты, в которую хочешь войти.
+Left and Right: change the room. Both\nplayers must use the same number.	Влево и вправо: сменить комнату. У обоих игроков должен быть один номер.
+The two PSPs do not have the same\nversion of the game.	На двух PSP разные версии игры.
+One player has to create the room and\nthe other to join it.	Один игрок создаёт комнату, другой в неё входит.
+That room already has two players.\nTriangle: back	В этой комнате уже два игрока.|Треугольник: назад
+The wireless connection failed.\nTriangle: back	Ошибка беспроводной связи.|Треугольник: назад
+No answer from the server. Choose one\nin PPSSPP, or in the aemu plugin on\na PSP. Triangle: back	Сервер не отвечает. Выбери его в PPSSPP или в плагине aemu на PSP. Треугольник: назад
+Nobody else here yet. Both players\nneed the same code and the same relay\nserver. Triangle: back	Пока никого нет. Обоим нужен один код и один сервер. Треугольник: назад
+Waiting for the other player...\nTriangle: back	Ожидание другого игрока...|Треугольник: назад
+Looking for the room...\nTriangle: back	Поиск комнаты...|Треугольник: назад
+Waiting for the other player to be\nready... Triangle: not ready	Ждём готовности другого игрока... Треугольник: не готов
+Starting...	Начинаем...
+Are you ready?\nCross: ready     Triangle: leave	Готов?|Крест: готов     Треугольник: выйти
+Online: fight over the internet. Both\nneed the same relay server, set in\nPPSSPP or in the aemu plugin.	Онлайн: бой по интернету. Обоим нужен один сервер в PPSSPP или плагине aemu.
+Local: fight against another PSP\nnearby. Both need the WLAN switch on.	Рядом: бой с другой PSP поблизости. На обеих включи WLAN.
+Russian	Русский
+Mods: turn your mods ON or OFF.\nPress L there to see how to\ninstall them.	Моды: включай и выключай свои моды. Внутри нажми L, чтобы узнать, как их установить.
+How to install a mod	Как установить мод
+1. In the Memory Stick, open the\nfolder of the game (in PSP/GAME) and\nmake a folder called mods in it.	1. На Memory Stick открой папку игры (в PSP/GAME) и создай в ней папку mods.
+2. Copy the mod there, in a folder of\nits own: mods/MyMod. Its files, right\ninside, not in one more folder.	2. Скопируй туда мод в его папке: mods/MyMod. Файлы сразу внутри, без ещё одной папки.
+3. Start the game. New mods are ON:\nin this screen, Cross turns each one\nOFF and ON.	3. Запусти игру. Новые моды включены: здесь Крест выключает и включает их.
+What a mod needs	Что нужно моду
+Each file replaces one of the game.\nIt needs the same name and the same\nformat, the one of this PSP version.	Каждый файл заменяет файл игры: то же имя и тот же формат, как в этой версии для PSP.
+Files of the fights go in the folder of\nthe mod itself. For example:\nmods/MyMod/c0_n0.bin	Файлы боёв лежат прямо в папке мода. Например:|mods/MyMod/c0_n0.bin
+Files of the menus, their music and the\nmovies go in a folder called menu:\nmods/MyMod/menu/a0004.bin	Файлы меню, их музыка и видео лежат в папке menu:|mods/MyMod/menu/a0004.bin
+Sizes and limits	Размеры и пределы
+Files of the menus must measure exactly\nthe same as the original.	Файлы меню должны быть точно такого же размера, как оригинал.
+Files of the fights should not be\nbigger than the original: the memory\nof the PSP may not be enough.	Файлы боёв не должны быть больше оригинала: PSP может не хватить памяти.
+The folder name: up to 39 letters, and\nnot starting with _ or a dot. If two\nmods change a file, the first one wins.	Имя папки: до 39 букв, не с _ и не с точки. Если два мода меняют один файл, берётся первый.
+If something fails	Если что-то не так
+If the game does not start with a mod,\ndelete its folder from mods.	Если игра не запускается с модом, удали его папку из mods.
+Mods for the PS2 do not work as they\nare: their files have to be converted\nto this version first.	Моды для PS2 так не работают: сначала их файлы нужно преобразовать для этой версии.
+Online and in ad hoc, both players need\nthe same mods ON.	В сети и в ad hoc у обоих игроков должны быть включены одни и те же моды.
+Left, Right: page	Влево, вправо: стр.
+L: back	L: назад
+L: help	L: помощь
+Cross: ON / OFF	Крест: вкл / выкл
+Triangle: back	Треугольник: назад
+No mods installed	Модов нет
+Files:	Файлов:
+Press L to see how to install a mod.	Нажми L, чтобы узнать, как установить мод.
+All the mods are OFF in PSP Settings.\nCross: use them again.	Все моды выключены в Настройках PSP. Крест: включить снова.
+Saved. The change is used from the\nnext screen or fight.	Сохранено. Действует со следующего экрана или боя.
+Too many mods ON at the same time.\nTurn another one OFF first.	Слишком много модов включено. Сначала выключи другой.
+The change could not be saved in the\nMemory Stick.	Не удалось сохранить изменение на Memory Stick.
+ON	Вкл
+OFF	Выкл
+Mods	Моды
+Online: fight over the internet. On a\nPSP you need the aemu plugin.	Онлайн: бой через интернет. На PSP нужен плагин aemu.
+No connection. Check the WiFi	Нет связи. Проверь Wi-Fi
+No answer from the server	Сервер не отвечает
+Looking for the nearest server...	Ищем ближайший сервер...
+Change server (R)	Сменить сервер (R)
+Changing server...	Меняем сервер...
+Automatic	Автоматически
+Automatic: the nearest server, and if\nthere is nobody, the next ones.	Автоматически: ближайший сервер, а если там никого нет, следующие.
+Play only on this server. The other\nplayer has to choose it too.	Играть только на этом сервере. Другой игрок тоже должен его выбрать.
+On PPSSPP the server is changed in\nits settings, in Networking.	В PPSSPP сервер меняется в его настройках, в разделе сети.
+There are no matches on this server.\nPPSSPP only looks on the one in its\nsettings.	На этом сервере нет боёв. PPSSPP ищет только на сервере из своих настроек.
+Quick Match	Быстрый бой
+Create Match	Создать бой
+Find a Match	Найти бой
+Private Room	Закрытая комната
+Fight now against anyone who is\nwaiting: random map, 180 seconds.	Бой сразу с тем, кто ждёт: случайная арена, 180 секунд.
+Choose the map and the time, and wait\nfor someone to join.	Выбери арену и время и жди соперника.
+See the matches that other players\nhave created.	Посмотри бои, созданные другими игроками.
+Play with a friend: the room has a\ncode and nobody else sees it.	Играй с другом: у комнаты есть код, и больше её никто не видит.
+Choose the kind of fight.\nLeft and Right: points	Выбери вид боя. Влево и вправо: очки
+Choose the kind of fight.	Выбери вид боя.
+Map	Арена
+Time	Время
+Create	Создать
+Random	Случайно
+No limit	Без лимита
+Create the match and wait for a rival.	Создай бой и жди соперника.
+Left and Right: change	Влево и вправо: изменить
+Create a room	Создать комнату
+Join with a code	Войти по коду
+There is no room with that code on\nany nearby server.	На ближних серверах нет комнаты с таким кодом.
+That is not a room code: it has 6\nletters or numbers, without 0, 1, I or O.	Это не код комнаты: в нём 6 букв или цифр, без 0, 1, I и O.
+Looking for matches...\nTriangle: back	Ищем бои... Треугольник: назад
+Nothing here. Looking on other\nservers... Triangle: back	Здесь пусто. Ищем на других серверах... Треугольник: назад
+Leaving...	Выход...
+No answer from the server.	Сервер не отвечает.
+There are no matches now. You can\ncreate one.	Сейчас боёв нет. Можешь создать свой.
+Search again	Искать снова
+Cross: join this match	Крестик: войти в этот бой
+Cross: search again	Крестик: искать снова
+Nobody else here yet. The other player\nhas to use the same server.\nTriangle: back	Пока никого. Другому игроку нужен тот же сервер. Треугольник: назад
+Brazil	Бразилия
+Brazil 2	Бразилия 2
+USA	США
+USA 2	США 2
+Alaska	Аляска
+France	Франция
+Italy	Италия
+Japan	Япония
+Indonesia	Индонезия
+Saudi Arabia	Саудовская Аравия
+India	Индия
+China	Китай

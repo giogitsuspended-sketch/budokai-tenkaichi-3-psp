@@ -114,6 +114,12 @@ def exportar_forma(afs, ents, c, out, omitir):
         elif ok and t is not None:
             r["avisos"].append("traje %d no cabe (%d > ARENA_MODELO %d)" % (n, t, L.ARENA_MODELO))
             os.remove(o("n%d.bin" % n))
+        elif ents[0x590 + c * 10 + n - 1][1] > 64:
+            # está en el disco y no ha salido: que se sepa, y que no quede el de otra vez
+            r["avisos"].append("traje %d: %s" % (n, msg))
+            for s in ("", "_sombra", "_boca"):
+                if os.path.exists(o("n%d%s.bin" % (n, s))):
+                    os.remove(o("n%d%s.bin" % (n, s)))
     if not r["trajes"] & 1:
         r.update(ok=False, motivo="modelo traje 0: no se exportó o no cabe en ARENA_MODELO")
         return r

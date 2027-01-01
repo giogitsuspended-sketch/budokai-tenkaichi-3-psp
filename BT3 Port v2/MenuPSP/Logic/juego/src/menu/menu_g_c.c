@@ -809,7 +809,7 @@ static void Duel_Decir(const char *texto) {
 }
 
 static void Duel_DecirEleccion(void) {
-    Duel_Decir(DM->sel[DUEL_LEVEL_TYPE] ? "Online: fight over the internet. Both\nneed the same relay server, set in\nPPSSPP or in the aemu plugin."
+    Duel_Decir(DM->sel[DUEL_LEVEL_TYPE] ? "Online: fight over the internet. On a\nPSP you need the aemu plugin."
                                         : "Local: fight against another PSP\nnearby. Both need the WLAN switch on.");
 }
 
@@ -829,8 +829,12 @@ static void Duel_EleccionInput(void) {
         DM_LEVEL_GOTO("fl_on_start");
         Duel_DecirEleccion();
         Snd_PlaySe(1, 0);
+    } else if ((gPad[0].gamePressed & PADG_CROSS) && DM_CUR == 1) { /* el tipo de pelea se elige dentro (psp/linea.c) */
+        Sala_PonerOnline(1);
+        sPideSala = 2;
+        Snd_PlaySe(1, 1);
     } else if (gPad[0].gamePressed & PADG_CROSS) {
-        Sala_PonerOnline(DM_CUR == 1);
+        Sala_PonerOnline(0);
         DM_LEVEL_GOTO("fl_off_start");
         Duel_Placas(VS_TIPOS);
         DM_LEVEL_GOTO("fl_on_start");
@@ -880,6 +884,8 @@ void Duel_SalaCuadro(const char *texto) {
 
 /* 1: los dos listos, y la pantalla se va. */
 static void Duel_Sala(void) {
+    s32 online = sPideSala == 2;
+
     sPideSala = 0;
     if (DM->level == DUEL_LEVEL_DP) {
         DM_LEVEL_GOTO("fl_off_start");
@@ -887,12 +893,17 @@ static void Duel_Sala(void) {
         DM->level = DUEL_LEVEL_TYPE;
     }
     DUEL_PROG->versus = DM->sel[0];
-    DUEL_PROG->battleType = DM->sel[1];
+    DUEL_PROG->battleType = online ? 0 : DM->sel[1];
     DUEL_PROG->dpLimit = DM->sel[2];
     if (Sala_Correr()) {
         DM->sel[DUEL_LEVEL_TYPE] = sTipo;       /* las placas se quedan como están hasta que acabe el fundido */
         DM->flags |= DUELMENU_CHOSEN | DUELMENU_LEAVING;
         DM->timer = 0;
+    } else if (online) {
+        Duel_Placas(VS_ELECCION);
+        DM_CUR = 1;
+        DM_LEVEL_GOTO("fl_on_start");
+        Duel_DecirEleccion();
     } else {
         Duel_SalaFase(VS_TIPOS, 0);
         DM_LEVEL_GOTO("fl_on_start");

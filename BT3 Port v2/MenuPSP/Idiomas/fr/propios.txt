@@ -1,0 +1,182 @@
+Settings of the PSP version: your\nname, picture, clashes, CPU, speed\nand mods.	Les réglages de la version PSP : pseudo, image, chocs, CPU, vitesse et mods.
+Fidelity: 30 FPS, with every effect in\nfull detail. Big attacks may be\nslower.	Fidélité : 30 FPS et tous les effets en détail. Les grosses attaques peuvent ralentir.
+Performance: up to 60 FPS, with\nlighter effects.	Performance : jusqu'à 60 FPS, avec des effets plus légers.
+PS2: as close as it gets to the\noriginal. Every effect at 30 FPS, the\nPS2 filter, and 4:3 menus and movies.	PS2 : au plus près de l'original. Tous les effets à 30 FPS, le filtre PS2, menus et vidéos en 4:3.
+Custom: your own choice of the\noptions below.	Perso : les options ci-dessous, à ton goût.
+30 FPS: fights always run at a steady\n30, like the original on the PS2.	30 FPS : les combats restent à 30 images stables, comme sur PS2.
+60 FPS: fights run as fast as the PSP\ncan, up to 60.	60 FPS : les combats vont aussi vite que la PSP le peut, jusqu'à 60.
+ON: the fighters have a dark outline,\nas on the PS2.	Oui : les combattants ont un contour sombre, comme sur PS2.
+OFF: the fighters have no outline.	Non : les combattants n'ont pas de contour.
+High: the shadow on the ground has\nthe exact shape of the fighter.	Haut : l'ombre au sol a la forme exacte du combattant.
+Low: a simpler shadow on the ground.\nIt is faster.	Bas : une ombre plus simple au sol. C'est plus rapide.
+OFF: no shadow on the ground.	Non : pas d'ombre au sol.
+High: the aura when charging ki, in\nfull resolution.	Haut : l'aura de charge de ki en pleine résolution.
+Low: the aura when charging ki, in\nlow resolution. It is faster.	Bas : l'aura de charge de ki en basse résolution. C'est plus rapide.
+ON: the sun dazzles in the stages\nthat have one.	Oui : le soleil éblouit dans les décors où il est visible.
+OFF: the sun does not dazzle.	Non : le soleil n'éblouit pas.
+OFF: the whole stage is sharp.	Non : tout le décor est net.
+ON: the far part of the stage is\nblurred. The fighters stay sharp.	Oui : le lointain est flou. Les combattants restent nets.
+Low: the far part of the stage is\nblurred very lightly.	Bas : le lointain est très légèrement flou.
+High: attacks, skies and smoke as on\nthe PS2.	Haut : attaques, ciels et fumée comme sur PS2.
+Low: lighter attacks, skies and smoke,\nif the mod Rendimiento is there.	Bas : attaques, ciels et fumée plus légers, si le mod Rendimiento est là.
+High: no effect is ever left out, even\nif the fight gets slower.	Haut : aucun effet n'est jamais retiré, même si le combat ralentit.
+Auto: some effects are left out while\nthe PSP can't keep up.	Auto : certains effets sautent quand la PSP ne suit plus.
+Low: lighter stages, with smaller\ntextures. They leave more memory free,\nfor Online on a PSP-1000.	Bas : décors plus légers. Ils laissent plus de mémoire, pour jouer en ligne sur une PSP-1000.
+Auto: full detail with 64 MB Mode on,\nlighter stages without it.	Auto : tout le détail avec le Mode 64 Mo, sinon des décors plus légers.
+High: the stages in full detail.	Haut : les décors en détail.
+OFF: the clean picture of the PSP.	Non : l'image nette de la PSP.
+CRT: the lines, phosphors and dark\ncorners of an old TV. Fights may be\na little slower.	CRT : les lignes et les coins sombres d'un vieux téléviseur. Les combats peuvent ralentir un peu.
+PS2: the slightly soft picture of a\nPS2 on a TV. Fights may be a little\nslower.	PS2 : l'image un peu douce d'une PS2 à la télé. Les combats peuvent ralentir un peu.
+Stretched: the PS2 menus pulled wide\nto fill the whole screen.	Étiré : les menus PS2 élargis à tout l'écran.
+4:3: the menus as on the PS2, with\nblack bars at the sides.	4:3 : les menus comme sur PS2, avec des bandes noires sur les côtés.
+16:9: the menus fill the screen of\nthe PSP.	16:9 : les menus remplissent l'écran de la PSP.
+4:3: the movies as on the PS2, with\nlight at the sides.	4:3 : les vidéos comme sur PS2, avec de la lumière sur les côtés.
+16:9: the 4:3 movies are stretched to\nfill the screen. Nothing is cut.	16:9 : les vidéos 4:3 étirées à tout l'écran. Rien n'est coupé.
+Go back to PSP Settings.	Revenir aux Réglages PSP.
+Username: the name other players see\nonline and in ad hoc. Up to 15\nletters.	Pseudo : le nom que voient les autres en ligne et en ad hoc. 15 lettres au plus.
+Text: the language of the texts. The\npictures with words change from the\nnext screen. The voices stay.	Langue : celle des textes. Les images avec des mots changent à l'écran suivant. Les voix ne changent pas.
+PS2: the subtitles of the story\nfights, as in the original game.	PS2 : les sous-titres de l'histoire, comme dans le jeu d'origine.
+Big: larger subtitles in the story\nfights, easier to read.	Grands : des sous-titres plus grands dans l'histoire, plus faciles à lire.
+OFF: no subtitles in the story\nfights. The voices are still heard.	Non : pas de sous-titres dans l'histoire. Les voix restent.
+Video: the frame rate, the effects of\nthe fights and the screen.	Vidéo : les images par seconde, les effets des combats et l'écran.
+ON: the game saves by itself after\nfights and changes, once you have\na save.	Oui : le jeu sauvegarde seul après les combats et les changements, si une sauvegarde existe.
+OFF: the game asks before saving,\nas on the PS2.	Non : le jeu demande avant de sauvegarder, comme sur PS2.
+Square: press it fast to win beam\nand rush clashes.	Carré : appuie vite pour gagner les chocs de rayons et de coups.
+Stick: turn it round to win beam\nand rush clashes, as on the PS2.	Stick : fais-le tourner pour gagner les chocs de rayons et de coups, comme sur PS2.
+Normal: the CPU level is the one set\nin the game's own menus.	Normal : le niveau du CPU est celui des menus du jeu.
+Hard: smarter than Very Strong.\nMore Z-Counters and vanishing.	Difficile : plus malin que Très fort. Plus de Z Counter et d'esquives.
+Extreme: smarter still. The CPU\ncounters about half your hits.	Extrême : encore plus malin. Le CPU contre la moitié de tes coups.
+333 MHz: the normal full speed of\nthe PSP.	333 MHz : la vitesse maximale normale de la PSP.
+222 MHz: the battery lasts longer,\nbut fights are slower.	222 MHz : la batterie dure plus, mais les combats ralentissent.
+443 MHz: overclock, only in fights\nand with ARK-5. It may crash, and\nthe PSP can't sleep in the fight.	443 MHz : combats seulement, avec ARK-5. Risque de plantage, et pas de mise en veille en combat.
+ON: fights use all 64 MB: the stage\nand the shading always stay. The PSP\ncan't sleep in the fight.	Oui : les combats utilisent les 64 Mo, rien n'est retiré. Pas de mise en veille en combat.
+OFF: fights use the memory of a\nPSP-1000. The PSP can sleep.	Non : les combats utilisent la mémoire d'une PSP-1000. La mise en veille marche.
+Done: every fighter, stage, song\nand item, and 9,999,999 Zenni.	Fait : tous les combattants, décors, musiques et objets, et 9 999 999 Zenis.
+Done: your own unlocks and Zenni\nare back.	Fait : tes propres déblocages et Zenis sont de retour.
+The copy of your save from before\nis missing: nothing was changed.	Il manque la copie de ta sauvegarde d'avant : rien n'a changé.
+Your save could not be copied, so\nnothing was changed.	Impossible de copier ta sauvegarde : rien n'a changé.
+ON: everything is unlocked. OFF\ngives back your own unlocks.	Oui : tout est débloqué. Non rend tes propres déblocages.
+OFF: your own unlocks. ON unlocks\neverything and keeps a copy of\nyour save to undo it.	Non : tes déblocages. Oui ouvre tout et garde une copie pour annuler.
+Mods: put them in the folder mods,\nnext to the game. None found.	Mods : mets-les dans le dossier mods, à côté du jeu. Aucun trouvé.
+Mods: ON. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	Mods : oui. Trouvés : $1 (fichiers : $2). Valable dès l'écran ou le combat suivant.
+Mods: OFF. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	Mods : non. Trouvés : $1 (fichiers : $2). Valable dès l'écran ou le combat suivant.
+ON: shows the speed and the memory\nin use, in the menus and in fights.	Oui : affiche la vitesse et la mémoire utilisées, dans les menus et en combat.
+OFF: the speed and the memory in\nuse are not shown.	Non : la vitesse et la mémoire ne sont pas affichées.
+Go back to the options.	Revenir aux options.
+Single Battle	Combat individuel
+Team Battle	Combat en équipe
+DP Battle	Combat DP
+Waiting for the other PSP...	En attente de l'autre PSP...
+Triangle: leave	Triangle : quitter
+READY	PRÊT
+Room %s  -  %s, %d points	Salon %s  -  %s, %d points
+Room %s  -  %s	Salon %s  -  %s
+  (high: the fight may stop)	  (élevé : le combat peut couper)
+Delay: %d ms	Délai : %d ms
+Turn on the WLAN switch of the PSP.	Allume l'interrupteur WLAN de la PSP.
+The wireless connection could not\nbe opened.	Impossible d'ouvrir la connexion sans fil.
+That is not a room code: it has 5\nletters or numbers, without 0, 1, I or O.	Ce n'est pas un code de salon : 5 lettres ou chiffres, sans 0, 1, I ni O.
+Create a room. Tell its code to the\nother player.	Crée un salon. Donne son code à l'autre joueur.
+Create a room and wait for the other\nplayer.	Crée un salon et attends l'autre joueur.
+Join a room: write the code that the\nother player gives you.	Rejoins un salon : écris le code que l'autre joueur te donne.
+Join the room of the other player.	Rejoins le salon de l'autre joueur.
+Cross: write the code of the room\nyou want to join.	Croix : écris le code du salon à rejoindre.
+Left and Right: change the room. Both\nplayers must use the same number.	Gauche et droite : changer de salon. Les deux joueurs doivent choisir le même numéro.
+The two PSPs do not have the same\nversion of the game.	Les deux PSP n'ont pas la même version du jeu.
+One player has to create the room and\nthe other to join it.	Un joueur doit créer le salon et l'autre le rejoindre.
+That room already has two players.\nTriangle: back	Ce salon a déjà deux joueurs.|Triangle : retour
+The wireless connection failed.\nTriangle: back	La connexion sans fil a échoué.|Triangle : retour
+No answer from the server. Choose one\nin PPSSPP, or in the aemu plugin on\na PSP. Triangle: back	Le serveur ne répond pas. Choisis-en un dans PPSSPP, ou dans le plugin aemu de la PSP. Triangle : retour
+Nobody else here yet. Both players\nneed the same code and the same relay\nserver. Triangle: back	Personne pour l'instant. Il faut le même code et le même serveur relais. Triangle : retour
+Waiting for the other player...\nTriangle: back	En attente de l'autre joueur...|Triangle : retour
+Looking for the room...\nTriangle: back	Recherche du salon...|Triangle : retour
+Waiting for the other player to be\nready... Triangle: not ready	En attendant que l'autre joueur soit prêt... Triangle : pas prêt
+Starting...	C'est parti...
+Are you ready?\nCross: ready     Triangle: leave	Prêt ?|Croix : prêt     Triangle : quitter
+Online: fight over the internet. Both\nneed the same relay server, set in\nPPSSPP or in the aemu plugin.	En ligne : combat par internet. Il faut le même serveur relais, dans PPSSPP ou le plugin aemu.
+Local: fight against another PSP\nnearby. Both need the WLAN switch on.	Local : combat contre une PSP proche. Les deux avec l'interrupteur WLAN allumé.
+Mods: turn your mods ON or OFF.\nPress L there to see how to\ninstall them.	Mods : active ou désactive tes mods. Là, appuie sur L pour voir comment les installer.
+How to install a mod	Installer un mod
+1. In the Memory Stick, open the\nfolder of the game (in PSP/GAME) and\nmake a folder called mods in it.	1. Sur le Memory Stick, ouvre le dossier du jeu (dans PSP/GAME) et crée dedans un dossier nommé mods.
+2. Copy the mod there, in a folder of\nits own: mods/MyMod. Its files, right\ninside, not in one more folder.	2. Copie le mod dedans, dans son dossier : mods/MonMod. Ses fichiers y vont sans autre dossier.
+3. Start the game. New mods are ON:\nin this screen, Cross turns each one\nOFF and ON.	3. Lance le jeu. Les nouveaux mods sont activés : ici, Croix les désactive et les réactive.
+What a mod needs	Ce qu'il faut à un mod
+Each file replaces one of the game.\nIt needs the same name and the same\nformat, the one of this PSP version.	Chaque fichier en remplace un du jeu : même nom et même format, celui de cette version PSP.
+Files of the fights go in the folder of\nthe mod itself. For example:\nmods/MyMod/c0_n0.bin	Les fichiers des combats vont dans le dossier du mod. Par exemple :|mods/MonMod/c0_n0.bin
+Files of the menus, their music and the\nmovies go in a folder called menu:\nmods/MyMod/menu/a0004.bin	Ceux des menus, leur musique et les vidéos, dans un dossier nommé menu :|mods/MonMod/menu/a0004.bin
+Sizes and limits	Tailles et limites
+Files of the menus must measure exactly\nthe same as the original.	Les fichiers des menus doivent avoir exactement la taille de l'original.
+Files of the fights should not be\nbigger than the original: the memory\nof the PSP may not be enough.	Ceux des combats ne devraient pas dépasser l'original : la PSP peut manquer de mémoire.
+The folder name: up to 39 letters, and\nnot starting with _ or a dot. If two\nmods change a file, the first one wins.	Nom du dossier : 39 lettres au plus, sans _ ni point au début. Si deux changent un fichier, le premier compte.
+If something fails	En cas de problème
+If the game does not start with a mod,\ndelete its folder from mods.	Si le jeu ne démarre pas avec un mod, supprime son dossier de mods.
+Mods for the PS2 do not work as they\nare: their files have to be converted\nto this version first.	Les mods PS2 ne marchent pas tels quels : il faut d'abord convertir leurs fichiers à cette version.
+Online and in ad hoc, both players need\nthe same mods ON.	En ligne et en ad hoc, les deux joueurs doivent avoir les mêmes mods activés.
+Left, Right: page	Gauche, droite : page
+L: back	L : retour
+L: help	L : aide
+Cross: ON / OFF	Croix : oui / non
+Triangle: back	Triangle : retour
+No mods installed	Aucun mod installé
+Files:	Fichiers :
+Press L to see how to install a mod.	Appuie sur L pour voir comment installer un mod.
+All the mods are OFF in PSP Settings.\nCross: use them again.	Tous les mods sont désactivés dans Réglages PSP. Croix : les réutiliser.
+Saved. The change is used from the\nnext screen or fight.	Enregistré. Valable dès l'écran ou le combat suivant.
+Too many mods ON at the same time.\nTurn another one OFF first.	Trop de mods activés à la fois. Désactives-en d'abord un autre.
+The change could not be saved in the\nMemory Stick.	Le changement n'a pas pu être enregistré sur le Memory Stick.
+ON	Oui
+OFF	Non
+Mods	Mods
+Online: fight over the internet. On a\nPSP you need the aemu plugin.	Online: combats par internet. Sur PSP, il faut le plugin aemu.
+No connection. Check the WiFi	Pas de connexion. Vérifie le wifi
+No answer from the server	Le serveur ne répond pas
+Looking for the nearest server...	Recherche du serveur le plus proche...
+Change server (R)	Changer de serveur (R)
+Changing server...	Changement de serveur...
+Automatic	Automatique
+Automatic: the nearest server, and if\nthere is nobody, the next ones.	Automatique : le serveur le plus proche et, s'il n'y a personne, les suivants.
+Play only on this server. The other\nplayer has to choose it too.	Jouer uniquement sur ce serveur. L'autre joueur doit aussi le choisir.
+On PPSSPP the server is changed in\nits settings, in Networking.	Dans PPSSPP, le serveur se change dans ses réglages, dans Réseau.
+There are no matches on this server.\nPPSSPP only looks on the one in its\nsettings.	Aucune partie sur ce serveur. PPSSPP ne cherche que sur celui de ses réglages.
+Quick Match	Partie rapide
+Create Match	Créer une partie
+Find a Match	Chercher une partie
+Private Room	Salle privée
+Fight now against anyone who is\nwaiting: random map, 180 seconds.	Combats tout de suite qui attend : carte au hasard, 180 secondes.
+Choose the map and the time, and wait\nfor someone to join.	Choisis la carte et le temps, et attends un adversaire.
+See the matches that other players\nhave created.	Vois les parties créées par d'autres joueurs.
+Play with a friend: the room has a\ncode and nobody else sees it.	Joue avec un ami : la salle a un code et personne d'autre ne la voit.
+Choose the kind of fight.\nLeft and Right: points	Choisis le type de combat. Gauche et droite : points
+Choose the kind of fight.	Choisis le type de combat.
+Map	Carte
+Time	Temps
+Create	Créer
+Random	Au hasard
+No limit	Sans limite
+Create the match and wait for a rival.	Crée la partie et attends un rival.
+Left and Right: change	Gauche et droite : changer
+Create a room	Créer une salle
+Join with a code	Entrer avec un code
+There is no room with that code on\nany nearby server.	Aucune salle avec ce code sur les serveurs proches.
+That is not a room code: it has 6\nletters or numbers, without 0, 1, I or O.	Ce n'est pas un code de salle : 6 lettres ou chiffres, sans 0, 1, I ni O.
+Looking for matches...\nTriangle: back	Recherche de parties... Triangle : retour
+Nothing here. Looking on other\nservers... Triangle: back	Rien ici. Recherche sur d'autres serveurs... Triangle : retour
+Leaving...	On quitte...
+No answer from the server.	Le serveur ne répond pas.
+There are no matches now. You can\ncreate one.	Aucune partie en ce moment. Tu peux en créer une.
+Search again	Chercher encore
+Cross: join this match	Croix : rejoindre cette partie
+Cross: search again	Croix : chercher encore
+Nobody else here yet. The other player\nhas to use the same server.\nTriangle: back	Personne d'autre pour l'instant. L'autre joueur doit utiliser le même serveur. Triangle : retour
+Brazil	Brésil
+Brazil 2	Brésil 2
+USA	États-Unis
+USA 2	États-Unis 2
+Alaska	Alaska
+France	France
+Italy	Italie
+Japan	Japon
+Indonesia	Indonésie
+Saudi Arabia	Arabie saoudite
+India	Inde
+China	Chine

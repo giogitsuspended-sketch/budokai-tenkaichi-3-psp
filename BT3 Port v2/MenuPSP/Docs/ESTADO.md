@@ -53,9 +53,12 @@ Medida en la PSP real el 2026-12-23 con la compilación 401145e. El tope es 16 6
 - Repeticiones: las siete ranuras, cada una en un archivo de `repeticiones/` (`repeticiones.c`, `tarjeta.c`).
 - Sala de «1P VS 2P» por ad hoc. Compara el estado de las dos consolas cada 32 cuadros y sale si no coincide.
   Desde el 29-12-2026 va dentro de Versus Menu (`versus.c`, `menu_g_c.c`): «1P VS 2P» pregunta antes Local u Online, y la sala usa las placas de los tipos de pelea.
-  Desde el 30-12-2026, Online también: salas con código, por un servidor ad hoc con repetidor (`RemakePSPAlpha/Docs/port/EN_LINEA.md`). Sin probar por internet ni en la consola.
+  Desde el 30-12-2026, Online también: salas con código, por un servidor ad hoc con repetidor (`RemakePSPAlpha/Docs/port/EN_LINEA.md`). Jugado entre una PSP-1000 y PPSSPP el 30-12-2026.
+  Online tiene partida rápida, crear, explorar y sala privada, y busca el servidor más cercano (`linea.c`, `red_adhoc.c`). El heap son 13 + 3 MB, y los 3 se prestan al wifi (`memoria.c`). Sin probar en la PSP real.
 - `escena3d.c`: los dragones de los deseos y el visor de personajes. Necesita los datos de `generar_todo.sh escenas3d` (12 MB); sin ellos, las pantallas
   quedan como antes. El búfer de profundidad ocupa parte de la caché de texturas mientras hay una escena: **es lo primero que mirar en la consola**.
+- «Text» en los ajustes (30-12-2026): el juego en ocho idiomas (`idioma.c`, `Idiomas/`, `sh generar_todo.sh idiomas`). Detalle en `RemakePSPAlpha/Docs/port/CAMBIOS.md`.
+  Un letrero más largo que el del disco necesita su rejilla OCU1 al día (`dibujos_idioma.py` la rehace): si no, en la PSP sale cortado, y en las pruebas del PC no se nota.
 - «Movies» en los ajustes: pantalla completa (de serie) o 4:3. Desde el 29-12-2026 es «Intro», en la página «Video».
 
 ## Compilar desde una copia limpia
@@ -247,18 +250,21 @@ poner un vídeo, no se pone; para volver a intentarlo, se borra.
 
 ## Ajustes de la PSP (2026-12-24 y 25)
 
-En Options > Controller, en el sitio de «Vibration». Escrito por Claude para mofazz; se guardan en `ajustes_psp.txt`, junto al EBOOT.
+En la primera página de Options, entre Controller y EXIT (desde el 30-12-2026; antes, en Controller, en el sitio de «Vibration», que ya no sale). El juego solo tiene cuatro
+placas en esa página: la quinta es la 4 de una segunda copia de la película (`sQuinta`, `menu_x_c.c`). Escrito por Claude para mofazz; se guardan en `ajustes_psp.txt`, junto al EBOOT.
 
 - Menus: 16:9 o 4:3 (`recoloca.c`, `gRec43`). Clashes: stick o □. CPU Level: Normal, Hard o Extreme. Hard y Extreme van por encima de Very Strong (`ia::NIVEL_DURO` y `NIVEL_EXTREMO` del combate; escrito por Claude). La página se abre con `fl_value_in`, que oscurece el fondo como las demás opciones. Filter: OFF, CRT o PS2 (`filtro.c`, igual que en la
   pelea). Clock: 222, 333 o 443 MHz (los 443, solo en la pelea y con ARK-5). Unlock All: guarda antes `partida_sin_todo.bin`, y OFF devuelve lo tuyo.
-  Mods: `mods/<nombre>/menu/…` (`mods.c`).
+  Mods: `mods/<nombre>/menu/…` (`mods.c`); este los apaga todos. Uno a uno, en «Mods», en el menú principal (`menu_mods.c`, `mods_apagados.txt`).
 - Username: el nombre para jugar en línea o ad hoc (`gAjustes.nombre`, línea `nombre=`), de 1 a 15 letras ASCII; al principio, el apodo de la consola. Se escribe con el
   teclado del sistema (`teclado_psp.c`, `sceUtilityOsk`), que avanza en el mismo gancho que la utilidad de guardar (`Dib_Utilidad`). Nadie lo usa todavía.
 - 64 MB Mode: solo sale en las PSP-2000 y posteriores (`kuKernelGetModel`). Antes de saltar a la pelea pone MEMSIZE en el PARAM.SFO de `COMBATE.PBP`
   (`memoria64.c`; la clave la añade `Scripts/poner_memsize.py`). Con él, ARK-5 no deja dormir la consola. PPSSPP no lo mira al saltar de un programa a otro.
 - Debug Info: la barra de FPS y memoria (`depura.c`), aquí y en la pelea (bit 8 de `reservado`). FPS en verde desde 55, en amarillo desde 30 y en rojo por debajo.
 - **Video** (29-12-2026): una página propia (`ajustes_letras_video.h`, `generar_letras_ajustes.py --video`), con «Filter», «Blur» y «Menus», que estaban en la otra.
-  - Preset (`preset=`): Performance (de fábrica), Fidelity o Custom. Los dos primeros ponen Framerate, Outline, Shadows, Aura, Glare, Blur, Effects y Quality (`poner_preset`); tocar
+  - **De fábrica** (31-12-2026, a petición del usuario): Fidelity, con Blur en ON, filtro PS2, Map Quality en Auto y 64 MB Mode en ON. Auto: los mapas normales si la pelea tiene la memoria extendida (64 MB Mode en una
+    PSP-2000 o posterior), y si no los ligeros; lo mira el combate al arrancar. En una PSP-1000, siempre Low: la fila se ve pero no se cambia, y no se avisa (`el_mapa`).
+  - Preset (`preset=`): Performance, Fidelity o Custom. Los dos primeros ponen Framerate, Outline, Shadows, Aura, Glare, Blur, Effects y Quality (`poner_preset`); tocar
     cualquier fila de la página lo deja en Custom, que no cambia nada.
   - Pasan a la pelea en los bits 9, 10 y 13 a 20 (`Ajustes_Bits`, `poner_graficos` en `Logic/src/main.rs`; la lista, en `TRASPASO.md`).
   - Un archivo anterior toma lo de su preset, y si no cuadra con sus FPS o su desenfoque, Custom (`completar`).

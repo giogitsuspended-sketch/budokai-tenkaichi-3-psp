@@ -8,6 +8,7 @@ export PATH="${RUSTPSP:-$HOME/src/rust-psp}/cargo-psp/target/release:$HOME/.carg
 mkdir -p "$copia"
 rsync -a --delete --checksum --exclude /target Logic/ "$copia/"
 python3 "$raiz/Scripts/efectos_rendimiento/prueba_city.py" "$copia" "${2:-}"
+[ -z "${ROTURA:-}" ] || python3 "$raiz/Scripts/destruccion/medir_rotura.py" "$copia"
 [ -z "${IMAGENES:-}" ] || python3 "$raiz/Scripts/efectos_rendimiento/prueba_imagenes.py" poner "$copia"
 sed -i "s/^title = .*/title = \"BT3 Prueba City Ruins 30s${2:+ ($2)}\"/" "$copia/Psp.toml"
 cd "$copia"

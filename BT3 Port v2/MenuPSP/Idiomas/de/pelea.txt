@@ -1,0 +1,101 @@
+4ce7450c	Spezialangriffe
+090da4a7	Rush-Techniken
+48fcad1f	Eigene Techniken
+83cd7fa1	Kombos
+5b484e50	Verwandlung
+72bf25ca	Nach einem Dash-Smash-Treffer
+688d39a6	Nach einem Full-Power-Smash-Treffer
+93f622a0	Nach einem Fußfeger-Treffer
+a0ed2e58	Nach einem Heavy-Finish-Treffer
+4a46de47	Nach einem Rolling-Hammer-Treffer
+de6298aa	Während eines Rush
+c665cede	Direkt nach einem Konter
+70d3336f	Direkt nach geladener Blaster Wave
+929a80fe	Direkt nach geladener Ki-Kanone
+452a3715	Direkt nach voller Rush Ki Wave
+9f9f46cc	Direkt nach einem Jump Smash
+d8b19465	Direkt nach einem Sonic Sway
+e58ebdaa	Direkt nach Vanishing Attack
+3720b1b3	Direkt nach dem 1. Vanishing
+ac7630ab	Direkt nach dem 2. Vanishing
+2826fbc0	Direkt nach dem 3. Vanishing
+7e6218c3	Kurz bevor dich ein Rush trifft
+6b0057db	Kurz vor einem Z Counter
+d76993c9	Nah am betäubten Gegner
+d52a5fad	Partner: Goku (Ende)
+d68f3530	Partner: Goten
+487e084c	Partner: Trunks (Kind)
+889436a7	Partner: Super-Saiyajin 4 Goku
+cfa8d917	Partner: Super-Saiyajin Vegeta
+65cf3895	Partner: Vegeta (Ende)
+ee1680a0	Nur mit begrenzter Verwandlung
+d02aa8bb	Beim Angriff mit Z Burst Dash
+99b63f30	Bei Blitzbewegung des Gegners
+db59a2df	Auf einer Karte mit Vollmond
+67678eaa	(Von vorn)
+2fd19359	1 Angriff mehr bei MAX POWER
+c7931325	2 Angriffe mehr bei MAX POWER
+e1f6f83e	3 Angriffe mehr bei MAX POWER
+8f82e991	Aufladbar
+1d8c5769	Nicht blockbar
+dac6f40e	Antwort auf Z Counter
+8ccd7379	Z Counter
+aa588945	Blitzbewegung
+c408ea60	Antwort auf Blitzbewegung
+bfe144de	Hebeschlag
+a91c463f	Fußfeger
+f43c5af6	Luftkombo 1
+f33c5963	Luftkombo 2
+f23c57d0	Luftkombo 3
+f93c62d5	Luftkombo 4
+7ef65d84	Sprungtritt
+14cf1aca	Step-In
+300572fa	Rush-In Attack
+8aca5f2e	Vanishing Attack
+b3240a6f	Auto-Konter
+a3d06a4a	Riesenwurf
+86281295	Druckwelle
+22939630	Super-Druckwelle
+986e815c	Zurück zur Normalform
+8149c0af	Zweite Form
+91e54552	Dritte Form
+e01e8817	Letzte Form
+f70546bc	Perfekte Form
+9660591c	Riesenform
+08682a02	Riesenaffe
+2fa62ca8	Schlafen
+c40a1440	Barriere
+4353b0dd	Fusion
+ba763b3e	Fusion [Gotenks]
+bba4fa3f	Fusion [Super-Gotenks]
+d9de8a74	Fusion [Super-Gotenks 3]
+c094b7b3	Fusion [Super-Gogeta]
+a4344d90	Fusion [SSJ4 Gogeta]
+8768fde2	Potara [Vegetto]
+201f755d	Potara [Super-Vegetto]
+b3a43630	Ja
+61e6be1a	Nein
+5321e9e6	Weiterkämpfen
+41aa9271	Nochmal kämpfen
+416c7ed7	Technikliste
+55244cd9	Figur wechseln
+2f8fb314	Hauptmenü
+6ddd7af2	Duellmenü
+efe12ecd	Aufgeben
+7b779bdb	Lektion ansehen
+8ed2cef9	Lektion fortsetzen
+b4ab4311	Training beenden
+193554df	CPU-Einstellungen
+1b04a4c3	Reglos
+e851de62	Stufe 1
+e751dccf	Stufe 2
+e651db3c	Stufe 3
+e551d9a9	Stufe 4
+e451d816	Stufe 5
+56344edb	Zurück zur Startposition
+34ce44a5	Beenden
+4f637915	Replay speichern
+bb774605	Replay ansehen
+38944deb	Replay fortsetzen
+6e8dc609	Replay beenden
+327de8fd	Replay nochmal ansehen

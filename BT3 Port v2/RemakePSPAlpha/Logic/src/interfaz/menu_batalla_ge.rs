@@ -16,7 +16,7 @@ const BLANCO: u32 = 0xFFFF_FFFF;
 const PALETAS: usize = 0x26;
 
 /// Una lista de técnicas entera: la mayor ocupa 3932 bytes.
-const TAM_LISTA: usize = 4096;
+const TAM_LISTA: usize = 8192;
 static mut LISTAS: [[u8; TAM_LISTA]; 2] = [[0; TAM_LISTA]; 2];
 static mut LARGOS: [(u32, usize); 2] = [(u32::MAX, 0); 2];
 /// Whose list each side has to show: it's read when someone looks at it (`lista`), not in the middle of a transformation.

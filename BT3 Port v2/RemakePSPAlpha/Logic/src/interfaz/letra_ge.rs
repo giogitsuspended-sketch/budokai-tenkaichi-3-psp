@@ -102,14 +102,18 @@ impl Letra {
     unsafe fn tramo(&self, tex: &Paquete, en: Pegado, x: i32, y: i32, e: &Estilo, s: &str, st: &mut Stats) -> i32 {
         let copias = if e.sombra[3] == 0 { 0 } else { COPIAS.len() };
         let (mut x, mut resto) = (x, s);
-        while let Some(pal) = resto.chars().find_map(|c| self.glifo(c)).map(|g| g.pal) {
-            let fin = resto.char_indices().find(|&(_, c)| self.glifo(c).is_some_and(|g| g.pal != pal))
+        while let Some((hoja, pal)) = resto.chars().find_map(|c| self.glifo(c)).map(|g| (g.hoja, g.pal)) {
+            let fin = resto.char_indices().find(|&(_, c)| self.glifo(c).is_some_and(|g| (g.hoja, g.pal) != (hoja, pal)))
                 .map_or(resto.len(), |(i, _)| i);
             let (ya, sigue) = resto.split_at(fin);
             resto = sigue;
             let n = ya.chars().filter(|&c| self.glifo(c).is_some()).count() * (copias + 1) * 2;
             unsafe {
-                if !tex.usar(T_LETRA, T_LETRA + pal) {
+                let puesta = match hoja {
+                    0 => tex.usar(T_LETRA, T_LETRA + pal),
+                    _ => (*(&raw const HOJAS))[hoja - 1].as_ref().is_some_and(|t| t.usar(0, pal)),
+                };
+                if !puesta {
                     return x;
                 }
                 let v = sys::sceGuGetMemory((n * core::mem::size_of::<V>()) as i32) as *mut V;
@@ -140,6 +144,39 @@ impl Letra {
     }
 }
 
+/// Las hojas de `EXTRAS`.
+static mut HOJAS: [Option<Paquete>; 2] = [None, None];
+
+/// Las letras del idioma que no tiene la del juego: `letra_idioma.bin` en `k` 0 y `letra_historia_<n>.bin` en `k` 1 (MenuPSP/Scripts/letras_idioma.py: "FNT1",
+/// u32 bytes, u32 glifos, u32 dónde; un paquete BT3T ya reordenado, y los glifos). Si no está el archivo, no hay más letras. Se quedan en memoria.
+pub unsafe fn cargar_extra(k: usize, ruta: &[u8]) {
+    unsafe {
+        let mut c = [0u8; 16];
+        if !crate::leer_trozo(ruta, 0, &mut c) || &c[..4] != b"FNT1" {
+            return;
+        }
+        let (tam, n, o) = (r32(&c, 4), r32(&c, 8), r32(&c, 12));
+        if tam > 256 * 1024 || o < 32 || o + 6 * n > tam {
+            return;
+        }
+        let uid = sys::sceKernelAllocPartitionMemory(sys::SceSysMemPartitionId::SceKernelPrimaryUserPartition, b"letra\0".as_ptr(), sys::SceSysMemBlockTypes::High,
+            tam as u32, core::ptr::null_mut());
+        if uid.0 < 0 {
+            crate::registro::linea(&[b"letra del idioma: sin memoria"]);
+            return;
+        }
+        let b: &'static mut [u8] = core::slice::from_raw_parts_mut(sys::sceKernelGetBlockHeadAddr(uid) as *mut u8, tam);
+        let t = if crate::leer_trozo(ruta, 0, b) { texpack::desde_memoria(&b[16..o]) } else { None };
+        let Some(t) = t else {
+            sys::sceKernelFreePartitionMemory(uid);
+            return;
+        };
+        sys::sceKernelDcacheWritebackRange(b.as_ptr() as *const c_void, tam as u32);
+        (*(&raw mut HOJAS))[k & 1] = Some(t);
+        (*(&raw mut crate::letra::EXTRAS))[k & 1] = &b[o..o + 6 * n];
+    }
+}
+
 /// `menu_batalla.bin`, 127200 bytes.
 static mut DATOS: Align16<[u8; 125 * 1024]> = Align16([0; 125 * 1024]);
 
@@ -157,6 +194,7 @@ pub unsafe fn cargar() -> Option<(Letra, Paquete)> {
         if n < 32 || &b[..4] != b"MBAT" {
             return None;
         }
+        cargar_extra(0, b"assets/letra_idioma.bin\0");
         let (a, z) = (r32(b, 8), r32(b, 12));
         if a >= z || z > n {
             return None;

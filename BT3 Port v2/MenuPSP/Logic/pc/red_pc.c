@@ -18,3 +18,12 @@ const char *Red_Fallo(s32 *codigo) { *codigo = 0; return "PC"; }
 s32 Red_HayWifi(void) { return 0; }
 u32 Red_Ms(void) { static u32 t; return t += 16; }
 void Red_Dormir(u32 us) { (void)us; }
+s32 Red_Cambia(void) { return 0; }
+void Red_Servidor(char *nombre, s32 tam) { (void)tam; nombre[0] = 0; }
+void Red_Medir(RedServidor *s, s32 n) { (void)s; (void)n; }
+void Red_Cambiar(const char *servidor) { (void)servidor; }
+s32 Red_Trabajando(void) { return 0; }
+void Red_Salir(void) { }
+void Red_Buscar(void) { }
+s32 Red_Grupos(char (*grupos)[9], s32 cuantos) { (void)grupos; (void)cuantos; return 0; }
+s32 Red_Libre(void) { return 0; }

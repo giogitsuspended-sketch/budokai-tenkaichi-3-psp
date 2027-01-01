@@ -1356,6 +1356,7 @@ data/characters/c152/c152_cara.bin
 data/characters/c152/c152_carga.bin
 data/characters/c152/c152_cuerpo.bin
 data/characters/c152/c152_ia.bin
+data/characters/c152/c152_jet.bin
 data/characters/c152/c152_kb.bin
 data/characters/c152/c152_lugar.bin
 data/characters/c152/c152_n0.bin
@@ -1377,6 +1378,7 @@ data/characters/c153/c153_cara.bin
 data/characters/c153/c153_carga.bin
 data/characters/c153/c153_cuerpo.bin
 data/characters/c153/c153_ia.bin
+data/characters/c153/c153_jet.bin
 data/characters/c153/c153_kb.bin
 data/characters/c153/c153_lugar.bin
 data/characters/c153/c153_n0.bin
@@ -2615,6 +2617,7 @@ data/characters/c55/c55_cara.bin
 data/characters/c55/c55_carga.bin
 data/characters/c55/c55_cuerpo.bin
 data/characters/c55/c55_ia.bin
+data/characters/c55/c55_jet.bin
 data/characters/c55/c55_kb.bin
 data/characters/c55/c55_lugar.bin
 data/characters/c55/c55_n0.bin

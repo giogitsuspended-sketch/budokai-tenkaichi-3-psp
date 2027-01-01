@@ -3,6 +3,7 @@
  * Como el original: un cuadro cada dos retrazos, la música en su archivo aparte, y START los salta con un fundido. Un hilo va leyendo por
  * delante. Si algo falla se anota y se sigue sin vídeo: el menú no depende de él. */
 #include "video_psp.h"
+#include "rutas.h"
 
 #define PSP_LEGACY_TYPES_DEFINED        /* los tipos u8, s32... son los del juego (port_compat.h) */
 #include <pspiofilemgr.h>
@@ -81,6 +82,13 @@ static s32 sMarcado;
 s32 gVideoCorto;                /* para las pruebas: solo tres segundos */
 #endif
 
+static void ruta_marca(char *ruta, u32 tam)
+{
+    Archivos_Ruta(ruta, tam, EN_MARCHA);
+    if (Rutas_EnDisco(ruta))
+        snprintf(ruta, tam, "%s" EN_MARCHA, RUTAS_TARJETA);
+}
+
 static void poner_marca(s32 si)
 {
     char ruta[300];
@@ -89,7 +97,7 @@ static void poner_marca(s32 si)
     if (sMarcado == si)
         return;
     sMarcado = si;
-    Archivos_Ruta(ruta, sizeof ruta, EN_MARCHA);
+    ruta_marca(ruta, sizeof ruta);
     if (!si) {
         sceIoRemove(ruta);
         return;
@@ -104,7 +112,7 @@ static s32 hay_marca(void)
     char ruta[300];
     SceIoStat estado;
 
-    Archivos_Ruta(ruta, sizeof ruta, EN_MARCHA);
+    ruta_marca(ruta, sizeof ruta);
     memset(&estado, 0, sizeof estado);
     return sceIoGetstat(ruta, &estado) >= 0;
 }

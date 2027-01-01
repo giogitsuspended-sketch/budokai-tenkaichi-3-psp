@@ -29,7 +29,7 @@
 
 #define JUEGO "BT3MENU"
 #define ARCHIVO "PARTIDA.BIN"
-#define TITULO "Budokai Tenkaichi 3"
+#define TITULO "Dragon Ball Z: Budokai Tenkaichi 3 Definitive"
 /* Cifra el archivo. Cambiarla deja sin leer las partidas ya guardadas. */
 static const char CLAVE[16] = { 'B', 'T', '3', 'M', 'E', 'N', 'U', '-', 'P', 'A', 'R', 'T', 'I', 'D', 'A', 1 };
 

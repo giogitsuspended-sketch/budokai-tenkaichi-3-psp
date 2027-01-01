@@ -1413,6 +1413,22 @@ void Flash_FindLabel(Flash *flash, char *parent, char *name, FlashRef *out) {
     FlashClipList_FindRef(flash->clips, parent, name, out);
 }
 
+#ifdef MENU_PSP
+/* Fuera de la vista, los clips cuyo nombre empieza por alguno de esos (la lista acaba en NULL). Para menu_x_c.c. */
+void Flash_Esconder(Flash *flash, const char *const *empiezan) {
+    u32 i, k;
+
+    for (i = 0; i < flash->clips->count; i++) {
+        for (k = 0; empiezan[k] != NULL; k++) {
+            if (strncmp(flash->clips->items[i].name, empiezan[k], strlen(empiezan[k])) == 0) {
+                flash->clips->items[i].flags &= ~FLASH_CLIP_VISIBLE;
+                break;
+            }
+        }
+    }
+}
+#endif
+
 /* The clip-list functions of the next file (src/sys/gfxm_d.c), declared here as this file calls them. */
 extern void FlashClipList_GotoLabel(FlashClipList *list, FlashRef *ref, char *label);
 extern void FlashClipList_SetPreDraw(FlashClipList *list, FlashRef *ref, void *fn, void *arg);

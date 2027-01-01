@@ -17,7 +17,7 @@
 use crate::emisor::{Conjunto, Ctx, Instancia, Partes};
 use crate::linea_tiempo::ABORT;
 use crate::ptcl::{asin, esc, norm, punto, res, rot_x, rot_y, sum, IDENT, M3, V3};
-use crate::tecnicas::{perseguir, DefRanura};
+use crate::tecnicas::{perseguir, rampa, DefRanura};
 use crate::volea::{diferido, Rafagas};
 
 // EftShotTech.flags / EftRushShot.flags que hacen falta aquí
@@ -53,6 +53,10 @@ pub struct Rush {
     inicio: V3,
     dir: V3,
     vel: V3,
+    /// Clase 9: lo que avanza la bola por paso (EftRushShotWork.speed), y la rampa de la cabecera si la lleva (EftEmit_UpdateWidth2).
+    rapidez: f32,
+    w2: f32,
+    t2: f32,
     timer: f32,
     emit: Instancia,
     ligado: u32,
@@ -72,7 +76,7 @@ pub struct Rush {
 }
 
 pub const RUSH0: Rush = Rush { vivo: false, clase: 0, flags: 0, estado: 0, fase: 0, unido: false, escala: 1.0,
-    pos: [0.0; 3], inicio: [0.0; 3], dir: [0.0, 0.0, 1.0], vel: [0.0; 3], timer: 0.0, emit: Instancia::nuevo(), ligado: 0,
+    pos: [0.0; 3], inicio: [0.0; 3], dir: [0.0, 0.0, 1.0], vel: [0.0; 3], rapidez: 0.0, w2: 0.0, t2: 0.0, timer: 0.0, emit: Instancia::nuevo(), ligado: 0,
     congelado: false, etapa: 0, trazos: [None; 8], con_trazo: false, disparos: [None; 14], boca: ([0.0; 3], [0.0, 0.0, 1.0]), polvo: None, modelo: None };
 
 impl Rush {
@@ -87,7 +91,28 @@ impl Rush {
         let mut w = RUSH0;
         (w.vivo, w.clase, w.escala) = (true, def.clase, def.escala);
         w.emit.iniciar(c);
+        // EftRushShot_Init: la velocidad de la técnica; la de la cabecera (+0x2C) solo con su bit 4 (EftEmit_HasWidth2)
+        let h = c.cabecera();
+        w.w2 = h.f(0x2C);
+        w.rapidez = if h.b(0x21) & 4 != 0 { w.w2 * def.escala } else { def.velocidad };
         w
+    }
+
+    /// La bola de la clase 9 va por el aire, sin haber alcanzado a nadie.
+    pub fn vuela(&self) -> bool {
+        self.vivo && self.clase == 9 && self.estado == 2 && !self.unido && self.flags & FIN == 0
+    }
+
+    /// Su dirección y dónde está.
+    pub fn sitio(&self) -> (V3, V3) {
+        (self.dir, self.pos)
+    }
+
+    /// EftRushShot_PostUpdate con el disparo acabado: se queda en `q` (o donde estaba) y se apaga.
+    pub fn choca(&mut self, q: Option<V3>) {
+        self.pos = q.unwrap_or(self.pos);
+        self.flags |= FIN;
+        self.estado = 3;
     }
 
     /// EftEmit_UpdateNodesReq: cada hueco se liga a su nodo la primera vez que sale su evento.
@@ -400,7 +425,6 @@ impl Rush {
     /// EftRushShot_Update (clase 9): vuela hasta que la secuencia conecta; entonces se queda en la mano (nodo 0x36).
     fn mover9(&mut self, c: &Conjunto, def: &DefRanura, ev: &Eventos, ctx: &Ctx) {
         let yo = ev.propio;
-        let rapidez = c.cabecera().f(0x2C) * def.escala;
         if ev.conectado && !self.unido {
             self.unido = true;
             self.emit.marcar_fase6(c);
@@ -412,21 +436,29 @@ impl Rush {
             0 => {
                 if yo & 6 != 0 {
                     self.empezar(c, def, if yo & 4 != 0 { 1 } else { 0 }, ctx);
-                    self.estado = if yo & 4 != 0 { 2 } else { 1 };
+                    (self.estado, self.fase) = (if yo & 4 != 0 { 2 } else { 1 }, 0);
                 }
             }
             1 => {
                 if yo & 4 != 0 {
                     self.empezar(c, def, 1, ctx);
-                    self.estado = 2;
+                    (self.estado, self.fase) = (2, 0);
                 }
             }
             2 if !self.unido => {
-                if def.giro > 0.0 {
-                    self.dir = perseguir(self.pos, self.dir, ctx, rapidez, def.giro);
+                // un paso quieta tras salir (EftTask.step 1), como EftBlast
+                if self.fase == 0 {
+                    self.fase = 1;
+                } else if def.flags & 2 == 0 {
+                    if def.giro > 0.0 {
+                        self.dir = perseguir(self.pos, self.dir, ctx, self.rapidez, def.giro);
+                    }
+                    self.pos = sum(self.pos, esc(self.dir, self.rapidez));
                 }
-                if def.flags & 2 == 0 {
-                    self.pos = sum(self.pos, esc(self.dir, rapidez));
+                let h = c.cabecera();
+                if h.b(0x21) & 4 != 0 {
+                    rampa(&mut self.w2, &mut self.t2, (h.f(0x2C), h.f(0x30), h.f(0x34), h.f(0x38), h.f(0x3C), 0.0), false);
+                    self.rapidez = self.w2 * def.escala;
                 }
             }
             _ => {}

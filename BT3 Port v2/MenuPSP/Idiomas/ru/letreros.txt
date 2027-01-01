@@ -1,0 +1,56 @@
+PSP Settings	Настройки PSP
+Menus	Меню
+Clashes	Схватки
+Unlock All	Открыть всё
+Mods	Моды
+16:9	16:9
+4:3	4:3
+Stick	Стик
+Square	Квадрат
+ON	Вкл
+OFF	Выкл
+Back	Назад
+CPU Level	Уровень CPU
+Normal	Обычный
+Hard	Трудный
+Extreme	Предел
+Filter	Фильтр
+CRT	CRT
+PS2	PS2
+Clock	Частота
+222 MHz	222 MHz
+333 MHz	333 MHz
+443 MHz	443 MHz
+Debug Info	Отладка
+64 MB Mode	Режим 64 МБ
+Username	Имя
+Map Quality	Качество арен
+Auto	Авто
+30 FPS	30 FPS
+Auto Save	Автосохранение
+Blur	Размытие
+Text	Язык
+Full	Полный
+Subtitles	Субтитры
+Big	Крупные
+Video	Видео
+Preset	Профиль
+Framerate	Частота кадров
+Intro	Заставка
+Fidelity	Качество
+Performance	Скорость
+60 FPS	60 FPS
+Custom	Своё
+Outline	Контур
+Shadows	Тени
+Aura	Аура
+Glare	Блики солнца
+Effects	Эффекты
+Quality	Детали
+High	Высоко
+Low	Низко
+Local	Рядом
+Online	Онлайн
+Create Room	Создать комнату
+Join Room	Войти в комнату
+Room	Комната

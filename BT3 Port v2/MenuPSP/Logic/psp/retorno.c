@@ -4,6 +4,7 @@
 #include "../comun/traspaso.h"
 #include "ajustes.h"
 #include "autoguardado.h"
+#include "memoria64.h"
 #include "retorno.h"
 #include "battle/battle_setup.h"
 #include "battle/view_a.h"
@@ -70,6 +71,8 @@ static void apartar(const char *ruta)
     if (rename(ruta, malo) != 0)
         Registro("no se pudo apartar el traspaso");
 }
+
+#define MAPAS_LIGEROS (1u << 21)       /* Ajustes_Bits */
 
 s32 Retorno_Cargar(const char *ruta)
 {
@@ -150,7 +153,8 @@ s32 Retorno_Enviar(const char *ruta)
         memcpy(t.partida + offsetof(SaveData, key), Sala_Botones(), sizeof ((SaveData *)0)->key);
     memcpy(t.azar, gRandState, sizeof t.azar);
     t.azar_indice = gRandIndex;
-    t.reservado = Ajustes_Bits() | (Autoguardado_Propia() ? PARTIDA_PROPIA : 0);
+    /* entre dos consolas, una PSP-1000 lleva los mapas ligeros aunque se pidan los normales: con el wifi no le sobra memoria, y son la misma pelea */
+    t.reservado = Ajustes_Bits() | (Sala_Activa() && !Memoria64_Hay() ? MAPAS_LIGEROS : 0) | (Autoguardado_Propia() ? PARTIDA_PROPIA : 0);
     t.repeticion_tam = repeticion;
     Traspaso_LimpiarPunteros(&t);
     return Traspaso_Escribir(ruta, &t) == TR_OK;

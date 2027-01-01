@@ -12,6 +12,7 @@ extern void Port_SongNameClip(MFlash *f, s32 bgm, s32 *hidden);
 static s32 sPortSongNameHidden;
 #ifdef MENU_PSP
 extern s32 Ajustes_Cancion(s32 puesta); /* psp/ajustes.h: the song chosen last, here or in the options */
+extern s32 Sala_Mapa(void); /* psp/sala.h */
 extern void Ajustes_PonerCancion(s32 id);
 #endif
 #include "plat_stages.h" /* the stages added from outside the disc: their ids and names */
@@ -1350,6 +1351,22 @@ f32 TeamSel_Input(s32 *result) {
     if (gTeamSel->flags & TEAMSEL_STAGE) {
         switch (gTeamSel->stage->state) {
         case TEAMSEL_STAGE_GRID:
+#ifdef MENU_PSP /* como en la elección del duelo (menu_c_e.c) */
+            if (Sala_Mapa() >= 0) {
+                gTeamSel->stage->stage = Sala_Mapa();
+                TeamSel_RequestStage();
+                gTeamSel->stage->mask = 0;
+                TeamSel_ClipGoto(0, 0, TEAMSEL_CLIP_STAGE_CHIP, "fl_ok");
+                Flash_GotoLabel(&gTeamSel->flash[0], "fl_vs", 1);
+                IconWin_Close();
+                gTeamSel->faceMask = 0;
+                gTeamSel->flags |= TEAMSEL_DECIDED;
+                gTeamSel->flags |= TEAMSEL_LEAVING;
+                gTeamSel->timer = 0x3C;
+                Snd_PlaySe(1, 1);
+                break;
+            }
+#endif
             if (gPad[0].gameRepeat & 1) {
                 TeamSel_ClipGoto(0, 0, TEAMSEL_CLIP_STAGE_CHIP, "fl_off_start");
                 StgGrid_MoveLeft(gTeamSel->stageIds, &gTeamSel->stage->col, gTeamSel->stage->row);

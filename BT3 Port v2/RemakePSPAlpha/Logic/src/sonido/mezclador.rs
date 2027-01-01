@@ -257,6 +257,14 @@ pub fn soltar_archivos() {
     }
 }
 
+/// Los del combate y las voces de la historia: la pelea ha acabado y hay que escribir el resultado. Con las voces, la historia llega justo a
+/// los 10 archivos de la consola, y entonces no se puede abrir ninguno más. Antes de `cerrar`: los suelta el hilo de audio.
+#[allow(dead_code)] // the game opened from the menu (MenuPSP/Logic/combate/traspaso.rs)
+pub fn soltar_todo() {
+    soltar_archivos();
+    cerrar_paquete(FLUJO_HISTORIA);
+}
+
 /// Hilo de audio: recoge el banco de voz nuevo del lado, con las voces del de antes ya paradas.
 fn cambiar_voz(lado: usize) {
     unsafe {

@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #ifdef MENU_PSP
 extern s32 Ajustes_Cancion(s32 puesta); /* psp/ajustes.h: the song chosen last, here or in the options */
+extern s32 Sala_Mapa(void); /* psp/sala.h */
 extern void Ajustes_PonerCancion(s32 id);
 #endif
 /* include/battle/view_a.h holds these, but pulling it in clashes with menu_d.h (MsgWin_Init); the values are
@@ -1226,6 +1227,22 @@ void CharSel_Input(s32 *running) {
     if (gCharSel->flags & CHARSEL_STAGE_PHASE) {
         switch (gCharSel->stage->state) {
         case CHARSEL_ST_STAGE:
+#ifdef MENU_PSP /* en línea, el escenario puede ir ya elegido: se enseña y se empieza (psp/sala.c) */
+            if (Sala_Mapa() >= 0) {
+                gCharSel->stage->stage = Sala_Mapa();
+                CharSel_RequestStage();
+                gCharSel->stage->mask = 0;
+                CharSel_ClipGoto(0, 0, CHARSEL_CLIP_STAGE_CHIP, "fl_ok");
+                Flash_GotoLabel(&gCharSel->flash[0], "fl_vs", 1);
+                IconWin_Close();
+                gCharSel->faceMask = 0;
+                gCharSel->flags |= CHARSEL_LEAVING;
+                gCharSel->flags |= CHARSEL_FLAG10;
+                gCharSel->timer = 60;
+                Snd_PlaySe(1, 1);
+                break;
+            }
+#endif
             if (gPad[0].gameRepeat & 1) {
                 CharSel_ClipGoto(0, 0, CHARSEL_CLIP_STAGE_CHIP, "fl_off_start");
                 StgGrid_MoveLeft(gCharSel->stageIds, &gCharSel->stage->col, gCharSel->stage->row);

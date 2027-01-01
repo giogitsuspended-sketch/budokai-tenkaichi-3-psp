@@ -1,6 +1,7 @@
 //! Archivos cambiados por el jugador: lo que haya en `mods/<nombre>/` sustituye al archivo de `assets/` con la misma ruta
 //! (`mods/MiMod/c0_tex.bin` por `assets/c0_tex.bin`). Los mods van por orden alfabético y gana el primero; los que empiezan por `_` no se
 //! usan. Vale también con las carpetas de `data/` (datos/rutas.rs). Se miran una vez, al arrancar, para no preguntar por cada archivo a la tarjeta. Los hace `Scripts/crear_mod.py`.
+//! Los que el jugador apaga en «Mods», en el menú principal, están en `mods_apagados.txt`, uno por línea (lo escribe MenuPSP/Logic/psp/mods.c).
 //! Claude para mofazz.
 use core::mem::MaybeUninit;
 use psp::sys::{self, IoOpenFlags, SceUid};
@@ -23,6 +24,25 @@ struct Indice {
 
 static mut INDICE: Indice =
     Indice { nombres: [[0; 40]; MAX_MODS], n: 0, archivos: [(0, 0); MAX_ARCHIVOS], cuantos: 0, apagados: false, sin_ligeros: false };
+
+/// El idioma elegido en el menú (`Idioma_Codigo`, MenuPSP/Logic/psp/idioma.c): `data/idiomas/<código>/` va como un mod más, detrás de todos y
+/// aunque estén apagados. 0, el inglés del disco.
+static mut IDIOMA: usize = 0;
+const IDIOMAS: [&[u8]; 8] = [b"", b"es", b"pt", b"de", b"fr", b"ru", b"ja", b"hi"];
+/// Su número en `Indice::archivos`.
+const DE_IDIOMA: u8 = MAX_MODS as u8;
+
+/// La pide el menú (MenuPSP/Logic/combate/traspaso.rs). Antes de `iniciar`.
+#[allow(dead_code)]
+pub fn poner_idioma(n: u8) {
+    unsafe { IDIOMA = if (n as usize) < IDIOMAS.len() { n as usize } else { 0 } }
+}
+
+/// La carpeta y el nombre del mod `i`.
+fn raiz(i: u8) -> (&'static [u8], &'static [u8]) {
+    let x = unsafe { &*(&raw const INDICE) };
+    if i == DE_IDIOMA { (b"data/idiomas/", IDIOMAS[unsafe { IDIOMA }]) } else { (b"mods/", hasta_cero(&x.nombres[i as usize])) }
+}
 
 /// La carpeta de los archivos ligeros (Scripts/efectos_rendimiento).
 const LIGEROS: &[u8] = b"Rendimiento";
@@ -83,35 +103,69 @@ unsafe fn recorrer(carpeta: &[u8; RUTA], f: &mut dyn FnMut(&[u8], bool)) {
     }
 }
 
-unsafe fn mirar(mod_: &[u8], dentro: &[u8], i: usize, hondo: usize) {
+/// `mods_apagados.txt`: 32 nombres de 39 letras como mucho, y sus finales de línea.
+const APAGADOS: usize = 32 * 41;
+
+/// Lo que dice, o nada si no está.
+unsafe fn leer_apagados(b: &mut [u8; APAGADOS]) -> &[u8] {
     unsafe {
-        let Some(c) = junta(&[b"mods/", mod_, dentro.split_last().map_or(b"" as &[u8], |_| b"/"),
+        let fd = sys::sceIoOpen(b"mods_apagados.txt\0".as_ptr(), IoOpenFlags::RD_ONLY, 0);
+        if fd.0 < 0 {
+            return &[];
+        }
+        let n = sys::sceIoRead(fd, b.as_mut_ptr() as *mut core::ffi::c_void, APAGADOS as u32).max(0) as usize;
+        sys::sceIoClose(fd);
+        &b[..n]
+    }
+}
+
+fn esta_apagado(lista: &[u8], n: &[u8]) -> bool {
+    lista.split(|&c| c == b'\n').any(|l| l.strip_suffix(b"\r").unwrap_or(l).eq_ignore_ascii_case(n))
+}
+
+unsafe fn mirar(dentro: &[u8], i: u8, hondo: usize) {
+    unsafe {
+        let (carpeta, mod_) = raiz(i);
+        let Some(c) = junta(&[carpeta, mod_, dentro.split_last().map_or(b"" as &[u8], |_| b"/"),
             dentro.strip_suffix(b"/").unwrap_or(dentro)]) else { return };
         recorrer(&c, &mut |n, carpeta| {
             let x = &mut *(&raw mut INDICE);
             if carpeta {
                 if let (true, Some(d)) = (hondo > 1, junta(&[dentro, n, b"/"])) {
-                    mirar(mod_, hasta_cero(&d), i, hondo - 1);
+                    mirar(hasta_cero(&d), i, hondo - 1);
                 }
             } else if x.cuantos < MAX_ARCHIVOS {
-                x.archivos[x.cuantos] = (clave(dentro, n), i as u8);
+                x.archivos[x.cuantos] = (clave(dentro, n), i);
                 x.cuantos += 1;
             }
         });
     }
 }
 
-/// En el hilo principal, al arrancar. Devuelve cuántos mods y cuántos archivos.
+/// Ya se han mirado las carpetas.
+static mut MIRADO: bool = false;
+
+/// En el hilo principal, al arrancar. Devuelve cuántos mods y cuántos archivos. La segunda vez solo lo repite: el traspaso del menú la llama antes, porque
+/// el guion de la historia se lee con él.
 pub unsafe fn iniciar() -> (usize, usize) {
     unsafe {
         let x = &mut *(&raw mut INDICE);
+        if MIRADO {
+            return (x.n, x.cuantos);
+        }
+        MIRADO = true;
         if x.apagados {
-            return (0, 0);
+            if IDIOMA != 0 {
+                mirar(b"", DE_IDIOMA, HONDO);
+            }
+            return (0, (*(&raw const INDICE)).cuantos);
         }
         let mut r = [0u8; RUTA];
         r[..4].copy_from_slice(b"mods");
+        let mut b = [0u8; APAGADOS];
+        let lista = leer_apagados(&mut b);
         recorrer(&r, &mut |n, carpeta| {
-            if carpeta && n[0] != b'_' && n.len() < 40 && x.n < MAX_MODS && !(x.sin_ligeros && n.eq_ignore_ascii_case(LIGEROS)) {
+            if carpeta && n[0] != b'_' && n.len() < 40 && x.n < MAX_MODS && !esta_apagado(lista, n) && !(x.sin_ligeros && n.eq_ignore_ascii_case(LIGEROS)) {
                 x.nombres[x.n][..n.len()].copy_from_slice(n);
                 x.n += 1;
             }
@@ -119,8 +173,10 @@ pub unsafe fn iniciar() -> (usize, usize) {
         let n = x.n;
         x.nombres[..n].sort_unstable();
         for i in 0..n {
-            let nombre = (*(&raw const INDICE)).nombres[i];
-            mirar(hasta_cero(&nombre), b"", i, HONDO);
+            mirar(b"", i as u8, HONDO);
+        }
+        if IDIOMA != 0 {
+            mirar(b"", DE_IDIOMA, HONDO);
         }
         (n, (*(&raw const INDICE)).cuantos)
     }
@@ -143,7 +199,7 @@ pub fn de_otro(ruta: &[u8]) -> bool {
     let x = unsafe { &*(&raw const INDICE) };
     let Some(resto) = hasta_cero(ruta).strip_prefix(b"assets/") else { return false };
     let h = suma(&[resto]);
-    x.archivos[..x.cuantos].iter().find(|a| a.0 == h).is_some_and(|a| !hasta_cero(&x.nombres[a.1 as usize]).eq_ignore_ascii_case(LIGEROS))
+    x.archivos[..x.cuantos].iter().find(|a| a.0 == h).is_some_and(|a| a.1 != DE_IDIOMA && !raiz(a.1).1.eq_ignore_ascii_case(LIGEROS))
 }
 
 /// La ruta del archivo que sustituye a `ruta` (`assets/…`), si algún mod lo trae.
@@ -156,7 +212,8 @@ fn cambiada(ruta: &[u8]) -> Option<[u8; RUTA]> {
     let h = suma(&[resto]);
     // el primero que lo tenga: los de un mod van seguidos y los mods, en orden
     let &(_, i) = x.archivos[..x.cuantos].iter().find(|a| a.0 == h)?;
-    junta(&[b"mods/", hasta_cero(&x.nombres[i as usize]), b"/", resto])
+    let (carpeta, nombre) = raiz(i);
+    junta(&[carpeta, nombre, b"/", resto])
 }
 
 /// ¿Hay archivos de mods en uso? (la pregunta Scripts/efectos_rendimiento/prueba_city.py)

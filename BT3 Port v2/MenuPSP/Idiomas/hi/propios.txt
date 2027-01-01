@@ -1,0 +1,183 @@
+Settings of the PSP version: your\nname, picture, clashes, CPU, speed\nand mods.	PSP संस्करण की सेटिंग: नाम, तस्वीर, टक्कर, CPU, रफ़्तार और मॉड।
+Fidelity: 30 FPS, with every effect in\nfull detail. Big attacks may be\nslower.	बारीकी: 30 FPS और सब प्रभाव पूरे। बड़े हमले धीमे हो सकते हैं।
+Performance: up to 60 FPS, with\nlighter effects.	रफ़्तार: 60 FPS तक, हल्के प्रभावों के साथ।
+PS2: as close as it gets to the\noriginal. Every effect at 30 FPS, the\nPS2 filter, and 4:3 menus and movies.	PS2: मूल गेम के सबसे करीब। 30 FPS पर सब प्रभाव, PS2 फ़िल्टर, मेनू और वीडियो 4:3 में।
+Custom: your own choice of the\noptions below.	अपना: नीचे के विकल्प अपनी पसंद से।
+30 FPS: fights always run at a steady\n30, like the original on the PS2.	30 FPS: लड़ाई हमेशा स्थिर 30 पर, PS2 की तरह।
+60 FPS: fights run as fast as the PSP\ncan, up to 60.	60 FPS: लड़ाई PSP की पूरी रफ़्तार से, 60 तक।
+ON: the fighters have a dark outline,\nas on the PS2.	चालू: योद्धाओं के चारों ओर गहरी रेखा, PS2 की तरह।
+OFF: the fighters have no outline.	बंद: योद्धाओं के चारों ओर रेखा नहीं।
+High: the shadow on the ground has\nthe exact shape of the fighter.	ऊँचा: ज़मीन पर परछाई बिल्कुल योद्धा के आकार की।
+Low: a simpler shadow on the ground.\nIt is faster.	कम: ज़मीन पर सादी परछाई। ये तेज़ है।
+OFF: no shadow on the ground.	बंद: ज़मीन पर परछाई नहीं।
+High: the aura when charging ki, in\nfull resolution.	ऊँचा: की भरते वक्त की आभा, पूरी बारीकी में।
+Low: the aura when charging ki, in\nlow resolution. It is faster.	कम: की भरते वक्त की आभा, कम बारीकी में। ये तेज़ है।
+ON: the sun dazzles in the stages\nthat have one.	चालू: जिन नक्शों में सूरज है वहाँ वो चौंधियाता है।
+OFF: the sun does not dazzle.	बंद: सूरज नहीं चौंधियाता।
+OFF: the whole stage is sharp.	बंद: पूरा नक्शा साफ दिखता है।
+ON: the far part of the stage is\nblurred. The fighters stay sharp.	चालू: दूर का हिस्सा धुंधला। योद्धा साफ रहते हैं।
+Low: the far part of the stage is\nblurred very lightly.	कम: दूर का हिस्सा बस ज़रा सा धुंधला।
+High: attacks, skies and smoke as on\nthe PS2.	ऊँचा: हमले, आसमान और धुआँ PS2 जैसे।
+Low: lighter attacks, skies and smoke,\nif the mod Rendimiento is there.	कम: हमले, आसमान और धुआँ हल्के, अगर मॉड Rendimiento हो।
+High: no effect is ever left out, even\nif the fight gets slower.	ऊँचा: कोई प्रभाव नहीं हटता, चाहे लड़ाई धीमी हो जाए।
+Auto: some effects are left out while\nthe PSP can't keep up.	ऑटो: PSP पीछे रह जाए तो कुछ प्रभाव हट जाते हैं।
+Low: lighter stages, with smaller\ntextures. They leave more memory free,\nfor Online on a PSP-1000.	कम: हल्के नक्शे। ज़्यादा मेमोरी बचती है, PSP-1000 पर ऑनलाइन के लिए।
+Auto: full detail with 64 MB Mode on,\nlighter stages without it.	ऑटो: 64 MB मोड चालू हो तो नक्शे पूरी बारीकी में, नहीं तो हल्के।
+High: the stages in full detail.	ऊँचा: नक्शे पूरी बारीकी में।
+OFF: the clean picture of the PSP.	बंद: PSP की साफ तस्वीर।
+CRT: the lines, phosphors and dark\ncorners of an old TV. Fights may be\na little slower.	CRT: पुराने टीवी जैसी लकीरें और गहरे कोने। लड़ाई थोड़ी धीमी हो सकती है।
+PS2: the slightly soft picture of a\nPS2 on a TV. Fights may be a little\nslower.	PS2: टीवी पर PS2 जैसी थोड़ी नरम तस्वीर। लड़ाई थोड़ी धीमी हो सकती है।
+Stretched: the PS2 menus pulled wide\nto fill the whole screen.	पूरा: PS2 के मेन्यू पूरी स्क्रीन तक फैले हुए।
+4:3: the menus as on the PS2, with\nblack bars at the sides.	4:3: मेन्यू PS2 जैसे, दोनों ओर काली पट्टियाँ।
+16:9: the menus fill the screen of\nthe PSP.	16:9: मेन्यू PSP की पूरी स्क्रीन भरते हैं।
+4:3: the movies as on the PS2, with\nlight at the sides.	4:3: वीडियो PS2 जैसे, दोनों ओर रोशनी।
+16:9: the 4:3 movies are stretched to\nfill the screen. Nothing is cut.	16:9: 4:3 वीडियो पूरी स्क्रीन तक फैले। कुछ नहीं कटता।
+Go back to PSP Settings.	PSP सेटिंग पर लौटें।
+Username: the name other players see\nonline and in ad hoc. Up to 15\nletters.	नाम: जो बाकी खिलाड़ी ऑनलाइन और ऐड हॉक में देखते हैं। 15 अक्षर तक।
+Text: the language of the texts. The\npictures with words change from the\nnext screen. The voices stay.	भाषा: लिखे शब्दों की। तस्वीर वाले शब्द अगली स्क्रीन से बदलेंगे। आवाज़ें नहीं बदलतीं।
+PS2: the subtitles of the story\nfights, as in the original game.	PS2: कहानी के उपशीर्षक, मूल खेल जैसे।
+Big: larger subtitles in the story\nfights, easier to read.	बड़े: कहानी में बड़े उपशीर्षक, पढ़ने में आसान।
+OFF: no subtitles in the story\nfights. The voices are still heard.	बंद: कहानी में उपशीर्षक नहीं। आवाज़ें सुनाई देंगी।
+Video: the frame rate, the effects of\nthe fights and the screen.	वीडियो: फ़्रेम दर, लड़ाई के प्रभाव और स्क्रीन।
+ON: the game saves by itself after\nfights and changes, once you have\na save.	चालू: सेव मौजूद हो तो लड़ाई और बदलाव के बाद खेल खुद सेव होता है।
+OFF: the game asks before saving,\nas on the PS2.	बंद: सेव करने से पहले पूछता है, PS2 की तरह।
+Square: press it fast to win beam\nand rush clashes.	चौकोर: किरणों और वारों की टक्कर जीतने को जल्दी-जल्दी दबाओ।
+Stick: turn it round to win beam\nand rush clashes, as on the PS2.	स्टिक: किरणों और वारों की टक्कर जीतने को घुमाओ, PS2 की तरह।
+Normal: the CPU level is the one set\nin the game's own menus.	सामान्य: CPU का स्तर वही जो खेल के मेन्यू में है।
+Hard: smarter than Very Strong.\nMore Z-Counters and vanishing.	कठिन: बहुत ताकतवर से भी होशियार। ज़्यादा Z Counter और चकमे।
+Extreme: smarter still. The CPU\ncounters about half your hits.	चरम: और भी होशियार। CPU तुम्हारे आधे वारों पर पलटवार करता है।
+333 MHz: the normal full speed of\nthe PSP.	333 MHz: PSP की सामान्य पूरी रफ़्तार।
+222 MHz: the battery lasts longer,\nbut fights are slower.	222 MHz: बैटरी ज़्यादा चलती है, पर लड़ाई धीमी होती है।
+443 MHz: overclock, only in fights\nand with ARK-5. It may crash, and\nthe PSP can't sleep in the fight.	443 MHz: सिर्फ लड़ाई में, ARK-5 के साथ। अटक सकता है, और लड़ाई में PSP नहीं सोती।
+ON: fights use all 64 MB: the stage\nand the shading always stay. The PSP\ncan't sleep in the fight.	चालू: लड़ाई पूरे 64 MB लेती है, कुछ नहीं हटता। लड़ाई में PSP नहीं सोती।
+OFF: fights use the memory of a\nPSP-1000. The PSP can sleep.	बंद: लड़ाई PSP-1000 जितनी मेमोरी लेती है। PSP सो सकती है।
+Done: every fighter, stage, song\nand item, and 9,999,999 Zenni.	हो गया: सब योद्धा, नक्शे, गाने, आइटम और 9,999,999 ज़ेनी।
+Done: your own unlocks and Zenni\nare back.	हो गया: तुम्हारी अपनी खोली चीज़ें और ज़ेनी लौट आए।
+The copy of your save from before\nis missing: nothing was changed.	पिछले सेव की नकल नहीं मिली: कुछ नहीं बदला।
+Your save could not be copied, so\nnothing was changed.	सेव की नकल नहीं बन सकी: कुछ नहीं बदला।
+ON: everything is unlocked. OFF\ngives back your own unlocks.	चालू: सब खुला है। बंद करने पर तुम्हारी अपनी खोली चीज़ें लौटेंगी।
+OFF: your own unlocks. ON unlocks\neverything and keeps a copy of\nyour save to undo it.	बंद: तुम्हारी खोली चीज़ें। चालू सब खोलता है और लौटाने को नकल रखता है।
+Mods: put them in the folder mods,\nnext to the game. None found.	मॉड: इन्हें खेल के पास mods फ़ोल्डर में रखो। कोई नहीं मिला।
+Mods: ON. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	मॉड: चालू। मिले: $1 (फ़ाइलें: $2)। अगली स्क्रीन या लड़ाई से लागू।
+Mods: OFF. Found: $1 (files: $2).\nThe change is used from the next\nscreen or fight.	मॉड: बंद। मिले: $1 (फ़ाइलें: $2)। अगली स्क्रीन या लड़ाई से लागू।
+ON: shows the speed and the memory\nin use, in the menus and in fights.	चालू: मेन्यू और लड़ाई में रफ़्तार और लगी मेमोरी दिखाता है।
+OFF: the speed and the memory in\nuse are not shown.	बंद: रफ़्तार और मेमोरी नहीं दिखती।
+Go back to the options.	विकल्पों पर लौटें।
+Single Battle	एकल लड़ाई
+Team Battle	टीम लड़ाई
+DP Battle	DP लड़ाई
+Waiting for the other PSP...	दूसरी PSP का इंतज़ार...
+Triangle: leave	त्रिकोण: बाहर जाएँ
+READY	तैयार
+Room %s  -  %s, %d points	कमरा %s  -  %s, %d अंक
+Room %s  -  %s	कमरा %s  -  %s
+  (high: the fight may stop)	  (ज़्यादा: लड़ाई रुक सकती है)
+Delay: %d ms	देरी: %d ms
+Turn on the WLAN switch of the PSP.	PSP का WLAN स्विच चालू करो।
+The wireless connection could not\nbe opened.	वायरलेस कनेक्शन नहीं खुल सका।
+That is not a room code: it has 5\nletters or numbers, without 0, 1, I or O.	ये कमरे का कोड नहीं: उसमें 5 अक्षर या अंक होते हैं, 0, 1, I और O के बिना।
+Create a room. Tell its code to the\nother player.	कमरा बनाओ। उसका कोड दूसरे खिलाड़ी को बताओ।
+Create a room and wait for the other\nplayer.	कमरा बनाओ और दूसरे खिलाड़ी का इंतज़ार करो।
+Join a room: write the code that the\nother player gives you.	कमरे में जाओ: दूसरे खिलाड़ी का दिया कोड लिखो।
+Join the room of the other player.	दूसरे खिलाड़ी के कमरे में जाओ।
+Cross: write the code of the room\nyou want to join.	क्रॉस: जिस कमरे में जाना है उसका कोड लिखो।
+Left and Right: change the room. Both\nplayers must use the same number.	बाएँ-दाएँ: कमरा बदलो। दोनों खिलाड़ियों का नंबर एक ही हो।
+The two PSPs do not have the same\nversion of the game.	दोनों PSP में खेल का संस्करण एक जैसा नहीं।
+One player has to create the room and\nthe other to join it.	एक खिलाड़ी कमरा बनाए और दूसरा उसमें जाए।
+That room already has two players.\nTriangle: back	उस कमरे में पहले से दो खिलाड़ी हैं।|त्रिकोण: वापस
+The wireless connection failed.\nTriangle: back	वायरलेस कनेक्शन नाकाम रहा।|त्रिकोण: वापस
+No answer from the server. Choose one\nin PPSSPP, or in the aemu plugin on\na PSP. Triangle: back	सर्वर जवाब नहीं दे रहा। PPSSPP या PSP के aemu प्लगइन में एक चुनो। त्रिकोण: वापस
+Nobody else here yet. Both players\nneed the same code and the same relay\nserver. Triangle: back	अभी कोई नहीं आया। दोनों को वही कोड और वही रिले सर्वर चाहिए। त्रिकोण: वापस
+Waiting for the other player...\nTriangle: back	दूसरे खिलाड़ी का इंतज़ार...|त्रिकोण: वापस
+Looking for the room...\nTriangle: back	कमरा ढूँढ रहे हैं...|त्रिकोण: वापस
+Waiting for the other player to be\nready... Triangle: not ready	दूसरे खिलाड़ी के तैयार होने का इंतज़ार... त्रिकोण: तैयार नहीं
+Starting...	शुरू हो रहा है...
+Are you ready?\nCross: ready     Triangle: leave	तैयार हो?|क्रॉस: तैयार     त्रिकोण: बाहर जाएँ
+Online: fight over the internet. Both\nneed the same relay server, set in\nPPSSPP or in the aemu plugin.	ऑनलाइन: इंटरनेट पर लड़ाई। दोनों को PPSSPP या aemu प्लगइन में वही रिले सर्वर चाहिए।
+Local: fight against another PSP\nnearby. Both need the WLAN switch on.	लोकल: पास की दूसरी PSP से लड़ाई। दोनों का WLAN स्विच चालू हो।
+Hindi	हिन्दी
+Mods: turn your mods ON or OFF.\nPress L there to see how to\ninstall them.	मॉड: अपने मॉड चालू या बंद करो। वहाँ L दबाकर देखो कि इन्हें कैसे डालें।
+How to install a mod	मॉड कैसे डालें
+1. In the Memory Stick, open the\nfolder of the game (in PSP/GAME) and\nmake a folder called mods in it.	1. Memory Stick में खेल का फ़ोल्डर (PSP/GAME में) खोलो और उसमें mods नाम का फ़ोल्डर बनाओ।
+2. Copy the mod there, in a folder of\nits own: mods/MyMod. Its files, right\ninside, not in one more folder.	2. मॉड को वहाँ उसके अपने फ़ोल्डर में रखो: mods/MyMod। फ़ाइलें सीधे उसी के अंदर रहें।
+3. Start the game. New mods are ON:\nin this screen, Cross turns each one\nOFF and ON.	3. खेल शुरू करो। नए मॉड चालू रहते हैं: यहाँ क्रॉस से हर एक को बंद या चालू करो।
+What a mod needs	मॉड को क्या चाहिए
+Each file replaces one of the game.\nIt needs the same name and the same\nformat, the one of this PSP version.	हर फ़ाइल खेल की एक फ़ाइल की जगह लेती है: वही नाम और इसी PSP संस्करण का वही फ़ॉर्मेट।
+Files of the fights go in the folder of\nthe mod itself. For example:\nmods/MyMod/c0_n0.bin	लड़ाई की फ़ाइलें सीधे मॉड के फ़ोल्डर में रहती हैं। जैसे:|mods/MyMod/c0_n0.bin
+Files of the menus, their music and the\nmovies go in a folder called menu:\nmods/MyMod/menu/a0004.bin	मेन्यू की फ़ाइलें, उनका संगीत और वीडियो menu फ़ोल्डर में:|mods/MyMod/menu/a0004.bin
+Sizes and limits	आकार और सीमाएँ
+Files of the menus must measure exactly\nthe same as the original.	मेन्यू की फ़ाइलों का आकार मूल फ़ाइल के ठीक बराबर होना चाहिए।
+Files of the fights should not be\nbigger than the original: the memory\nof the PSP may not be enough.	लड़ाई की फ़ाइलें मूल से बड़ी न हों: PSP की मेमोरी कम पड़ सकती है।
+The folder name: up to 39 letters, and\nnot starting with _ or a dot. If two\nmods change a file, the first one wins.	फ़ोल्डर का नाम: 39 अक्षर तक, शुरू में _ या बिंदु नहीं। दो मॉड एक फ़ाइल बदलें तो पहला चलेगा।
+If something fails	अगर कुछ न चले
+If the game does not start with a mod,\ndelete its folder from mods.	अगर किसी मॉड से खेल शुरू न हो, तो mods से उसका फ़ोल्डर मिटा दो।
+Mods for the PS2 do not work as they\nare: their files have to be converted\nto this version first.	PS2 के मॉड सीधे नहीं चलते: पहले उनकी फ़ाइलें इस संस्करण के लिए बदलनी होंगी।
+Online and in ad hoc, both players need\nthe same mods ON.	ऑनलाइन और ad hoc में दोनों खिलाड़ियों के मॉड एक जैसे होने चाहिए।
+Left, Right: page	बाएँ, दाएँ: पेज
+L: back	L: वापस
+L: help	L: मदद
+Cross: ON / OFF	क्रॉस: चालू / बंद
+Triangle: back	त्रिकोण: वापस
+No mods installed	कोई मॉड नहीं
+Files:	फ़ाइलें:
+Press L to see how to install a mod.	L दबाकर देखो कि मॉड कैसे डालें।
+All the mods are OFF in PSP Settings.\nCross: use them again.	PSP सेटिंग में सारे मॉड बंद हैं। क्रॉस: फिर से इस्तेमाल करो।
+Saved. The change is used from the\nnext screen or fight.	सेव हो गया। अगली स्क्रीन या लड़ाई से लागू।
+Too many mods ON at the same time.\nTurn another one OFF first.	एक साथ बहुत सारे मॉड चालू हैं। पहले कोई दूसरा बंद करो।
+The change could not be saved in the\nMemory Stick.	बदलाव Memory Stick में सेव नहीं हो सका।
+ON	चालू
+OFF	बंद
+Mods	मॉड
+Online: fight over the internet. On a\nPSP you need the aemu plugin.	ऑनलाइन: इंटरनेट पर लड़ाई। PSP पर aemu प्लगइन चाहिए।
+No connection. Check the WiFi	कनेक्शन नहीं। WiFi जाँचो
+No answer from the server	सर्वर का जवाब नहीं
+Looking for the nearest server...	सबसे पास का सर्वर खोज रहे हैं...
+Change server (R)	सर्वर बदलो (R)
+Changing server...	सर्वर बदल रहे हैं...
+Automatic	अपने आप
+Automatic: the nearest server, and if\nthere is nobody, the next ones.	अपने आप: सबसे पास का सर्वर, और वहाँ कोई न हो तो अगले।
+Play only on this server. The other\nplayer has to choose it too.	सिर्फ़ इस सर्वर पर खेलो। दूसरे खिलाड़ी को भी यही चुनना होगा।
+On PPSSPP the server is changed in\nits settings, in Networking.	PPSSPP में सर्वर उसकी सेटिंग के नेटवर्क में बदलता है।
+There are no matches on this server.\nPPSSPP only looks on the one in its\nsettings.	इस सर्वर पर कोई लड़ाई नहीं है। PPSSPP सिर्फ़ अपनी सेटिंग वाले सर्वर पर खोजता है।
+Quick Match	तुरंत लड़ाई
+Create Match	लड़ाई बनाओ
+Find a Match	लड़ाई खोजो
+Private Room	निजी कमरा
+Fight now against anyone who is\nwaiting: random map, 180 seconds.	इंतज़ार कर रहे किसी से अभी लड़ो: कोई भी मैदान, 180 सेकंड।
+Choose the map and the time, and wait\nfor someone to join.	मैदान और समय चुनो, फिर किसी के आने का इंतज़ार करो।
+See the matches that other players\nhave created.	दूसरे खिलाड़ियों की बनाई लड़ाइयाँ देखो।
+Play with a friend: the room has a\ncode and nobody else sees it.	दोस्त के साथ खेलो: कमरे का कोड होता है, और कोई उसे नहीं देखता।
+Choose the kind of fight.\nLeft and Right: points	लड़ाई का प्रकार चुनो। बाएँ और दाएँ: पॉइंट
+Choose the kind of fight.	लड़ाई का प्रकार चुनो।
+Map	मैदान
+Time	समय
+Create	बनाओ
+Random	कोई भी
+No limit	कोई सीमा नहीं
+Create the match and wait for a rival.	लड़ाई बनाओ और प्रतिद्वंद्वी का इंतज़ार करो।
+Left and Right: change	बाएँ और दाएँ: बदलो
+Create a room	कमरा बनाओ
+Join with a code	कोड से आओ
+There is no room with that code on\nany nearby server.	पास के किसी सर्वर पर इस कोड का कमरा नहीं है।
+That is not a room code: it has 6\nletters or numbers, without 0, 1, I or O.	यह कमरे का कोड नहीं है: इसमें 6 अक्षर या अंक होते हैं, 0, 1, I और O नहीं।
+Looking for matches...\nTriangle: back	लड़ाइयाँ खोज रहे हैं... त्रिकोण: वापस
+Nothing here. Looking on other\nservers... Triangle: back	यहाँ कुछ नहीं। दूसरे सर्वरों पर खोज रहे हैं... त्रिकोण: वापस
+Leaving...	बाहर जा रहे हैं...
+No answer from the server.	सर्वर का जवाब नहीं आया।
+There are no matches now. You can\ncreate one.	अभी कोई लड़ाई नहीं है। तुम एक बना सकते हो।
+Search again	फिर खोजो
+Cross: join this match	क्रॉस: इस लड़ाई में आओ
+Cross: search again	क्रॉस: फिर खोजो
+Nobody else here yet. The other player\nhas to use the same server.\nTriangle: back	अभी कोई और नहीं है। दूसरे खिलाड़ी को भी यही सर्वर चाहिए। त्रिकोण: वापस
+Brazil	ब्राज़ील
+Brazil 2	ब्राज़ील 2
+USA	अमेरिका
+USA 2	अमेरिका 2
+Alaska	अलास्का
+France	फ़्रांस
+Italy	इटली
+Japan	जापान
+Indonesia	इंडोनेशिया
+Saudi Arabia	सऊदी अरब
+India	भारत
+China	चीन

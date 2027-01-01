@@ -1,8 +1,9 @@
-/* La sala de «1P VS 2P» (psp/sala.c) entre tres consolas simuladas: un proceso cada una, con UDP en este PC, retraso, y un tercero que quiere
- * entrar. No necesita los datos del juego. El transporte de aquí se porta como psp/red_adhoc.c, que solo se puede probar en la PSP o en PPSSPP.
+/* La sala de «1P VS 2P» (psp/sala.c) y las pantallas de Online (psp/linea.c) entre tres consolas simuladas: un proceso cada una, con UDP en este
+ * PC, retraso, varios servidores que no se hablan, y un tercero que quiere entrar. No necesita los datos del juego. El transporte de aquí se porta como psp/red_adhoc.c, que solo se puede probar en la PSP o en PPSSPP.
  * El tiempo va diez veces más deprisa. Escrito por Claude. */
 #define _GNU_SOURCE
 #include "../../psp/sala.c"
+#include "../../psp/linea.c"
 
 #include <arpa/inet.h>
 #include <fcntl.h>
@@ -24,7 +25,8 @@
 /* ---- Lo que hay entre las consolas ---- */
 
 static struct {
-    volatile char grupo[CONSOLAS][12];  /* en qué grupo está cada una; vacío, en ninguno */
+    volatile char grupo[CONSOLAS][16];  /* en qué grupo está cada una; vacío, en ninguno */
+    volatile s32 servidor[CONSOLAS];    /* y en qué servidor; los grupos de uno no se ven en los otros */
     volatile char codigo[8];
     volatile s32 fase[CONSOLAS];
     volatile s32 enviados[CONSOLAS];
@@ -32,6 +34,9 @@ static struct {
 } *sComun;
 
 static s32 sSoy, sSock, sSinServidor;
+static s32 sCerca = 0, sCambia = 1;     /* el servidor más cercano a esta consola; y si puede cambiar */
+static u32 sHasta_;                      /* el trabajo del otro hilo acaba a esta hora */
+static s32 sBuscando, sPrestada;
 static struct sockaddr_in sDir[CONSOLAS];
 
 u32 Red_Ms(void)
@@ -42,14 +47,14 @@ u32 Red_Ms(void)
     return (u32)((u64)t.tv_sec * 10000 + t.tv_nsec / 100000);
 }
 void Red_Dormir(u32 us) { usleep(us / 10); }
-u32 Red_Azar(void) { return Red_Ms() * 1000 + sSoy; }
+u32 Red_Azar(void) { return (Red_Ms() * 1000 + sSoy) * 2654435761u >> 7; }
 s32 Red_HayWifi(void) { return 1; }
 
 static s32 sEstadoRed, sOtroEs = -1, sDeQuien = -1;
 
 static s32 vecino(s32 i)
 {
-    return i != sSoy && sComun->grupo[i][0] != 0 && strcmp((char *)sComun->grupo[i], (char *)sComun->grupo[sSoy]) == 0;
+    return i != sSoy && sComun->grupo[i][0] != 0 && sComun->servidor[i] == sComun->servidor[sSoy] && strcmp((char *)sComun->grupo[i], (char *)sComun->grupo[sSoy]) == 0;
 }
 
 typedef struct { u32 hora; s32 de, tam; u8 datos[1200]; } Sobre;
@@ -59,6 +64,7 @@ static s32 sLee, sEscribe;
 s32 Red_Abrir(s32 anfitrion, const char *grupo)
 {
     (void)anfitrion;
+    EXIGE(sPrestada);
     if (!sSinServidor)
         strcpy((char *)sComun->grupo[sSoy], grupo);
     return sEstadoRed = RED_BUSCANDO;
@@ -113,6 +119,63 @@ void Red_Fijar(void) { sOtroEs = sDeQuien; }
 void Red_Soltar(void) { sOtroEs = -1; }
 s32 Red_Fijado(void) { return sOtroEs >= 0; }
 s32 Red_DelOtro(void) { return sOtroEs >= 0 && sDeQuien == sOtroEs; }
+void Red_Salir(void)
+{
+    sComun->grupo[sSoy][0] = 0;
+    sEstadoRed = RED_CERRADA;
+    sOtroEs = -1;
+}
+s32 Red_Cambia(void) { return sCambia; }
+void Red_Servidor(char *nombre, s32 tam) { snprintf(nombre, tam, "%s", sCambia ? SERVIDORES[sComun->servidor[sSoy]].nombre : ""); }
+s32 Red_Trabajando(void) { return sHasta_ != 0 && (s32)(Red_Ms() - sHasta_) < 0; }
+void Red_Medir(RedServidor *s, s32 n)
+{
+    s32 i;
+
+    EXIGE(!Red_Trabajando());
+    for (i = 0; i < n; i++)             /* el último no contesta, y uno queda lejos */
+        s[i].ping = i == n - 1 || sSinServidor ? -1 : i == sCerca ? 50 : i == 5 ? 900 : 100 + 10 * i;
+    sHasta_ = Red_Ms() + 1500;
+    if (sSinServidor)
+        sEstadoRed = RED_ERROR;
+}
+void Red_Cambiar(const char *servidor)
+{
+    s32 i;
+
+    EXIGE(sCambia && !Red_Trabajando());
+    Red_Salir();
+    for (i = 0; i < SERVIDORES_N && strcmp(servidor, SERVIDORES[i].nombre) != 0; i++)
+        ;
+    EXIGE(i < SERVIDORES_N && i != 5);
+    sComun->servidor[sSoy] = i;
+    sHasta_ = Red_Ms() + 4000;
+}
+void Red_Buscar(void)
+{
+    EXIGE(!Red_Trabajando());
+    Red_Salir();
+    sBuscando = 1;
+}
+s32 Red_Grupos(char (*g)[9], s32 cuantos)
+{
+    s32 i, j, n = 0;
+
+    if (sBuscando++ < 5)
+        return -1;
+    strcpy(g[n++], "BT3SALA1");         /* otros grupos que no son de aquí, o de otra versión */
+    strcpy(g[n++], "DQ0Z9AAA");
+    for (i = 0; i < CONSOLAS && n < cuantos; i++) {
+        if (i == sSoy || sComun->grupo[i][0] == 0 || sComun->servidor[i] != sComun->servidor[sSoy])
+            continue;
+        for (j = 0; j < n && strcmp(g[j], (char *)sComun->grupo[i]) != 0; j++)
+            ;
+        if (j == n)
+            strcpy(g[n++], (char *)sComun->grupo[i]);
+    }
+    return n;
+}
+s32 Red_Libre(void) { return 2000; }
 void Red_Cerrar(void)
 {
     sComun->grupo[sSoy][0] = 0;
@@ -132,6 +195,9 @@ s32 gRandIndex;
 Pad gPad[2];
 FontStyle gFontStyle;
 Ajustes gAjustes;
+static s32 sElige = -1;                 /* el servidor que se elige a mano con R */
+
+void Ajustes_PonerServidor(s32 clave) { gAjustes.servidor = clave; }
 static BattleResult sResultado;
 BattleResult *Battle_GetResult(void) { return &sResultado; }
 
@@ -149,6 +215,16 @@ void Dib_Plano(const f32 pt[4][2], const s32 color[4], u32 flags) { (void)pt; (v
 void Dib_Recorte(s32 x, s32 y, s32 w, s32 h) { (void)x; (void)y; (void)w; (void)h; }
 void Rec_Fijar(Anclaje a_) { (void)a_; }
 void Rec_Quitar(void) { }
+s32 Font_GetWidthAscii(char *t) { return 10 * (s32)strlen(t); }
+const char *Idioma_Formato(const char *t) { return t; }
+static u8 sHeap[sizeof(Linea) + 64] __attribute__((aligned(64)));
+static s32 sPedidos;
+void *Heap_Alloc(s32 n, u32 al, s32 fin, s32 cual) { (void)al; (void)fin; (void)cual; EXIGE(n <= (s32)sizeof sHeap && sPedidos++ == 0); return sHeap; }
+void Heap_Free(void *p) { EXIGE(p == sHeap && --sPedidos == 0 && !Red_Trabajando()); }
+s32 Heap_GetFreeSize(void) { return 0; }
+s32 Memoria_Prestar(void) { return sPrestada = 1; }
+void Memoria_Recuperar(void) { EXIGE(sEstadoRed == RED_CERRADA); sPrestada = 0; }
+void StgGrid_ApplyUnlocks(s32 *n, s32 *ids) { EXIGE(*n == ESCENARIOS); ids[3] = 0x24; }       /* uno sin abrir */
 void Registro(const char *f, ...) { (void)f; }
 void Programa_Aviso(const char *t, s32 n) { (void)n; snprintf(sAvisoDado, sizeof sAvisoDado, "%s", t); }
 void Duel_SalaFase(s32 fase, s32 placa) { (void)fase; sFilaVista = placa; }
@@ -184,8 +260,8 @@ s32 Teclado_Paso(void)
 
 /* ---- Lo que pulsa cada una ---- */
 
-enum { JUGAR, MAL_CODIGO, SOLO, LLENA };
-static s32 sPlan, sCuadros, sVistoLlena;
+enum { JUGAR, MAL_CODIGO, SOLO, LLENA, RAPIDA, CREAR, EXPLORAR };
+static s32 sPlan, sCuadros, sVistoLlena, sTipoPrueba;
 
 static void esperar_fase(s32 quien, s32 fase)
 {
@@ -205,30 +281,67 @@ void Pad_Update(void)
     memset(gPad, 0, sizeof gPad);
     if (sCuadros % 6 != 0 || sEscribiendo > 0)
         return;
-    if (sEstadoRed == RED_CERRADA) {
-        if (sPlan == MAL_CODIGO && sDistinto == D_CODIGO)
-            p = PADG_TRIANGLE;
-        else if (sSoy == 0 || sPlan == SOLO)
-            p = PADG_CROSS;
-        else if (sFilaVista == 0)
-            p = PADG_DOWN;
-        else
-            p = PADG_CROSS;
+    if (L != NULL && L->estado != E_SALA) {
+        const s32 quiere = sPlan == RAPIDA ? Q_RAPIDA : sPlan == CREAR ? Q_CREAR : sPlan == EXPLORAR ? Q_EXPLORAR : Q_PRIVADA;
+
+        switch (L->estado) {
+        case E_SERVIDORES:
+            p = L->fila > 0 && L->orden[L->fila - 1] == sElige ? PADG_CROSS : PADG_DOWN;
+            break;
+        case E_MENU:
+            EXIGE(sElige < 0 || gAjustes.servidor == 0 || L->actual == sElige);
+            if (sElige >= 0 && gAjustes.servidor == 0)
+                p = PADG_R1;
+            else if (sPlan == MAL_CODIGO && sVistoLlena)
+                p = PADG_TRIANGLE;
+            else
+                p = L->fila == quiere ? PADG_CROSS : PADG_DOWN;
+            break;
+        case E_TIPO:
+            p = L->fila != sTipoPrueba ? PADG_DOWN : sTipoPrueba == 2 && quiere != Q_EXPLORAR && L->reglas.limite != 1 ? PADG_RIGHT : PADG_CROSS;
+            break;
+        case E_CREAR:                   /* el escenario 4 (el 3 está sin abrir) y 45 segundos */
+            if (L->mapas[L->mapa] != 4)
+                p = L->fila == 0 ? PADG_RIGHT : PADG_DOWN;
+            else if (TIEMPOS[L->tiempo] != 5)
+                p = L->fila == 1 ? PADG_LEFT : PADG_DOWN;
+            else
+                p = L->fila == 2 ? PADG_CROSS : PADG_DOWN;
+            break;
+        case E_PRIVADA:
+            if (sPlan == MAL_CODIGO && L->aviso[0] != 0) {
+                sVistoLlena++;
+                p = PADG_TRIANGLE;
+            } else {
+                p = L->fila == (sSoy != 0 || sPlan == MAL_CODIGO) ? PADG_CROSS : PADG_DOWN;
+            }
+            break;
+        case E_LISTA:
+            if (L->partidas_n > 0) {
+                EXIGE(L->partidas_n == 1 && L->partidas[0].servidor == sComun->servidor[0]);
+                p = PADG_CROSS;
+            } else {
+                p = PADG_CROSS;         /* se vuelve a buscar */
+            }
+            break;
+        }
+    } else if (L == NULL && sEstadoRed == RED_CERRADA) {
+        p = sSoy == 0 || sFilaVista != 0 ? PADG_CROSS : PADG_DOWN;
     } else if (sPlan == SOLO) {
-        if (strstr(sLinea, "No answer") != NULL || strstr(sLinea, "Nobody") != NULL)
-            _exit(strstr(sLinea, sSinServidor ? "No answer" : "Nobody") != NULL ? 0 : 1);
+        if (strstr(sLinea, "Nobody") != NULL)
+            _exit(0);
         EXIGE(Red_Ms() - sAbierta < 25000);
     } else if (sPlan == LLENA) {
         if (sDistinto == D_LLENA)
             sVistoLlena = 1;
         EXIGE(!sHayOtro && !sListo);
-    } else {
-        if (sSoy == 0)
-            strcpy((char *)sComun->codigo, sGrupo + 3);
+    } else if (sPlan != RAPIDA) {
+        if (sSoy == 0 && L != NULL)
+            strcpy((char *)sComun->codigo, sGrupo + 2);
         /* los dos jugadores, listos cuando el tercero ya lo ha intentado */
         if (sSoy == 0 && sHayOtro && sComun->fase[0] < 1)
             sComun->fase[0] = 1;
-        if (sHayOtro && !sListo && !sDistinto && sComun->fase[2] >= 1)
+        if (sHayOtro && !sListo && !sDistinto && (sPlan != JUGAR || sComun->fase[2] >= 1))
             p = PADG_CROSS;
     }
     gPad[0].gamePressed = gPad[0].gameRepeat = p;
@@ -242,7 +355,7 @@ static void a_la_vez(s32 cuadros)
     for (i = 0; i < cuadros; i++) {
         u32 par[2];
 
-        EXIGE(Sala_Cuadro((sSoy + 1) * 1000 + i, par));
+        EXIGE(Sala_Cuadro((sRol + 1) * 1000 + i, par));
         if (i > 12) {
             EXIGE(par[0] == (u32)(1000 + i - sRetardo) && par[1] == (u32)(2000 + i - sRetardo));
         }
@@ -270,10 +383,13 @@ static void jugador(s32 online)
     }
     EXIGE(Sala_Correr() == 1);
     EXIGE(strlen(sGrupo) == 8 && strcmp(sGrupo, (char *)sComun->grupo[sSoy ^ 1]) == 0);
+    EXIGE(sPedidos == 0 && L == NULL && Sala_Mapa() == -1);
     EXIGE(sIdaVuelta >= 2 * IDA_MS && sIdaVuelta < 4 * IDA_MS + 60);
     Sala_Empezar();
+    EXIGE(Sala_Mapa() == -1);            /* se elige después de los personajes */
     a_la_vez(300);
     Sala_Lanzar();
+    EXIGE(!online || memcmp(sGrupo, "DF", 2) == 0);
     sComun->semilla[sSoy] = sFoto.semilla;
 
     /* lo que lee la pelea (red.rs, `iniciar`) */
@@ -324,12 +440,12 @@ static void tercero(s32 online)
     Sala_PonerOnline(online);
     esperar_fase(0, 1);
     strcpy(sEscribira, (char *)sComun->codigo);
-    if (online) {
-        strcpy(sCodigo, sEscribira);
-        snprintf(sGrupo, sizeof sGrupo, "BT3%s", sCodigo);
-    } else {
+    sComun->servidor[2] = sComun->servidor[0];
+    Memoria_Prestar();
+    if (online)
+        snprintf(sGrupo, sizeof sGrupo, "DP%s", sEscribira);
+    else
         strcpy(sGrupo, "BT3SALA1");
-    }
     abrir(1, 0);
     for (t = Red_Ms(); sDistinto != D_LLENA; usleep(1600)) {
         EXIGE(Red_Ms() - t < 5000);
@@ -340,6 +456,12 @@ static void tercero(s32 online)
     for (; sComun->fase[0] < 2 || sComun->fase[1] < 2; usleep(1600))    /* insiste con los menús ya en marcha */
         EXIGE(paso_de_red() == 0 && !sHayOtro);
     sComun->fase[2] = 2;
+    if (online) {                       /* el grupo de la pelea sale de su semilla: quien lo adivinara tampoco entraría */
+        Red_Cerrar();
+        memcpy(sGrupo, "DF", 2);
+        Sala_Letras(sGrupo + 2, sComun->semilla[0], 6);
+        abrir(1, 0);
+    }
     for (; sComun->fase[0] < 3 || sComun->fase[1] < 3; usleep(1600))    /* y a la vuelta de la pelea */
         EXIGE(paso_de_red() == 0 && !sHayOtro);
     _exit(0);
@@ -349,7 +471,7 @@ static void atascada(int s)
 {
     (void)s;
     fprintf(stderr, "consola %d atascada: fases %d %d %d, estado %d, otro %d, distinto %d, listo %d %d, tengo %x %x de %x, activa %d, cuadro %u, hasta %u %u\n", sSoy,
-            sComun->fase[0], sComun->fase[1], sComun->fase[2], sEstadoRed, sHayOtro, sDistinto, sListo, sOtroListo, sTengo, sTieneOtro, TODOS, sActiva,
+            sComun->fase[0], sComun->fase[1], sComun->fase[2], L != NULL ? 100 + L->estado : sEstadoRed, sHayOtro, sDistinto, sListo, sOtroListo, sTengo, sTieneOtro, TODOS, sActiva,
             sCuadro, sHasta[0], sHasta[1]);
     _exit(1);
 }
@@ -376,7 +498,7 @@ static s32 correr(const char *nombre, void (*que[CONSOLAS])(s32), s32 online)
             char base[100];
 
             signal(SIGALRM, atascada);
-            alarm(15);
+            alarm(40);
             sSoy = i;
             sSock = socks[i];
             snprintf(base, sizeof base, "/tmp/prueba_sala_%d_%d/", (int)getppid(), (int)i);
@@ -409,8 +531,11 @@ static void mal_codigo(s32 online)
     sPlan = MAL_CODIGO;
     Sala_PonerOnline(online);
     strcpy(sEscribira, "ab1");
-    sSoy = 1;                           /* a la fila de unirse */
-    EXIGE(Sala_Correr() == 0 && sCodigo[0] == 0);
+    EXIGE(Sala_Correr() == 0 && sVistoLlena == 1 && sPedidos == 0);
+    /* uno bien escrito, de una sala que no hay: se mira en todos los que están cerca */
+    sVistoLlena = 0;
+    strcpy(sEscribira, "buvwxy");
+    EXIGE(Sala_Correr() == 0 && sVistoLlena == 1 && sPedidos == 0);
     _exit(0);
 }
 
@@ -424,14 +549,63 @@ static void solo(s32 online)
 static void sin_servidor(s32 online)
 {
     sSinServidor = 1;
-    solo(online);
+    sPlan = SOLO;
+    Sala_PonerOnline(online);
+    EXIGE(Sala_Correr() == 0 && strstr(sAvisoDado, "WiFi") != NULL && sPedidos == 0);
+    _exit(0);
 }
+
+/* ---- Las partidas públicas ---- */
+
+static void publica(s32 plan, s32 tipo, s32 mapa, s32 tiempo)
+{
+    sPlan = plan;
+    sTipoPrueba = tipo;
+    gSaveData->rule[0] = 3;
+    Sala_PonerOnline(1);
+    EXIGE(Sala_Correr() == 1);
+    Sala_Empezar();
+    EXIGE(Sala_Mapa() == mapa && TIPO == tipo && gSaveData->rule[0] == tiempo && VERSUS == 1);
+    if (tipo == 2 && plan != RAPIDA) {
+        EXIGE(LIMITE == 1);
+    }
+    a_la_vez(100);
+    sComun->semilla[sSoy] = sFoto.semilla;
+    Sala_Acabar();
+    EXIGE(!sPrestada && gSaveData->rule[0] == 3 && Sala_Mapa() == -1);     /* su partida, como estaba */
+    _exit(0);
+}
+
+/* Los dos a la vez y con otro servidor cerca: cada uno crea la suya, y al volver a mirar se encuentran. */
+static void rapida(s32 tipo)
+{
+    sCerca = sSoy * 2;
+    publica(RAPIDA, tipo, SALA_AL_AZAR, TIEMPO_RAPIDA);
+}
+
+/* Los dos en el mismo y a la vez */
+static void rapida_junta(s32 tipo) { publica(RAPIDA, tipo, SALA_AL_AZAR, TIEMPO_RAPIDA); }
+
+/* En PPSSPP no se cambia de servidor */
+static void rapida_fija(s32 tipo)
+{
+    sCambia = 0;
+    publica(RAPIDA, tipo, SALA_AL_AZAR, TIEMPO_RAPIDA);
+}
+
+static void creador(s32 tipo) { sCerca = 4; publica(CREAR, tipo, 4, 5); }
+static void explorador(s32 tipo) { publica(EXPLORAR, tipo, 4, 5); }
+
+/* Cada uno cerca de uno distinto, y los dos eligen a mano un tercero, de los de abajo de la lista: se encuentran allí. */
+static void creador_a_mano(s32 tipo) { sElige = 8; creador(tipo); }
+static void explorador_a_mano(s32 tipo) { sElige = 8; explorador(tipo); }
 
 int main(void)
 {
     void (*tres[CONSOLAS])(s32) = { jugador, jugador, tercero };
     void (*uno[CONSOLAS])(s32) = { mal_codigo, NULL, NULL };
     s32 mal = 0, i, j;
+    void (*dos[CONSOLAS])(s32) = { rapida_junta, rapida_junta, NULL };
     char c[2][LARGO_CODIGO + 1];
 
     setbuf(stdout, NULL);
@@ -439,13 +613,17 @@ int main(void)
     for (i = 0; i < 1000; i++) {
         for (j = 0; j < 2; j++) {
             usleep(j ? 100 : 0);
-            codigo_nuevo(c[j]);
-            if (!codigo_vale(c[j]))
+            Sala_Letras(c[j], Red_Azar(), LARGO_CODIGO);
+            if (!Sala_CodigoVale(c[j]))
                 mal = 1;
         }
         if (strcmp(c[0], c[1]) == 0)
             mal = 1;
     }
+    for (i = 0; i < SERVIDORES_N; i++)      /* la letra de cada servidor vale en un código y no se repite */
+        for (j = 0; j < SERVIDORES_N; j++)
+            if (strchr(LETRAS, SERVIDORES[i].clave) == NULL || SERVIDORES[i].clave == SIN_SERVIDOR || (i != j && SERVIDORES[i].clave == SERVIDORES[j].clave))
+                mal = 1;
     printf("codigos: %s (%s)\n", mal ? "FALLA" : "bien", c[0]);
     mal |= correr("codigo mal escrito", uno, 1);
     uno[0] = solo;
@@ -454,5 +632,16 @@ int main(void)
     mal |= correr("sin servidor", uno, 1);
     mal |= correr("en linea, con un tercero", tres, 1);
     mal |= correr("cerca, con un tercero", tres, 0);
+    mal |= correr("rapida, los dos a la vez", dos, 0);
+    dos[0] = dos[1] = rapida_fija;
+    mal |= correr("rapida, sin poder cambiar de servidor", dos, 1);
+    dos[0] = dos[1] = rapida;
+    mal |= correr("rapida, cada uno cerca de un servidor", dos, 2);
+    dos[0] = creador;
+    dos[1] = explorador;
+    mal |= correr("crear y explorar, en otro servidor", dos, 2);
+    dos[0] = creador_a_mano;
+    dos[1] = explorador_a_mano;
+    mal |= correr("crear y explorar, en un servidor elegido a mano", dos, 2);
     return mal;
 }
