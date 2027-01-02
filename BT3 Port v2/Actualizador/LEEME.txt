@@ -1,0 +1,22 @@
+BUDOKAI TENKAICHI 3 PARA PSP - ACTUALIZADOR (Windows 10 y 11) - EXPERIMENTAL
+
+Es una versión experimental: aún no se ha probado con una PSP conectada. Guarda una copia de tu juego antes de usarlo.
+
+Pone la última versión del port en un juego que ya tienes convertido, sin convertir otra vez. Necesita internet para buscar versiones nuevas.
+
+1. Extrae el zip entero en una carpeta.
+2. Conecta la PSP por USB, o mete su tarjeta en el PC.
+3. Abre "BT3 PSP Updater.exe". Si Windows avisa de que no conoce el programa: Más información > Ejecutar de todas formas.
+4. Elige tu juego en la lista y pulsa Actualizar. Si no sale, pulsa "Elegir carpeta...".
+5. Expulsa la PSP antes de quitar el cable.
+
+- Cambia solo EBOOT.PBP y COMBATE.PBP. Las partidas, los datos del juego y el icono y la música del menú de la consola se quedan igual.
+- Si la versión nueva trae archivos del juego nuevos o cambiados, avisa y no toca nada: hay que convertir otra vez con el conversor nuevo.
+- Guarda los programas de antes en tu PC. Para recuperarlos: "Volver a la versión anterior".
+- Para jugar entre dos PSP, las dos necesitan la misma versión.
+- No actualiza una ISO: actualiza la carpeta, o haz otra ISO con el conversor.
+
+---- English ----
+EXPERIMENTAL: not tested yet with a PSP connected. Keep a copy of your game before using it.
+Puts the latest version of the port into a game you already converted, without converting again. Extract the whole zip, connect the PSP by USB, open "BT3 PSP Updater.exe", pick your game and press Update.
+It only changes EBOOT.PBP and COMBATE.PBP, and keeps a copy of the old ones. If the new version needs new or changed game files, it tells you and touches nothing: convert again with the new converter. It can't update an ISO.

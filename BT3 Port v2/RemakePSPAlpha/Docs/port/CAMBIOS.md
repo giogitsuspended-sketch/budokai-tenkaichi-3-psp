@@ -1,5 +1,74 @@
 # Cambios del port
 
+## El actualizador, en la aplicación de Android (02-01-2027; área: conversor)
+
+- **Fila «Actualizar»**, solo en Android: se elige la carpeta del juego, enseña la versión que hay y la última, pregunta y cambia `EBOOT.PBP` y `COMBATE.PBP`. Mismas reglas que el de Windows.
+- **`android/java`**: `Actualizador.java` (el motor) y `Descarga.java` (GitHub) no usan nada de Android; `Actualizacion.java` los une a la carpeta elegida. Si cambia una regla en `actualizador.cs`, hay que
+  cambiarla también ahí: `android/pruebas/probar_actualizador.py` compara los dos, byte a byte.
+- **La aplicación tiene ahora permiso de internet**, solo para esto y solo al pulsar Actualizar. Sin conexión usa el `BT3-PSP-Update.zip` que va dentro del APK (`--actualizacion`).
+- El detalle, en el `CAMBIOS.md` del update 10.
+
+## Conversores de Mac y Android y actualizador, experimentales (02-01-2027; área: conversor)
+
+- Llevan la etiqueta «experimental» en la ventana, el LEEME y el nombre del archivo. El conversor de Windows no.
+- `BT3-PSP-Update.zip` no cambia de nombre: el actualizador lo busca por él.
+
+## Actualizador para Windows (01-01-2027; área: conversor)
+
+- `Actualizador/`: cambia `EBOOT.PBP` y `COMBATE.PBP` de un juego ya convertido por los de la última release de GitHub, sin convertir otra vez.
+- **Al publicar hay que subir `BT3-PSP-Update.zip`** (`hacer_paquete.py`, ver `Actualizador/PUBLICAR.md`). Si cambian los datos, `--datos nuevos`, y el actualizador pide convertir.
+- El detalle, en el `CAMBIOS.md` del update 8.
+
+## El APK del conversor, montado y probado en un emulador (01-01-2027; área: conversor)
+
+- `Conversor/ventanas/android`: el APK se monta, se abre en Android 14 y convierte el disco entero en 35 minutos; el juego sale completo y arranca en PPSSPP. **Sin probar** en un teléfono.
+- **`rapido.py`** busca `librapido.so` fuera de Windows: a un `rapido.so` en su carpeta, Python lo tomaba por el propio módulo. Rompía la conversión en Android, Termux y Mac.
+- El detalle, en el `CAMBIOS.md` del update 7.
+
+## Aplicaciones con ventana del conversor para Android y Mac, para montar (01-01-2027; área: conversor)
+
+- **`Conversor/ventanas/`**: una sola interfaz (`interfaz/`, HTML sin imágenes del juego, 8 idiomas) para las dos. En Mac la abre `escritorio/ventana.py` con pywebview; en Android, un `WebView` (`android/java`).
+  Las dos llaman a `convertir.py` y leen sus líneas `@P`, `@FIN` y `@ERROR`.
+- **Android**: `montar_apk.py` hace el APK sin Gradle, con Python 3.13, NumPy 2.6.0, Pillow 11.0.0 y FFmpeg 8.1.4. No hay SciPy para Android: lo sustituyen `python/scipy/` y `c/distancias.c`. Tampoco semáforos entre
+  procesos: los sustituye `bt3_procesos.py`. De la ISO, `Iso.java` saca solo los siete archivos que hacen falta.
+- **Mac**: `montar_mac.py` hace el .app en un Mac, uno por procesador, con las mismas versiones que el conversor de Windows y firma «ad hoc».
+- **`github/`**: los flujos que montan y abren las dos en GitHub Actions; los lanza el usuario. **`empaquetar_apps.py`** hace los dos zips.
+- **`convertir.py`**: los idiomas se traducen de tres en tres solo si `tareas.hilos()` da para tanto. En un PC normal no cambia.
+- **Ni el APK ni el .app están hechos**: al APK le falta el SDK de Android, cuyas licencias tiene que aceptar el usuario; el .app solo se puede montar en un Mac. Lo comprobado, en el `CAMBIOS.md` del update 7.
+
+## Lanzadores del conversor para Windows, Mac y Android (01-01-2027; área: conversor)
+
+- **`Conversor/lanzador.py`**: el conversor sin ventana. Pregunta el disco y la tarjeta, llama a `convertir.py` y enseña el avance. Lo abren `Convertir por consola.bat` (Windows), `Convertir.command` (Mac)
+  y `convertir.sh` (Android, dentro de Termux; no es un APK), en `Conversor/lanzadores/`.
+- **`Conversor/empaquetar_otros.py`**: hace los tres zips desde el conversor de Windows ya montado. Puede llevar otros programas de la PSP, y a `COMBATE.PBP` le quita las imágenes de carga. Se para si ve datos del
+  juego o rutas con el nombre del usuario.
+- **Exportadores**: `tareas.hilos()` admite `BT3_HILOS` (Android usa 2) y mira la memoria también en Mac; `exportar_todo.py` solo usa `fork` en Linux. En Windows y en WSL no cambia nada.
+- **Límites** en Mac y Android: sin sombras ni mapas ligeros, porque Blender y `comprobar.exe` son de Windows, y sin japonés ni hindi.
+- **Probado**: una conversión completa en Windows con `Convertir por consola.bat`; el juego sale completo y arranca en PPSSPP. **Sin probar**: los de Mac y Android. El detalle, en el `CAMBIOS.md` del update 6.
+
+## Fallos de juego de las issues 1, 6, 7 y 8 (01-01-2027; área: combate, historia, efectos, menú)
+
+- **Final de Cell contra Gohan (pelea 12, issue 8)**: no había choque de rayos. Eran tres fallos.
+  - El guion fuerza las dos definitivas a la vez (`BtlFacade_ForceActions`) y `guia.rs` las pedía con el mando de cada uno. El que entraba una actualización antes paraba el tiempo (flag 0x125) y el otro
+    se quedaba de pie sin lanzar. Ahora `Batalla::forzar_tecnica` las empieza en la misma actualización, cuando los dos pueden (`a_la_vez`).
+  - Los disparos de clase 9 (`EftRushShot`, subtipo 8: las definitivas de Teen Gohan SSJ2 y de Goku (Early)) no entraban en `EftDet_ClashPass`. `EftHit_ClashTech` admite el subtipo 8. Ahora
+    `Ranuras::bolas` los registra, y durante el choque los lleva `EftStruggle`.
+  - Los objetos que el guion pone a los dos lados en la misma actualización: el segundo pisaba al primero. Los guiones 2, 6 y 12 lo hacen.
+  - Al empezar una escena se quitan también los disparos de la batalla; antes solo sus efectos.
+- **Técnicas que hacen daño sin verse (issues 1 y 7)**: las texturas de un especial se leen al lanzarlo. Tras tres fallos seguidos, en menos de una décima, no se volvían a pedir y ese lado se quedaba sin dibujo
+  hasta cambiar de forma o de pelea. Ahora se siguen pidiendo, cada vez más espaciado (`arena::Reintento`), y cada fallo deja una línea en `registro.txt`.
+- **Choques con □ (issue 6)**: el ajuste funcionaba, pero el aviso pedía girar el stick. Ahora enseña □. En los cruces 0xFB / 0xFC, que piden un botón, □ se descartaba: era imposible acertar cuando lo pedían.
+- **Guardar en el menú (issue 6)**: no se ha reproducido. Si la utilidad falla al escribir con la prioridad baja (la de «Guardar sin tirones»), se repite una vez con la de antes. El registro dice «al segundo intento».
+- **La música se cortaba al guardar (issue 7)**: la música guarda el doble (4,8 s, 63 KB más), y antes de escribir se espera hasta 1,5 s a que tenga de sobra.
+- **No es un fallo**: la Genkidama de Goku (Early) contra un mono gigante. Su técnica agarra y no lleva el bit 0x8000000, así que `BtlColl_GuardRush` la anula, como en la PS2.
+- **Pruebas**: `choque_boton = si` en `pruebas.txt`.
+- **Probado**: simulador y PPSSPP (detalle en el `CAMBIOS.md` del update 5). **Sin probar**: la PSP real.
+
+## Se quitan las reglas antiguas de fusión (01-01-2027; área: documentación)
+
+- Borrados `CLAUDE.md`, `00_IMPORTANTE_LEER_ANTES_DE_FUSIONAR.md` y `REGLAS_DEL_PROYECTO.md` de `RemakePSPAlpha/`: ya no hay zonas protegidas.
+- Quitadas sus referencias en los LEEME e instrucciones. Las menciones en entradas antiguas y comentarios quedan como historial.
+
 ## Personajes que no se veían con un disco modificado (31-12-2026, escrito por Claude a petición del usuario; área: datos, conversor)
 
 - **Fallo**: con «DBZ BT3 VL Final», 16 personajes (3 a 8, 10, 11, 18, 34 a 36, 38, 51, 52 y 57; por ejemplo, Goku GT) salían sin modelo, técnicas ni animaciones. `paquetes.rs` admitía 48 archivos por paquete y el conversor, al añadir

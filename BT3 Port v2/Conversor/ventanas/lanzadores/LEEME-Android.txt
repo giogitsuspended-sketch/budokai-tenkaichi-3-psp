@@ -1,0 +1,40 @@
+BUDOKAI TENKAICHI 3 PARA PSP - APLICACIÓN DE ANDROID, PARA MONTAR (EXPERIMENTAL)
+
+Esto es para quien quiera montar el APK por su cuenta; el APK ya hecho se reparte aparte. Las licencias del SDK de Android las tienes que aceptar tú.
+Probado en un emulador de Android 14, con una conversión completa. SIN PROBAR en un teléfono.
+
+EN WINDOWS (sin administrador; unos 8 GB, o 15 con el emulador)
+  1. Extrae el zip en una carpeta con una ruta corta.
+  2. Hacen falta Python 3.12 o posterior y un JDK 17. Si falta alguno, el guion dice de dónde sacarlo.
+  3. Abre "Montar en Windows.bat". Enseña las licencias de Google y pregunta si las aceptas.
+     Para probarlo además en un emulador, en una consola: "Montar en Windows.bat" -Probar
+  4. El APK queda en la carpeta "salida".
+  Para quitarlo todo, borra la carpeta src\bt3-apps de tu usuario.
+
+CON GITHUB (sin instalar nada)
+  1. Sube a la raíz de tu repositorio las carpetas "apps" y ".github" de este zip.
+  2. En la web: Actions > App Android > Run workflow. En la casilla de las licencias escribe "si" solo si las aceptas.
+  3. El APK y una foto del emulador salen al final de la página, en Artifacts.
+
+EN EL TELÉFONO (Android 8 o posterior, de 64 bits)
+  1. Copia el APK, ábrelo y permite instalar aplicaciones de ese origen. Play Protect puede avisar: la firma es de depuración.
+  2. Elige la ISO de tu disco (USA, SLUS-21678) y pulsa Convertir. Deja el teléfono cargando: puede tardar horas.
+  3. El juego queda en Descargas, en "BT3 PSP/PSP/GAME/BudokaiTenkaichi 3".
+  Hacen falta 10,5 GB libres, o 13,7 si también pides la ISO. Algunos teléfonos cortan las tareas largas: quítale el ahorro de batería.
+  Si se corta, vuelve a pulsar Convertir: sigue por donde iba.
+
+ACTUALIZAR UN JUEGO YA CONVERTIDO (sin convertir otra vez)
+  1. Pulsa Actualizar y elige la carpeta del juego: "BT3 PSP", en Descargas, o la carpeta PSP de la tarjeta (también con la PSP conectada por USB).
+  2. La aplicación enseña la versión que tienes y la última, y pregunta antes de escribir. Solo cambia EBOOT.PBP y COMBATE.PBP.
+  - Usa internet solo para esto: pregunta a GitHub cuál es la última versión y la baja. Sin conexión, usa la que va dentro del APK. No manda ningún dato tuyo.
+  - Si la versión nueva necesita archivos del juego nuevos, avisa y no toca nada: hay que convertir otra vez.
+  - Guarda los programas de antes. Para recuperarlos, pulsa Actualizar, elige la misma carpeta y "Volver a la versión anterior". Si desinstalas la aplicación, se borran.
+  - No actualiza una ISO. Para jugar entre dos PSP, las dos necesitan la misma versión.
+  SIN PROBAR con una PSP por USB.
+
+No compartas el juego convertido: lleva datos de tu disco.
+
+---- English ----
+Everything needed to build the Android app (no APK inside: you must accept Google's SDK licences yourself). EXPERIMENTAL. Tested on an Android 14 emulator, not on a real phone.
+Windows: open "Montar en Windows.bat". GitHub: push "apps" and ".github", then Actions > App Android > Run workflow.
+Update: choose the folder of a game you already converted, and the app puts the latest version in it without converting again. That is the only thing it uses the internet for.

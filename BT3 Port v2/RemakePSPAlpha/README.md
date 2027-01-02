@@ -1,14 +1,10 @@
-> ⚠️ **ANTES DE NADA lee [00_IMPORTANTE_LEER_ANTES_DE_FUSIONAR.md](00_IMPORTANTE_LEER_ANTES_DE_FUSIONAR.md)**: efectos visuales (ki, aura,
-> Kamehameha, port de efectos de técnicas) y el mapa **no se modifican**; reglas de animación a 60 Hz fijo.
-
 # Dragon Ball Z: Budokai Tenkaichi 3 Definitive — RemakePSPAlpha, el combate (port nativo en desarrollo)
 
 Port nativo para PSP (Rust + rust-psp) de la lógica de combate de *Dragon Ball Z: Budokai Tenkaichi 3* (PS2 USA,
 SLUS-21678), reconstruida a partir de la descompilación del juego y de los datos del disco original del jugador.
 En la PSP se instala como **BudokaiTenkaichi 3 Dev** (`ms0:/PSP/GAME/BudokaiTenkaichi 3 Dev/`).
 
-**Antes de empezar lee [REGLAS_DEL_PROYECTO.md](REGLAS_DEL_PROYECTO.md)** e
-[INSTRUCCIONES.txt](INSTRUCCIONES.txt) (paso a paso en texto plano).
+**Antes de empezar lee [INSTRUCCIONES.txt](INSTRUCCIONES.txt)** (paso a paso en texto plano).
 
 | Carpeta | Contenido |
 |---|---|

@@ -31,6 +31,8 @@ const CABECERA: usize = 0x268;
 enum Quien {
     /// Rayo de la ranura.
     Tec(u8),
+    /// Disparo de clase 9 de la ranura (EftRushShot: el Kamehameha definitivo de Teen Gohan, por ejemplo).
+    Bola(u8),
     /// Proyectil de una ráfaga (su serie).
     Vol(u16),
     /// Ki blast (hueco y serie).
@@ -96,6 +98,11 @@ fn reunir(r: &Ranuras, kb: &KiBlasts, kb_otro: &KiBlasts, sal: &mut [Reg; MAX]) 
         let ini = if g.rayo { g.boca } else { g.cola };
         let (nivel, d) = def(g.ranura);
         poner(Reg { quien: Quien::Tec(g.ranura), ini, mov: res(g.cabeza, ini), radio: g.radio, pos: g.cabeza,
+            prev: g.cola, origen: g.origen, nivel, vale: g.tocado & 0x10D == 0, def: Some(d) });
+    }
+    for g in r.bolas() {
+        let (nivel, d) = def(g.ranura);
+        poner(Reg { quien: Quien::Bola(g.ranura), ini: g.cola, mov: res(g.cabeza, g.cola), radio: g.radio, pos: g.cabeza,
             prev: g.cola, origen: g.origen, nivel, vale: g.tocado & 0x10D == 0, def: Some(d) });
     }
     for g in r.rafagas.registros() {
@@ -330,7 +337,7 @@ impl Lucha {
             self.origen[k] = x.origen;
             self.poder[k] = d.poder;
             self.alcance[k] = d.poder * d.escala * 13.0;
-            self.ranura[k] = if let Quien::Tec(r) = x.quien { r } else { 2 };
+            self.ranura[k] = if let Quien::Tec(r) | Quien::Bola(r) = x.quien { r } else { 2 };
         }
         self.activa = true;
         self.punto = mezcla(self.origen[1], self.origen[0], 0.5);
@@ -414,6 +421,10 @@ fn perder(quien: Quien, q: V3, r: &mut Ranuras, kb: &mut KiBlasts, efe: &mut Efe
         Quien::Tec(ranura) => {
             r.resultado(ranura, Resultado::Parar);
             efe.rayo = None;
+        }
+        Quien::Bola(ranura) => {
+            r.resultado(ranura, Resultado::Parar);
+            efe.bola_cae = true;
         }
         Quien::Vol(serie) => {
             r.resultado_disparo(serie, Resultado::Parar, false, false);
@@ -552,6 +563,27 @@ mod pruebas {
         assert_eq!(choca(&kb(0, a, b), &kb(0, c, b)), 3);
         assert_eq!(choca(&kb(1, a, b), &kb(0, c, b)), 2);
         assert_eq!(choca(&kb(0, a, b), &kb(2, c, b)), 1);
+    }
+
+    /// El disparo de clase 9 (el Kamehameha definitivo de Teen Gohan, subtipo 8) entra en la pasada: de frente contra un rayo empieza el choque,
+    /// EftStruggle lo lleva y, al soltarlo, sigue.
+    #[test]
+    fn la_bola_de_clase_9_choca_con_un_rayo() {
+        let mut r = Ranuras::nuevo();
+        r.probar_bola(4, [0.0; 3], [30.0, 0.0, 0.0], 7.0);
+        let mut regs = [REG0; MAX];
+        let (kb, otro) = (KiBlasts::nuevo(), KiBlasts::nuevo());
+        assert_eq!(reunir(&r, &kb, &otro, &mut regs), 1);
+        assert!(regs[0].quien == Quien::Bola(4) && regs[0].vale && regs[0].pos == [30.0, 0.0, 0.0]);
+        assert_eq!(choca(&regs[0], &tec(0, 1, 9, 760, [60.0, 0.0, 0.0], [30.0, 0.0, 0.0])), 4);
+        assert!(barrer(&regs[0], &tec(0, 1, 9, 760, [60.0, 0.0, 0.0], [30.0, 0.0, 0.0])).is_some());
+        // sujeta en el punto: no vuelve a empezar otro choque
+        r.resultado(4, Resultado::Lucha([45.0, 0.0, 0.0]));
+        reunir(&r, &kb, &otro, &mut regs);
+        assert!(!regs[0].vale && regs[0].pos == [45.0, 0.0, 0.0]);
+        // acaba el choque: el rayo del que pierde se va
+        r.matar();
+        assert_eq!(reunir(&r, &kb, &otro, &mut regs), 0);
     }
 
     #[test]

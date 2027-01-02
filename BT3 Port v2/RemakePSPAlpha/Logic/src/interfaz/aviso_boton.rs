@@ -33,6 +33,8 @@ const T_CIRCULO: usize = 9;
 pub enum Pide {
     /// ○ pulsado una y otra vez (estilo 0).
     Machacar,
+    /// Lo mismo con otro botón (0..3 = ○ × △ □): los choques con □ de los ajustes de PSP. No está en el juego.
+    MachacarCon(u8),
     /// El botón de un choque, 0..3 = ○ × △ □ (bits 0x1B..0x1E de la palabra de botones), mantenido (estilo 1).
     Boton(u8),
     /// Girar el stick (12).
@@ -188,7 +190,7 @@ impl AvisoBoton {
                 self.clase = pide;
                 self.vuelta = false;
                 self.estado = match p {
-                    Pide::Machacar => 1,
+                    Pide::Machacar | Pide::MachacarCon(_) => 1,
                     Pide::Boton(_) => 4,
                     Pide::Girar => 10,
                 };
@@ -274,7 +276,7 @@ impl AvisoBoton {
             Spr::nuevo(self.valor as usize, 0, 0, 64, 64)
         } else {
             let t = match self.clase {
-                Some(Pide::Boton(b)) => [0, 3, 2, 1][(b & 3) as usize],
+                Some(Pide::Boton(b) | Pide::MachacarCon(b)) => [0, 3, 2, 1][(b & 3) as usize],
                 _ => 0,
             };
             let f = self.icono.aplicar();

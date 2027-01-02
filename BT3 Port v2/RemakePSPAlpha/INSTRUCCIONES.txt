@@ -2,7 +2,6 @@ BUDOKAI TENKAICHI 3 DEV (RemakePSPAlpha) - INSTRUCCIONES
 =========================================================
 
 Port nativo para PSP de la logica de combate de Dragon Ball Z: Budokai Tenkaichi 3 (PS2 USA, SLUS-21678).
-Lee tambien REGLAS_DEL_PROYECTO.md antes de trabajar en el proyecto.
 
 
 1. QUE NECESITAS

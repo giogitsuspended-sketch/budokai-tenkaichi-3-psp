@@ -93,12 +93,15 @@ pub struct Guia {
     pub estalla: [bool; 2],
     /// El fundido que pide: si aclara, los segundos y si es en blanco.
     pub velo: Option<(bool, f32, bool)>,
-    /// Objetos nuevos de un miembro: lado, cuál, lo que suman y su tipo de IA.
-    pub objetos: Option<(usize, usize, crate::objetos::Objetos, i32)>,
+    /// Objetos nuevos de un miembro: lado, cuál, lo que suman y su tipo de IA. Un guion los cambia a los dos lados en la misma actualización.
+    pub objetos: [Option<(usize, usize, crate::objetos::Objetos, i32)>; 4],
     /// 806 y 807: el aura puesta entera, o apagada.
     pub aura: [Option<bool>; 2],
     /// BtlCtrl_UseTechnique: la ranura que lanza cada uno, y los pasos de 60 Hz que lleva pidiéndola.
     fuerza: [Option<(u8, u16)>; 2],
+    /// BtlFacade_ForceActions: las dos salen en la misma actualización (actualizaciones que lleva esperando a que los dos puedan). Si una
+    /// empezara antes, su parada del tiempo (flag 0x125) dejaría al otro quieto sin lanzar la suya y no habría choque de rayos.
+    a_la_vez: Option<u16>,
     /// BtlCtrl_ForceReaction (acción 7): pasos que se queda de pie, mirando al que ataca.
     quieto: [u16; 2],
     /// Actualizaciones que les quedan para topar (acciones 5 y 6), y qué choque es.
@@ -134,7 +137,7 @@ impl Guia {
         }
         crate::testigo::empezar();
         registro::linea(&[b"historia: empieza"]);
-        Some(Guia { h, camara: None, tiembla: 0.0, carga: [false; 2], estalla: [false; 2], velo: None, objetos: None, aura: [None; 2], fuerza: [None; 2], quieto: [0; 2], embiste: None, forma: [None; 2],
+        Some(Guia { h, camara: None, tiembla: 0.0, carga: [false; 2], estalla: [false; 2], velo: None, objetos: [None; 4], aura: [None; 2], fuerza: [None; 2], a_la_vez: None, quieto: [0; 2], embiste: None, forma: [None; 2],
             transforma: [false; 2], testigo: Testigo::nuevo(), limpia: false, relevo: [None; 2],
             cambia: [false; 2], boton: false, fin: None,
             subtitulo: [0; 600], largo: 0, linea: None, escena: None })
@@ -217,6 +220,18 @@ impl Guia {
         }
         for o in self.h.tomar().into_iter().flatten() {
             self.hacer(o, bat, cpu, riv, eq, a);
+        }
+        if let (Some(t), [Some((a, _)), Some((b, _))]) = (self.a_la_vez, self.fuerza) {
+            if m.peleando && m.puede[0] && m.puede[1] {
+                llenar(bat, a);
+                llenar(&mut cpu.b, b);
+                bat.forzar_tecnica(a as usize);
+                cpu.b.forzar_tecnica(b as usize);
+                (self.fuerza, self.a_la_vez) = ([None; 2], None);
+            } else {
+                // (20 s: solo por si uno nunca pudiera; entonces, cada uno con su mando)
+                self.a_la_vez = (t < 600).then_some(t + 1);
+            }
         }
         for l in 0..2 {
             // hasta que la lanza, con lo que cuesta (BtlCtrl_UseTechnique, flag 0x11F)
@@ -344,6 +359,7 @@ impl Guia {
                 let (a, b) = [(2, 2), (2, 3), (3, 2), (3, 3), (4, 4)][(q - 8) as usize];
                 self.forzar(0, a, bat, cpu);
                 self.forzar(1, b, bat, cpu);
+                self.a_la_vez = Some(0);
             }
             Orden::Pelea(21..=23, l, chara) => {
                 self.forma[l & 1] = Some(chara);
@@ -398,7 +414,9 @@ impl Guia {
             }
             Orden::Ki(..) | Orden::Blast(..) => {}
             Orden::Objetos(l, i, o, ia) => {
-                self.objetos = Some((l, i, o, ia));
+                if let Some(x) = self.objetos.iter_mut().find(|x| x.is_none_or(|x| (x.0, x.1) == (l, i))) {
+                    *x = Some((l, i, o, ia));
+                }
                 registro::linea(&[b"historia: objetos nuevos"]);
             }
             Orden::NivelCpu(n) => crate::ia::a_todos(n.clamp(0, 29)),
@@ -462,7 +480,9 @@ impl Guia {
         let mut r = [None; 2];
         for l in 0..2 {
             let (b, otro) = if l == 0 { (bat, &cpu.b) } else { (&cpu.b, bat) };
-            if let Some((ranura, t)) = self.fuerza[l] {
+            if self.a_la_vez.is_some() {
+                r[l] = Some(Entrada::default());
+            } else if let Some((ranura, t)) = self.fuerza[l] {
                 // se repite hasta que sale, 5 s como mucho
                 let sale = if ranura < 2 { b.accion == Accion::Habilidad } else { b.en_tecnica() };
                 self.fuerza[l] = (!sale && t < 300).then_some((ranura, t + 1));

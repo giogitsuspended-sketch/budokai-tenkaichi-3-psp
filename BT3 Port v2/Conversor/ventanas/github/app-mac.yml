@@ -1,0 +1,46 @@
+# Monta la aplicación de Mac para Apple Silicon y para Intel. Se lanza a mano: Actions > App Mac > Run workflow. El resultado, abajo, en «Artifacts».
+name: App Mac
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  montar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - maquina: macos-15
+            arq: arm64
+          - maquina: macos-15-intel
+            arq: x86_64
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Montar
+        run: python3 apps/mac/montar_mac.py --arq ${{ matrix.arq }} --obra "$RUNNER_TEMP/obra" --salida "$RUNNER_TEMP/salida"
+      - name: Abrir la ventana y mirar lo que enseña
+        run: |
+          mkdir -p "$RUNNER_TEMP/prueba" && cd "$RUNNER_TEMP/prueba"
+          ditto -x -k "$RUNNER_TEMP"/salida/*.zip .
+          BT3_ESPERA=8 "BT3 PSP Converter.app/Contents/MacOS/BT3 PSP Converter" --comprobar "$PWD/ventana.json" & p=$!
+          for i in $(seq 90); do [ -s ventana.json ] && break; sleep 1; done
+          sleep 3; screencapture -x ventana.png || true
+          wait $p
+          cat ventana.json
+          python3 -c "import json; x = json.load(open('ventana.json')); assert x['texto'] and len(x['filas']) == 5, x"
+          codesign --verify --strict "BT3 PSP Converter.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BT3 PSP Converter - Mac ${{ matrix.arq }} (experimental)
+          path: ${{ runner.temp }}/salida/*.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba ${{ matrix.arq }}
+          path: |
+            ${{ runner.temp }}/prueba/ventana.json
+            ${{ runner.temp }}/prueba/ventana.png

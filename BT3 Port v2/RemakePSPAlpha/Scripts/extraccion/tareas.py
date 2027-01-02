@@ -48,7 +48,9 @@ def empezar(datos, hecho, de_cero=False):
 
 
 def hilos():
-    """Uno por núcleo, si hay memoria para todos."""
+    """Uno por núcleo, si hay memoria para todos; o los que diga BT3_HILOS (el lanzador de Android)."""
+    if os.environ.get("BT3_HILOS", "").isdigit():
+        return max(1, int(os.environ["BT3_HILOS"]))
     n = os.cpu_count() or 1
     try:
         if os.name == "nt":
@@ -59,6 +61,8 @@ def hilos():
             m = Memoria(tam=64)
             ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
             hay = m.n0 / 1024
+        elif sys.platform == "darwin":          # sin /proc
+            hay = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / 1024
         else:
             with open("/proc/meminfo") as f:
                 hay = int(f.readline().split()[1])

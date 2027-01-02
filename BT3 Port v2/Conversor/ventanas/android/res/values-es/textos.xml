@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convirtiendo">Convirtiendo el juego</string>
+    <string name="hecho">El juego está listo</string>
+    <string name="mal">La conversión se ha parado</string>
+    <string name="actualizando">Actualizando el juego</string>
+    <string name="actualizado">El juego está al día</string>
+    <string name="vuelto">Ya está la versión anterior</string>
+    <string name="mal_actualizado">No se ha podido actualizar el juego</string>
+</resources>

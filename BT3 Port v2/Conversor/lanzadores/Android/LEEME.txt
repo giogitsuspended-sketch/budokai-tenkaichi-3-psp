@@ -1,0 +1,25 @@
+BUDOKAI TENKAICHI 3 PARA PSP - CONVERSOR (Android, con Termux) - EXPERIMENTAL
+
+Hace la versión de PSP con tu propio disco de PS2 (USA, SLUS-21678). No lleva datos del juego. No es una aplicación (APK).
+SIN PROBAR en un teléfono: si falla, el detalle está en ~/BT3 PSP/log.txt, dentro de Termux.
+
+1. Instala Termux desde F-Droid: https://f-droid.org/packages/com.termux
+2. Deja este zip y tu ISO en Descargas. En Termux, una sola vez:
+     termux-setup-storage
+     pkg update
+     pkg install unzip python ffmpeg clang python-numpy python-scipy python-pillow
+     cd ~
+     unzip "storage/shared/Download/BT3 PSP Converter - Android (experimental).zip"
+3. Cada vez:
+     bash ~/"BT3 PSP Converter/convertir.sh" --idioma es
+   Cuando pida el disco, escribe su ruta, por ejemplo: ~/storage/shared/Download/juego.iso
+
+El juego queda en Descargas, en "BT3 PSP/PSP/GAME/BudokaiTenkaichi 3". Si se corta, repítelo: sigue por donde iba.
+Hacen falta 11 GB libres además de la ISO. Puede tardar horas: deja Termux abierto y el teléfono cargando.
+Sin las sombras ni los mapas ligeros ("Low"; el juego usa los normales) y sin japonés ni hindi. Sin python-scipy, solo en inglés.
+Al acabar se puede borrar la carpeta "BT3 PSP" de Termux, que ocupa unos 6 GB.
+No compartas el juego convertido: lleva datos de tu disco.
+
+---- English ----
+Makes the PSP version from your own PS2 disc (USA, SLUS-21678), inside Termux. No game data is included. EXPERIMENTAL, NOT TESTED on a real phone.
+Follow the commands above (without --idioma es). The game is left in Download/BT3 PSP.

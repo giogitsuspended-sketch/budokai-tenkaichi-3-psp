@@ -337,7 +337,8 @@ def main():
     pers = formas = escs = None
     omitidos_total, fallos = [], []
     print("Exportando con %d procesos. Lo que ya esté hecho y no haya cambiado se salta; con --de-cero se hace todo." % hilos, flush=True)
-    ex = ProcessPoolExecutor(hilos, mp_context=multiprocessing.get_context("spawn" if os.name == "nt" else "fork"), initializer=tareas.empezar,
+    # en Mac, fork no es seguro con las bibliotecas del sistema ya cargadas
+    ex = ProcessPoolExecutor(hilos, mp_context=multiprocessing.get_context("fork" if sys.platform == "linux" else "spawn"), initializer=tareas.empezar,
                              initargs=(out, os.path.join(os.path.dirname(out), "hecho"), de_cero))
 
     def repartir(encargos):

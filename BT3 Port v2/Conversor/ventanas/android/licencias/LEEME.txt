@@ -1,0 +1,12 @@
+Lo que va dentro del APK, además de los guiones del proyecto:
+
+Python 3.13.16          PSF                      https://github.com/chaquo/chaquopy (com.chaquo.python:target 3.13.16-0, de Maven Central)
+NumPy 2.6.0             BSD-3-Clause             https://numpy.org (pypi.org)
+Pillow 11.0.0           MIT-CMU                  https://python-pillow.github.io (compilado por Chaquopy)
+libjpeg-turbo 1.5.3     IJG, BSD y zlib          https://libjpeg-turbo.org (compilado por Chaquopy)
+FreeType 2.13.3         FTL                      https://freetype.org
+OpenSSL                 Apache-2.0               https://openssl.org
+Parte de SciPy 1.15.3   BSD-3-Clause             c/distancias.c: el aviso completo está en ese archivo
+FFmpeg 8.1.4            GPL-2.0 o posterior      https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz, sin cambios, compilado con ffmpeg/compilar.sh. Es un programa aparte, que la aplicación ejecuta.
+x264 0.164.3108         GPL-2.0 o posterior      dentro de FFmpeg. Su código: http://archive.ubuntu.com/ubuntu/pool/universe/x/x264/ (x264_0.164.3108+git31e19f9.orig.tar.gz)
+DejaVu Sans             licencia de Bitstream Vera y Arev   https://dejavu-fonts.github.io

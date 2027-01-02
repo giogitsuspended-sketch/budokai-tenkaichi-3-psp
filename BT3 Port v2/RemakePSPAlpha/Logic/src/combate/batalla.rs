@@ -1625,6 +1625,8 @@ pub struct EfeTec {
     /// Ranuras con efecto de clase 9 cargado (EftRushShot, efectos/rush.rs): el efecto dibuja el proyectil y el
     /// cilindro sustituto sobra.
     pub proyectil: [bool; 5],
+    /// El disparo de clase 9 ha perdido contra otro disparo (combate/lucha.rs): el de la batalla acaba también.
+    pub bola_cae: bool,
     /// EftRec_GetDefClass de cada ranura: 3 los rayos que barren, 2 los anillos de disparos, 0 los demás (efectos/agua_fx.rs).
     pub calla: [u8; 5],
     /// Flag 0xA7 del luchador (fin de la carga).
@@ -4693,8 +4695,14 @@ impl Batalla {
             self.probar_efectos();
         }
         let b = self.blanco();
+        let bola_cae = core::mem::take(&mut self.efe.bola_cae);
         for i in 0..self.proyectiles.len() {
             let Some(mut p) = self.proyectiles[i] else { continue };
+            // la bola de clase 9: en un choque de rayos la lleva EftStruggle y no golpea; si ha perdido contra otro disparo, acaba
+            if p.ranura >= 2 && !p.rayo && self.efe.proyectil[(p.ranura as usize).min(4)] && (self.choque.lucha || bola_cae) {
+                self.proyectiles[i] = if self.choque.lucha { Some(p) } else { None };
+                continue;
+            }
             // los ki blasts en vuelo se paran mientras alguien está quieto (BtlScene_IsEffectStopped tipo 0); los
             // disparos de una técnica, solo con su dueño
             if p.ranura < 2 && self.hay_congelado {
@@ -6364,6 +6372,13 @@ impl Batalla {
     /// Va tras el rival después de un golpe (+0xD68).
     pub fn persigue(&self) -> bool {
         self.id == 0x19 && self.cadena_hd > 0
+    }
+
+    /// BtlCtrl_UseTechnique (flag 0x11F): la técnica de la ranura `r` (2..4) en la actualización siguiente, sin pasar por el mando.
+    pub fn forzar_tecnica(&mut self, r: usize) {
+        self.fijado = true;
+        self.enfriamiento = 0.0;
+        self.forzado = Some(Pedido::Tecnica(r.clamp(2, 4)));
     }
 
     pub fn embestir(&mut self, mixto: bool) {
@@ -15145,6 +15160,25 @@ mod pruebas {
         b.anim(a + 1, false);
         b.aplicar_raiz(Some((a + 1, Some([0.0; 3]))), None);
         assert_eq!((b.yaw, b.rumbo), (1.0, 1.0));
+    }
+
+    /// Las dos técnicas que fuerza un guion (BtlFacade_ForceActions) empiezan en la misma actualización, aunque uno venga de lanzar otra. Con el
+    /// mando de cada uno, el que empezaba un paso antes dejaba al otro quieto de pie hasta que le daba.
+    #[test]
+    fn dos_tecnicas_forzadas_empiezan_a_la_vez() {
+        let mut p = Params::por_defecto();
+        (p.tec[2].ki, p.tec[2].dano) = (1000.0, 100);
+        let mut b = [Batalla::nuevo(), Batalla::nuevo()];
+        b[1].enfriamiento = 200.0;
+        for x in b.iter_mut() {
+            (x.ki, x.max_power, x.potenciado, x.pelea) = (KI_MAX, 30000, true, true);
+            x.forzar_tecnica(4);
+        }
+        for _ in 0..2 {
+            b.iter_mut().for_each(|x| x.paso(&Entrada::default(), &p));
+            assert_eq!(b[0].en_tecnica(), b[1].en_tecnica());
+        }
+        assert!(b[0].en_tecnica() && b[0].nivel_parada(&p) == 2);
     }
 
     /// thr.unk54 (bit 0x10000 de la técnica): la víctima adapta sus animaciones con la tabla de referencia

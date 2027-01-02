@@ -26,8 +26,9 @@ def usuario():
 
 
 def biblioteca(nombre):
-    """`nombre`.c compilado: el .dll o .so que haya al lado (el conversor de Windows los trae hechos) o, si no, con gcc en la carpeta temporal."""
-    for hecha in (nombre + (".dll" if os.name == "nt" else ".so"),):
+    """`nombre`.c compilado: el .dll o lib*.so que haya al lado (los conversores los traen hechos) o, si no, con gcc en la carpeta temporal.
+    (Con «lib» delante: a un rapido.so, Python lo tomaría por este mismo módulo, antes que rapido.py.)"""
+    for hecha in (nombre + ".dll" if os.name == "nt" else "lib" + nombre + ".so",):
         if os.path.exists(os.path.join(HERE, hecha)):
             return ctypes.CDLL(os.path.join(HERE, hecha))
     fuente = os.path.join(HERE, nombre + ".c")

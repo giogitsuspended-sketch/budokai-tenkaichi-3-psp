@@ -27,6 +27,7 @@
 //! p1_ki = max        # ki inicial: max o 0..100000 (p2_ki solo en modo agresivo)
 //! p1_blast = max     # barras de Blast iniciales: max o 0..6
 //! p1_max_power = si  # empieza en Max Power
+//! choque_boton = si  # los choques con □, como el ajuste «Clashes» del menú
 //! p1_infinito = si   # ki y barras se rellenan cada paso
 //! p1_tecnica = ultimate  # la pulsa sola al empezar: blast1_1, blast1_2, blast2_1, blast2_2, ultimate (o 0..4),
 //!                        # kiblast, transformar
@@ -793,10 +794,12 @@ fn aplicar_clave(p: &mut Prueba, clave: &[u8], v: Valor) -> bool {
             Valor::Num(n) if es("modo_batalla") && n < 8 => p.combate.modo = n as u8,
             _ => return false,
         }
-    } else if es("temblor") || es("mono") || es("japones") {
+    } else if es("temblor") || es("mono") || es("japones") || es("choque_boton") {
         let Some(b) = v.bool() else { return false };
         if es("mono") {
             p.combate.reglas.mono = b;
+        } else if es("choque_boton") {
+            p.combate.reglas.choque_boton = b;
         } else if es("japones") {
             p.combate.reglas.japones = b;
         } else {

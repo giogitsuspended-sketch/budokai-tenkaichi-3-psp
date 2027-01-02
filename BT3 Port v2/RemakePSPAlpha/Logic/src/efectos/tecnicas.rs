@@ -770,6 +770,15 @@ impl Ranuras {
         }
     }
 
+    /// Los disparos de clase 9 en vuelo (EftRushShot) para la pasada contra los disparos del otro; a los luchadores los prueba la batalla.
+    /// `tocado` lleva 0x100 si ya está en un choque de rayos.
+    pub fn bolas(&self) -> impl Iterator<Item = Registro> + '_ {
+        self.ranuras.iter().enumerate().flat_map(|(ri, r)| r.rush.iter().filter_map(move |b| {
+            let (cabeza, cola, origen, radio, sujeta) = b.registro()?;
+            Some(Registro { ranura: ri as u8, cabeza, cola, boca: origen, radio, rayo: false, origen, tocado: if sujeta { 0x100 } else { 0 } })
+        }))
+    }
+
     /// Los registros de golpe del último paso (uno por instancia que dispara).
     pub fn registros(&self) -> impl Iterator<Item = Registro> + '_ {
         self.regs.iter().flatten().copied()
@@ -788,7 +797,9 @@ impl Ranuras {
             let (q, id, escala, subida) = match r {
                 Resultado::Golpe(q) => (q, def.impacto, def.esc_impacto, 0.5),
                 Resultado::Escenario(q) => (q, def.suelo, def.esc_suelo, 1.0),
-                _ => return,
+                // EFT_TASK_LOST_CLASH y EFT_TASK_STRUGGLE, como en los rayos
+                Resultado::Parar => return b.choca(None),
+                Resultado::Lucha(q) => return b.sujetar(q),
             };
             let dir = b.sitio().0;
             b.choca(Some(q));
@@ -840,6 +851,9 @@ impl Ranuras {
         for r in self.ranuras.iter_mut() {
             for b in r.blasts.iter_mut().filter(|b| b.vivo) {
                 b.flags |= 0x80 | 4 | 1;
+            }
+            for b in r.rush.iter_mut().filter(|b| b.vuela()) {
+                b.choca(None);
             }
         }
         self.linea = LineaTiempo::nuevo();
@@ -904,6 +918,14 @@ impl Ranuras {
     #[cfg(test)]
     pub fn bola(&self, ranura: u8) -> Option<(V3, bool)> {
         self.ranuras[ranura as usize].rush.iter().find(|b| b.vivo).map(|b| (b.sitio().1, b.vuela()))
+    }
+
+    /// Para las pruebas: una bola de clase 9 y subtipo 8 en vuelo.
+    #[cfg(test)]
+    pub fn probar_bola(&mut self, ranura: u8, antes: V3, pos: V3, radio: f32) {
+        let r = &mut self.ranuras[ranura as usize];
+        (r.def.clase, r.def.sub, r.def.disparos, r.def.flags, r.def.kind) = (9, 8, 1, 0x0600_0219, 2);
+        r.rush[0] = Rush::en_vuelo(antes, pos, radio);
     }
 
     /// Algún EftRushShot enganchado a la secuencia (`Rush::oscurece`): el tinte 0 del escenario (graficos/tinte.rs).

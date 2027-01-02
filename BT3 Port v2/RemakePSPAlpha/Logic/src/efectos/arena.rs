@@ -14,6 +14,32 @@ use crate::emisor::{self, Archivo};
 /// de uno en uno por el mismo sitio (`apartar`), así que se aparta menos (`medir`).
 pub const ARENA_EFECTOS: usize = 736 * 1024;
 
+/// Cuándo volver a pedir las hojas de un especial que no se han podido leer. La tarjeta puede fallar un momento (demasiados archivos abiertos, recién
+/// despertada): antes, al tercer fallo seguido, en menos de una décima de segundo, no se volvían a pedir, y todos los especiales de ese lado hacían daño
+/// sin verse hasta cambiar de forma o de pelea.
+#[derive(Clone, Copy)]
+pub struct Reintento {
+    fallos: u8,
+    espera: u8,
+}
+
+impl Reintento {
+    pub const NUEVO: Reintento = Reintento { fallos: 0, espera: 0 };
+
+    /// En cada paso de 60 Hz que hacen falta: si toca pedirlas.
+    pub fn toca(&mut self) -> bool {
+        let ya = self.espera == 0;
+        self.espera = self.espera.saturating_sub(1);
+        ya
+    }
+
+    /// Se han leído, o no: tras el primer fallo, otra vez enseguida; después, cada vez más tarde, hasta una por segundo.
+    pub fn acaba(&mut self, bien: bool) {
+        self.fallos = if bien { 0 } else { self.fallos.saturating_add(1) };
+        self.espera = if self.fallos < 2 { 0 } else { (self.fallos - 1).min(6) * 10 };
+    }
+}
+
 pub struct Arena {
     b: crate::a_medida::Bloque,
     /// Fin de la carga: donde empiezan las técnicas.
@@ -165,6 +191,24 @@ mod pruebas {
             assert!(leer(a, &justo, usize::MAX).is_none(), "arena llena");
         }
         [r1, justo, pasa].iter().for_each(|r| borrar(r));
+    }
+
+    /// Un fallo largo de la tarjeta no deja los especiales sin dibujo para siempre, ni la tiene leyendo en cada paso.
+    #[test]
+    fn las_hojas_se_vuelven_a_pedir_cuando_la_tarjeta_responde() {
+        let mut r = Reintento::NUEVO;
+        let mut pedidas = 0;
+        for _ in 0..600 {
+            if r.toca() {
+                pedidas += 1;
+                r.acaba(false);
+            }
+        }
+        assert!((10..25).contains(&pedidas), "{pedidas}");
+        let espera = (0..61).position(|_| r.toca());
+        assert!(espera.is_some());
+        r.acaba(true);
+        assert!(r.toca() && r.toca());
     }
 
     /// Las técnicas recargadas sin la carga empiezan detrás de ella y no la pisan.

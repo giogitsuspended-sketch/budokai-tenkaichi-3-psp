@@ -1443,7 +1443,7 @@ unsafe fn cargar_especiales(lado: usize, chara: u32, conj_tec0: u8, defs: [tecni
             registro::linea(&[b"  tecnica r", registro::num(ranura as i64, &mut [0u8; 24]), b": ", if conj.is_some() { b"ok" } else { b"no" }]);
             ranuras.cargar(ranura, conj, &defs[i]);
         }
-        FALLOS[lado] = 0;
+        REINTENTOS[lado] = arena_ef::Reintento::NUEVO;
     }
 }
 
@@ -1456,7 +1456,7 @@ unsafe fn traer_especial(lado: usize, ranura: u8, ritmo: &mut ritmo_pose::Efecto
         }
         anim::encargar(lado, ranura as usize - 2);
         let k = especial::EFECTOS + lado;
-        if emisor::residente(lado) == ranura || !especial::libre(k) || FALLOS[lado] > 2 {
+        if emisor::residente(lado) == ranura || !especial::libre(k) || !(*(&raw mut REINTENTOS))[lado].toca() {
             return;
         }
         let ranuras = &*(if lado == 1 { &raw const RANURAS_R } else { &raw const RANURAS });
@@ -1472,14 +1472,14 @@ unsafe fn traer_especial(lado: usize, ranura: u8, ritmo: &mut ritmo_pose::Efecto
             esperar_ge();
             let bien = emisor::cargar_ruta(&r, core::slice::from_raw_parts_mut(a, n)).is_some();
             especial::apuntar_espera(t);
-            FALLOS[lado] = if bien { 0 } else { FALLOS[lado] + 1 };
+            (*(&raw mut REINTENTOS))[lado].acaba(bien);
             emisor::poner_residente(lado, if bien { ranura } else { emisor::NADIE });
         }
     }
 }
 
-/// Las veces seguidas que no se han podido leer las hojas de un especial de cada lado.
-static mut FALLOS: [u8; 2] = [0; 2];
+/// Cuándo se vuelven a pedir las hojas de un especial de cada lado que no se han podido leer.
+static mut REINTENTOS: [arena_ef::Reintento; 2] = [arena_ef::Reintento::NUEVO; 2];
 /// La ranura encargada de cada lado y de quién son sus efectos.
 static mut PENDIENTE: [u8; 2] = [emisor::NADIE; 2];
 static mut PERSONAJE_EF: [u32; 2] = [0; 2];
@@ -1489,7 +1489,10 @@ unsafe fn recoger_especiales() {
     unsafe {
         for lado in 0..2 {
             if let Some(bien) = especial::tomar(especial::EFECTOS + lado) {
-                FALLOS[lado] = if bien { 0 } else { FALLOS[lado] + 1 };
+                (*(&raw mut REINTENTOS))[lado].acaba(bien);
+                if !bien {
+                    registro::linea(&[b"especial: no se han podido leer sus texturas; se vuelven a pedir"]);
+                }
                 emisor::poner_residente(lado, if bien { PENDIENTE[lado] } else { emisor::NADIE });
             }
         }
@@ -3739,7 +3742,8 @@ fn entrada_de_mando(b: CtrlButtons, nuevo: CtrlButtons, pad: &SceCtrlData, regla
     let boton = |accion: u8| [CtrlButtons::CIRCLE, CtrlButtons::CROSS, CtrlButtons::SQUARE, CtrlButtons::TRIANGLE][reglas.boton(accion)];
     // los choques con □ (ajustes de PSP): el botón deja de ser botón mientras duran
     let mut b = b;
-    let en_choque = reglas.choque_boton && matches!(choca, 0xFA..=0xFC | 0x130..=0x132);
+    // (en los cruces 0xFB y 0xFC no se gira el stick: piden un botón, que puede ser □)
+    let en_choque = reglas.choque_boton && matches!(choca, 0xFA | 0x130..=0x132);
     let real = (eje(pad.lx), eje(pad.ly));
     let stick = if reglas.choque_boton {
         choque_b.paso(en_choque, b.contains(CtrlButtons::SQUARE), actualiza)
@@ -5627,7 +5631,7 @@ unsafe fn psp_main_inner() {
                                 velo_blanco = blanco;
                                 velo.empezar(s.max(0.034), if aclara { 1.0 } else { 0.0 }, if aclara { 0.0 } else { 1.0 });
                             }
-                            if let Some((l, i, o, ia)) = g.objetos.take() {
+                            for (l, i, o, ia) in core::mem::take(&mut g.objetos).into_iter().flatten() {
                                 app.combate.objetos[l][i] = o;
                                 if l == 1 {
                                     app.combate.tipos_ia[i] = ia;
@@ -6904,6 +6908,7 @@ unsafe fn psp_main_inner() {
                             None
                         } else {
                             match choque.aviso(&bat) {
+                                Some(choque::Aviso::GirarStick) if app.combate.reglas.choque_boton => Some(Pide::MachacarCon(3)),
                                 Some(choque::Aviso::GirarStick) => Some(Pide::Girar),
                                 Some(choque::Aviso::Boton(b)) => Some(Pide::Boton(b)),
                                 None if cpu.reaccionando && cpu.jug.pide_machacar() => Some(Pide::Machacar),

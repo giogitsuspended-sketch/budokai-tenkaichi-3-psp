@@ -137,7 +137,5 @@ En este orden:
 
 ## Normas del proyecto
 
-- Leer antes `RemakePSPAlpha/CLAUDE.md` y `REGLAS_DEL_PROYECTO.md`. Hay zonas protegidas (efectos, escenario, colisiones). Son del usuario, y se
-  editan solo cuando la tarea lo pide.
 - Los datos del juego (`BT3Assets/`, `disco/`, `RESULTADO/`, `mods/`) no se comparten ni se suben.
 - La carpeta antigua, `MofaZ/BT3 PSP`, solo se lee.

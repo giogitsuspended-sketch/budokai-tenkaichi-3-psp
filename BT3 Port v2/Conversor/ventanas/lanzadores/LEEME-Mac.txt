@@ -1,0 +1,28 @@
+BUDOKAI TENKAICHI 3 PARA PSP - APLICACIÓN DE MAC, PARA MONTAR (EXPERIMENTAL)
+
+Aquí no hay una aplicación, sino todo lo necesario para hacerla: solo se puede montar en un Mac, tuyo o de GitHub.
+SIN PROBAR: no se ha montado ni abierto nunca en un Mac.
+
+CON GITHUB (no hace falta tener un Mac)
+  1. Sube a la raíz de tu repositorio las carpetas "apps" y ".github" de este zip.
+  2. En la web: Actions > App Mac > Run workflow.
+  3. Al final de la página, en Artifacts, salen dos: arm64 (Apple Silicon: M1 y posteriores) y x86_64 (Intel), y una foto de la ventana de cada una.
+  En un repositorio privado, los minutos de Mac gastan más cuota que los de Linux.
+
+EN UN MAC (macOS 12 o posterior)
+  1. En Terminal, una sola vez: xcode-select --install
+     Hace falta Python 3.12 o posterior: https://www.python.org/downloads
+  2. En la carpeta extraída: python3 apps/mac/montar_mac.py
+  3. El zip con la aplicación queda en apps/salida.
+
+AL ABRIRLA
+  No lleva la firma de pago de Apple, así que el Mac la bloquea la primera vez. Tras intentar abrirla: Ajustes del Sistema > Privacidad y seguridad > Abrir igualmente.
+  Después, elige la ISO de tu disco (USA, SLUS-21678) y pulsa Convertir. Hacen falta unos 7 GB libres.
+  El juego queda en "BT3 PSP/Finished game", en tu carpeta de usuario. Si se corta, repítelo: sigue por donde iba.
+
+No compartas el juego convertido: lleva datos de tu disco.
+
+---- English ----
+Everything needed to build the Mac app; it can only be built on a Mac (yours or GitHub's). EXPERIMENTAL, NOT TESTED.
+GitHub: push "apps" and ".github", then Actions > App Mac > Run workflow. On a Mac: python3 apps/mac/montar_mac.py
+First launch: System Settings > Privacy & Security > Open Anyway.
