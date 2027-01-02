@@ -36,6 +36,9 @@ PSP, music, folder for temporary files, start over.
 
 If you stop it or the computer turns off, open it again and choose Convert: it carries on from where it was.
 
+If the window stays blank or doesn't open, use "Convertir por consola.bat" instead: it does the same without the window. It asks for the disc and the
+memory card, and leaves the game in "BT3 PSP\Finished game", in your user folder (its details are in log.txt, next to it).
+
 
 ISO FILE, AND YOUR OWN PICTURES, MUSIC AND VIDEO
 ------------------------------------------------

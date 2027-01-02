@@ -25,8 +25,7 @@ Port de *Dragon Ball Z: Budokai Tenkaichi 3* para PSP, en dos proyectos que se u
 | Solo el menú | `MenuPSP/` (C) | `menu` | `EBOOT.PBP` del menú, con vídeos y música; las peleas, simuladas |
 | Los dos unidos | los dos | `union` | `COMBATE.PBP`: el combate que abre el menú, con las pantallas de carga |
 
-**Este paquete no lleva los datos del juego.** Las reglas del proyecto (`RemakePSPAlpha/REGLAS_DEL_PROYECTO.md`, sección 2) no permiten
-compartirlos: cada uno los saca de su copia legal del disco, y los scripts lo hacen solos.
+**Este paquete no lleva los datos del juego.** No se comparten: cada uno los saca de su copia legal del disco, y los scripts lo hacen solos.
 
 ## 1. Qué hace falta
 
@@ -106,8 +105,7 @@ Si compartes el proyecto, `Online/aemu/` va entero: su licencia pide que las fue
 
 ## 3. Dónde incorporar tu parte
 
-- **Combate, efectos, sonido, escenarios**: `RemakePSPAlpha/Logic/src/`. Antes, lee `00_IMPORTANTE_LEER_ANTES_DE_FUSIONAR.md` y
-  `REGLAS_DEL_PROYECTO.md`. Los cambios se anotan en `Docs/port/CAMBIOS.md`.
+- **Combate, efectos, sonido, escenarios**: `RemakePSPAlpha/Logic/src/`. Los cambios se anotan en `Docs/port/CAMBIOS.md`.
 - **Menús, vídeos, guardado**: `MenuPSP/Logic/psp/` y `MenuPSP/Logic/juego/`. El estado está en `MenuPSP/Docs/ESTADO.md`.
 - **Lo que se pasan menú y combate**: `MenuPSP/Docs/TRASPASO.md`, `MenuPSP/Logic/comun/` y `MenuPSP/Logic/combate/`.
 - Deja las dos carpetas una al lado de la otra: la unión busca `../RemakePSPAlpha`.

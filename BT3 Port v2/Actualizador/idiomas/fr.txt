@@ -1,0 +1,151 @@
+# Français. Una pareja por texto: «> inglés», que no se toca (es la clave de actualizador.cs), y «< traducción». Los {0} y {1} tienen que estar.
+
+> This version needs a newer updater. Download it from the project page.
+< Cette version demande un programme de mise à jour plus récent. Télécharge-le sur la page du projet.
+
+> The update package is damaged:
+< Le paquet de mise à jour est endommagé :
+
+> Already up to date.
+< Déjà à jour.
+
+> Newer than the published one.
+< Plus récente que celle publiée.
+
+> The latest version has new or changed game files: convert again with the new converter. Nothing was touched.
+< La dernière version a des fichiers du jeu nouveaux ou modifiés : convertis de nouveau avec le nouveau convertisseur. Rien n'a été modifié.
+
+> COMBATE.PBP is not from the converter or is damaged: convert again.
+< COMBATE.PBP ne vient pas du convertisseur ou est endommagé : convertis de nouveau.
+
+> {0} game files are missing (the first one, {1}): convert again. Nothing was touched.
+< Il manque {0} fichiers du jeu (le premier : {1}) : convertis de nouveau. Rien n'a été modifié.
+
+> I don't recognise its version. It has every file it needs, but I can't tell if they match the latest one.
+< Je ne reconnais pas sa version. Il a tous les fichiers nécessaires, mais je ne sais pas si ce sont ceux de la dernière.
+
+> Can be updated without converting.
+< Peut être mis à jour sans convertir.
+
+> Can't be read:
+< Lecture impossible :
+
+> The game changed in the meantime. Search again.
+< Le jeu a changé entre-temps. Cherche de nouveau.
+
+> Can't find the loading pictures in COMBATE.PBP: convert again.
+< Les images de chargement sont introuvables dans COMBATE.PBP : convertis de nouveau.
+
+> The new programs came out wrong. Nothing was touched.
+< Les nouveaux programmes sont incorrects. Rien n'a été modifié.
+
+> what was written doesn't match:
+< ce qui a été écrit ne correspond pas :
+
+> Not enough space: {0} MB free are needed.
+< Pas assez de place : il faut {0} Mo libres.
+
+> The previous ones could not be put back either. They are in
+< Impossible aussi de remettre les précédents. Ils sont dans
+
+> Could not write. Close PPSSPP and check that the card isn't locked.
+< Écriture impossible. Ferme PPSSPP et vérifie que la carte n'est pas protégée.
+
+> There is no saved copy of this game.
+< Il n'y a aucune copie enregistrée de ce jeu.
+
+> the download doesn't match
+< le téléchargement ne correspond pas
+
+> There is no update package on GitHub yet.
+< Il n'y a pas encore de paquet de mise à jour sur GitHub.
+
+> Could not check GitHub:
+< Impossible de consulter GitHub :
+
+> Using the one that came with the updater.
+< J'utilise celle fournie avec ce programme.
+
+> Updater (experimental) - Budokai Tenkaichi 3 for PSP
+< Mise à jour (expérimental) - Budokai Tenkaichi 3 pour PSP
+
+> EXPERIMENTAL
+< EXPÉRIMENTAL
+
+> Your game
+< Ton jeu
+
+> Version
+< Version
+
+> Status
+< État
+
+> Update
+< Mettre à jour
+
+> Choose folder...
+< Choisir un dossier...
+
+> Search again
+< Chercher de nouveau
+
+> Go back to the previous version
+< Revenir à la version précédente
+
+> Downloads page
+< Page de téléchargement
+
+> Up to date
+< À jour
+
+> Update available
+< Mise à jour possible
+
+> Unknown version
+< Version inconnue
+
+> Convert again
+< À reconvertir
+
+> Newer
+< Plus récente
+
+> Incomplete
+< Incomplet
+
+> Not usable
+< Inutilisable
+
+> Looking for the latest version and your game...
+< Recherche de la dernière version et de ton jeu...
+
+> Latest version:
+< Dernière version :
+
+> Can't find your game. Connect the PSP by USB and press "Search again", or press "Choose folder...".
+< Jeu introuvable. Branche la PSP en USB et clique sur "Chercher de nouveau", ou sur "Choisir un dossier...".
+
+> The PSP's card, or the game's folder (the one with EBOOT.PBP and data)
+< La carte de la PSP, ou le dossier du jeu (celui qui contient EBOOT.PBP et data)
+
+> The game isn't there. An ISO can't be updated this way: update the folder, or make another ISO with the converter.
+< Le jeu n'est pas là. Une ISO ne peut pas être mise à jour ainsi : mets à jour le dossier, ou refais une ISO avec le convertisseur.
+
+> Checking the game...
+< Vérification du jeu...
+
+> Update anyway? A copy is kept so you can go back.
+< Mettre à jour quand même ? Une copie est gardée pour pouvoir revenir en arrière.
+
+> Updating. Don't disconnect the PSP...
+< Mise à jour en cours. Ne débranche pas la PSP...
+
+> Updated. Your saves and the game data are untouched. Eject the PSP before unplugging it. To play between two PSPs, both need this version.
+< Mis à jour. Tes sauvegardes et les données du jeu n'ont pas changé. Éjecte la PSP avant de la débrancher. Pour jouer entre deux PSP, il faut cette version sur les deux.
+
+> Going back to the previous version. Don't disconnect the PSP...
+< Retour à la version précédente. Ne débranche pas la PSP...
+
+> You have the previous version again.
+< Tu as de nouveau la version précédente.

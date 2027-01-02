@@ -1,0 +1,151 @@
+# Русский. Una pareja por texto: «> inglés», que no se toca (es la clave de actualizador.cs), y «< traducción». Los {0} y {1} tienen que estar.
+
+> This version needs a newer updater. Download it from the project page.
+< Для этой версии нужна более новая программа обновления. Скачайте её на странице проекта.
+
+> The update package is damaged:
+< Пакет обновления повреждён:
+
+> Already up to date.
+< Уже последняя версия.
+
+> Newer than the published one.
+< Новее опубликованной.
+
+> The latest version has new or changed game files: convert again with the new converter. Nothing was touched.
+< В последней версии есть новые или изменённые файлы игры: конвертируйте заново новым конвертером. Ничего не изменено.
+
+> COMBATE.PBP is not from the converter or is damaged: convert again.
+< COMBATE.PBP не от конвертера или повреждён: конвертируйте заново.
+
+> {0} game files are missing (the first one, {1}): convert again. Nothing was touched.
+< Не хватает файлов игры: {0} (первый: {1}). Конвертируйте заново. Ничего не изменено.
+
+> I don't recognise its version. It has every file it needs, but I can't tell if they match the latest one.
+< Версия не распознана. Все нужные файлы есть, но неизвестно, подходят ли они к последней версии.
+
+> Can be updated without converting.
+< Можно обновить без конвертации.
+
+> Can't be read:
+< Не читается:
+
+> The game changed in the meantime. Search again.
+< Игра за это время изменилась. Повторите поиск.
+
+> Can't find the loading pictures in COMBATE.PBP: convert again.
+< В COMBATE.PBP нет экранов загрузки: конвертируйте заново.
+
+> The new programs came out wrong. Nothing was touched.
+< Новые программы получились с ошибкой. Ничего не изменено.
+
+> what was written doesn't match:
+< записанное не совпадает:
+
+> Not enough space: {0} MB free are needed.
+< Недостаточно места: нужно {0} МБ свободных.
+
+> The previous ones could not be put back either. They are in
+< Прежние тоже не удалось вернуть. Они находятся в
+
+> Could not write. Close PPSSPP and check that the card isn't locked.
+< Не удалось записать. Закройте PPSSPP и проверьте, не защищена ли карта.
+
+> There is no saved copy of this game.
+< Сохранённой копии этой игры нет.
+
+> the download doesn't match
+< загрузка не совпадает
+
+> There is no update package on GitHub yet.
+< На GitHub пока нет пакета обновления.
+
+> Could not check GitHub:
+< Не удалось проверить GitHub:
+
+> Using the one that came with the updater.
+< Используется та, что идёт с программой.
+
+> Updater (experimental) - Budokai Tenkaichi 3 for PSP
+< Обновление (экспериментальное) - Budokai Tenkaichi 3 для PSP
+
+> EXPERIMENTAL
+< ЭКСПЕРИМЕНТАЛЬНОЕ
+
+> Your game
+< Ваша игра
+
+> Version
+< Версия
+
+> Status
+< Состояние
+
+> Update
+< Обновить
+
+> Choose folder...
+< Выбрать папку...
+
+> Search again
+< Искать снова
+
+> Go back to the previous version
+< Вернуть прежнюю версию
+
+> Downloads page
+< Страница загрузок
+
+> Up to date
+< Последняя
+
+> Update available
+< Есть обновление
+
+> Unknown version
+< Неизвестная версия
+
+> Convert again
+< Конвертировать заново
+
+> Newer
+< Новее
+
+> Incomplete
+< Неполная
+
+> Not usable
+< Не подходит
+
+> Looking for the latest version and your game...
+< Поиск последней версии и вашей игры...
+
+> Latest version:
+< Последняя версия:
+
+> Can't find your game. Connect the PSP by USB and press "Search again", or press "Choose folder...".
+< Игра не найдена. Подключите PSP по USB и нажмите "Искать снова" или нажмите "Выбрать папку...".
+
+> The PSP's card, or the game's folder (the one with EBOOT.PBP and data)
+< Карта PSP или папка игры (в которой EBOOT.PBP и data)
+
+> The game isn't there. An ISO can't be updated this way: update the folder, or make another ISO with the converter.
+< Игры там нет. ISO так обновить нельзя: обновите папку или сделайте новый ISO конвертером.
+
+> Checking the game...
+< Проверка игры...
+
+> Update anyway? A copy is kept so you can go back.
+< Всё равно обновить? Копия сохранится, и можно будет вернуться.
+
+> Updating. Don't disconnect the PSP...
+< Обновление. Не отключайте PSP...
+
+> Updated. Your saves and the game data are untouched. Eject the PSP before unplugging it. To play between two PSPs, both need this version.
+< Обновлено. Сохранения и данные игры не изменились. Перед отключением кабеля безопасно извлеките PSP. Для игры на двух PSP эта версия нужна на обеих.
+
+> Going back to the previous version. Don't disconnect the PSP...
+< Возврат к прежней версии. Не отключайте PSP...
+
+> You have the previous version again.
+< Прежняя версия возвращена.

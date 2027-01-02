@@ -318,6 +318,9 @@ impl Batalla {
     /// BtlChar_ResetRound: a su sitio del principio, de pie y en neutral.
     pub fn volver_al_principio(&mut self) {
         self.relevo.reinicia = false;
+        // nada de lo que había en el aire pasa a la escena (sus efectos los vacía main.rs con `Guia::limpia`)
+        self.proyectiles = Default::default();
+        self.enfriamiento = 0.0;
         self.cam.terminar_corte();
         self.colocar_relevo(self.relevo.inicio[0], false);
         self.fijado = true;

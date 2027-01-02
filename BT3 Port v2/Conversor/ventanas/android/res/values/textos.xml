@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="convirtiendo">Converting the game</string>
+    <string name="hecho">The game is ready</string>
+    <string name="mal">The conversion stopped</string>
+    <string name="actualizando">Updating the game</string>
+    <string name="actualizado">The game is up to date</string>
+    <string name="vuelto">The previous version is back</string>
+    <string name="mal_actualizado">The game could not be updated</string>
+    <color name="icono_fondo">#2f86d8</color>
+    <style name="Tema" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#2f86d8</item>
+        <item name="android:statusBarColor">#1f6cc4</item>
+        <item name="android:navigationBarColor">#0d536f</item>
+    </style>
+</resources>

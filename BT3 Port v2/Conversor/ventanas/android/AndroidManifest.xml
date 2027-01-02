@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Internet es solo para el actualizador: al pulsar Actualizar pregunta a GitHub por la última versión y la baja. No manda nada del usuario. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="psp.bt3.conversor">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+    <!-- extractNativeLibs: python y ffmpeg tienen que ser archivos de verdad para poder ejecutarlos -->
+    <application android:label="BT3 PSP Converter (experimental)" android:icon="@mipmap/icono" android:allowBackup="false" android:extractNativeLibs="true"
+        android:requestLegacyExternalStorage="true" android:theme="@style/Tema">
+        <!-- la ventana es un WebView con páginas de dentro: que tampoco él use internet -->
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <activity android:name=".Ventana" android:exported="true" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service android:name=".Trabajo" android:exported="false" android:foregroundServiceType="dataSync|specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Converts the user's own disc into files on the device. It can take more than an hour." />
+        </service>
+    </application>
+</manifest>

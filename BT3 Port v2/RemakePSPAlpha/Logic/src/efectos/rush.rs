@@ -51,6 +51,12 @@ pub struct Rush {
     escala: f32,
     pos: V3,
     inicio: V3,
+    /// Dónde estaba al empezar el paso, y el radio con el que choca con otros disparos (el ancho de su estela, como EftBlast).
+    antes: V3,
+    radio: f32,
+    /// En un choque de rayos (EFT_TASK_STRUGGLE): la cabeza la lleva EftStruggle (combate/lucha.rs). Se pide en cada paso: 2 al
+    /// pedirlo, y a 0 sigue su vuelo.
+    sujeta: u8,
     dir: V3,
     vel: V3,
     /// Clase 9: lo que avanza la bola por paso (EftRushShotWork.speed), y la rampa de la cabecera si la lleva (EftEmit_UpdateWidth2).
@@ -76,7 +82,7 @@ pub struct Rush {
 }
 
 pub const RUSH0: Rush = Rush { vivo: false, clase: 0, flags: 0, estado: 0, fase: 0, unido: false, escala: 1.0,
-    pos: [0.0; 3], inicio: [0.0; 3], dir: [0.0, 0.0, 1.0], vel: [0.0; 3], rapidez: 0.0, w2: 0.0, t2: 0.0, timer: 0.0, emit: Instancia::nuevo(), ligado: 0,
+    pos: [0.0; 3], inicio: [0.0; 3], antes: [0.0; 3], radio: 0.0, sujeta: 0, dir: [0.0, 0.0, 1.0], vel: [0.0; 3], rapidez: 0.0, w2: 0.0, t2: 0.0, timer: 0.0, emit: Instancia::nuevo(), ligado: 0,
     congelado: false, etapa: 0, trazos: [None; 8], con_trazo: false, disparos: [None; 14], boca: ([0.0; 3], [0.0, 0.0, 1.0]), polvo: None, modelo: None };
 
 impl Rush {
@@ -94,8 +100,15 @@ impl Rush {
         // EftRushShot_Init: la velocidad de la técnica; la de la cabecera (+0x2C) solo con su bit 4 (EftEmit_HasWidth2)
         let h = c.cabecera();
         w.w2 = h.f(0x2C);
+        w.radio = def.escala * h.f(0x08);
         w.rapidez = if h.b(0x21) & 4 != 0 { w.w2 * def.escala } else { def.velocidad };
         w
+    }
+
+    /// Para las pruebas.
+    #[cfg(test)]
+    pub fn en_vuelo(antes: V3, pos: V3, radio: f32) -> Rush {
+        Rush { vivo: true, clase: 9, estado: 2, pos, antes, inicio: antes, radio, ..RUSH0 }
     }
 
     /// La bola de la clase 9 va por el aire, sin haber alcanzado a nadie.
@@ -106,6 +119,17 @@ impl Rush {
     /// Su dirección y dónde está.
     pub fn sitio(&self) -> (V3, V3) {
         (self.dir, self.pos)
+    }
+
+    /// Su registro para los disparos del otro (EftDet_ClashPass): dónde está, dónde estaba, de dónde salió, el radio y si ya está en un
+    /// choque de rayos. None si no va por el aire.
+    pub fn registro(&self) -> Option<(V3, V3, V3, f32, bool)> {
+        self.vuela().then_some((self.pos, self.antes, self.inicio, self.radio, self.sujeta > 0))
+    }
+
+    /// EftStruggle la deja en `q` durante este paso.
+    pub fn sujetar(&mut self, q: V3) {
+        (self.pos, self.sujeta) = (q, 2);
     }
 
     /// EftRushShot_PostUpdate con el disparo acabado: se queda en `q` (o donde estaba) y se apaga.
@@ -425,6 +449,10 @@ impl Rush {
     /// EftRushShot_Update (clase 9): vuela hasta que la secuencia conecta; entonces se queda en la mano (nodo 0x36).
     fn mover9(&mut self, c: &Conjunto, def: &DefRanura, ev: &Eventos, ctx: &Ctx) {
         let yo = ev.propio;
+        self.sujeta = self.sujeta.saturating_sub(1);
+        if self.sujeta == 0 {
+            self.antes = self.pos;
+        }
         if ev.conectado && !self.unido {
             self.unido = true;
             self.emit.marcar_fase6(c);
@@ -445,6 +473,7 @@ impl Rush {
                     (self.estado, self.fase) = (2, 0);
                 }
             }
+            2 if self.sujeta > 0 && !self.unido => {}
             2 if !self.unido => {
                 // un paso quieta tras salir (EftTask.step 1), como EftBlast
                 if self.fase == 0 {

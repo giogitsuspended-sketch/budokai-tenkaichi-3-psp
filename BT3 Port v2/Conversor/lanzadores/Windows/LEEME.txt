@@ -1,0 +1,15 @@
+BUDOKAI TENKAICHI 3 PARA PSP - CONVERSOR (Windows 10 y 11, 64 bits)
+
+Hace la versión de PSP con tu propio disco de PS2 (USA, SLUS-21678). No lleva datos del juego.
+
+1. Extrae el zip entero en una carpeta.
+2. Abre "Dragon Ball Z - Budokai Tenkaichi 3 Definitive Converter.exe", elige tu ISO y pulsa Convertir.
+3. Si la ventana se queda en blanco, usa "Convertir por consola.bat": pregunta el disco y la tarjeta de la PSP.
+   El juego queda en la carpeta "BT3 PSP\Finished game" de tu usuario. Si se corta, ábrelo otra vez: sigue por donde iba.
+
+Hacen falta unos 7 GB libres. Todo lo demás está en README.txt, dentro del zip (en inglés).
+No compartas el juego convertido: lleva datos de tu disco. Este conversor sí se puede compartir.
+
+---- English ----
+Makes the PSP version from your own PS2 disc (USA, SLUS-21678). No game data is included.
+Extract the whole zip and open the .exe. If its window stays blank, use "Convertir por consola.bat". README.txt has the details.

@@ -566,6 +566,7 @@ static s32 mas_vag(void *p)
 
 /* Múltiplo de un sector y de los bloques de uno y de dos canales */
 #define BUFER (63 * SECTOR)
+#define BUFER_MUSICA (2 * BUFER)        /* 2,4 s cada mitad: guardar la partida ocupa la tarjeta hasta 3,4 s (visto en una consola) */
 #define PRIMERO_VOZ (31 * SECTOR + SECTOR / 2)      /* 1,2 s: menos espera al mover el cursor */
 #define FLUJOS 4
 #define FLUJO_SE 3
@@ -625,16 +626,17 @@ typedef struct {
 
     volatile u32 lleno[2];      /* bytes que valen de cada búfer: los pone el lector y los quita el mezclador */
     u32 desde[2];               /* y dónde empiezan */
-    u8 (*bufer)[BUFER_REAL];
+    u8 *bufer[2];
 } Flujo;
 
-static u8 sBufer[FLUJOS][2][BUFER_REAL] __attribute__((aligned(64)));
+static u8 sMusica[2][BUFER_MUSICA + 2 * SECTOR] __attribute__((aligned(64)));
+static u8 sBufer[FLUJOS - 1][2][BUFER_REAL] __attribute__((aligned(64)));
 
 static Flujo sFlujos[FLUJOS] = {
-    { .bufer = sBufer[0], .canal = ADX_CH_BGM, .ganancia_canal = 0x3C, .id = -1, .archivo = -1, .leido_todo = 1 },
-    { .bufer = sBufer[1], .canal = ADX_CH_VOICE0, .ganancia_canal = 0x46, .id = -1, .archivo = -1, .leido_todo = 1 },
-    { .bufer = sBufer[2], .canal = ADX_CH_VOICE1, .ganancia_canal = 0x46, .id = -1, .archivo = -1, .leido_todo = 1 },
-    { .bufer = sBufer[3], .canal = ADX_CH_SE0, .ganancia_canal = 0x60, .id = -1, .archivo = -1, .leido_todo = 1 },
+    { .bufer = { sMusica[0], sMusica[1] }, .canal = ADX_CH_BGM, .ganancia_canal = 0x3C, .id = -1, .archivo = -1, .leido_todo = 1 },
+    { .bufer = { sBufer[0][0], sBufer[0][1] }, .canal = ADX_CH_VOICE0, .ganancia_canal = 0x46, .id = -1, .archivo = -1, .leido_todo = 1 },
+    { .bufer = { sBufer[1][0], sBufer[1][1] }, .canal = ADX_CH_VOICE1, .ganancia_canal = 0x46, .id = -1, .archivo = -1, .leido_todo = 1 },
+    { .bufer = { sBufer[2][0], sBufer[2][1] }, .canal = ADX_CH_SE0, .ganancia_canal = 0x60, .id = -1, .archivo = -1, .leido_todo = 1 },
 };
 static s32 sSinAltavoz;
 
@@ -996,7 +998,7 @@ static s32 leer_cabecera(CabeceraAdx *c, const u8 *b, u32 tam)
 /* Lee lo siguiente en el búfer que toca. El trozo solo pasa al mezclador si la petición sigue en pie. */
 static s32 leer_trozo(Flujo *f)
 {
-    u32 cabe = f->empezado || f->canal == ADX_CH_BGM ? BUFER : PRIMERO_VOZ;
+    u32 cabe = f->canal != ADX_CH_BGM ? (f->empezado ? BUFER : PRIMERO_VOZ) : f->empezado ? BUFER_MUSICA : BUFER;     /* el primero, corto: empieza antes */
     u32 n = f->fin_datos - f->pos < cabe ? f->fin_datos - f->pos : cabe, antes;
     u32 ini = (f->base + f->pos) & ~(SECTOR - 1), sobra = f->base + f->pos - ini;
 
@@ -1157,6 +1159,16 @@ static s32 atender(Flujo *f)
         return 1;
     reintentar(f);
     return 0;
+}
+
+/* Lee dos datos que cambian los hilos del sonido: da igual que sean de un momento antes. */
+s32 Sonido_MusicaLlena(void)
+{
+    const Flujo *f = &sFlujos[0];
+
+    if (f->id < 0 || f->pausado || f->leido_todo || (f->estado != SONIDO_PREPARADO && f->estado != SONIDO_SONANDO))
+        return 1;
+    return f->lleno[0] != 0 && f->lleno[1] != 0 && f->en < f->lleno[f->lee] / 2;
 }
 
 s32 Sonido_Leer(void)

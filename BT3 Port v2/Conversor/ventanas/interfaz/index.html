@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BT3 PSP Converter (experimental)</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="cielo" aria-hidden="true">
+  <i class="nube n1"></i><i class="nube n2"></i><i class="nube n3"></i>
+  <div id="mar"></div>
+  <svg id="monte" viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 62 C60 30 110 54 170 40 S300 62 380 44 520 16 600 38 760 60 840 34 950 44 1000 26 V120 H0Z" fill="#3f8a3a"/><path d="M0 84 C160 62 320 92 500 78 S820 64 1000 82 V120 H0Z" fill="#63b548"/></svg>
+</div>
+<main>
+  <header>
+    <h1>Budokai Tenkaichi 3 <b>PSP</b> <small>EXPERIMENTAL</small></h1>
+    <select id="idioma" aria-label="Language"></select>
+  </header>
+  <nav id="menu"></nav>
+  <div id="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="bolas"></div><span id="tanto"></span></div>
+  <div id="opciones"></div>
+  <section id="mensaje" aria-live="polite"><p id="texto"></p></section>
+</main>
+<div id="pregunta" hidden><div role="alertdialog" aria-modal="true" aria-labelledby="que"><p id="que"></p><div><button id="no"></button><button id="otro" hidden></button><button id="si"></button></div></div></div>
+<script src="textos.js"></script>
+<script src="ventana.js"></script>
+</body>
+</html>

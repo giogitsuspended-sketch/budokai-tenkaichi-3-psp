@@ -1,0 +1,151 @@
+# हिन्दी. Una pareja por texto: «> inglés», que no se toca (es la clave de actualizador.cs), y «< traducción». Los {0} y {1} tienen que estar.
+
+> This version needs a newer updater. Download it from the project page.
+< इस संस्करण के लिए नया अपडेटर चाहिए। इसे प्रोजेक्ट के पेज से डाउनलोड करें।
+
+> The update package is damaged:
+< अपडेट पैकेज खराब है:
+
+> Already up to date.
+< पहले से नवीनतम है।
+
+> Newer than the published one.
+< प्रकाशित संस्करण से नया है।
+
+> The latest version has new or changed game files: convert again with the new converter. Nothing was touched.
+< नवीनतम संस्करण में गेम की नई या बदली हुई फ़ाइलें हैं: नए कनवर्टर से फिर से बदलें। कुछ भी नहीं बदला गया।
+
+> COMBATE.PBP is not from the converter or is damaged: convert again.
+< COMBATE.PBP कनवर्टर की नहीं है या खराब है: फिर से बदलें।
+
+> {0} game files are missing (the first one, {1}): convert again. Nothing was touched.
+< गेम की {0} फ़ाइलें नहीं हैं (पहली: {1}): फिर से बदलें। कुछ भी नहीं बदला गया।
+
+> I don't recognise its version. It has every file it needs, but I can't tell if they match the latest one.
+< इसका संस्करण पहचान में नहीं आया। ज़रूरी सभी फ़ाइलें हैं, पर पता नहीं कि वे नवीनतम से मेल खाती हैं या नहीं।
+
+> Can be updated without converting.
+< बिना बदले अपडेट हो सकता है।
+
+> Can't be read:
+< पढ़ा नहीं जा सकता:
+
+> The game changed in the meantime. Search again.
+< इस बीच गेम बदल गया। फिर से खोजें।
+
+> Can't find the loading pictures in COMBATE.PBP: convert again.
+< COMBATE.PBP में लोडिंग की तस्वीरें नहीं मिलीं: फिर से बदलें।
+
+> The new programs came out wrong. Nothing was touched.
+< नए प्रोग्राम ठीक से नहीं बने। कुछ भी नहीं बदला गया।
+
+> what was written doesn't match:
+< लिखा हुआ मेल नहीं खाता:
+
+> Not enough space: {0} MB free are needed.
+< जगह कम है: {0} MB खाली चाहिए।
+
+> The previous ones could not be put back either. They are in
+< पिछले वाले भी वापस नहीं रखे जा सके। वे यहाँ हैं:
+
+> Could not write. Close PPSSPP and check that the card isn't locked.
+< लिखा नहीं जा सका। PPSSPP बंद करें और देखें कि कार्ड लॉक न हो।
+
+> There is no saved copy of this game.
+< इस गेम की कोई सहेजी हुई कॉपी नहीं है।
+
+> the download doesn't match
+< डाउनलोड मेल नहीं खाता
+
+> There is no update package on GitHub yet.
+< GitHub पर अभी कोई अपडेट पैकेज नहीं है।
+
+> Could not check GitHub:
+< GitHub देखा नहीं जा सका:
+
+> Using the one that came with the updater.
+< अपडेटर के साथ आई हुई इस्तेमाल हो रही है।
+
+> Updater (experimental) - Budokai Tenkaichi 3 for PSP
+< अपडेटर (प्रायोगिक) - PSP के लिए Budokai Tenkaichi 3
+
+> EXPERIMENTAL
+< प्रायोगिक
+
+> Your game
+< आपका गेम
+
+> Version
+< संस्करण
+
+> Status
+< स्थिति
+
+> Update
+< अपडेट करें
+
+> Choose folder...
+< फ़ोल्डर चुनें...
+
+> Search again
+< फिर से खोजें
+
+> Go back to the previous version
+< पिछले संस्करण पर लौटें
+
+> Downloads page
+< डाउनलोड पेज
+
+> Up to date
+< नवीनतम
+
+> Update available
+< अपडेट उपलब्ध
+
+> Unknown version
+< अज्ञात संस्करण
+
+> Convert again
+< फिर से बदलें
+
+> Newer
+< ज़्यादा नया
+
+> Incomplete
+< अधूरा
+
+> Not usable
+< काम का नहीं
+
+> Looking for the latest version and your game...
+< नवीनतम संस्करण और आपका गेम खोजा जा रहा है...
+
+> Latest version:
+< नवीनतम संस्करण:
+
+> Can't find your game. Connect the PSP by USB and press "Search again", or press "Choose folder...".
+< आपका गेम नहीं मिला। PSP को USB से जोड़कर "फिर से खोजें" दबाएँ, या "फ़ोल्डर चुनें..." दबाएँ।
+
+> The PSP's card, or the game's folder (the one with EBOOT.PBP and data)
+< PSP का कार्ड, या गेम का फ़ोल्डर (जिसमें EBOOT.PBP और data हैं)
+
+> The game isn't there. An ISO can't be updated this way: update the folder, or make another ISO with the converter.
+< गेम वहाँ नहीं है। ISO इस तरह अपडेट नहीं हो सकती: फ़ोल्डर अपडेट करें, या कनवर्टर से दूसरी ISO बनाएँ।
+
+> Checking the game...
+< गेम की जाँच हो रही है...
+
+> Update anyway? A copy is kept so you can go back.
+< फिर भी अपडेट करें? एक कॉपी रखी जाती है ताकि आप वापस लौट सकें।
+
+> Updating. Don't disconnect the PSP...
+< अपडेट हो रहा है। PSP को न हटाएँ...
+
+> Updated. Your saves and the game data are untouched. Eject the PSP before unplugging it. To play between two PSPs, both need this version.
+< अपडेट हो गया। आपके सेव और गेम का डेटा वैसा ही है। केबल निकालने से पहले PSP को इजेक्ट करें। दो PSP के बीच खेलने के लिए दोनों में यही संस्करण चाहिए।
+
+> Going back to the previous version. Don't disconnect the PSP...
+< पिछले संस्करण पर लौटा जा रहा है। PSP को न हटाएँ...
+
+> You have the previous version again.
+< आपके पास फिर से पिछला संस्करण है।

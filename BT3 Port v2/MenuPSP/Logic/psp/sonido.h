@@ -31,6 +31,7 @@ enum {
 void Sonido_Datos(const char *carpeta);             /* carpeta de los archivos; antes de Common_LoadBoot */
 void Sonido_Mezclar(s16 *salida, s32 muestras);     /* un bloque para el altavoz, a 44 100 Hz en estéreo */
 s32 Sonido_Leer(void);                              /* una pasada del lector; distinto de 0 si ha hecho algo */
+s32 Sonido_MusicaLlena(void);                       /* 1: no suena, o tiene leído casi todo lo que cabe (más de 3 s) */
 void Sonido_CerrarArchivos(void);                   /* cuando el lector ya no se va a llamar */
 void Sonido_Suspendido(void);                       /* estos dos solo ponen un aviso para el lector */
 void Sonido_Reanudado(void);

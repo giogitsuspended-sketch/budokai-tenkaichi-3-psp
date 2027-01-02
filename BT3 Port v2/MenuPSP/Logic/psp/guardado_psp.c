@@ -6,7 +6,7 @@
  *
  *   existe:    ¿está la carpeta?; si no, cuánto cabe
  *   leer:      ¿está la carpeta?; utilidad; si lo leído no vale, la copia (respaldo.h)
- *   escribir:  leer el icono; utilidad; escribir la copia
+ *   escribir:  leer el icono; esperar a que la música tenga de sobra; utilidad; escribir la copia
  *
  * La carpeta puede estar con la partida a medias, si se cortó la corriente al escribir. Por eso, si existe la carpeta, que falten
  * archivos es una partida dañada y no una que no hay. Si quien juega borra la partida desde el menú de la consola, la carpeta
@@ -26,6 +26,10 @@
 #include "guardado.h"
 #include "programa.h"
 #include "respaldo.h"
+#include "sonido.h"
+
+/* guardado-prueba no lleva el sonido */
+#pragma weak Sonido_MusicaLlena
 
 #define JUEGO "BT3MENU"
 #define ARCHIVO "PARTIDA.BIN"
@@ -34,6 +38,7 @@
 static const char CLAVE[16] = { 'B', 'T', '3', 'M', 'E', 'N', 'U', '-', 'P', 'A', 'R', 'T', 'I', 'D', 'A', 1 };
 
 #define LIMITE_US 15000000              /* una operación que no acaba */
+#define ESPERA_MUSICA_US 1500000        /* lo más que se espera a la música antes de escribir: la tarjeta es de uno solo */
 #define ESPERA_TARJETA_US 4000000       /* lo que puede tardar en responder al despertar, como en archivos.c */
 #define ICONO_MAX (48 * 1024)
 /* Una partida nueva ocupa bastante más que los 61 KB que pide el juego: tres archivos y la carpeta, la copia y su .tmp, cada uno en
@@ -49,7 +54,7 @@ static const char CLAVE[16] = { 'B', 'T', '3', 'M', 'E', 'N', 'U', '-', 'P', 'A'
 #define PRIORIDAD_ESCRIBIR PRIORIDAD_HILO
 #define PILA_HILO 0x4000                /* fopen y fwrite de la copia */
 
-enum { REPOSO, HILO_ANTES, UTILIDAD, HILO_DESPUES, ESPERAR_TARJETA };
+enum { REPOSO, HILO_ANTES, UTILIDAD, HILO_DESPUES, ESPERAR_TARJETA, ESPERAR_MUSICA, OTRA_VEZ };
 
 static char sCarpeta[64], sCopia[256], sIcono[256], sNombre[20];
 
@@ -61,6 +66,7 @@ static struct {
     s32 cerrando;                       /* ya se ha llamado a sceUtilitySavedataShutdownStart */
     s32 atascada;                       /* se dio por perdida, y la utilidad sigue sin acabar */
     s32 repetida;
+    s32 delante;                        /* ha fallado al escribir con la prioridad baja: otra vez, con la de leer */
     u32 suenos;                         /* sSuenos al empezar */
     u32 inicio, desde;                  /* de toda la operación; de este intento */
     s32 minima;                         /* memoria libre, KB */
@@ -83,7 +89,7 @@ static s32 sImagenTam;
 /* Una línea por operación, hasta que se pueda escribir en la tarjeta sin que se note. */
 #define APUNTES 12
 static struct {
-    s32 op, resultado, ms, minima, repetida, copia, perdidos;
+    s32 op, resultado, ms, minima, repetida, copia, perdidos, delante;
     u32 codigo;
 } sApuntes[APUNTES];
 static s32 sNApuntes, sPerdidos;
@@ -235,6 +241,7 @@ static void acabar(s32 resultado)
         sApuntes[sNApuntes].ms = (ahora() - sOp.inicio) / 1000;
         sApuntes[sNApuntes].minima = sOp.minima;
         sApuntes[sNApuntes].repetida = sOp.repetida;
+        sApuntes[sNApuntes].delante = sOp.delante;
         sApuntes[sNApuntes].copia = sDeLaCopia;
         sApuntes[sNApuntes].codigo = sOp.codigo;
         sApuntes[sNApuntes].perdidos = Dib_Medida()->cuadros_perdidos - sOp.perdidos;
@@ -266,7 +273,7 @@ static void abrir_utilidad(void)
     sParam.base.language = PSP_SYSTEMPARAM_LANGUAGE_ENGLISH;
     sParam.base.buttonSwap = PSP_UTILITY_ACCEPT_CROSS;
     sParam.base.graphicsThread = 0x11;
-    sParam.base.accessThread = sOp.op == GUA_ESCRIBIR ? PRIORIDAD_ESCRIBIR : PRIORIDAD_LEER;
+    sParam.base.accessThread = sOp.op == GUA_ESCRIBIR && !sOp.delante ? PRIORIDAD_ESCRIBIR : PRIORIDAD_LEER;
     sParam.base.fontThread = 0x12;
     sParam.base.soundThread = 0x10;
     sParam.mode = sOp.op == GUA_ESCRIBIR ? PSP_UTILITY_SAVEDATA_AUTOSAVE : PSP_UTILITY_SAVEDATA_AUTOLOAD;
@@ -339,7 +346,10 @@ static void utilidad_acabada(void)
     if (sOp.op == GUA_ESCRIBIR) {
         if (r == GUA_BIEN)
             trabajar(HILO_DESPUES, escribir_copia);
-        else
+        else if (r == GUA_FALLO && !sOp.delante) {
+            sOp.delante = 1;
+            sOp.etapa = OTRA_VEZ;
+        } else
             acabar(r);
         return;
     }
@@ -386,9 +396,10 @@ static void hilo_acabado(void)
         sHilo = -1;
     }
     if (etapa == HILO_ANTES) {
-        if (sOp.op == GUA_ESCRIBIR)
-            abrir_utilidad();           /* sin icono también vale */
-        else if (bien < 0)
+        if (sOp.op == GUA_ESCRIBIR) {    /* sin icono también vale */
+            sOp.desde = ahora();
+            sOp.etapa = ESPERAR_MUSICA;
+        } else if (bien < 0)
             acabar(hay_tarjeta() ? GUA_FALLO : GUA_SIN_TARJETA);
         else if (!bien)
             acabar(hay_tarjeta() ? GUA_NO_HAY : GUA_SIN_TARJETA);
@@ -430,6 +441,18 @@ static void paso(void)
         else if (hay_tarjeta() || ahora() - sOp.desde > ESPERA_TARJETA_US)
             empezar();
         return;
+    case ESPERAR_MUSICA:
+        if (Sonido_MusicaLlena == NULL || Sonido_MusicaLlena() || ahora() - sOp.desde > ESPERA_MUSICA_US) {
+            sOp.desde = ahora();
+            abrir_utilidad();
+        }
+        return;
+    case OTRA_VEZ:                      /* la utilidad tiene que haber acabado del todo */
+        if (sceUtilitySavedataGetStatus() == PSP_UTILITY_DIALOG_NONE || ahora() - sOp.desde > LIMITE_US) {
+            sOp.desde = ahora();
+            abrir_utilidad();
+        }
+        return;
     case UTILIDAD:
         if (sDormida || (sOp.suenos != sSuenos && sDespertada != 0 && sDespertada - sOp.desde < 0x80000000u))
             sOp.desde = ahora();        /* el tiempo dormida no cuenta */
@@ -464,7 +487,7 @@ s32 Guardado_Pedir(s32 op, void *datos, s32 tam)
     }
     if (op == GUA_ESCRIBIR)
         memcpy(sEscrita, datos, PARTIDA_TAM);
-    sOp.repetida = 0;
+    sOp.repetida = sOp.delante = 0;
     sOp.inicio = ahora();
     sOp.minima = 0x7FFFFFFF;
     sOp.perdidos = Dib_Medida()->cuadros_perdidos;
@@ -526,7 +549,7 @@ void Guardado_Anotar(void)
         Registro("partida, %s: %s%s, %d ms, memoria libre minima %d KB, cuadros perdidos %d%s%s0x%08X", OP[sApuntes[i].op],
                  RESULTADO[sApuntes[i].resultado > 0 ? 0 : -sApuntes[i].resultado],
                  !sApuntes[i].copia ? "" : sApuntes[i].op == GUA_LEER ? ", DE LA COPIA" : ", SIN COPIA", (int)sApuntes[i].ms,
-                 (int)sApuntes[i].minima, (int)sApuntes[i].perdidos, sApuntes[i].repetida ? ", repetida" : "", ", utilidad ", (unsigned)sApuntes[i].codigo);
+                 (int)sApuntes[i].minima, (int)sApuntes[i].perdidos, sApuntes[i].delante ? ", al segundo intento" : sApuntes[i].repetida ? ", repetida" : "", ", utilidad ", (unsigned)sApuntes[i].codigo);
     if (sPerdidos > 0)
         Registro("partida: y %d operaciones mas", (int)sPerdidos);
     sNApuntes = sPerdidos = 0;

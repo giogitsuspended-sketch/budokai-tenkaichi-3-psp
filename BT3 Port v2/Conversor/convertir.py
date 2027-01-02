@@ -558,7 +558,7 @@ def traducir(datos, trabajo, destino, de_cero, va, discos):
             with cerrojo:
                 cuantos[0] += 1
                 va(cuantos[0] / len(IDIOMAS), cuantos[0], len(IDIOMAS))
-    with concurrent.futures.ThreadPoolExecutor(3) as p:
+    with concurrent.futures.ThreadPoolExecutor(min(3, tareas.hilos())) as p:
         hechos = [i for i, bien in zip(IDIOMAS, p.map(uno, IDIOMAS)) if bien]
     d = os.path.join(destino, "data", "idiomas")
     for i in IDIOMAS:

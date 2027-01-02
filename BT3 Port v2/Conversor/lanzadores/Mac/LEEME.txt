@@ -1,0 +1,21 @@
+BUDOKAI TENKAICHI 3 PARA PSP - CONVERSOR (Mac) - EXPERIMENTAL
+
+Hace la versión de PSP con tu propio disco de PS2 (USA, SLUS-21678). No lleva datos del juego.
+SIN PROBAR en un Mac: si falla, el detalle está en "BT3 PSP/log.txt", en tu carpeta de usuario.
+
+1. Una sola vez, en Terminal (Homebrew está en https://brew.sh):
+     xcode-select --install
+     brew install python@3.12 ffmpeg
+2. Extrae el zip. En Terminal escribe "bash " (con el espacio), arrastra encima Convertir.command y pulsa Intro.
+   Así no salta el aviso de programa sin firmar que puede salir al abrirlo con doble clic.
+3. La primera vez pide permiso para descargar NumPy, SciPy y Pillow a una carpeta propia.
+4. Arrastra tu ISO cuando la pida y, si quieres, la tarjeta de la PSP.
+
+El juego queda en "BT3 PSP/Finished game", en tu carpeta de usuario. Si se corta, repítelo: sigue por donde iba.
+Hacen falta unos 7 GB libres. Sin las sombras ni los mapas ligeros ("Low"; el juego usa los normales) y sin japonés ni hindi.
+No compartas el juego convertido: lleva datos de tu disco.
+
+---- English ----
+Makes the PSP version from your own PS2 disc (USA, SLUS-21678). No game data is included. EXPERIMENTAL, NOT TESTED on a real Mac.
+Install the tools of step 1, extract the zip, type "bash " in Terminal, drag Convertir.command onto it and press Enter.
+The game is left in "BT3 PSP/Finished game" in your home folder.
